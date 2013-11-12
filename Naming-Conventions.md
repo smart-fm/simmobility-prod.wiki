@@ -7,6 +7,7 @@ Branch names should be composed by three parts:
 * **mid:** will affect mainly **medium-term**
 * **short:**  will affect mainly **short-term**
 * **shared:** will affect mainly **shared-term**
+* **vslr:** will affect **visualizer**
 
 2.Modification identification:
 * **fix:** Fix something
