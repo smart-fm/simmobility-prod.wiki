@@ -4,7 +4,7 @@ Branch names should be composed by three parts:
  
 1.Folder/Component identification:
 * **long:**   will affect mainly **long-term**
-* **medium:** will affect mainly **medium-term**
+* **mid:** will affect mainly **medium-term**
 * **short:**  will affect mainly **short-term**
 * **shared:** will affect mainly **shared-term**
 
