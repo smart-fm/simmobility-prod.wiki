@@ -1,6 +1,6 @@
 ### Branches
 
-Branch names should be composed by tree parts:
+Branch names should be composed by three parts:
  
 1.Folder/Component identification:
 * **long:**   will affect mainly **long-term**
