@@ -46,7 +46,7 @@ After the reviewer approval, **the developer** is responsible for:
 
 # Code Style
 
-**Documentation (_Mandatory_):** Code without documentation shall not me merged. You do not need to comment all fields or constructors but you need to understand when the code is not self explainable and you need to add some extra comments to help other programmers to understand your code.
+**Documentation (_Mandatory_):** Code without documentation shall not be merged. You do not need to comment all fields or constructors but you need to understand when the code is not self explainable and you need to add some extra comments to help other programmers to understand your code.
 
 Example:
 ```csharp
