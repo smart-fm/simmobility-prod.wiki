@@ -20,7 +20,7 @@
 
 # Code Review
 
-**How does it work?** It will be guarantee that all people will do code review. All members of the team shall learn something about this process but keep in mind that the reviewer has part of the responsibility about an accepted Pull Request. But to start with this process all code should be accepted for me, Harish or Max.
+**How does it work?** It will be guarantee that all people will do code review. All members of the team shall learn something about this process but keep in mind that the reviewer has part of the responsibility about an accepted Pull Request.
 
 **But my code is perfect!** Nobody has perfect code, the first thing that we need to guarantee is that the code is following the code style and is well documented. We are all learners on this process but keep in mind, as a reviewer you shall not give permission to merge a pull request if it does not follow the minimal requirements of code style and documentation. As reviewer you are also responsible for the branch.
 
