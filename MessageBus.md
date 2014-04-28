@@ -43,7 +43,7 @@ To send a message you need to follow these steps:
    //Message data to exchange.
    class MyNewMessage : public messaging::Message {
       public:
-         MyNewMessage(const std::string& data):data(data){}
+         MyNewMessage(const std::string& data):data(data),priority(6){}
          virtual ~MyNewMessage(){}
 
          /**
@@ -58,11 +58,11 @@ To send a message you need to follow these steps:
          std::string data;
    };
 ```
+_(**Note:** The **priority** definition is optional and by default it value is 5.)_
 
-1. Implement the **MessageHandler** interface (your message receiver).
+2. Implement the **MessageHandler** interface.
 
 ```c++
-   // HPP
    #include "message/MessageHandler.hpp"
    
    class MyReceiver : public messaging::MessageHandler {
@@ -86,9 +86,9 @@ To send a message you need to follow these steps:
     }
 ```
 
-_(**Note:** by default **Entities and Agents** already extend MessageHandler)_
+_(**Note:** **Entities and Agents** already implement MessageHandler. Your Entity/Agent don't need to implement it again and in that case you only need to override the method **HandleMessage**)_
 
-1. Register receiver as a known MessageHandler.
+3. Register/UnRegister your MessageHandler.
 
 ```c++
    {  // Important: both calls Register and UnRegister **MUST** be called within the correct thread context.
@@ -97,7 +97,9 @@ _(**Note:** by default **Entities and Agents** already extend MessageHandler)_
       MyReceiver* myReceiver = new MyReceiver();
       //Registers handler on message bus
       messaging::MessageBus::RegisterHandler(myReceiver);
+      
       ...
+
       //UnRegisters handler on message bus
       messaging::MessageBus::UnRegisterHandler(myReceiver);
       //free allocated memory
@@ -106,20 +108,17 @@ _(**Note:** by default **Entities and Agents** already extend MessageHandler)_
 ```
 _(**Note:** Handler's **register** and **unregister** **MUST** be called within the correspondent worker/thread context where they are running otherwise some exceptions shall be thrown.)_
 
-1. Post message.
+_(**Note 1:** **Entities and Agents** are Registered and UnRegistered automatically when they are assigned to a worker.)_
 
- 
+4. Post message.
+
+```c++
+   MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")));
+```
 
 ##How to subscribe/publish an event.
 
 ##How to process a message on the main-thread context.
-
-
-When a message is posted, initially, it is pushed into the output queue of the current thread context.
-- Internally, Events are treated as messages
-- Explain flow
-- No locking.
-
 
 ##Limitations
 
