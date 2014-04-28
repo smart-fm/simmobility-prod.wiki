@@ -1,36 +1,45 @@
-# Message Bus
+##Introduction
 
 *MessageBus* is a system which aims to facilitate the communication among entities, agents and other components since these are running within *SimMobility* workers. 
 
 The basic idea is to have a simple and static API for communication using messages and events. The system differentiates the concept of message and event and it uses the following assumptions:
 
-* **Messages:** one-to-one communication
+* **Message:** one-to-one communication
 
      > *e.g AgentA sends a message to AgentB*
 
-* **Events:** one-to-many communication 
+* **Event:** one-to-many communication 
 
      > *e.g BusAgent notifies all passenger agents subscribed to the BUS_STOPPED event*
 
-![Figure 1: MessageBus architecture.](http://137.132.22.82:15012/simmob/images/7/7e/MessageBus.png)
+The figure below shows how MessageBus is integrated within SimMobility components. Internally, it injects on each SimMobility worker the following extra components:
 
-##How does it work?
-
-As the figure above shows MessageBus is a system which is integrated within SimMobility components. Internally, MessageBus creates for each SimMobility worker the following components:
-
-* **Input Queue:** Messages to be handled on the current thread context.
-* **Output Queue:** Messages to dispatch to the correct thread context.
+* **Input Queue:** Contains messages to be handled on the current thread context.
+* **Output Queue:** Contains messages to dispatch to the correspondent thread context.
 * **Event Publisher:** Used internally to manage events within the thread context.
 
+_(**NOTE:** These components are injected automatically using [boost::thread_specific_ptr](http://www.boost.org/doc/libs/1_55_0/doc/html/thread/thread_local_storage.html) which means that the developer does not need to create/setup them.)_
+
+![Figure 1: MessageBus architecture.](http://137.132.22.82:15012/simmob/images/7/7e/MessageBus.png)
+
+SimMobility has well defined cycles/ticks where at the end of each one the system has a bunch of barriers which guarantee the synchronization among all workers/threads. When all threads are waiting on those barriers it is possible to perform some actions in a _single thread apartment (using the main-thread)_ avoiding concurrency.
+
+Thus, MessageBus is taking advantage of this particularity of the system and basically the idea is that all messages produced within a cycle/tick are pushed into the **output queue** of the current thread context. **At the end of each cycle/tick** those messages are distributed to the correspondent **input queue** using the **main thread context** when this is on a single thread apartment "mode". At the very beginning of the next cycle/tick messages within **input queue** are processed in the correspondent thread context. _The direct consequence of this is that by default the system has **one cycle/tick delay to delivery messages**._
+
+The system was built on this way because one of the major concerns was the use of locks to exchange messages among different thread contexts. SimMobility aims to simulate millions of agents distributed by several workers/threads and locking could be a several bottleneck.
+
+##How to send a message?
+##How to subscribe/publish an event?
+
+
+
+
+When a message is posted, initially, it is pushed into the output queue of the current thread context.
 - Internally, Events are treated as messages
 - Explain flow
 - No locking.
 
-_(**NOTE:** These components are injected automatically using **thread local storage** which means that developer does not need to do nothing special to create/setup them.)_
-
-##Threads & Synchronization
-MessageBus is totally thread-safe within *SimMobility* workers. For now, is not recommended to use MessageBus within external threads. The reason for this is that the system uses SimMobility   
-A system with facilities
 
 ##Limitations
-- Boost and threadlocalstorage
+
+MessageBus is using [boost::thread_specific_ptr](http://www.boost.org/doc/libs/1_55_0/doc/html/thread/thread_local_storage.html) which for some platforms has some problems when you are working with other thread implementations. To avoid inconsitences you should use always boost threads. See [here](http://stackoverflow.com/questions/22448022/using-boostthread-specific-ptr-in-a-non-boost-thread). 
