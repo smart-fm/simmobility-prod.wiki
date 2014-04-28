@@ -1,6 +1,6 @@
 ##Introduction
 
-*MessageBus* is a system which aims to facilitate the communication among entities, agents and other components since these are running within *SimMobility* workers. 
+_MessageBus_ is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
 
 The basic idea is to have a simple and static API for communication using messages and events. The system differentiates the concept of message and event and it uses the following assumptions:
 
@@ -12,7 +12,7 @@ The basic idea is to have a simple and static API for communication using messag
 
      > *e.g BusAgent notifies all passenger agents subscribed to the BUS_STOPPED event*
 
-The figure below shows how MessageBus is integrated within SimMobility components. Internally, it injects on each SimMobility worker the following extra components:
+The figure below shows how _MessageBus_ is integrated within _SimMobility_ components. Internally, it injects on each _SimMobility_ worker the following extra components:
 
 * **Input Queue:** Contains messages to be handled on the current thread context.
 * **Output Queue:** Contains messages to dispatch to the correspondent thread context.
@@ -22,13 +22,13 @@ _(**Note:** These components are injected automatically using [boost::thread_spe
 
 ![Figure 1: MessageBus architecture.](http://137.132.22.82:15012/simmob/images/7/7e/MessageBus.png)
 
-SimMobility has well defined cycles/ticks where at the end of each one the system has a bunch of barriers which guarantee the synchronization among all workers/threads. When all threads are waiting on those barriers it is possible to perform some actions in a _single thread apartment (using the main-thread)_ avoiding concurrency.
+_SimMobility_ has well defined cycles/ticks where at the end of each one the system has a bunch of barriers which guarantee the synchronization among all workers/threads. When all threads are waiting on those barriers it is possible to perform some actions in a _single thread apartment (using the main-thread)_ avoiding concurrency.
 
-Thus, MessageBus is taking advantage of this particularity of the system and basically the idea is that all messages produced within a cycle/tick are pushed into the **output queue** of the current thread context. **At the end of each cycle/tick** those messages are distributed to the correspondent **input queue** using the **main thread context** when this is on a single thread apartment "mode". At the very beginning of the next cycle/tick messages within **input queue** are processed in the correspondent thread context. _The direct consequence of this is that by default the system has **one cycle/tick delay to delivery messages**._
+Thus, _MessageBus_ is taking advantage of this particularity of the system and basically the idea is that all messages produced within a cycle/tick are pushed into the **output queue** of the current thread context. **At the end of each cycle/tick** those messages are distributed to the correspondent **input queue** using the **main thread context** when this is on a single thread apartment "mode". At the very beginning of the next cycle/tick messages within **input queue** are processed in the correspondent thread context. _The direct consequence of this is that by default the system has **one cycle/tick delay to delivery messages**._
 
-The system was built on this way because one of the major concerns was the use of locks to exchange messages among different thread contexts. SimMobility aims to simulate millions of agents distributed by several workers/threads and locking could be a several bottleneck.
+The system was built on this way because one of the major concerns was the use of locks to exchange messages among different thread contexts. _SimMobility_ aims to simulate millions of agents distributed by several workers/threads and locking could be a several bottleneck.
 
-##How to send a message.
+##How to send a message
 
 To send a message you need to follow these steps:
 
@@ -116,10 +116,17 @@ _(**Note 1:** **Entities and Agents** are Registered and UnRegistered automatica
    MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")));
 ```
 
-##How to subscribe/publish an event.
+Sometimes you can have lot of messages being processed at the same time but they are updating some shared data (race-condition). To avoid this, the following call guarantees that the message is processed by the main-thread and consequently data is update without concurrency problems.
 
-##How to process a message on the main-thread context.
+```c++
+   //process message on the main-thread
+   MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")), true);
+```
+
+##How to subscribe/publish an event
 
 ##Limitations
 
-MessageBus is using [boost::thread_specific_ptr](http://www.boost.org/doc/libs/1_55_0/doc/html/thread/thread_local_storage.html) which for some platforms has some problems when you are working with other thread implementations. To avoid inconsitences you should use always boost threads. See [here](http://stackoverflow.com/questions/22448022/using-boostthread-specific-ptr-in-a-non-boost-thread). 
+_MessageBus_ is using [boost::thread_specific_ptr](http://www.boost.org/doc/libs/1_55_0/doc/html/thread/thread_local_storage.html) which for some platforms has some problems when you are working with other thread implementations. To avoid inconsitences you should use always boost threads. See [here](http://stackoverflow.com/questions/22448022/using-boostthread-specific-ptr-in-a-non-boost-thread). 
+
+_MessageBus_ is totally dependent of _SimMobility_ barriers to guarantee consistence and avoid race conditions. Any change on _SimMobility_ barriers may have several consequences on _MessageBus_ system. A possible solution for this is the creation of a new barrier only for _MessageBus_ system. Using this new barrier we could remove some of the actual ones. 
