@@ -18,7 +18,7 @@ The figure below shows how MessageBus is integrated within SimMobility component
 * **Output Queue:** Contains messages to dispatch to the correspondent thread context.
 * **Event Publisher:** Used internally to manage events within the thread context.
 
-_(**NOTE:** These components are injected automatically using [boost::thread_specific_ptr](http://www.boost.org/doc/libs/1_55_0/doc/html/thread/thread_local_storage.html) which means that the developer does not need to create/setup them.)_
+_(**Note:** These components are injected automatically using [boost::thread_specific_ptr](http://www.boost.org/doc/libs/1_55_0/doc/html/thread/thread_local_storage.html) which means that the developer does not need to create/setup them.)_
 
 ![Figure 1: MessageBus architecture.](http://137.132.22.82:15012/simmob/images/7/7e/MessageBus.png)
 
@@ -28,10 +28,91 @@ Thus, MessageBus is taking advantage of this particularity of the system and bas
 
 The system was built on this way because one of the major concerns was the use of locks to exchange messages among different thread contexts. SimMobility aims to simulate millions of agents distributed by several workers/threads and locking could be a several bottleneck.
 
-##How to send a message?
-##How to subscribe/publish an event?
+##How to send a message.
 
+To send a message you need to follow these steps:
 
+1. Define your **Message** and **Message::MessageType**.
+
+```c++
+   #include "message/Message.hpp"
+   
+   //Message Type/ID
+   const Message::MessageType MY_NEW_MSG = 1000;
+   
+   //Message data to exchange.
+   class MyNewMessage : public messaging::Message {
+      public:
+         MyNewMessage(const std::string& data):data(data){}
+         virtual ~MyNewMessage(){}
+
+         /**
+          * Gets message data.
+          * @return string with data value.
+          */
+         const std::string& getData() const{
+            return data;
+         }
+            
+      private:
+         std::string data;
+   };
+```
+
+1. Implement the **MessageHandler** interface (your message receiver).
+
+```c++
+   // HPP
+   #include "message/MessageHandler.hpp"
+   
+   class MyReceiver : public messaging::MessageHandler {
+        public:
+            MyReceiver(){}
+            virtual ~MyReceiver(){}
+            /*...*/
+        protected:
+            virtual void HandleMessage(messaging::Message::MessageType type, const messaging::Message& message){
+               switch (type) {
+                  case MY_NEW_MSG:
+                  {
+                     const MyNewMessage& msg = MSG_CAST(MyNewMessage, message);
+                     // do something...
+                     break;
+                  }
+                  default:break;
+               };
+            }
+        };
+    }
+```
+
+_(**Note:** by default **Entities and Agents** already extend MessageHandler)_
+
+1. Register receiver as a known MessageHandler.
+
+```c++
+   {  // Important: both calls Register and UnRegister **MUST** be called within the correct thread context.
+
+      //Creates a new receiver.
+      MyReceiver* myReceiver = new MyReceiver();
+      //Registers handler on message bus
+      messaging::MessageBus::RegisterHandler(myReceiver);
+      ...
+      //UnRegisters handler on message bus
+      messaging::MessageBus::UnRegisterHandler(myReceiver);
+      //free allocated memory
+      delete(myReceiver);
+   }   
+```
+_(**Note:** Handler's **register** and **unregister** **MUST** be called within the correspondent worker/thread context where they are running otherwise some exceptions shall be thrown.)_
+
+1. Post message.
+
+ 
+
+##How to subscribe/publish an event.
+
+##How to process a message on the main-thread context.
 
 
 When a message is posted, initially, it is pushed into the output queue of the current thread context.
