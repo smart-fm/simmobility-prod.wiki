@@ -106,7 +106,7 @@ _(**Note 1:** `Register` and `UnRegister` **MUST** be called within the correspo
 
 _(**Note 2:** `Entities` and `Agents` are registered and unregistered automatically when they are assigned to a worker.)_
 
-###4. Posting a message.
+###4. Post a message.
 
 ```c++
    MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")));
@@ -214,7 +214,7 @@ The above example, this is equivalent to send a Message. However, this give us m
    messaging::MessageBus::UnSubscribeEvent(BUS_STOPPED, bus, passenger);
 ```
 
-###4. Publishing an event.
+###4. Publish an event.
 
 ```c++
    //publishes a global event
