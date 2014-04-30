@@ -60,7 +60,7 @@ To send a message you need to follow these steps:
 ```
 _(**Note:** The `priority` definition is optional and by default it value is 5.)_
 
-###2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface.
+###2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface
 
 ```c++
    #include "message/MessageHandler.hpp"
@@ -88,7 +88,7 @@ _(**Note:** The `priority` definition is optional and by default it value is 5.)
 
 _(**Note:** `Entities` and `Agents` already implement `MessageHandler`. Your `Entity/Agent` doesn't need to implement it again and in that case you only need to override the method `HandleMessage`)_
 
-###3. Register/UnRegister an handler.
+###3. Register/UnRegister an handler
 
 ```c++
    {  // Important: both calls Register and UnRegister **MUST** be called within the correct thread context.
@@ -106,7 +106,7 @@ _(**Note 1:** `Register` and `UnRegister` **MUST** be called within the correspo
 
 _(**Note 2:** `Entities` and `Agents` are registered and unregistered automatically when they are assigned to a worker.)_
 
-###4. Post a message.
+###4. Post a message
 
 ```c++
    MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")));
@@ -154,7 +154,7 @@ To publish and subscribe an event you need to follow these steps:
    };
 ```
 
-###2. Implement the [EventListener](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/EventListener.hpp) interface.
+###2. Implement the [EventListener](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/EventListener.hpp) interface
 
 ```c++
    #include "event/EventListener.hpp"
@@ -183,7 +183,7 @@ To publish and subscribe an event you need to follow these steps:
 
 _(**Note:** `Entities` and `Agents` already implement `EventListener`. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method `onEvent`)_
 
-###3. Subscribe/UnSubscribe an event.
+###3. Subscribe/UnSubscribe an event
 
 ```c++
    MySubscriber mySubscriber;
@@ -214,7 +214,7 @@ The above example, this is equivalent to send a Message. However, this give us m
    messaging::MessageBus::UnSubscribeEvent(BUS_STOPPED, bus, passenger);
 ```
 
-###4. Publish an event.
+###4. Publish an event
 
 ```c++
    //publishes a global event
