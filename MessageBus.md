@@ -32,7 +32,7 @@ The system was built on this way because one of the major concerns was the use o
 
 To send a message you need to follow these steps:
 
-1. Define your **Message** and **Message::MessageType**.
+###1. Define your **Message** and **Message::MessageType**.
 
 ```c++
    #include "message/Message.hpp"
@@ -60,7 +60,7 @@ To send a message you need to follow these steps:
 ```
 _(**Note:** The **priority** definition is optional and by default it value is 5.)_
 
-2. Implement the **MessageHandler** interface.
+###2. Implement the **MessageHandler** interface.
 
 ```c++
    #include "message/MessageHandler.hpp"
@@ -88,35 +88,33 @@ _(**Note:** The **priority** definition is optional and by default it value is 5
 
 _(**Note:** **Entities and Agents** already implement MessageHandler. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method **HandleMessage**)_
 
-3. Register/UnRegister your MessageHandler.
+###3. Register/UnRegister your MessageHandler.
 
 ```c++
    {  // Important: both calls Register and UnRegister **MUST** be called within the correct thread context.
 
       //Creates a new receiver.
-      MyReceiver* myReceiver = new MyReceiver();
+      MyReceiver myReceiver;
       //Registers handler on message bus
-      messaging::MessageBus::RegisterHandler(myReceiver);
+      messaging::MessageBus::RegisterHandler(&myReceiver);
       
       ...
 
       //UnRegisters handler on message bus
-      messaging::MessageBus::UnRegisterHandler(myReceiver);
-      //free allocated memory
-      delete(myReceiver);
+      messaging::MessageBus::UnRegisterHandler(&myReceiver);
    }   
 ```
 _(**Note 1:** Handler's **register** and **unregister** **MUST** be called within the corresponding worker/thread context where they are running otherwise some exceptions shall be thrown.)_
 
 _(**Note 2:** **Entities and Agents** are Registered and UnRegistered automatically when they are assigned to a worker.)_
 
-4. Post message.
+###4. Post message.
 
 ```c++
    MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")));
 ```
 
-Sometimes you can have lot of messages being processed at the same time but they are updating some shared data (race-condition). To avoid this, the following call guarantees that the message is processed by the main-thread and consequently data is updated without concurrency problems.
+Sometimes it's possible to have lot of messages being processed at the same time but they are updating some shared data (race-condition). To avoid this, the following call guarantees that the message is processed by the main-thread and consequently data is updated without concurrency problems.
 
 ```c++
    //process message on the main-thread
@@ -124,6 +122,116 @@ Sometimes you can have lot of messages being processed at the same time but they
 ```
 
 ##How to subscribe/publish an event
+
+As was mentioned previously, _MessageBus_ supports events for one-to-many communication. Basically, each _MessageBus_ worker/thread has one `EventPublisher` instance which is used to hold all listener subscriptions. 
+
+Internally, to propagate events within the bus each event is converted into an internal message which distributes it _(cloning)_ for all workers/threads in the system. Consequentially, this message/event is delivered to all subscribers within worker/thread. In this way, it is guaranteed that events reach the correspondent subscriber even if publisher and subscribers are running within different workers/threads. 
+ 
+To publish and subscribe an event you need to follow these steps:
+
+###1. Define your **event::EventId** and **event::EventArgs**.
+
+```c++
+   #include "event/EventArgs.hpp"
+   
+   //Event Type/ID
+   const event::EventId MY_NEW_EVENT = 2000;
+   
+   //Args to exchange
+   class MyNewEventArgs : public event::EventArgs {
+      public:
+         MyNewEventArgs(const std::string& data):data(data){}
+         virtual ~MyNewEventArgs(){}
+
+         /**
+          * Gets message data.
+          * @return string with data value.
+          */
+         const std::string& getData() const{
+            return data;
+         }
+            
+      private:
+         std::string data;
+   };
+```
+
+###2. Implement the **event::EventListener** interface.
+
+```c++
+   #include "event/EventListener.hpp"
+   
+   class MySubscriber : public event::EventListener {
+        public:
+            MySubscriber(){}
+            virtual ~MySubscriber(){}
+            /*...*/
+        protected:
+            virtual void onEvent(event::EventId eventId, event::Context ctxId,
+                    event::EventPublisher* sender, const event::EventArgs& args){
+               switch (eventId) {
+                  case MY_NEW_EVENT:
+                  {
+                     const MyNewEventArgs& hmArgs = MSG_CAST(MyNewEventArgs, args);
+                     // do something...
+                     break;
+                  }
+                  default:break;
+               };
+            }
+        };
+    }
+```
+
+_(**Note:** **Entities and Agents** already implement `EventListener`. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method `onEvent`)_
+
+###3. Subscribe/UnSubscribe your `EventListener`.
+
+```c++
+   MySubscriber mySubscriber;
+   //Subscribes to ALL events with id = MY_NEW_EVENT
+   messaging::MessageBus::SubscribeEvent(MY_NEW_EVENT, nullptr, &mySubscriber);
+      
+   ...
+
+   //UnSubscribe an an event
+   messaging::MessageBus::UnSubscribeEvent(MY_NEW_EVENT, nullptr, &mySubscriber);
+```
+
+Optionally, you can subscribe and unsubscribe events within a context. This is very useful to filter the listeners which are going to receive events.
+
+```c++
+   MySubscriber mySubscriber;
+   //Subscribes to the event MY_NEW_EVENT publish with the context &mySubscriber
+   messaging::MessageBus::SubscribeEvent(MY_NEW_EVENT, &mySubscriber, &mySubscriber);
+      
+   ...
+
+   //UnSubscribe an an event
+   messaging::MessageBus::UnSubscribeEvent(MY_NEW_EVENT, &mySubscriber, &mySubscriber);
+```
+
+The above example, this is equivalent to send a Message. However, this give us more flexibility. For example, We want to notify all passengers within a Bus to inform them that the bus has stopped. We could have something like:
+
+```c++
+   // only passengers within a BUS are notified.
+   messaging::MessageBus::SubscribeEvent(BUS_STOPPED, bus, passenger);
+   messaging::MessageBus::UnSubscribeEvent(BUS_STOPPED, bus, passenger);
+```
+
+###4. Publish event.
+
+```c++
+   //publish global event
+   MessageBus::PublishEvent(MY_NEW_EVENT, nullptr, MessageBus::EventArgsPtr(new MyNewEventArgs()));
+```
+
+For the Bus & Passengers example we have something like:
+
+```c++
+   //publish event for all passengers within a bus
+   MessageBus::PublishEvent(BUS_STOPPED, bus, MessageBus::EventArgsPtr(new BusStoppedArgs()));
+```
 
 ##Limitations
 
