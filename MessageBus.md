@@ -1,6 +1,6 @@
 ##Introduction
 
-_MessageBus_ is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
+[MessageBus](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageBus.hpp) is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
 
 The basic idea is to have a simple and static API for communication using messages and events. The system differentiates the concept of a message and an event and it uses the following assumptions:
 
@@ -32,7 +32,7 @@ The system was built on this way because one of the major concerns was the use o
 
 To send a message you need to follow these steps:
 
-###1. Define your **Message** and **Message::MessageType**.
+###1. Define your [Message](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/Message.hpp) and [Message::MessageType](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/Message.hpp)
 
 ```c++
    #include "message/Message.hpp"
@@ -60,7 +60,7 @@ To send a message you need to follow these steps:
 ```
 _(**Note:** The **priority** definition is optional and by default it value is 5.)_
 
-###2. Implement the **MessageHandler** interface.
+###2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface.
 
 ```c++
    #include "message/MessageHandler.hpp"
@@ -88,7 +88,7 @@ _(**Note:** The **priority** definition is optional and by default it value is 5
 
 _(**Note:** **Entities and Agents** already implement MessageHandler. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method **HandleMessage**)_
 
-###3. Register/UnRegister your MessageHandler.
+###3. Register/UnRegister an handler.
 
 ```c++
    {  // Important: both calls Register and UnRegister **MUST** be called within the correct thread context.
@@ -108,7 +108,7 @@ _(**Note 1:** Handler's **register** and **unregister** **MUST** be called withi
 
 _(**Note 2:** **Entities and Agents** are Registered and UnRegistered automatically when they are assigned to a worker.)_
 
-###4. Post message.
+###4. Posting a message.
 
 ```c++
    MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")));
@@ -117,7 +117,7 @@ _(**Note 2:** **Entities and Agents** are Registered and UnRegistered automatica
 Sometimes it's possible to have lot of messages being processed at the same time but they are updating some shared data (race-condition). To avoid this, the following call guarantees that the message is processed by the main-thread and consequently data is updated without concurrency problems.
 
 ```c++
-   //process message on the main-thread
+   //processes the message on the main-thread
    MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")), true);
 ```
 
@@ -129,7 +129,7 @@ Internally, to propagate events within the bus each event is converted into an i
  
 To publish and subscribe an event you need to follow these steps:
 
-###1. Define your **event::EventId** and **event::EventArgs**.
+###1. Define your [EventId](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/args/EventArgs.hpp) and [EventArgs](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/args/EventArgs.hpp)
 
 ```c++
    #include "event/EventArgs.hpp"
@@ -156,7 +156,7 @@ To publish and subscribe an event you need to follow these steps:
    };
 ```
 
-###2. Implement the **event::EventListener** interface.
+###2. Implement the [EventListener](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/EventListener.hpp) interface.
 
 ```c++
    #include "event/EventListener.hpp"
@@ -185,16 +185,13 @@ To publish and subscribe an event you need to follow these steps:
 
 _(**Note:** **Entities and Agents** already implement `EventListener`. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method `onEvent`)_
 
-###3. Subscribe/UnSubscribe your `EventListener`.
+###3. Subscribe/UnSubscribe an event.
 
 ```c++
    MySubscriber mySubscriber;
-   //Subscribes to ALL events with id = MY_NEW_EVENT
+   //Subscribes to a global event with id = MY_NEW_EVENT.
    messaging::MessageBus::SubscribeEvent(MY_NEW_EVENT, nullptr, &mySubscriber);
-      
-   ...
-
-   //UnSubscribe an an event
+   //UnSubscribe of a global event.
    messaging::MessageBus::UnSubscribeEvent(MY_NEW_EVENT, nullptr, &mySubscriber);
 ```
 
@@ -204,10 +201,7 @@ Optionally, you can subscribe and unsubscribe events within a context. This is v
    MySubscriber mySubscriber;
    //Subscribes to the event MY_NEW_EVENT publish with the context &mySubscriber
    messaging::MessageBus::SubscribeEvent(MY_NEW_EVENT, &mySubscriber, &mySubscriber);
-      
-   ...
-
-   //UnSubscribe an an event
+   //UnSubscribe an an event within a context
    messaging::MessageBus::UnSubscribeEvent(MY_NEW_EVENT, &mySubscriber, &mySubscriber);
 ```
 
@@ -219,17 +213,17 @@ The above example, this is equivalent to send a Message. However, this give us m
    messaging::MessageBus::UnSubscribeEvent(BUS_STOPPED, bus, passenger);
 ```
 
-###4. Publish event.
+###4. Publishing an event.
 
 ```c++
-   //publish global event
+   //publishes a global event
    MessageBus::PublishEvent(MY_NEW_EVENT, nullptr, MessageBus::EventArgsPtr(new MyNewEventArgs()));
 ```
 
 For the Bus & Passengers example we have something like:
 
 ```c++
-   //publish event for all passengers within a bus
+   //publishes an event for all passengers within a bus
    MessageBus::PublishEvent(BUS_STOPPED, bus, MessageBus::EventArgsPtr(new BusStoppedArgs()));
 ```
 
