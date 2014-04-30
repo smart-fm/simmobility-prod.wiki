@@ -97,8 +97,6 @@ _(**Note:** **Entities and Agents** already implement MessageHandler. Your Entit
       MyReceiver myReceiver;
       //Registers handler on message bus
       messaging::MessageBus::RegisterHandler(&myReceiver);
-      
-      ...
 
       //UnRegisters handler on message bus
       messaging::MessageBus::UnRegisterHandler(&myReceiver);
@@ -191,6 +189,7 @@ _(**Note:** **Entities and Agents** already implement `EventListener`. Your Enti
    MySubscriber mySubscriber;
    //Subscribes to a global event with id = MY_NEW_EVENT.
    messaging::MessageBus::SubscribeEvent(MY_NEW_EVENT, nullptr, &mySubscriber);
+
    //UnSubscribe of a global event.
    messaging::MessageBus::UnSubscribeEvent(MY_NEW_EVENT, nullptr, &mySubscriber);
 ```
@@ -201,6 +200,7 @@ Optionally, you can subscribe and unsubscribe events within a context. This is v
    MySubscriber mySubscriber;
    //Subscribes to the event MY_NEW_EVENT publish with the context &mySubscriber
    messaging::MessageBus::SubscribeEvent(MY_NEW_EVENT, &mySubscriber, &mySubscriber);
+
    //UnSubscribe an an event within a context
    messaging::MessageBus::UnSubscribeEvent(MY_NEW_EVENT, &mySubscriber, &mySubscriber);
 ```
@@ -210,6 +210,7 @@ The above example, this is equivalent to send a Message. However, this give us m
 ```c++
    // only passengers within a BUS are notified.
    messaging::MessageBus::SubscribeEvent(BUS_STOPPED, bus, passenger);
+
    messaging::MessageBus::UnSubscribeEvent(BUS_STOPPED, bus, passenger);
 ```
 
@@ -217,7 +218,7 @@ The above example, this is equivalent to send a Message. However, this give us m
 
 ```c++
    //publishes a global event
-   MessageBus::PublishEvent(MY_NEW_EVENT, nullptr, MessageBus::EventArgsPtr(new MyNewEventArgs()));
+   MessageBus::PublishEvent(MY_NEW_EVENT, nullptr, MessageBus::EventArgsPtr(new MyNewEventArgs("evt-data")));
 ```
 
 For the Bus & Passengers example we have something like:
