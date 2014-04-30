@@ -58,7 +58,7 @@ To send a message you need to follow these steps:
          std::string data;
    };
 ```
-_(**Note:** The **priority** definition is optional and by default it value is 5.)_
+_(**Note:** The `priority` definition is optional and by default it value is 5.)_
 
 ###2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface.
 
@@ -86,7 +86,7 @@ _(**Note:** The **priority** definition is optional and by default it value is 5
     }
 ```
 
-_(**Note:** **Entities and Agents** already implement MessageHandler. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method **HandleMessage**)_
+_(**Note:** `Entities` and `Agents` already implement `MessageHandler`. Your `Entity/Agent` doesn't need to implement it again and in that case you only need to override the method `HandleMessage`)_
 
 ###3. Register/UnRegister an handler.
 
@@ -102,9 +102,9 @@ _(**Note:** **Entities and Agents** already implement MessageHandler. Your Entit
       messaging::MessageBus::UnRegisterHandler(&myReceiver);
    }   
 ```
-_(**Note 1:** Handler's **register** and **unregister** **MUST** be called within the corresponding worker/thread context where they are running otherwise some exceptions shall be thrown.)_
+_(**Note 1:** `Register` and `UnRegister` **MUST** be called within the corresponding worker/thread context where handlers are running otherwise some exceptions shall be thrown.)_
 
-_(**Note 2:** **Entities and Agents** are Registered and UnRegistered automatically when they are assigned to a worker.)_
+_(**Note 2:** `Entities` and `Agents` are registered and unregistered automatically when they are assigned to a worker.)_
 
 ###4. Posting a message.
 
@@ -181,7 +181,7 @@ To publish and subscribe an event you need to follow these steps:
     }
 ```
 
-_(**Note:** **Entities and Agents** already implement `EventListener`. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method `onEvent`)_
+_(**Note:** `Entities` and `Agents` already implement `EventListener`. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method `onEvent`)_
 
 ###3. Subscribe/UnSubscribe an event.
 
@@ -228,8 +228,13 @@ For the Bus & Passengers example we have something like:
    MessageBus::PublishEvent(BUS_STOPPED, bus, MessageBus::EventArgsPtr(new BusStoppedArgs()));
 ```
 
+As was mentioned previously, _MessageBus_ supports events for one-to-many communication. Basically, each _MessageBus_ worker/thread has one `EventPublisher` instance which is used to hold all listener subscriptions. 
+
+Internally, to propagate events within the bus each event is converted into an internal message which distributes it _(cloning)_ for all workers/threads in the system. Consequentially, this message/event is delivered to all subscribers within worker/thread. In this way, it is guaranteed that events reach the correspondent subscriber even if publisher and subscribers are running within different workers/threads. 
+
+
 ##Limitations
 
 _MessageBus_ is using [boost::thread_specific_ptr](http://www.boost.org/doc/libs/1_55_0/doc/html/thread/thread_local_storage.html) which for some platforms has some problems when you are working with other thread implementations. To avoid inconsistencies, you should use always boost threads. See [here](http://stackoverflow.com/questions/22448022/using-boostthread-specific-ptr-in-a-non-boost-thread). 
 
-_MessageBus_ is totally dependent of _SimMobility_ barriers to guarantee consistence and avoid race conditions. Any change on _SimMobility_ barriers may have several consequences on _MessageBus_ system. A possible solution for this is the creation of a new barrier only for _MessageBus_ system. Using this new barrier, we could remove some of the actual ones. 
+_MessageBus_ is totally dependent of _SimMobility_ barriers to guarantee consistence and avoid race conditions. Any change on _SimMobility_ barriers may have several consequences on _MessageBus_ system. A possible solution for this is the creation of a new barrier only for _MessageBus_.
