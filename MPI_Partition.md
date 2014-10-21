@@ -91,3 +91,20 @@ Note that virtual file systems make things more complicated. In other words, you
 ## Expected output
 
 The output mechanism of Sim Mobility with MPI is a bit buggy. If you run every MPI process on one machine, your output files will all be merged correctly into an out.txt file. If you use multiple machines, you will have to manually copy all the files to one machine and then concatenate the files yourself.
+
+
+# How It Works
+
+The best way to understand how the MPI partition management works is to read through the code. The most relevant files are:
+
+* **shared/partitions/PartitionManager.hpp** --- This is the central MPI management class for Sim Mobility as a whole. A single instance of this exists if MPI is enabled and the program was started using mpirun on at least 2 nodes. This class dispatches most of its functionality, since we expect the mid and long term to have radically different distributed computation assumptions than the short term.
+* **shared/partitions/[CutLine|RoadNetLookup|SegPartInfo].hpp** --- These files contain the raw data from the partitioning file, as well as some secondary information that is calculated at runtime. In particular, they describe how the road network is being partitioned.
+* **short/partitions/ShortTermBoundaryProcessor.hpp** --- This implements most of the functionality for transferring agents between MPI nodes and mirroring them back. It is the central MPI management class for the short-term simulator.
+* **short/partitions/Serializables.hpp** --- This file contains several minimal classes that can all be serialized through boost::serialization.
+* **short/partitions/Transmute.hpp** --- This describes how to marshall data between normal Sim Mobility classes and those defined in the previous file. This is necessary, as we have several different serialization options in Sim Mobility, and some things (such as Road Network classes) do not need to be transferred directly.
+
+We will now cover each of these files in turn, but, as always, the code is the best place to look for clarifications.
+
+## The PartitionManager
+
+
