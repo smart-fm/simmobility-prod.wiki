@@ -35,5 +35,59 @@ make -j 4
 
 The build should complete like normal, and if you just run Sim Mobility like normal (without mpirun) then everything should still work as expected.
 
+# Configuration
+
+Sim Mobility in MPI mode requires a partitioning file to describe which nodes are located in which "zones" (where an MPI machine manages exactly 1 zone). To generate this, do the following:
+
+```
+cd dev/tools/pymetis
+./partition.py  my_network_file  X
+```
+
+...where **my_network_file** is the network XML file you wish to partition, and **X** is the number of zones to partition this into. For example:
+
+```
+cd dev/tools/pymetis
+./partition.py  ../../Basic/data/randnet_mpi_small.xml  2
+```
+
+Then, copy the resulting simmob.partition.txt file into **dev/Basic/private**, and add the following line to your config file in the generic_props section:
+
+```
+<property key="mpi_partition_file" value="private/simmob.partition.txt"/>
+```
 
 # Running
+
+To run 2 MPI nodes on 1 machine (which is the easiest way to configure and also makes debugging easier), you can do this:
+
+```
+cd dev/Basic
+mpirun -np 2 ./Debug/SimMobility_Short  data/your_config_file.xml 
+```
+
+Make sure the **2** in the example above matches your partition count. For now, the number of partitions must equal the number of MPI processes.
+
+You can use **top** to ensure that two physical Sim Mobility processes are actually running. You can also look for duplicate console lines for simulation completion percentages, and you can examine the output files that are combined at the end of the simulation (in machine 0).
+
+To run 2 MPI nodes on 2 machines (which is useful for running actual simulations), do something like the following:
+
+```
+cd dev/Basic
+mpirun --hostfile mpi_hosts.txt -np 2 ./Debug/SimMobility_Short  data/simrun_scal_50k.xml 
+```
+
+Here, the file **mpi_hosts.txt** should contain a list of servers (including the current one) that MPI should know about. For example, the file might look like this:
+
+```
+mymachine1.smart.mit.edu
+mymachine2.smart.mit.edu
+```
+
+Be careful! If you only specify one host and run two MPI processes, they will be multiplexed. To make sure that you set up your hosts correctly, you should ssh into each node and ensure that exactly 1 Sim Mobility process is running.
+
+Note that virtual file systems make things more complicated. In other words, you will have to make sure that the Sim Mobility binary and all relevant config files are copied to each node and are accessible from at runtime. Don't worry; MPI will throw an error if it can't figure out how to start your process.
+
+# Expected output
+
+The output mechanism of Sim Mobility with MPI is a bit buggy. If you run every MPI process on one machine, your output files will all be merged correctly into an out.txt file. If you use multiple machines, you will have to manually copy all the files to one machine and then concatenate the files yourself.
