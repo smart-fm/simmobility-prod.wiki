@@ -8,5 +8,6 @@
     * [Git and Code Review](https://github.com/smart-fm/simmobility/wiki/Git-and-Code-Review)
   * System Components
     * [MessageBus](https://github.com/smart-fm/simmobility/wiki/MessageBus)
+    * [MPI and Partitioner](https://github.com/smart-fm/simmobility/wiki/MPI_Partition)
   * Technical Help
     * [Stack Ovelflow](http://stackoverflow.com/)
