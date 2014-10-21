@@ -1,7 +1,7 @@
 # Introduction
 This page discusses the general design, requirements, and usage of Sim Mobility in MPI mode. Unlike multi-threaded Sim Mobility, the MPI module requires a lot of extra effort to use, but it is the only way to scale past a certain simulation size.
 
-# Rationale
+## Rationale
 Sim Mobility uses two performance mechanisms: multi-threading (using boost::thread and barriers) and distributed computing (using boost::mpi). In general, the first of these is preferred, as it is robust, does not require spatial decomposition, and requires very little from the modelers' point of view. By comparison, MPI is harder to use, but it offers a few key benefits:
 
 * It can be run on a cluster, rather than just 1 machine.
@@ -10,7 +10,7 @@ Sim Mobility uses two performance mechanisms: multi-threading (using boost::thre
 
 The basic intuition is that at some point single-machine computation will fail (usually once RAM is exhausted and we start using swap space). At that point, the cost of running MPI is far outweighed by the performance of the combined system, and the possibility to simulate larger road networks.
 
-# Compiling
+## Compiling
 
 Compiling the MPI code is relatively straightforward. First, clone the Sim Mobility repository, and then proceed to do a normal build (to make sure that works). Then, switch the current MPI branch (short-fix-mpi3), or if it has been merged already just switch back to master. Next, make sure the following is set to OFF in your CMakeCache.txt file:
 
@@ -35,7 +35,7 @@ make -j 4
 
 The build should complete like normal, and if you just run Sim Mobility like normal (without mpirun) then everything should still work as expected.
 
-# Configuration
+## Configuration
 
 Sim Mobility in MPI mode requires a partitioning file to describe which nodes are located in which "zones" (where an MPI machine manages exactly 1 zone). To generate this, do the following:
 
@@ -57,7 +57,7 @@ Then, copy the resulting simmob.partition.txt file into **dev/Basic/private**, a
 <property key="mpi_partition_file" value="private/simmob.partition.txt"/>
 ```
 
-# Running
+## Running
 
 To run 2 MPI nodes on 1 machine (which is the easiest way to configure and also makes debugging easier), you can do this:
 
@@ -88,6 +88,6 @@ Be careful! If you only specify one host and run two MPI processes, they will be
 
 Note that virtual file systems make things more complicated. In other words, you will have to make sure that the Sim Mobility binary and all relevant config files are copied to each node and are accessible from at runtime. Don't worry; MPI will throw an error if it can't figure out how to start your process.
 
-# Expected output
+## Expected output
 
 The output mechanism of Sim Mobility with MPI is a bit buggy. If you run every MPI process on one machine, your output files will all be merged correctly into an out.txt file. If you use multiple machines, you will have to manually copy all the files to one machine and then concatenate the files yourself.
