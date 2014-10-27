@@ -88,6 +88,43 @@ Be careful! If you only specify one host and run two MPI processes, they will be
 
 Note that virtual file systems make things more complicated. In other words, you will have to make sure that the Sim Mobility binary and all relevant config files are copied to each node and are accessible from at runtime. Don't worry; MPI will throw an error if it can't figure out how to start your process.
 
+## Example
+
+A complete example is currently on the HPC server. You can run it like so:
+
+```
+ssh fmhpc01
+simmobility/dev/Basic
+
+#Non-MPI mode (but MPI-enabled binary)
+./Release/SimMobility_Short  data/simrun_scal_50k.xml
+
+#MPI mode, 2 mpi nodes, 1 machine
+mpirun -np 2 ./Release/SimMobility_Short  data/simrun_scal_50k.xml
+
+#MPI mode, 2 mpi nodes, 2 machines
+mpirun --hostfile mpi_hosts.txt -np 2 ./Release/SimMobility_Short  data/simrun_scal_50k.xml
+```
+
+**Warning**: Make sure that the "-np" number matches that of the config file you are using:
+
+```
+$ cat data/simrun_scal_50k.xml | grep partition_large
+
+<property key="mpi_partition_file" value="private/simmob.partition_large_2regions.txt"/>
+```
+
+Note that we are using the 2region partition file, so we have to use -np 2. 
+
+**Warning**: Also make sure you have enough nodes in the mpi_hosts file:
+
+```
+$ cat mpi_hosts.txt | grep -c fmhpc
+
+2
+```
+
+
 ## Expected output
 
 The output mechanism of Sim Mobility with MPI is a bit buggy. If you run every MPI process on one machine, your output files will all be merged correctly into an out.txt file. If you use multiple machines, you will have to manually copy all the files to one machine and then concatenate the files yourself.
@@ -106,5 +143,4 @@ The best way to understand how the MPI partition management works is to read thr
 We will now cover each of these files in turn, but, as always, the code is the best place to look for clarifications.
 
 ## The PartitionManager
-
 
