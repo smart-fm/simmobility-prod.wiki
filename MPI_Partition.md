@@ -193,4 +193,35 @@ In terms of lifecycle methods, the PartitionManager is very simple:
 * getSegmentPartInfo() and getFullSegmentMap() relate to the secondary bookkeeping information, which is stored in the SegPartInfo struct, described below.
 
 
+## The SegPartInfo
+
+Each RoadSegment that starts in one MPI zone and ends in another zone has a SegPartInfo instance that describes its positioning. This describes the upstream/downstream zones (where "upstream" means "fromNode"), and the CutLines used to determine when an Agent has crossed over into the downstream zone. The BoundingBox information is used to request Agents from the AuraManager that **might** have crossed over, after which a CutLine check is performed. 
+
+Note that this class is technically a fusion of **shared** data (the upstream/downstream zones) and **short** data (the cut lines and bounding boxes). You might want to separate it into two classes once we add a BoundaryProcessor for the medium term.
+
+
+## The CutLines
+
+A CutLine provides an efficient, sensible way of asking "is this position upstream or downstream of the cut line?". It does this using basic math (and probably needs some unit tests). 
+
+
+## The RoadNetLookup
+
+Consider this: at some point, one MPI zone will have to tell the other "an Agent has a destination **Node** of <something>". The challenge here is that <something> is usually a pointer, and pointer equality does not work between different machines.
+
+There are several solutions to this. If you are 100% sure that your Nodes, Segments, etc. all have unique IDs (like in the XML format), then you can treat <something> as the Node ID. However, we currently do not enforce this (we should!), so the RoadNetLookup class exists to map Nodes from one machine onto those from another machine.
+
+Essentially, this is done by assigning IDs (starting from 1) to road network objects at they are needed. So, if an Agent crosses the CutLine with the path <0x10, 0x20, 0x70, 0x80>, and the RoadNetLookup knows that the MPI zone it is going to already knows about 0x20 and 0x80 (which have IDs 2 and 3), then it will assign the following IDs to the path: <4, 2, 5, 3>, and will serialize 0x10 and 0x70 and send them to the zone **first**.
+
+Road Network classes are serialized by using a matching technique: Nodes are unique on their (x,y) positions, RoadSegments are unique on their (from,to) Nodes (again, using the "translated" IDs, not the pointers), etc.
+
+Complicating this, the IDs of objects you are _sending_ differs from those you are _receiving_. Anyway, the whole thing works quite well, and is templatized to add make adding new classes easy. However, it should **definitely** be replaced as soon as we can guarantee unique **AND REPEATABLE** node, segment, link, and lane IDs.
+
+
+## The BoundaryProcessor
+
+This will be described in detail when we discuss the ShortTermBoundaryProcessor. However, the function verifyAgentsByRank() should be described now: basically, it is (optionally) called when we want to ensure that we are not currently managing any Agents that are already past their cut lines. This can be very useful when tracking down MPI-related errors.
+
+
+
 
