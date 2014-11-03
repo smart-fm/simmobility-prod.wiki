@@ -223,5 +223,14 @@ Complicating this, the IDs of objects you are _sending_ differs from those you a
 This will be described in detail when we discuss the ShortTermBoundaryProcessor. However, the function verifyAgentsByRank() should be described now: basically, it is (optionally) called when we want to ensure that we are not currently managing any Agents that are already past their cut lines. This can be very useful when tracking down MPI-related errors.
 
 
+## The ShortTermBoundaryProcessor
 
+The ShortTermBoundaryProcessor is the short-term simulator's implementation of the BoundaryProcessor abstract class. Its boundaryProcessing() method performs the following tasks:
 
+* Calls clearFakeAgentFlag(), which scans the fakeAgents array. Any fake agents have their "fake" flags set to false. This flag will be toggled back to true later in the update loop if a fake agent with the same ID is sent by a neighbor zone. Thus, any agents in the fakeAgents array with their flags set to false when clearFakeAgentFlag() is called are clearly leftover, and are deleted.
+* Calls checkBoundaryAgents(), while collecting the results in a BoundaryUpdateStatus object. This method processes downstream and upstream nodes of relevant Segments, and determines if this MPI process should send or mirror an Agent to another zone. This, in turn, will serialize Road Network objects using the RoadNetLookup.
+* Calls performMpiCommunication(), which does exactly what you would expect. Note that communication is done by performing isend() and irecv() on all **neighbor** MPI nodes, NOT on **all** MPI nodes in existence. This should allow the system to scale evenly past 7 MPI nodes. After isend() and irecv() are called, wait_all() is called on all the pending requests.
+* Calls processPackageData() for all neighbors. This creates real and fake Agents based on the information received from the other neighbor nodes. It also updates the RoadNetLookup as appropriate. If a fake Agent already exists, it is not re-created, but is rather updated and has its "fake" flag set back to "true".
+* Calls removeStaleFakeAgents(), which is badly named. This function merely signals to the parent WorkGroup that any non-fake Agents that are still non-fake at the end of this time tick should be removed from the all_agents set.
+
+The ShortTermBoundaryProcessor's update phase returns a BoundaryUpdateStatus object to the parent WorkGroup. This object contains a list of Agents to add to Workers (these are the Agents that crossed the main cut line), a list of Agents to remove from Workers (these are also Agents that crossed the main cut line, but from this MPI process's point of view), and a list of Agents to remove from the all_agents list only (these are the fake agents that no longer exist).
