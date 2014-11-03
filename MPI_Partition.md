@@ -140,7 +140,46 @@ The best way to understand how the MPI partition management works is to read thr
 * **short/partitions/Serializables.hpp** --- This file contains several minimal classes that can all be serialized through boost::serialization.
 * **short/partitions/Transmute.hpp** --- This describes how to marshall data between normal Sim Mobility classes and those defined in the previous file. This is necessary, as we have several different serialization options in Sim Mobility, and some things (such as Road Network classes) do not need to be transferred directly.
 
-We will now cover each of these files in turn, but, as always, the code is the best place to look for clarifications.
+We will now cover each of these files (and some macros) in turn, but, as always, the code is the best place to look for clarifications.
+
+
+## The SIMMOB_DISABLE_MPI macro
+
+The SIMMOB_DISABLE_MPI macro is defined in shared/conf/settings/DisableMPI.h. It is generated from your cmake options, and is needed because we don't want to require MPI as a dependency unless the user wants it. There is nothing more frustrating than compiling and configuring a library (like openMPI) on a machine just to satisfy a dependency that you don't even need.
+
+The key thing to remember about SIMMOB_DISABLE_MPI is that it should be used as **little** as possible. In particular:
+
+* It should be used in header files to block out MPI-only includes (like #include <boost/mpi/communicator.hpp>).
+* It should be used in header files to block out MPI-only classes and structs (like boost::mpi::environment).
+* The MPI-related classes (like PartitionManager) should use something like CHECK_MPI_THROW to disable functionality, but the constructor/destructor of these classes should usually not throw.
+* The CPP files for our own MPI classes (like PartitionManager) can block out the entire implementation (except the constructor/destructor).
+
+Note that the CHECK_MPI_THROW macro is often used like this:
+
+```
+//In the *.hpp file:
+class Whatever {
+  void startMPIEnvironment() CHECK_MPI_THROW ;
+};
+```
+
+This will expand to the following:
+
+```
+//If MPI is enabled:
+class Whatever {
+  void startMPIEnvironment()  ;
+};
+
+//If MPI is disabled:
+class Whatever {
+  void startMPIEnvironment() { throw std::runtime_error("MPI function called in a non-mpi context"); } ;
+};
+```
+
+There are other ways to do this (pure abstract classes and null pointers, the private-implementation pattern, finagling cmake to hide the directory, etc.), but this is probably the easiest to understand while still being fairly convenient. 
+
 
 ## The PartitionManager
 
+The PartitionManager exists at the **shared** level, which means it is generic in its assumption that "MPI should be used", but also "we don't know how it will be used". So, it basically dispatches everything to a BoundaryProcessor, which has sub-classes in **short**, **medium**, and **long**.
