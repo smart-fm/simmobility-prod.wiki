@@ -234,3 +234,10 @@ The ShortTermBoundaryProcessor is the short-term simulator's implementation of t
 * Calls removeStaleFakeAgents(), which is badly named. This function merely signals to the parent WorkGroup that any non-fake Agents that are still non-fake at the end of this time tick should be removed from the all_agents set.
 
 The ShortTermBoundaryProcessor's update phase returns a BoundaryUpdateStatus object to the parent WorkGroup. This object contains a list of Agents to add to Workers (these are the Agents that crossed the main cut line), a list of Agents to remove from Workers (these are also Agents that crossed the main cut line, but from this MPI process's point of view), and a list of Agents to remove from the all_agents list only (these are the fake agents that no longer exist).
+
+
+## Transmute.hpp and Serializables.hpp
+
+These short-term classes exist to help marshal data from the actual objects we are used to (such as RoadSegments, TripChainItems) to simpler classes that are more efficient and unambiguous to serialize (such as SegmentSkel and TripChainItemSkel). 
+
+Some parts of this process are needlessly confusing, such as the way we handle null pointers, or the fact that a DriverSkel can be **either** a real driver or a fake driver, and serializing the wrong one will cause the program to crash. So be careful when modifying these files, and make sure you test your changes early and often. 
