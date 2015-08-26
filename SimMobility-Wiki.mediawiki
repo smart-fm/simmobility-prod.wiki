@@ -7,7 +7,7 @@
 :[[Integrated Simulation GUI]]
 
 
-  :[[  About SimMobility]]
+:[[  About SimMobility]]
   :[[  Designs White Board]]
   :[[  New Developers' Guide]]
   :[[  Coding Manual]]
