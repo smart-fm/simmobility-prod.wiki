@@ -11,3 +11,5 @@
     * [MPI and Partitioner](https://github.com/smart-fm/simmobility/wiki/MPI_Partition)
   * Technical Help
     * [Stack Ovelflow](http://stackoverflow.com/)
+  * SimMobility Wiki
+    * [SimMobility Wiki](https://github.com/smart-fm/simmobility/wiki/SimMobility-Wiki)
