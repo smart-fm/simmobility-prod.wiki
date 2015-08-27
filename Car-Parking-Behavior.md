@@ -6,6 +6,9 @@ links.  Note that each block in the diagram may have more than one link.
 
 [[Images|https://drive.google.com/open?id=0B-3PW57yvvD8czBaUXdVVWQ2Mms]]
 ![](https://drive.google.com/open?id=0B-3PW57yvvD8czBaUXdVVWQ2Mms)
+<p align="center">
+  <img src="https://raw.github.com/kakalibasak/wiki-images/master/d-sim-02-new-1.png" alt="framework image" height="400" width="400"/>
+</p>
 
 When editing this page: If you wish to add more links to the image map, upload
 [[Media:11_Car_Parking_Behavior.png|Car Parking Behavior]] to the
