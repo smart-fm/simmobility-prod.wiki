@@ -4,7 +4,7 @@ The diagram below is a clickable image map; scattered around the diagram are lin
 pages or to the SimMobility Doxygen documentation.  Move your mouse around the diagram to find the
 links.  Note that each block in the diagram may have more than one link.
 
-[[File:example.jpg|link=https://drive.google.com/open?id=0B-3PW57yvvD8czBaUXdVVWQ2Mms]]
+[![Alt attribute text Here](images/YOURIMAGE.ext)](https://drive.google.com/open?id=0B-3PW57yvvD8czBaUXdVVWQ2Mms)
 [[images/https://drive.google.com/open?id=0B-3PW57yvvD8czBaUXdVVWQ2Mms]]
 ![](https://drive.google.com/open?id=0B-3PW57yvvD8czBaUXdVVWQ2Mms)
 
