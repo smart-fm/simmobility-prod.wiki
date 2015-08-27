@@ -10,7 +10,6 @@ The Design White Board is a collection of WikiPages that contain the discussions
 
 :[[Short Term Simulator]]
 
-:[[Integrated Simulation GUI]]
 
 <br> 
 
