@@ -5,6 +5,7 @@ pages or to the SimMobility Doxygen documentation.  Move your mouse around the d
 links.  Note that each block in the diagram may have more than one link.
 
 <imagemap>
+[[File:Example.jpg|20px|link=https://drive.google.com/open?id=0B-3PW57yvvD8czBaUXdVVWQ2Mms]]
 ![](https://drive.google.com/open?id=0B-3PW57yvvD8czBaUXdVVWQ2Mms)
 </imagemap>
 
