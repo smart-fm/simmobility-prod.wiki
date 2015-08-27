@@ -1,8 +1,8 @@
 #SimMobility
 
 * [Home](https://bitbucket.org/smartfmlt/docs/wiki/Home)
-  * Getting started
-    * [Long-Term](https://github.com/smart-fm/simmobility/wiki/Long-Term)
+  * SimMobility Wiki
+    * [SimMobility Wiki](https://github.com/smart-fm/simmobility/wiki/SimMobility-Wiki)
   * Documentation
     * [SimMobility Overview](https://github.com/smart-fm/simmobility/wiki/SimMobility-Overview)    
     * [Git and Code Review](https://github.com/smart-fm/simmobility/wiki/Git-and-Code-Review)
