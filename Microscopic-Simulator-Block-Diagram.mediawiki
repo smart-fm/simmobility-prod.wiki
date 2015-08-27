@@ -4,10 +4,9 @@ The diagram below is a clickable image map; scattered around the diagram are lin
 pages or to the SimMobility Doxygen documentation.  Move your mouse around the diagram to find the
 links.  Note that each block in the diagram may have more than one link.
 
-<imagemap>
-Image:1_Microscopic_Simulator_Block_Diagram.png|thumb|center|800px|alt=Microscopic Simulator Block Diagram|Microscopic Simulator Block Diagram
-rect 673 932 1011 1055 [[Interfacing SimMobility and ns3|Discuss how SimMobility will interface with the ns3 simulator]]
-</imagemap>
+<p align="center">
+  <img src="images/800px-1_Microscopic_Simulator_Block_Diagram.png" alt="framework image" height="400" width="400"/>
+</p>
 
 If you wish to add more links to the image map, upload
 [[Media:1_Microscopic_Simulator_Block_Diagram.png|Microscopic Simulator Block Diagram]] to the
