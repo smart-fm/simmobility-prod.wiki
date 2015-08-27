@@ -9,15 +9,5 @@
 
 :[[  Modelling Manual]]
 
-:[[  Issues Tracker]]
 
-:[[  git repository]]
-
-:[[  Browse source code]]
-
-:[[  Quick intro to git]]
-
-:[[  Coding Standards]]
-
-:[[  Programming Advisories]]
 
