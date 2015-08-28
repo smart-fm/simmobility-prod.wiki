@@ -13,45 +13,9 @@ When an agent is calculating its next step, it needs information about the envir
 vicinity.  For instance, before a driver can move onto an adjacent lane, she needs to know about
 other vehicles on that lane, their positions and speeds.  Without the AuraManager, agents would
 need to process all other agents that are present in the simulator at the moment.
-
-<uml>
-hide footbox
-
-participant Worker
-participant "Agent\nA" as A
-participant "Agent\nB" as B
-
-loop For each agent A
-  Worker -> A : update
-  activate A
-
-  A -> Worker : get_agent_list
-  activate Worker
-  Worker -> A : list of agents
-  deactivate Worker
-
-  loop For each agent B != A
-    A -> B : get_location
-    activate B
-    B -> A : location
-    deactivate B
-
-    opt B is near A
-      A -> B : get_other_info
-      activate B
-      B -> A : info
-      deactivate B
-    end
-    note right
-      Process only nearby agents.
-      Ex1: ERP gantries check if vehicles have crossed a line.
-      Ex2: Pedestrians check nearby agents to avoid collision.
-    end note
-  end
-
-  deactivate A
-end
-</uml>
+<p align="center">
+  <img src="images/life_before_big.png" alt="framework image" />
+</p> 
 
 The <code>Worker</code> object has the list of all existing agents.  In its <code>update()</code>
 routine, each agent would need to get this list and iterate through this list, filtering out agents
@@ -60,66 +24,18 @@ list of agents must be initially queried for their positions.  Therefore this ap
 O(n<sup>2</sup>).
 
 == The AuraManager as an information desk ==
-
-<uml>
-skinparam classAttributeIconSize 0
-
-class AuraManager {
-    -agent_partition : kd_tree
-    +update()
-    -partition_agent_spatially(Agent* agent) : void
-    +get_agents_within_rectangle(rect : Rectangle2D) : vector<Agent*>
-}
-
-Entity <|-- AuraManager
-</uml>
+<p align="center">
+  <img src="images/auramanager.png" alt="framework image" />
+</p> 
 
 The <code>AuraManager</code> is a <code>Entity</code> that the <code>Worker</code> class control.
 In its <code>update()</code> routine, the AuraManager queries the locations of all existing
 agents in the simulator and arrange them spatially in a special data structure called a
 <code>kd_tree</code>.  This spatial indexing provides a fast mechanism to support queries about
 agents that are located in any arbitrary rectangle.
-
-<uml>
-hide footbox
-
-participant Worker
-participant "Agent" as A
-participant "AuraManager" as BB
-
-Worker -> BB : update
-activate BB
-BB -> Worker : get_agent_list
-activate Worker
-Worker -> BB : list of agents
-deactivate Worker
-
-loop For each agent
-  BB -> BB : partition_agents_spatially
-  activate BB
-  deactivate BB
-end
-
-deactivate BB
-
-loop For each agent
-  Worker -> A : update
-  activate A
-
-  A -> BB : get_agents_within_rectangle
-  activate BB
-  BB -> A : list of nearby agents
-  deactivate BB
-
-  A -> A : process_nearby_agents
-  activate A
-  deactivate A
-  note right : Ignore itself during this processing.
-
-  deactivate A
-end
-
-</uml>
+<p align="center">
+  <img src="images/auramanager2.png" alt="framework image" />
+</p>
 
 Each agent queries the AuraManager to obtain a list of agents that are inside a rectangle about
 its current position.
@@ -128,24 +44,10 @@ its current position.
 
 One design choice is for each <code>Worker</code> object to have an <code>AuraManager</code> to
 track the <code>Agent</code> objects that the Worker object controls.
+<p align="center">
+  <img src="images/hold_of_auramanager.png" alt="framework image" />
+</p>
 
-<uml>
-skinparam classAttributeIconSize 0
-
-class Worker {
-    -entities : vector<Entity*>
-}
-class Entity
-class Agent
-class AuraManager
-
-Worker o- Entity
-Entity <|-- Agent
-Entity <|-- AuraManager
-
-AuraManager .> Agent : tracks
-Agent .> AuraManager : queries
-</uml>
 
 Before an agent can query the AuraManager, the agent needs to obtain an handle to it.  This
 is provided by the <code>Worker::getAuraManager()</code> static method as shown below:
@@ -203,37 +105,9 @@ A Worker object controls the Entity objects within a certain region of the road 
 AuraManager belonging to this Worker object "oversees" this region.  If the query rectangle spans
 across the region, the AuraManager would need to contact other AuraManager objects to obtain all
 the agents that are located within the query rectangle.
-
-<uml>
-hide footbox
-
-participant Agent as A
-participant "Local\nAuraManager" as BB1
-participant "Other\nAuraManager" as BB2
-
-A -> BB1 : get_agents_within_rectangle
-activate BB1
-
-opt
-  BB1 -> BB2 : get_agents_within_rectangle
-  activate BB2
-  BB2 -> BB1 : list of agents
-  deactivate BB2
-
-  note right
-    Contact other AuraManagers only if the
-    query rectangle spans beyond the local region.
-  end note
-
-  BB1 -> BB1 : consolidate agents into one big list
-  activate BB1
-  deactivate BB1
-
-end
-
-  BB1 -> A : complete list of agents
-deactivate BB1
-</uml>
+<p align="center">
+  <img src="images/communication_between_aura.png" alt="framework image" />
+</p>
 
 == The AuraManager API ==
 
@@ -273,8 +147,9 @@ The second thing is that the <code>upperLeft</code> and <code>lowerRight</code> 
 what is known as an '''Axially Aligned Bounding Box (AABB)'''.  This rectangle is parallel to a
 pair of X- and Y- axis.  However usually the caller is interested in rectangles that are not
 aligned to the reference axes.  An example are the loop detectors in the picture below.
-
-[[Image:Loop_detectors_AABB.svg|300x240px]]
+<p align="center">
+  <img src="images/245px-Loop_detectors_AABB.svg.png" alt="framework image" />
+</p>
 
 The picture shows a T-junction.  Although the roads are perpendicular to each other, they are not
 aligned to the X- and Y- axes.  The loop detectors are outlined by the blue rectangles which are
