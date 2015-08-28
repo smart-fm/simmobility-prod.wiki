@@ -14,7 +14,9 @@ Normally, it is useful when it is necessary to have software components which ar
 Figure 1, shows how these components behave.
 <br />
 <br />
-[[File:images/PS-Diagram.png|center]]
+<p align="center">
+  <img src="images/PS-Diagram.png" alt="framework image" />
+</p> 
 <center>
 '''Figure 1''' -  Publish-Subscribe sequence diagram.
 </center>
@@ -25,7 +27,9 @@ Figure 2, shows the class diagram of the current implementation. This implementa
 Basically the main different is that this implementation supports events for different contexts. This is useful when it is necessary to use a global event manager.
 <br />
 <br />
-:::::[[File:Publisher-Subscriber.png|center]]
+<p align="center">
+  <img src="images/Publisher-Subscriber.png" alt="framework image" />
+</p> 
 <center>
 '''Figure 2''' -  Publish-Subscribe class diagram.
 </center>
@@ -252,7 +256,9 @@ Figure 3 shows the class diagram for the '''EventManager'''. Basically, it is a 
 ::2.2 - Window Expired.
 <br />
 <br />
-[[File:Events-EventManager.png|center]]
+<p align="center">
+  <img src="images/Events-EventManager.png" alt="framework image" />
+</p> 
 <center>
 '''Figure 3''' -  EventManager class diagram.
 </center>
