@@ -2,6 +2,9 @@
 
 == Top Level classes ==
 
+<p align="center">
+  <img src="images/top_level_class.svg" alt="framework image" height="400" width="400"/>
+</p>
 <uml>
 skinparam classAttributeIconSize 0
 
