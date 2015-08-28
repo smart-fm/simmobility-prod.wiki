@@ -5,7 +5,7 @@ pages or to the SimMobility Doxygen documentation.  Move your mouse around the d
 links.  Note that each block in the diagram may have more than one link.
 
 <p align="center">
-  <img src="images/800px-1_Microscopic_Simulator_Block_Diagram.png" alt="framework image" height="400" width="400"/>
+  <img src="images/800px-8_Transit_Block_Diagram.png" alt="framework image" height="400" width="400"/>
 </p>
 
 When editing this page: If you wish to add more links to the image map, upload
