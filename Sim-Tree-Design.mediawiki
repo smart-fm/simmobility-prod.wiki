@@ -1,0 +1,36 @@
+== Introduction ==
+This part focus on one of the most important data structures inside large-scale traffic simulations: the spatial index. The spatial index manages a coordinate system for objects (like: a driver, a signal, etc) inside the traffic simulation and allows the agents to query the nearby other objects inside the simulation. “Query the nearby objects” is the basement of various traffic models, for example: the car following models and the lane changing models in the microscopic traffic simulations; the speed density relationships in the mesocopic traffic simulations. 
+
+An efficient spatial index is important for the performance of time-based large-scale traffic simulations. For example, if simulating 1 million drivers for 60 minutes and the simulation time unit is 0.1 second, each driver must query the nearby objects at least once inside each simulation time step, so the range query function will be used 600 million times. Besides, the basic version of the range query function requires scanning all the objects in the simulation. In this example, it means to scan the 1 million drivers and other objects, like signals and loop detectors. So, even one execution of the range query function might be costly.
+
+== Motivations ==
+The tree-based index has been proven to be efficient for range queries. However, one drawback of the tree-based index is the cost of a huge number of updates to keep the tree structure balanced. For example, in R*-Tree, each time when one vehicle updates its location, R*-Tree needs to check whether the location update should trigger a re-balance of the tree structure. Our experience on a traffic simulation (SimMobility) shows that the location update of R*-Tree index is costly. There are many variations of R-Tree and R*-Tree, that can reduce the cost of huge updating cost. But they did not consider the special requirement of time-based traffic simulations. Motivated by the requirement of efficient range queries and efficient location updates in the time-based traffic simulations, this paper proposed Sim-Tree. The design of Sim-Tree is based on three observations in the time-based traffic simulations. 
+#The operations of range queries and location updates are separated. In each time step, agents do range query firstly, in order to know the local environment for decision making. After that, agents update the new locations to the tree index. It means that in the time-based traffic simulations, there is no need to re-balance the tree structure because of the location update of one particular agent. 
+#The density of one area (like: one zone or one link) tends not to change severely within a period (like: 10 minutes). The density of one area does not depend on individual agent’s coming into the area or going out of the area. In traffic theory, the density of one area depends on the agents’ demand to the area and the supply capability of the area. In most scenarios, the demand and the supply of one area are not changing severely in a short period. Thus, if a balanced tree structure is built based on the density of areas inside the simulation, agents on each area can get efficient range queries. More importantly, when agents move out of or move in to one area, there is no need to re-balance the tree structure. Besides, based on our experiments, Sim-Tree is not sensitive to small changes of the densities on areas. However, if density changes severely, re-balance is required. Re-balance of Sim-Tree is explained in Section 4.
+#The size of query range is a constant within traffic simulations. Each behavior model may have its own requirement of the size of the local range. For example, a typical car following model requires other agents within a front-end distance and a back-end distance. In most cases, the largest range of various behavior models is used, so that only one range query is required. The query range is configurable in some traffic simulations [10] but always not changed within the execution of the traffic simulations.
+
+Besides the three observations, the design of Sim-Tree also depends on one special requirement of SimMobility.
+#Supports Parallel Simulation. SimMobility is designed to be a parallel simulator to support large-scale traffic simulations. It is easy to make the range query parallel, while the location update of agents is not. Thus, Sim-Tree is targeting to minimize the location update cost as much as possible. At the same, increasing the number of CPUs can reduce the cost of range queries.
+
+== Design ==
+[[File:SimTree.png|600px]]
+
+== Implementation ==
+#public functions:
+#*BuildTreeStructure (Density_File_Path)
+#*Insert (Agent)
+#*RangeQuery (Query_Rectangle)
+#*BulkUpdate ()
+#private functions:
+#*MeasureUnbalance ()
+#*Re-Balance ()
+
+== Configuration ==
+#No need to configure the network boundary. Sim-Tree auto sets its management map boundary by scanning the road network's multi-nodes.
+#Sim-Tree auto rebalances itself every 5 minutes. Note it is different from the research Paper, in order to make it easy to use. Users no need to understand what is rebalance. % minutes is a good default value. But you can also change it in the inner config file: spatial_trees/sim_tree/unbalance_settings.txt
+
+== Testing ==
+# Xuyan used Sim-Tree at July 15, 2014, on Large Bugis Road Network (using simrun_basic.xml). Sim-Tree works correctly.
+
+== Reference ==
+Yan Xu and Gary Tan, [[File: Sim-Tree - Indexing Moving Objects in Large-Scale Parallel Microscopic Traffic Simulation.pdf]], PADS 2014
