@@ -464,13 +464,17 @@ For now, all building takes place in Eclipse --specifically the Eclipse CDT. Onc
 
 In this new dialog, select "Browse" from the line "Select root directory" and browse to the folder "dev" in the main source folder. You should see several projects, including "Basic", which contains the main Sim Mobility code. You might also choose the "Large Network Visualizer" if you want to represent output. 
 
-[[Image:Eclipse load simmob.png|300px]] 
+<p align="left">
+  <img src="images/300px-Eclipse_load_simmob.png" alt="framework image" height="400" width="400"/>
+</p>
 
 Click "Finish" when you have selected the projects you want to import. 
 
 Once the project(s) has loaded, you should see "Basic" on the left in the Project Explorer. Double-click on this, and the various folders and files in the project will be visible. Double-click on "main.cpp" to open the primary source file for Sim Mobility. 
 
-[[Image:Eclipse maincpp.png|400px]] 
+<p align="left">
+  <img src="images/400px-Eclipse_maincpp.png" alt="framework image" height="400" width="400"/>
+</p>
 
 If you are not familiar with Eclipse, you should take some time to read up on it --there are some excellent Eclipse guides on the web. There are a few things you may consider in addition: 
 
@@ -483,7 +487,9 @@ If you are not familiar with Eclipse, you should take some time to read up on it
 
 Sim Mobility uses the "CMake" build system internally. Most of the details of this are hidden by Eclipse. Still, you should be aware of a few things. First, CMake is used to generate the Makefiles which Eclipse then uses to build the project. Any file named '''CMakeLists.txt''' is a CMake file. To force CMake to run, click on "Windown -&gt; Show View -&gt; Make Targets" in Eclipse. Then, expand the "Basic" project, right-click on '''CMake [D.1] Short''' and choose "Build Target". 
 
-[[Image:Cmake run.png|400px]] 
+<p align="left">
+  <img src="images/400px-Cmake_run.png" alt="framework image" height="400" width="400"/>
+</p>
 
 The first time you run this, you should see something like the following for output: 
 
@@ -573,7 +579,9 @@ The previous output was just a test run of the simulator. No agents were created
 
 Click on "Run-&gt;Run Configuations...". You should see a box with several options. Double-click on "C++ Application" and Eclipse will try to guess the configuration you want. 
 
-[[Image:Eclipse runconf.png|400px]] 
+<p align="left">
+  <img src="images/400px-Eclipse_runconf.png" alt="framework image" height="400" width="400"/>
+</p>
 
 If you see something similar (or anything sensible, really), click on "Run" and you should see the same output as in the previous section. Now, go back into the Run Configurations dialog, select your "Basic Debug" configuration, and click on the "Arguments" tab. Here, you can specify the command-line arguments the simulator will receive using the "Program Arguments" box. Sim Mobility has two command-line paramaters, both optional: 
 
@@ -584,7 +592,9 @@ Add the following two parameters to your Program Arguments tab and run the simul
 data/simrun_basic.xml
 </syntaxhighlight> 
 
-[[Image:Eclipse args.png|400px]] 
+<p align="left">
+  <img src="images/400px-Eclipse_args.png" alt="framework image" height="400" width="400"/>
+</p>
 
 '''NOTE:''' The test_road_network.xml file uses a road network stored in the database, so you will have to be connected to the VPN in order to run this code. Otherwise, the program will hang at the line ''Attempting to connect to remote database...''. 
 
@@ -633,8 +643,12 @@ In this section, we introduce how to:
 
 === Step 3 (1): Run SimMobility-MPI on 1 PC ===
 
-[[Image:SimMobility-MPI Eclipse Setting One.png|thumb|400px|Figure 3-1-1: SimMobility-MPI Eclipse Setting One]]
-[[Image:SimMobility-MPI Eclipse Setting Two.png|thumb|400px|Figure 3-1-2: SimMobility-MPI Eclipse Setting Two]]
+<p align="left">
+  <img src="images/400px-SimMobility-MPI_Eclipse_Setting_One.png" alt="framework image" height="400" width="400"/>
+</p>
+<p align="left">
+  <img src="images/400px-SimMobility-MPI_Eclipse_Setting_Two.png" alt="framework image" height="400" width="400"/>
+</p>
 
 *You can run SimMobility-MPI just like SimMobility. (MPI will not be started) 
 **command: ./Debug/Basic data/test_road_network.xml output.txt 
@@ -719,7 +733,9 @@ sudo make install
 
 Optionally, if you have [http://maestric.com/doc/unix/ubuntu_sudo_without_password auto-sudo] set up, you can click on the '''Install [Debug]''' target in the "Make Targets" window in Eclipse. (In general, though, you should prefer the command line for administrative work.)
 
-[[Image:Eclipse make install.png|500px]]
+<p align="left">
+  <img src="images/500px-Eclipse_make_install.png" alt="framework image" height="400" width="400"/>
+</p>
 
 
 === Using the Library ===
@@ -802,7 +818,9 @@ If you choose the qmake project file, you will have to Configure the project the
 
 If you choose the cmake project file, you will be presented with the following window. The default location for project builds is the "visual-build" directory, which will be placed at the same level as "visual". There is no need to change this. Click "Next".
 
-[[Image:cmake_choose_output.png|300px]] 
+<p align="left">
+  <img src="images/300px-cmake_choose_output.png" alt="framework image" height="400" width="400"/>
+</p>
 
 At this point, you will be asked to run CMake. Click the "Run CMake" button, and ensure that the generated text looks something like the following:
 
@@ -823,8 +841,10 @@ At this point, you will be asked to run CMake. Click the "Run CMake" button, and
 -- Build files have been written to: /home/sethhetu/dynavis/visual-build</syntaxhighlight>
 
 If you see the line "Build files have been written to..." then your cmake configuration succeeded. Click "Finish". You will have to re-run cmake (from "Build -> Run CMake") after adding a new file or promoting a class to a QOBJECT.
-
-[[Image:cmake_build.png|350px]] 
+350px-cmake_build
+<p align="left">
+  <img src="images/350px-cmake_build.png" alt="framework image" height="400" width="400"/>
+</p>
 
 Regardless of if you are using qmake or cmake, your next step is the same. Click "Build -> Build Project visual" (or "Build -> Build Project simmob_gui" if you are using cmake), and click on "Compile Output" in the lower window. Eventually, you should see "[100%] Built target simmobility_gui". You can then run the visualizer by clicking on the green triangle button on the left of the screen, or by clicking "Build -> Run".
 
@@ -853,7 +873,9 @@ Sim Mobility runs fine on the Tilera servers. If you are adding new functionalit
 # You can also try to install them locally (maybe? I'm not sure how RPMs work) and test them. One trick if you're running up against a deadline is to eliminate the "debug_package %{nil}" line from the package build step; this will cause the build to fail, but it will leave you with a local copy of /usr/lib and /usr/include (somewhere in your home directory) that you can link manually in the CMakeLists.txt file. Again, this step is really just a workaround; if you were able to build stable RPMs, just ask to have them installed.
 
 [[xuyan|xuyan@Apr 27, 2012]]
-[[Image:SimMobility-MPI on Tilera.png|thumb|400px|Figure 5: Boost Libraries in Tilera @ Apr 27, 2012]]
+<p align="left">
+  <img src="images/400px-SimMobility-MPI_on_Tilera.png" alt="framework image" height="400" width="400"/>
+</p>
 
 Temp comments to help others to install package in Tilera Server
 *My purpose is to install CGAL and Boost-MPI for SimMobility-MPI.
@@ -891,10 +913,15 @@ If you simply want to try Sim Mobility out as quickly as possible, we provide bi
 
 Replace "137...." with the public URL of the server (if it's changed). '''Do not''' replace "sethhetu" with your username ---I'm currently hosting the packages on my own userspace. After typing in the correct URL, hit "Enter" and you will be prompted to log in, like so:
 
-[[File:ssh_packages.png|400px]]
+<p align="left">
+  <img src="images/400px-ssh_packages.png" alt="framework image" height="400" width="400"/>
+</p>
 
 You should see a list of packages like so:
 
+<p align="left">
+  <img src="images/400px-ssh_packages.png" alt="framework image" height="400" width="400"/>
+</p>
 [[File:list_of_packages.png|400px]]
 
 You'll need two packages from this list:
