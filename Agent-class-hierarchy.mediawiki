@@ -32,7 +32,7 @@ they can be listed in the <code>RoadSegment</code>'s <code>obstacles</code> list
 
 == Agent and Role classes ==
 <p align="center">
-  <img src="images/agent_and_role_class.svg" alt="framework image" height="400" width="400"/>
+  <img src="images/agent_and_role_class.png" alt="framework image" height="400" width="400"/>
 </p>
 <uml>
 Agent <|-- Person
@@ -51,7 +51,7 @@ session.  When a pedestrian boards a bus, the <code>Pedestrian</code> object is 
 
 == Vehicle classes == 
 <p align="center">
-  <img src="images/vehicle_class.svg" alt="framework image" height="400" width="400"/>
+  <img src="images/vehicle_class.png" alt="framework image" height="400" width="400"/>
 </p>
 <uml>
 Vehicle <|-- PrivateCar
@@ -66,30 +66,10 @@ driven by a <code>Driver</code> object or <code>Cyclist</code> object?
 
 == Relationship between <code>Vehicle</code>, <code>Driver</code>, and <code>Passenger</code> ==
 <p align="center">
-  <img src="images/relationship_between_vehicle.svg" alt="framework image" height="400" width="400"/>
+  <img src="images/relationship_between_vehicle.png" alt="framework image" height="400" width="400"/>
 </p>
-<uml>
-skinparam classAttributeIconSize 0
 
-class Vehicle {
-    -driver : Driver*
-    -passengers : vector<Passenger*>
-    -capacity : unsigned int
-    +board(driver : Driver*) : bool
-    +alight(driver : Driver*) : void
-    +board(passenger : Passenger*) : bool
-    +alight(passenger : Passenger*) : void
-}
 
-Vehicle "1" o- "0 or 1" Driver : driven by
-Vehicle "1" o-- "*" Passenger : carries
-
-note "board() fails if the vehicle already has a driver." as N1
-note "board() fails if the number of passengers is equal to its capacity." as N2
-
-Vehicle .. N1
-Vehicle .. N2
-</uml>
 
 [[User:Fclim|Fclim]] 04:12, 20 October 2011 (UTC): <code>Driver</code> and <code>Vehicle</code> are separate objects with the same location
 when the driver is using the vehicle.  Both objects should be returned by the <code>AuraManager</code>.
