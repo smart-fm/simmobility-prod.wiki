@@ -31,7 +31,9 @@ vehicles and ERP gantries charge them.  They are also subclasses of <code>RoadIt
 they can be listed in the <code>RoadSegment</code>'s <code>obstacles</code> list.
 
 == Agent and Role classes ==
-
+<p align="center">
+  <img src="images/agent_and_role_class.svg" alt="framework image" height="400" width="400"/>
+</p>
 <uml>
 Agent <|-- Person
 Person "1" o- "1" Role
@@ -48,7 +50,9 @@ session.  When a pedestrian boards a bus, the <code>Pedestrian</code> object is 
 <code>Passenger</code> object is created.
 
 == Vehicle classes == 
-
+<p align="center">
+  <img src="images/vehicle_class.svg" alt="framework image" height="400" width="400"/>
+</p>
 <uml>
 Vehicle <|-- PrivateCar
 Vehicle <|-- Bus
@@ -61,7 +65,9 @@ driven by a <code>Driver</code> object or <code>Cyclist</code> object?
 <code>PrivateCar</code> and <code>Taxi</code> subclasses of <code>Car</code>?
 
 == Relationship between <code>Vehicle</code>, <code>Driver</code>, and <code>Passenger</code> ==
-
+<p align="center">
+  <img src="images/relationship_between_vehicle.svg" alt="framework image" height="400" width="400"/>
+</p>
 <uml>
 skinparam classAttributeIconSize 0
 
