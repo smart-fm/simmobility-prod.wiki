@@ -1,0 +1,35 @@
+= Introduction =
+
+Until recently, running Sim Mobility on 5 MPI nodes would generate 5 output files. These required 5 different visualizers running concurrently to display, and it was difficult to put the entire picture into perspective. With the new, unified file output system, it is possible to load a single output file and display information about MPI-specific concerns (such as fake agents) without too much trouble. This page describes how to do that.
+
+
+= Old Format =
+
+Previously, if MPI was enabled, the following would show:
+
+<syntaxhighlight lang="javascript">("Driver",172,7,{"xPos":"32145","yPos":"58376","angle":"93.6643","length":"400","width":"200","curr-segment":"0","fwd-speed":"1000","fwd-accel":"0","mandatory":"0","fake":"false"})</syntaxhighlight>
+
+The parameter '''fake''' was used to determine if a driver's position had been received from another computer running Sim Mobility over MPI. The fake agents were then shown using a different visual indicator in the GUI.
+
+
+= New Format =
+
+A Driver will no longer output the "fake" parameter, so its update line will become:
+
+<syntaxhighlight lang="javascript">("Driver",172,7,{"xPos":"32145","yPos":"58376","angle":"93.6643","length":"400","width":"200","curr-segment":"0","fwd-speed":"1000","fwd-accel":"0","mandatory":"0",})</syntaxhighlight>
+
+However, all fake drivers per MPI machine will output the following additional logfile line:
+
+<syntaxhighlight lang="javascript">("Driver-Fake",172,7,{"mpi-rank":"3",})</syntaxhighlight>
+
+The Driver's id and time tick are unaffected; the '''mpi-rank''' parameter tells us which machine observed the fake agent (machine 3, in this case).
+
+
+= Visualizing the New Format =
+
+When the GUI loads the output file, it should save every '''Driver-Fake''' log line that it encounters. (Once loading is done, it should ensure that all Driver-Fake lines have a corresponding Driver entry somewhere --fake entities must not exist without their real counterparts.) When drawing the network for a given time tick, the GUI should mark every Driver with a corresponding Driver-Fake entry --perhaps a circle with the letter "F" drawn on top of the vehicle? This mark means "this Driver was observed as fake on some machines". Clicking on the Driver should list all nodes that observed the fake entity.
+
+
+= Going Forward =
+
+The syntax and semantics just described were chosen to have a minimal effect on existing GUI code; in the future, it might make sense to tag the '''Driver''' entry with the MPI machine that contains the authoritative copy. For example, fake agents seen on nodes 3 and 4 might actually originate on node 2. This is not too important right now, though, as the spatial partitioning algorithm makes it (visually) clear where a driver exists.
