@@ -1,0 +1,58 @@
+=== What is a Conflux? ===
+A conflux is a data structure and an agent in SimMobility. The name ‘conflux’ or ‘confluence’ means a junction of two or more rivers (flows). The conflux represents a well-defined spatial region of the road network as explained below. The entire road-network may be thought of as a collection of connected confluxes. Confluxes are used for organized storage and movement of drivers across the network. It is currently used only in the mid-term supply simulator.
+
+=== Why do we need confluxes? ===
+DynaMIT, our reference model for the supply simulator, is very different from the SimMobility framework. In DynaMIT, there was a control logic which selected vehicles (or packets) for processing in every simulation time step. From what we understand from the code for supply simulator, DynaMIT chooses nodes (multinodes) randomly and updates all packets on links which are upstream to that node. DynaMIT has implemented complex logic to merge all packets on links which are upstream to a node into one list, sort them by their distance to the node and process them one by one. It was therefore possible for a packet which will reach the intersection first to be processed after a packet which would reach the intersection at a later point in time, because different segments on different links can have different speeds as dictated by the speed-density relationship. This would cause vehicles to move out of order in their subsequent links and does not reflect reality. Also, sorting of packets was required at every node which could be computationally expensive if there are a lot of packets. 
+
+It seemed logical to group all upstream links of a node into one unit, store them in a way which reflects their relative positions on the road network and process agents in the order they would reach the intersection. This way, we can minimize the sorts required because we can have the ordering of the agents built into the data structures. Also, this design fits the SimMobility framework because the confluxes will serve as the updating agents in the simulation (unlike short-term simulator) controlling the movement of all persons on the network. Theoretically speaking, the running time of the simulation with this mechanism would be marginally worse than DynaMIT supply for small number of drivers but should gradually get better than DynaMIT as the number of drivers increase.
+
+=== The data-structure ===
+A conflux is a data structure centered on an intersection (multinode). All unidirectional links whose direction flows into the intersection are considered to belong to the conflux. For each link which is immediately upstream to the conflux’s multinode, the conflux maintains a set of ‘''SegmentStats''’ representing the road segments of that link. 
+
+[[File:Confluxes.png]]
+<br />
+''Fig 1. Four multinodes and its confluxes (assuming left side driving)''
+
+
+The SegmentStats can be thought of as an overlay on a road segment. The SegmentStats data structure stores a reference to the road segment that it represents through which it accesses the properties (like length, number of lanes, etc.) of that segment. For each lane of the segment, the SegmentStats structure maintains what is known as the ‘''LaneStats''’ representing that lane. The LaneStats is a structure which contains Person entities which are currently moving in that lane during the simulation. The LaneStats not only keeps references to the Person entities that are currently in the lane but also tracks the number of moving and queuing agents in that lane. Each SegmentStats structure has an augmented LaneStats called ‘''lane infinity''’. Lane infinity does not represent any real lane on the road network. This augmented LaneStats is used for temporarily stashing drivers who are alive in the simulation but not active on the road network. In addition to all these structures, the conflux also maintains a container for each upstream link which represents the ''virtual queue'' of that link. The virtual queue contains the persons who want to enter the corresponding link. The number of persons that can be contained in the virtual queue is bounded by the number of persons that can be accepted by the first segment of that link in that tick. 
+
+=== The Agent ===
+
+Confluxes are the updating agents in the current mid-term supply simulator. Each conflux updates once in every time-step of the simulation. During its update, the conflux simultaneously scans all its upstream links from the intersection (end of the links) outward to the start of the links and updates all persons who are currently in the conflux. 
+
+All persons in the conflux are moved in non-decreasing order of time to reach the conflux’s multinode. The persons who cross the conflux boundary are either moved in the next conflux or added to the virtual queue of the next conflux depending on whether the next conflux has been updated for the current time step or not. The newly starting persons are placed in lane infinity of their starting segment. The persons are removed from the LaneStats and marked for removal when they have completed their trip chain.
+
+After all the confluxes are updated, the persons in the virtual queues of each conflux are moved. 
+
+=== Conflux - Person interaction ===
+
+Every person who is active in the simulation has a role (Driver, ActivityPerformaer, etc.) associated with him. By design, every role has two facets - the Behavior facet and the Movement facet. The behavior facet is meant for the behavioral or decision making aspects of the role and the movement facet deals with the locomotory aspects. 
+
+In the mid-term supply simulator, the Person entities do not update in the simulation. The Confluxes take full control of the persons’ movement facets and moves the persons across the network in accordance to their respective trip chain. The conflux monitors and/or updates some attributes of the person like the time remaining for the person in the current tick, his current trip chain item etc. In every time step of the simulation, the confluxes guide the movement of the person by invoking the frame_tick function of the movement facet of the person's role one or more times until the the person has expired time equal to the size of the time-step.
+
+The frame_tick of the movement facet returns the control back to the conflux if any of the following conditions hold. 
+# If the person has been displaced to the maximum distance that he can move in one time step. The remaining time in this tick for the person becomes 0 in this case. The person's location is updated in the conflux that he now belongs to. 
+# If the person has reached the end of a link (conflux boundary). In this case, the person requests for permission to move to the next conflux by setting the requestedNextSegment to the next road segment he wants to move into. The conflux immediately grants permission to the person. If the next link is processed, the conflux moves the person along the next conflux by calling its frame_tick again. On the other hand, if the next conflux is not processed for the current tick, the conflux checks for space in the virtual queue of the next link. If there is no space in the virtual queue (the number of persons in the next VQ is equal to the bound set for this tick), the conflux revokes the permission to that person right away and the person starts queuing in that segment. If there is space in the virtual queue,  the conflux adds this person to the virtual queue of the next link (in the next conflux), removes the person from itself and proceeds to select the other persons to move. This person will be moved for his remaining time left in the current tick when the virtual queue of the next conflux is processed (after all conflux updates). 
+# If the person has reached the end of the current subtrip/activity. The conflux will check the person’s trip chain and initialize the next trip/sub trip or activity for the person. If the person has reached the end of his trip chain, the person is marked for removal. 
+
+=== Conflux - Worker interaction ===
+
+When we assign confluxes to the worker threads, we try to assign adjacent confluxes to the same worker in an attempt to minimize interactions between confluxes from different workers. 
+
+The worker adds pending persons at their start times to their respective starting segments’ SegmentStats, updates all the confluxes that the worker manages, processes the virtual queues for all confluxes and removes from the simulation all persons who are marked for removal by the confluxes. In every iteration of its function loop (corresponding to a time-step) the workers invoke the conflux’s update function which scans outward and moves the persons as explained above. After all the confluxes are updated, the worker asks the confluxes to process the virtual queues. 
+
+The update of the confluxes take place in frame tick barrier parallelly by different worker threads, but the processing of virtual queues actually take place in the aura manager barrier as a single threaded execution. Single threaded execution is needed to prevent persons from crossing the worker boundary and moving into a conflux which is currently processing its own virtual queue. 
+
+=== Statistics Maintenance ===
+
+SegmentStats maintain the statistics required for mesoscopic models to operate at a road segment level. With the current design this data structure has a 1:1 mapping with the underlying road segment. Following are the main parameters maintained in SegmentStats.
+# Supply-side parameters of each road segment needed by the speed-density functions
+# Speed, density and flow of the segment for the current time interval
+ 
+LaneStats within each SegmentStats data structure maintains the statistics needed at a lane level.
+ 
+# Ordering of agents within the lane
+# Number of queuing and moving agents in the lane
+# Output Flow Rate of the lane
+ 
+Currently supply simulator operates with the same update and advance interval. Therefore those values that require updating are currently updated for each time interval the agents are advanced for.  For each time interval, once all the confluxes are updated (i.e. all the agents belonging to the confluxes are advanced), the corresponding statistics in LaneStats and SegmentStats will be updated and reported by each conflux. Currently the segment speed, density, flow and link travel times are reported for each time interval.
