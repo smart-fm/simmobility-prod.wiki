@@ -34,7 +34,7 @@ agents in the simulator and arrange them spatially in a special data structure c
 <code>kd_tree</code>.  This spatial indexing provides a fast mechanism to support queries about
 agents that are located in any arbitrary rectangle.
 <p align="center">
-  <img src="images/auramanager2.png" alt="framework image" />
+  <img src="images/auromanager2.png" alt="framework image" />
 </p>
 
 Each agent queries the AuraManager to obtain a list of agents that are inside a rectangle about
