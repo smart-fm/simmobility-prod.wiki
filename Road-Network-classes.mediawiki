@@ -16,7 +16,7 @@ link: todo
 
 == Top-Level ==
 <p align="center">
-  <img src="images/top_level_road.png" alt="framework image" height="400" width="400"/>
+  <img src="images/top_level_road.png" alt="framework image" />
 </p>
 
 
@@ -28,12 +28,12 @@ Notes on specific class items:
 
 == Under Discussion ==
 <p align="center">
-  <img src="images/under_discussion.png" alt="framework image" height="400" width="400"/>
+  <img src="images/under_discussion.png" alt="framework image" />
 </p>
 
 == Nodes and Intersections  ==
 <p align="center">
-  <img src="images/nodes_and_intersection.png" alt="framework image" height="400" width="400"/>
+  <img src="images/nodes_and_intersection.png" alt="framework image" />
 </p>
 
 
@@ -49,7 +49,7 @@ Notes about class items:
 
 The class hierarchies are shown first, followed by the class details.
 <p align="center">
-  <img src="images/road items.png" alt="framework image" height="400" width="400"/>
+  <img src="images/road items.png" alt="framework image" />
 </p>
 
 [[User:Sethhetu|Sethhetu]]: Traversable items seems the simplest way to solve the Point/Node problem. Please see the code comments of the Traversable class for some more thoughts on this.
@@ -72,7 +72,7 @@ Several classes contain methods (usually static) which are used to help build ob
 These methods are listed here, since they represent optional construction techniques.
 
 <p align="center">
-  <img src="images/helper_builders.png" alt="framework image" height="400" width="400"/>
+  <img src="images/helper_builders.png" alt="framework image" />
 </p>
 
 
