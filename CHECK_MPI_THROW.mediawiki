@@ -1,0 +1,200 @@
+== Introduction ==
+
+If you're editing the MPI code, you may see the macro CHECK_MPI_THROW in a lot of header files. Although we [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.6 generally avoid macros], in this case they help improve readability. This page will describe the thought process that went into this macro.
+
+== The Problem ==
+
+The problem we are trying to solve here is that, when MPI is turned "off" (via cmake), we want to be able to compile Sim Mobility without boost::mpi installed at all. So, something like this fails, because the necessary header file can't be found ---even though it's not actually used!
+
+<syntaxhighlight lang="cpp">
+#include <boost/mpi/communicator.hpp>
+void sim_mob::BoundaryProcessor::boundaryProcessing(int time_step)
+{
+  if (MPI_ENABLED) {
+    mpi::communicator world;
+  } else {
+    /*nothing*/
+  }
+}
+</syntaxhighlight>
+
+
+== Naive Solution ==
+
+Standard practice here is to check a flag using #ifdef, and to disable the entire class depending on the value of that flag. We have the symbol SIMMOB_DISABLE_MPI exactly for this reason, and it's easy to implement a solution based around this:
+
+<syntaxhighlight lang="cpp">
+#ifndef SIMMOB_DISABLE_MPI
+#include <boost/mpi/communicator.hpp>
+
+void sim_mob::BoundaryProcessor::boundaryProcessing(int time_step)
+{
+  mpi::communicator world;
+}
+#endif
+</syntaxhighlight>
+
+This is technically sufficient, but it will give you a linker error if any of the non-MPI code attempts to call MPI-related code. So, if you have this in main:
+
+<syntaxhighlight lang="cpp">
+void main() {
+  BoundaryProcessor b;
+  b.boundaryProcessing(100);
+}
+</syntaxhighlight>
+
+...then you need to wrap this too:
+
+<syntaxhighlight lang="cpp">
+void main() {
+#ifndef SIMMOB_DISABLE_MPI
+  BoundaryProcessor b;
+  b.boundaryProcessing(100);
+#endif
+}
+</syntaxhighlight>
+
+To avoid the linker error, you can add #ifdef guards into BoundaryProcessor.hpp and disable the class entirely:
+
+<syntaxhighlight lang="cpp">
+#ifndef SIMMOB_DISABLE_MPI
+class BoundaryProcessor {
+public:
+  void boundaryProcessing(int time_step);
+};
+#endif
+</syntaxhighlight>
+
+...and now your code will give a "class not found"-style error which is much easier to debug. Unfortunately, you will not probably have to disable a few fields in other, unrelated header files; e.g., Worker.hpp:
+
+<syntaxhighlight lang="cpp">
+class Worker {
+  int id;
+  string name;
+#ifndef SIMMOB_DISABLE_MPI
+  BoundaryProcessor& b;
+#endif
+</syntaxhighlight>
+
+And don't forget to disable the #include of BoundaryProcessor.hpp! Now you can probably see the problem with the naive solution: it requires way too many #ifdef checks, and makes your code completely unreadable.
+
+== Macro Solution ==
+
+What we really want is a way to say "keep the BoundaryProcessor class, but make sure it doesn't do anything", when MPI is disabled. Thus, we have the CHECK_MPI_THROW macro, defined in LangHelpers.hpp:
+
+<syntaxhighlight lang="cpp">
+#ifdef SIMMOB_DISABLE_MPI
+#define CHECK_MPI_THROW   { throw std::runtime_error("MPI function called in a non-mpi context"); }
+#else
+#define CHECK_MPI_THROW
+#endif
+</syntaxhighlight>
+
+So, the macro is empty when MPI is enabled, and contains a function body (that throws an exception) when MPI is disabled. We use this in the header file (BoundaryProcessor.hpp) like so:
+
+<syntaxhighlight lang="cpp">
+class BoundaryProcessor {
+public:
+  void boundaryProcessing(int time_step) CHECK_MPI_THROW ;
+};
+</syntaxhighlight>
+
+Let's look at how this expands. When MPI is enabled, we get:
+
+<syntaxhighlight lang="cpp">
+class BoundaryProcessor {
+public:
+  void boundaryProcessing(int time_step)  ;
+};
+</syntaxhighlight>
+
+When MPI is disabled, we get:
+
+<syntaxhighlight lang="cpp">
+class BoundaryProcessor {
+public:
+  void boundaryProcessing(int time_step) { throw std::runtime_error("MPI function called in a non-mpi context"); } ;
+};
+</syntaxhighlight>
+
+...or, formatted for readability:
+
+<syntaxhighlight lang="cpp">
+class BoundaryProcessor {
+public:
+  void boundaryProcessing(int time_step) { 
+    throw std::runtime_error("MPI function called in a non-mpi context"); 
+  } ;
+};
+</syntaxhighlight>
+
+The nice thing about throwing an exception is that, even if the function returns something (e.g., a string), the C++ compiler won't complain about "no return value", since it recognizes that an unconditional exception is being thrown. There's an extra semicolon, but it's harmless.
+
+Of course, we now have two definitions of boundaryProcessing()  ---one in the header file (when MPI is disabled), and one in the BoundaryProcessor.cpp file. So, we need to wrap the entire BoundaryProcessor.cpp file in an #ifdef check:
+
+<syntaxhighlight lang="cpp">
+#ifndef SIMMOB_DISABLE_MPI
+#include <boost/mpi/communicator.hpp>
+
+void sim_mob::BoundaryProcessor::boundaryProcessing(int time_step)
+{
+  mpi::communicator world;
+}
+#endif
+</syntaxhighlight>
+
+Finally, if BoundaryProcessor.hpp includes any mpi-related header files, we need to #ifdef-check them too. (However, this is unlikely; usually the CPP file pulls in boost::mpi.) At this point, our code compiles, and we can change main.cpp to use a runtime check for MPI, which is much easier to read:
+
+<syntaxhighlight lang="cpp">
+void main() {
+  if (Config::MPI_Enabled()) {
+    BoundaryProcessor b;
+    b.boundaryProcessing(100);
+  }
+</syntaxhighlight>
+
+Class definitions can also remain the same; e.g., Worker.hpp:
+
+<syntaxhighlight lang="cpp">
+class Worker {
+  int id;
+  string name;
+  BoundaryProcessor& b;
+</syntaxhighlight>
+
+Of course, if a Worker tries to call b.someMethod(), an exception will be thrown, but this is to be expected, and is much easier to debug than linker errors or navigating trees of #ifdefs.
+
+== Usage Summary ==
+
+Simple overview:
+* Put "CHECK_MPI_THROW ;" after every function in an MPI-specific header file.
+* Put "#ifndef SIMMOB_DISABLE_MPI" around the *entire* body of an MPI-specific implementation (CPP) file.
+* Use runtime checks, like "ConfigParams::GetInstance().MPI_Disabled()", in non-MPI files.
+* Minimize your use of "#ifndef SIMMOB_DISABLE_MPI" in non-MPI files.
+
+
+== Note on Templates ==
+
+Templates usually need to be implemented in the header file that defines them (there are ways around this, but let's consider the general case). Thus, it's best to use CHECK_MPI_THROW in the definition, and then #ifdef the entire implementation *after* the class body. For example:
+
+<syntaxhighlight lang="cpp">
+class UnPackageUtils {
+  template<class DATA_TYPE>
+  void operator>>(DATA_TYPE& value) CHECK_MPI_THROW ;
+
+  template<class DATA_TYPE>
+  void unpack(DATA_TYPE& value) CHECK_MPI_THROW ;
+};
+
+#ifndef SIMMOB_DISABLE_MPI
+template<class DATA_TYPE>
+void sim_mob::UnPackageUtils::operator>>(DATA_TYPE& value) {
+  (*package) & value;
+}
+
+template<class DATA_TYPE>
+void sim_mob::UnPackageUtils::unpack(DATA_TYPE& value) {
+  (*package) & value;
+}
+#endif
+</syntaxhighlight>
