@@ -1,0 +1,126 @@
+freeways driving, streets driving , intersections driving, travel and route planing, pedestrians movements, public transportation, etc. 
+
+<br> 
+
+= Driving Behaviour Models  =
+
+<br> 
+
+== Acceleration Model  ==
+
+== Lane Changing Mode  ==
+
+=== ''Lane-changing model in freeways''  ===
+
+=== ''Lane selection in Urban Arterials'' [ [[#References|2]],[[#References|3]] ]  ===
+
+A driver in the arterial mainline is likely to target the lane that he/she perceives to be the best considering a variety of factors. However, in absence of acceptable gaps it may be difficult for the driver to immediately move to the target lane. Once the gap is acceptable the driver starts the lane changing maneuver. The completion of the lane change may not be instantaneous though. That is, even if the adjacent gap in the direction of the target lane is acceptable, it may take some time to physically move to the new lane (in arterials this time has been found to range from 3.4 to 13.6 seconds with a mean duration of 6.0 seconds (Hetrick 1997)). A lane change is observed in the direction of the chosen target lane (in presence of an acceptable adjacent gap) when the execution of the lane change has been completed (center point of the vehicle has passed the lane boundary). The lane changing maneuver of drivers in the arterial mainline can thus be defined as a three stage decision:<br> 
+
+#Choice of target lane 
+#Decision to accept available gaps 
+#Execution of the lane change
+
+The target lane selection and gap acceptance levels are unobserved and only the completion of the execution of the lane change is observed. The structure of the model is shown in Figure 1 with a hypothetical scenario of a four lane road with the driver in Lane 3. 
+
+<br> 
+
+--[[User:Cami|Cami]] 06:05, 16 September 2014 (UTC) Needs Charisma Figure 
+
+<br> 
+
+In the hypothetical scenario, if the driver is in Lane 3, a choice of Lane 3 as the target lane means that the driver has decided not to pursue a lane change and to continue in the current lane. If the driver perceives that moving to another lane would improve the condition, he/she chooses that lane as the target lane. In the above example, the immediate direction of lane shift for the driver is the left lane if either Lane 1 or 2 is chosen as the target lane, while it is the right if Lane 4 is chosen as the target lane. If the target lane is different than the current lane, the driver evaluates the gaps in the corresponding adjacent lane in the direction of the target lane. The available lead and lag gaps in the adjacent lane are compared with respective critical gaps (unobserved) and the driver decides to accept or reject the gap. For the gap to be acceptable, both the lead and the lag gaps have to be acceptable, i.e. greater than the respective critical gap values. Even if the driver perceives that the gap is acceptable, the execution of the lane change may take some time. In the trajectory data, the completion of the lane change is manifested as an execution decision of the driver. In presence of acceptable gaps, the driver can either decide to complete the lane change in a given instant and move to the adjacent lane (Change Right or Change Left), or not to execute the lane change in that instant and stay in the current lane (No Change). In instances when the driver chooses the current lane as the target lane or chooses a different lane as the target lane but does not find the gaps acceptable in the immediate lane in the direction of he target lane, he/she does not consider the execution step (probability of execution is zero), and the driver is observed in the current lane (No Change). This decision process is repeated at every time step. The first two steps in the decision process, target lane choice and gap acceptance, are latent. Only the driver's final actions, constituting no lane change or lane change execution to the left or right, are observed. Latent choices are shown as ovals, and observed ones are shown as rectangles. The model components are detailed below: 
+
+<br>'''Target Lane Selection<br>'''At the highest level of lane changing, the driver chooses the lane with the highest utility as the target lane. The target lane choice set constitutes all available lanes in the roadway. Due to closely spaced turns and lane use restrictions (e.g. turn-only and no-turn lanes) in urban arterials, path-plan variables are likely to have a significant impact on target lane choice. The network familiarity of the driver as well as his/her planning capabilities is likely to affect the path-plan variables. For example, a driver who is not familiar with the network and/or does not plan-ahead may not take into account the path-plan considerations before getting very close to the turn. A continuous plan-ahead distance is integrated in the model structure to address the heterogeneity in plan-ahead distance among drivers.<br>In addition to path-plan considerations, the target lane utilities of a driver are likely to be affected by many other factors. Examples include lane attributes (queue lengths, average speeds, and queue discharge rates), inertia to stay in the current lane, proximity of a lane to the current lane of the driver, neighborhood variables (presence of other vehicles and their actions, relative position and speed of the subject vehicle with respect to neighboring vehicles), geometric elements of the roadway, driving style and capabilities etc.<br>The total utility of lane l as a target lane for driver n at time t can be expressed by:<br> 
+
+<br> 
+
+--[[User:Cami|Cami]] 06:05, 16 September 2014 (UTC) Incomplete 
+
+== Intersection driving behaviour  ==
+
+=== ''General Framework: Proactive Anticipatory Gap Acceptance Model''  ===
+
+Drivers approaching an intersection are confronted with the decision of how to negotiate their intended maneuver in the intersection. To make this decision, drivers have to assess vehicle positions and speeds in other approaches to the intersection as well as their own desired speed within the intersection. Drivers play a very active role and make complicated choices during the intersection crossing/turning driving. For example:<br> 
+
+#Drivers do not only make accept/reject crossing decisions but also adjust their speeds and acceleration rates to enable themselves to accept gaps. Modeling this decision is essential for models used in a microscopic simulation context where the basic variables are speed and acceleration. 
+#In the gap evaluation process, drivers do not make their decisions based on actual gaps, because these are unknown at the time the decision is made. Instead, they estimate available gaps by predicting the behavior of vehicles in conflicting movements. 
+#Drivers’ acceleration decisions are constrained by an upper bound on desired maneuvering speed. This speed may be a function of the type of maneuver (e.g. crossing, right turn, left turn) and the geometry of the intersection.
+
+The model implemented in MITSIMLab that explicitly addresses the above considerations has been implemented in SimMobility [ [[#References|1]] ]. In the first step of the model, the vehicle is tagged as approaching an intersection. This is done at a distance from the intersection related to the stopping distance of the vehicle and the visibility of the intersection. The tagging distance is randomly distributed over the population of drivers. Once a vehicle is tagged, it starts adjusting its speed to the intersection. A maximum desired maneuver speed is defined for each vehicle. This speed is based on the specifics of the maneuver the vehicle is about to undergo in the intersection and a random component. A tagged vehicle starts to consider gaps along with the other constraints (car following, traffic signals, etc.) when making acceleration decisions. This primarily concerns the first vehicle in the lane approaching an intersection, but is also applied in a restricted way to following vehicles to allow several vehicles to use the same gap should the gap size allow it. The consideration of gaps consists of three components:<br> 
+
+#Identifying conflicting vehicles. The driver identifies conflicting vehicles that need to be yielded to. The implementation is based on the hierarchy of right-of-way in the intersection. The vehicle identifies the movements that have priority over its own, identifies the lanes that these movements would be using to approach the intersection, and identifies the first vehicle in each of these lanes. 
+#Predicting gaps. Once the conflicting vehicles are identified, the driver predicts the available gaps. The prediction of gaps is based on the arrival times of the vehicle and the conflicting vehicles at the conflict zone. The vehicle’s own arrival time prediction is conditional on the acceleration the driver would apply. Since the driver cannot know how other drivers will behave, the prediction of their arrival times is based only on their current speeds. The gap to which the driver reacts is the minimum gap among all conflicting movements. 
+#Evaluating gaps and deciding acceleration. Having predicted the available gap, the driver evaluates it, decides whether to accept it or not, and applies the appropriate acceleration. The gap acceptance decision is based on comparison of the existing gap with a critical gap. This critical gap is movement-specific, and randomly distributed between drivers.
+
+For the default implementation in SimMobility, the critical gap is normally distributed around a mean specified as an input parameter. In the current implementation, the driver tries to maximize the probability that the available gap will be acceptable by adjusting speed and acceleration to create the largest possible gap. Other driving constraints set the limits of acceleration. If the gap is unacceptable, even under optimal arrival timing at the intersection, the driver will decelerate in order to be able to stop at the stop line. The logic is summarized by the following flowchart: 
+
+<br> 
+
+[[Image:ProActiveGap Interection.png|center|450px|Proactive Anticipatory Gap Acceptance Model for Interection Driving Behavior]] 
+
+In the next sections the different model components are presented in detail. 
+
+=== ''Vehicle approach and speed adaptation''  ===
+
+The acceleration to adapt the speed when approaching an intersection is stored and computed by:<br> <syntaxhighlight lang="cpp" enclose="div">
+aI = calcIntersectionRate(intersection , myMove)
+</syntaxhighlight> 
+
+This acceleration is set along the other accelerations in the function <span class="tex2jax_ignore"><span class="tex2jax_ignore"><span class="tex2jax_ignore"><span class="tex2jax_ignore"><code lang="cpp"><nowiki>makeAcceleratingDecision</nowiki></code></span></span></span></span>, where the most critical acceleration is chosen by the driver, following the logic: [[Image:Acc Approach Inter.png|center|600px|calcIntersectionRate function]] 
+
+The core approaching acceleration rate is set by <span class="tex2jax_ignore"><span class="tex2jax_ignore"><span class="tex2jax_ignore"><span class="tex2jax_ignore"><code lang="cpp"><nowiki>calcIntersectionRate</nowiki></code></span></span></span></span> function which uses the <span class="tex2jax_ignore"><span class="tex2jax_ignore"><span class="tex2jax_ignore"><span class="tex2jax_ignore"><code lang="cpp"><nowiki>intersection</nowiki></code></span></span></span></span> class with the intersection specific data (see class details [[Modelling Manual#Intersections|here]]) ande the specific turning/crossing movement of the subject vehicle: 
+
+[[Image:CalcIntersectionRate.png|center|550px|calcIntersectionRate function]] 
+
+The above function retrives the maximum acceleration if it has a leading vehicle at less than 10m or the <span class="tex2jax_ignore"><span class="tex2jax_ignore"><span class="tex2jax_ignore"><span class="tex2jax_ignore"><code lang="cpp"><nowiki>brakeToTargetSpeed</nowiki></code></span></span></span></span> acceleration based on the remaining distance and the turning/crossing speed at the intersection. It is used in the generic
+
+=== ''Identify confliting movements''  ===
+
+
+= Vehicle Loading  =
+
+SimMobility allows the user to set the time and position of a vehicles' trip. Due to this, it is possible that two or more vehicles occupy the same starting position at a given time. The loading queue allows the vehicles to enter the simulation in a relatively organized manner. 
+
+Initially all drivers are in the loading queue. This is specified by setting ''Driver::isVehicleInLoadingQueue'' to ''true''. At every frame tick (DriverFacets::frame_tick()), we check whether the driver in question is in the loading queue and if so, we try to find if there is an empty space on the road at its starting position. The function ''DriverFacets::findEmptySpaceAhead()'' uses the AuraManager to retrieve a list of nearby agents and scans through it to check for available space. If space is found, we simply set ''Driver::isVehicleInLoadingQueue'' to false, as the vehicle movement is done only when the vehicle is not in the queue. 
+
+[[Image:NearbyAgents.jpg|center|800px|Nearby agents]] 
+
+The function ''DriverFacets::findEmptySpaceAhead()'' first retrieves a list of nearby agents from the AuraManager by providing the search space defined by look behind and look ahead distances. It then iterates through this list ignoring agents that are not Drivers (or BurDrivers) and does the following: 
+
+*Calculate the available gap between the current driver and the nearby driver as follows: <math>availableGap = currentDriver.distanceToSegmentEnd - nearbyDriver.distanceToSegmentEnd</math>
+
+*If the available gap is positive, it means the other driver is ahead of the current driver. Calculate the required gap as follows: <math>requiredGap = (2 * currentDriver.vehicleLength) + (currentDriver.headway * currentDriver.initialSpeed)</math>
+
+*If the available gap is negative, the other driver is behind the current driver. Calculate the required gap as follows: <math>requiredGap = (2 * nearbyDriver.vehicleLength) + (nearbyDriver.headway * nearbyDriver.currentSpeed)</math>
+
+*If for any nearby driver, the gap is insufficient, we discontinue the search as keep the vehicle in the loading queue. Only when all nearby vehicles are outside the required gap, ''Driver::isVehicleInLoadingQueue'' is set to ''false''.
+
+However, the position information held by the AuraManager is stale by one tick. Hence, in the first frame tick (when the vehicle is in loading queue), the AuraManager doesn't know the position of the vehicle in question and hence cannot find the nearby vehicles. Due to this, we initially set ''isVehiclePositionDefined'' to ''false''. This is set to ''true'' only at the end of the first tick and in the next tick we are able to check for space availability. As you can see, there isn't really a separate ''queue''. The queue refers to sequence in which the agents are processed. This sequence is defined by a priority queue based on their simulation start times.
+
+= Traffic Management and Surveillance  =
+
+Text 
+
+== Traffic control<br>  ==
+
+Li Qu Doccument on adaptive traffic lights: [[Image:Adaptive Control LiQu.pdf|pdf]]<br> 
+
+<br>
+= demos =
+1. yielding and nosing
+ http://youtu.be/FiE44QfmAFw
+
+cars with yellow color doing nosing;
+red color yielding;
+blue color normal;
+
+   create by:
+   simmobility branch short_fix_driver_max commit 943a6feb4b7130561e2   (update when merge to master)
+   config file: data/scenario_nosing_yielding.xml
+   visulaizer branch visual-qt5.0 commit f3c98109395d
+
+= References  =
+
+#Ben-Akiva, M. E., Cortes, M., Davol, A., Koutsopoulos, H. and Toledo, T., 2001. "MITSIMLab: Enhancements and applications for Urban Networks". ''Proceedings of the 9th World Conference on Transport Research'', Seoul, Korea, 22 to 27 July 2001. [[http://trid.trb.org/view.aspx?id=698932 link ]] [ [[:File:UNETWRK.PDF|pdf]] ] 
+#Choudhury, C., 2007. ''Modeling Driving Decisions with Latent Plans''. PhD Thesis. Massachusets Institute of Technology.[[http://dspace.mit.edu/handle/1721.1/42220 link]] [[http://dspace.mit.edu/bitstream/handle/1721.1/42220/230939274.pdf?sequence=1 pdf]] 
+#Choudhury, C., Ramanujam, V., Ben-Akiva, M. E.'', ''2008."A lane changing model for urban arterials".''Proceedings of the 3rd International Symposium on Transport Simulation'' (IST08), August 2008, Queensland, Australia. [[http://trid.trb.org/view.aspx?id=886211 link]]<br>
