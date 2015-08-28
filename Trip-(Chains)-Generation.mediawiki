@@ -1,0 +1,41 @@
+=== HITS ===
+
+The Land Transport Authority (LTA) conducts the Household Interview Travel Survey
+(HITS) every four to five years to give transport planners and policy makers insights into
+residents’ travelling behaviours. About one percent of all the households in Singapore are
+surveyed each time, with household members answering detailed questions about their
+trips. A decade of such travel surveys has provided vital insights about the commuting
+behaviours of Singapore’s residents and their evolving travelling patterns.
+
+The information of HITS is in: http://www.ltaacademy.gov.sg/LA-01Journeys_May10_files/J10May-p52Choy&Toh_HIS1997-2008.pdf
+
+=== Trip Generation ===
+Target
+*Generate reasonable private trips in 1 day
+*Test performance of SimMobility
+
+Procedure
+*Generate Zone-To-Zone OD Matrix
+*Expand OD Matirx by Trip Ratio (in HITS Survey)
+*Randomly choose nodes within Zones
+*Check Routes Avaliability between Origin Node and Destination Node. If there is no Routes, remove the trip
+
+Source Code:
+*Python Codes: Retrive HITS DB (To be attached)
+*Java Codes: Generate Trips (To be attached)
+
+Generated Trips:
+*1 Non-Peak-Hour Trips (3753 Drivers): https://docs.google.com/file/d/0B6HnyAz4xRpiQWFHLTl6cmw2d2s/edit
+*1 Peak-Hour Trips (139133 Drivers): https://docs.google.com/file/d/0B6HnyAz4xRpiWEVfQ3BLeGwwcUU/edit
+*1 Day Trips (1261736 Drivers): https://docs.google.com/file/d/0B6HnyAz4xRpiNk9wZ1BRX3VGMVE/edit
+
+Note:
+*Public trips (like: MRT, Bus) are removed.
+*Trips are independent.
+
+=== Trip Chain Generation ===
+The key difference between Trips and Trip Chains is that:
+*Trips do not consider person.
+*Trip Chains consider person.
+
+The basic information of person is already in HITS Survey.
