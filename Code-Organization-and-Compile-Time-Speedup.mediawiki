@@ -1,0 +1,62 @@
+== Overview ==
+
+Any large software project is at risk of becoming too bloated to manage. The issue of large C++ projects is covered in [http://www.amazon.com/dp/0521786185/?tag=stackoverfl08-20 this book], starting from page 113, and is a good read for project leaders who are unsure of where to start. This wiki page will cover the issues of code design and compilation speed with regards to Sim Mobility, and will make some suggestions of future improvements based on my current knowledge of the code base.
+
+== Symptoms and Problem ==
+
+There are two symptoms you might observe:
+* Sim Mobility takes a long time to compile from scratch. (~35 minutes on 1 core)
+* Making one small change to Sim Mobility causes a long rebuild of seemingly-unrelated components.
+
+Both of these are caused by having too many inter-dependencies among header files. Before you engage in any large-scale solutions, '''make absolutely sure that your developers are using forward declarations where possible'''. Forward declarations are a very effective means of keeping components decoupled. 
+
+Second, if your only task is to "build Sim Mobility once", then you might try setting "SIMMOB_FULL_FAST_BUILD_DEBUG" (or "_RELEASE") in your CMakeCache.txt. This uses the "unity build" paradigm to improve full-program compile times by around 400 to 500%. However, it will force a full rebuild if you make even one small change to any cpp or hpp file, so it is not usually useful for developers. (Note: I tried speeding up build times with precompiled headers, but it seemed to have no major effect using gcc.)
+
+That said, I will now cover what I consider to be the best ways to improve both maintainability and compile time performance, based on my knowledge of the code base as of July 2013.
+
+== Solution: Load the Road Network via a plugin ==
+
+There are two types of Road Networks that we currently support:
+* The Sim Mobility format, stored in an XML file
+* The Aimsun format, stored in a Database
+
+Both of these should be moved into their own separate "modules", and built independent of Sim Mobility. Then, we can include them as shared libraries (".dll" on Windows, ".so" on Linux) via some plugin interface. Since plugins with C++ are difficult, we should try to keep the interface as simple as possible: hopefully, a single function called "load_network()" that passes all parameters via pointer and does not throw any exceptions (just returns true/false).
+
+Note that when I say separate "modules", I mean separate build stages. So, our CMakeLists file should build "load_simmob_xml.so", then "load_aimsun_db.so", then the rest of Sim Mobility. We should make sure that each "loader" only depends on the "shared/geo" folder ---i.e., no include Agent.hpp in the loader files.
+
+'''Expected Return:''' This should cut our main code base down by about 40% ---the amount of code that is used only by the xml_reader or the aimsun reader. If we keep them loosely coupled (only dependent on "shared/geo"), then that 40% of the code will rarely require a rebuild.
+
+== Solution: Isolate our Road Network classes into a separate namespace/build ==
+
+Our Road Network format is '''supposed''' to be generically usable in any simulation project that wants to. However, this currently requires installing all of Sim Mobility's header files (entities, workers, etc.) ---these can easily be "accidentally" included in by a careless coder. We need to separate all of the geospatial code into its own shared library. This can be used in one of two ways:
+* The user can install just the simmob_geo.so and related header files (we can make a Debian package for this). The files will be stored in /usr/include and /usr/lib
+* A developer can rely on cmake to build a static simmob_geo.lib and use the locally-included files. Thus, her workflow will not change.
+
+This task is fairly straightforward, but it will be complicated by the current code, which inter-links various items that should remain separate. Some classes can have, e.g., "#include <entities/Agent.hpp>" removed, but other classes should be moved outside of geo anyway. To make this process easier, all geospatial classes should be moved into the namespace "sim_mob::geo". Note that "simmob_geo.so" should '''not''' be treated as a plugin ---there are too many entry points, and we want to be able to generate exceptions.
+
+'''Expected Return:''' This will cut our code base by another 16%. Fortunately, our geospatial formats are now fairly stable, so this library shouldn't require frequent rebuilding.
+
+== Solution: Deal with the mess that is simpleconf ==
+
+The current config file code (simpleconf.hpp/simpleconf.hpp) performs two tasks:
+* It houses class descriptions for the various ConfigParams.
+* It contains functionality for loading these from an XML file.
+
+This is complicated by our use of tinyxml, which results in a lot of unsafe code. The following needs to happen:
+* Create a set of Config classes with no loading functionality.
+* Create a XSD (CodeSynthesis) based loader for these classes.
+* Ideally move the loading code into a separate shared library or plugin.
+
+I actually attempted this a while ago (see: "conf/Config.hpp"), but I made the mistake of trying to change the format while implementing the parser. As such, these classes are partly useless (they have a few good points, like the "generic_props" section for gradually introducing new features without the need to recompile ---so don't delete them without looking at them first). 
+
+I think the first step is to rewrite our parsers using XSD, as that will allow us to #include XML files from within other XML files. That will improve maintainability a great deal; plus, it will allow us to validate config files the same way we validate Road Network XML files. Any additional changes do not need to happen immediately.
+
+'''Expected Return:''' Based on the sample implementation that I eventually gave up on, we can expect to isolate 11% of our code base. In addition, this will allow us to easily expand on the config file syntax without risking breaking everything (which happens all too often on master with test_road_network.xml).
+
+== Summary ==
+
+If we manage to make all three proposed changes, then 67% of our code will be isolated into either plugins or shared libraries. If we are smart about using cmake, then any changes which accidentally break this isolation will cause the build to fail ---in the same way that #including a file from "short/" in a "shared/" file will cause the medium/long term builds to fail. This will allow us to easily maintain this separation. 
+
+With this code isolated, Sim Mobility's main code base will consist of Agents, Workers, Roles, Confluxes, and some miscellaneous items such as the logging and partitioning code. This does not need to be further modularized right now; it's far from perfect, but the changes listed above will really ease the pressure on these other components. 
+
+Finally, I would like to reinforce that proper code design is essential: use forward declarations, avoid #defines, and keep the #include trees minimal. Sim Mobility has 600 files in "shared/" and the most common header files is included 226 times. This is not fantastic, but it is also far better than many other projects. Keeping new developers informed of proper code design is the best way to keep things manageable.
