@@ -1,0 +1,256 @@
+== The Structure Of SimMobility == 
+
+( mostly for me (Anirudh) to be sure I am on the same page)
+There are agent groups where each agent in the group is a thread
+and all agents/threads in a group have the same time granularity for
+updates. The number of locks/the barrier count for the barrier for
+each group is set to (#(threads)+1). This is because the main thread
+( main.cpp) ensures global synchronisation by waiting every time
+instant on every time barrier ( if the time instant is not a multiple
+of it's update granularity ie --timeTicks > 0) it simply returns.
+
+== Notation used on this page ==
+
+WorkerGroup / sets of threads syncing on a common barrier are used to
+refer to both the threads that are part of a group and the barrier
+itself.
+
+Agent/Threads are used interchangeably.
+
+== The Problem == 
+
+We need to synchronize the notion of time in SimMobility with that in
+ns3. ns3 also runs a synchronized simulation, with one important
+difference ( the lowest time tick in ns3 is likely to much smaller
+than the lowest in SimMobility since it simulates computing). The
+takeaway from ns3 being a synchronised simulation is that it has a
+synchronisation server ( equivalent in function to SimMobility's main
+loop).
+
+== Interaction between NS3 and SimMobility ==
+
+ns3 interacts with SimMobility to provide it ITS app output ( like a
+user viewing an LCD screen) and to read in trajectory input(
+location/acceleration/orientation/other sensors). For the above two
+distinct functions ( ITS app updates & Trajectory/Location input) we
+create two separate agents in SimMobility. We call these
+UpdateListenerAgent and LocationRequestListenerAgent. The names will
+be clear in a moment.
+
+== Description Of Agents Used For NS-3/SimMobility Interaction ==
+
+There is exactly one UpdateListenerAgent for the entire simulation
+and exactly one LocationRequestListenerAgent for the entire simulation
+as well. These 2 simulation-wide/global agents are encapsulated into 2
+WorkerGroups ( SimMobility's name for agents that update at the same
+granularity and hence share a barrier). These 2 WorkerGroups will be
+called UpdateListenerWorkerGroup and
+LocationRequestListenerWorkerGroup respectively. One will run at a
+granularity t_{update} which corresponds to how often ITS app
+information is used by SimMobility. For instance if the user checks
+his ITS app once in 5 seconds, this granularity would be 5 seconds.
+The other group, ie LocationRequestListenerWorkerGroup will run at a
+granularity of t_{locationUpdates} which corresponds to the maximum
+frequency and hence min. time period at which mobile phones sample
+their sensors.
+
+[[User:Fclim|Fclim]] 03:23, 16 August 2011 (UTC): Even though the <code>ns3</code> sees only one instance of <code>UpdateListenerAgent</code>
+and <code>LocationRequestListenerAgent</code>, these are not singletons within SimMobility because
+SimMobility may actually be running on several interconnected computers.
+
+<uml>
+hide footbox
+
+participant ns3
+participant "Main\nUpdate\nListener\nAgent" as ula1
+participant "Main\nLocation\nRequest\nListener\nAgent" as lrl1
+participant "Other\nUpdate\nListener\nAgent" as ula2
+participant "Other\nLocation\nRequest\nListener\nAgent" as lrl2
+participant "Agent 1" as a1
+participant "Agent 2" as a2
+
+ns3 -> ula1 : sends smart-phone info
+activate ula1
+  ula1 -> a1 : sends smart-phone info
+  activate a1
+  deactivate a1
+
+  ula1 -> ula2 : sends smart-phone info
+  activate ula2
+    ula2 -> a2 : sends smart-phone info
+    activate a2
+    deactivate a2
+  deactivate ula2
+deactivate ula1
+
+activate lrl1
+  lrl1 <- a1 : gets location info
+  activate a1
+  deactivate a1
+
+    lrl2 <- a2 : gets location info
+    activate a2
+    deactivate a2
+  activate lrl2
+  lrl1 <- lrl2 : gets location info
+  deactivate lrl2
+ns3 <- lrl1 : gets location info
+deactivate lrl1
+
+</uml>
+
+The <code>ns3</code> liases with the main <code>UpdateListenerAgent</code> and
+<code>LocationRequestListener</code>.  Internally these main objects will distribute to the others
+and to consolidate info from the others.
+
+[[User:Fclim|Fclim]] 07:25, 16 August 2011 (UTC): Are the worker groups (<code>UpdateListenerWorkerGroup</code> and
+<code>LocationRequestListenerGroup</code>) needed?  Each group is only controlling one object.
+
+[[User:Fclim|Fclim]] 07:25, 16 August 2011 (UTC): I disagree with the sentence:
+: ''For instance if the user checks his ITS app once in 5 seconds, ...''
+Person agents do not behave in such robotic manner to look at their smart-phones in precisely
+5-second intervals.
+<!--
+  Furthermore, interactions between people and their smart-phones are
+spontaneous.
+To properly simulate spontaneity a smaller time granularity may be needed.
+-->
+If the upates are coming in at 5-second intervals but the agents are "allowed" to look at their
+smart-phones at any time, then they would perceive some latency problem.  Does this happen in
+reality?  I do not have a smart-phone and so have not use such applications before.
+
+[[User:Fclim|Fclim]] 07:25, 16 August 2011 (UTC): If the person is driving at 72 km per hour (44.74 mi/hour), the smart-phone
+would have moved 20 meters in 1 second or 100 meters in 5 seconds.  What is the typical refresh
+rate of the geolocation facility in smart-phones?
+
+== Psuedocode Of These Agents ==
+
+The body of these two threads ie UpdateListenerAgent and
+LocationRequestListenerAgent is a blocking receive call on a socket.
+This socket is a TCP connection to the ns3 synchronisation server
+which is setup during initialisation.
+
+=== UpdateListenerAgent ===
+
+Within UpdateListenerAgent, the socket blocks until it receives an ITS
+app update from the synchronisation server. Next, it uses the ITS app
+update on all smartphone enabled agents in a way defined by
+SimMobility's internal models. Then it wait() s on it's barrier ( ie
+UpdateListenerWorkerGroup). This socket receive() blocking will have
+no effect on the rest of the simulation since it is in a separate
+thread, but since it is part of a WorkingGroup the main thread will
+ensure everyone waits until the UpdateListenerAgent receives an update
+( which can take a very long time since ns3 is atleast 10x slower than
+SimMobility). Since ns3 is much slower than SimMobility, SimMobility
+agents will be done long before UpdateListenerAgent, and hence the
+wait in UpdateListenerAgent is expected to return immediately.
+
+=== LocationRequestListenerAgent ===
+
+Within LocationRequestListenerAgent, the socket blocks until it
+receives a location request message from ns3. When it receives this
+message, it sends a message with the current coordinates of all the
+ITS enabled agents to ns3. Once it has sent this, it wait()s on it's
+barrier (LocationRequestListenerWorkerGroup). Again, ns3 is going to
+be much slower, so it is for certain that SimMobility threads will be
+waiting on LocationRequestListenerAgent, so the wait() in
+LocationListenerAgent will return immediately.
+
+== Message Format (Preliminary) ==
+
+=== UpdateListenerAgent ===
+
+|NodeID|Update info| . This sort of structure
+repeats itself for as many times as the number of ITS enabled nodes.
+What UpdateInfo exactly is depends on what info the behavioural model
+needs from the ITS app.
+
+The UML diagram below may not represent a real class or struct definition in SimMobility; it serves
+as the collection of the data that the ns3 will be sending to SimMobility.
+
+<uml>
+skinparam classAttributeIconSize 0
+
+class ns3DataForSimMobility {
+    +nodeID : ID
+    +updateInfo : ???
+}
+</uml>
+
+[[User:Fclim|Fclim]] 07:25, 16 August 2011 (UTC): Instead of <code>nodeID</code>, shouldn't this attribute be <code>personID</code> to
+represent the
+person agent holding the smart-phone?  Maybe we should have a SmartPhone class in SimMobility, and
+this attribute should be the <code>entityID</code> to represent the SmartPhone object that this
+message is intended for.   I would vote for a SmartPhone class in SimMobility so that we have a
+one-to-one mapping between the objects in SimMobility and ns3.
+
+=== LocationRequestListenerAgent ===
+
+|NodeID|Location|Acceleration|Orientation|OtherSensors|... This sort
+of structure repeats itself for as many times as the number of ITS
+enabled nodes. The idea is to have one system thread so that we can
+send all of the location updates in aggregate to ns3 which can then
+take care of sending it to the appropriate car.
+
+The UML diagram below may not represent a real class or struct definition in SimMobility; it serves
+as the collection of the data to be sent to the ns3.
+
+<uml>
+skinparam classAttributeIconSize 0
+
+class LocationInfoFor_ns3 {
+    +nodeID : ID
+    +location : Point2D
+    +acceleration : Vector2D
+    +orientation : Vector2D
+    +otherSensors : ???
+}
+</uml>
+
+[[User:Fclim|Fclim]] 07:25, 16 August 2011 (UTC): Again, should replace <code>nodeID</code> with <code>entityID</code>.
+
+[[User:Fclim|Fclim]] 07:25, 16 August 2011 (UTC): Instead of the <code>orientation</code> attribute, we should use <code>velocity</code>.  This
+offers info on the orientation as well as the speed.
+
+[[User:Fclim|Fclim]] 07:25, 16 August 2011 (UTC): Wait.  Is orientation referring to how the smart-phone is being held by the Person agent?
+Is this for the gravity sensor inside the smart-phone device?  Same question about the
+<code>acceleration</code> attribute, is it for the accelerometer in the device?
+
+<!--
+=== Barrier Data ===
+
+<uml>
+skinparam classAttributeIconSize 0
+
+class BarrierBetweenSimMobilityAnd_ns3 {
+    +simulationTime : unsigned long int
+}
+</uml>
+
+This message is used to implement the barrier mechanism between <code>ns3</code> and
+<code>SimMobility</code>.  When
+the <code>ns3 Synchronization Server</code> reaches its internal barrier point, it waits for this
+message from SimMobility, upon which it replies to SimMobility with the same message type.  On the
+other
+hand, when SimMobility reaches its internal barrier point, it sends this message to ns3 and waits
+for a reply from the ns3.  After the ns3 sends its reply and after SimMobility receives the reply,
+both will continue to the next simulation frame.
+
+[[User:Fclim|Fclim]] 03:23, 16 August 2011 (UTC): Will draw a UML diagram later to depict the above protocol.
+
+When the ns3 replies to SimMobility, it fills in its own simulation time into the reply message;
+that is, it does not echo what SimMobility has sent.
+Both sides must check that the <code>simulationTime</code>
+attribute in the messages agrees with their own simulation time.  It would be erroneous to
+continue with the simulation if the simulation times on both sides do not agree.
+-->
+=== Application data between ns3 and SimMobility ===
+
+[[User:Fclim|Fclim]] 07:25, 16 August 2011 (UTC): The <code>ns3DataForSimMobility</code> and <code>LocationInfoFor_ns3</code> data structures
+represent one-way messages from one side to the other without any relationship between the 2
+message types.
+That is, there is no message type to represent the interaction between the <code>Person</code>
+agent and the <code>SmartPhone</code> entity that the person is holding.  Interactivity would
+result in back-and-forth communication between ns3 and SimMobility.  In light of this, I think
+the <code>UpdateListenerAgent</code> and <code>LocationRequestAgent</code> classes should merge
+into one class that will handle the back-and-forth communication.
