@@ -1,0 +1,751 @@
+= Introduction  =
+
+The code in entities/commsim deals with communication between Sim Mobility agents and "clients", which can be the ns-3 simulator or Android emulators running on QEMU. This communication is centralized in the Broker, and is done over TCP sockets. As such, it differs from other serialization formats in that it needs to be both flexible (to accommodate new behavior) and efficient (to reduce communication bandwidth). Complicating this, the current format (called "v0") is insufficient for both purposes, and is in the process of being replaced by a new format (called "v1"). This page will explain the details of the message format, along with a description of known message types.
+
+Some terminology: a "message" should be thought of as a serialized struct of a given "message type". A "bundle" of messages all share the same "sender" (e.g., Sim Mobility) and "destination" (e.g., Android emulator #1001). The v1 format applies mostly to bundles.
+
+'''Very important note''': The communication format is used between multiple code bases. As such, MAKE SURE TO COMMUNICATE with other developers if you need to change anything.
+
+= Bundle Format v0 =
+
+A typical v0 bundle is shown below:
+
+<syntaxhighlight lang="javascript">______BA{
+  "header": {
+    "send_client": "0",
+    "dest_client": "10000000145"
+  },
+  "messages": [
+    {
+      "msg_type": "location",
+      "lat": 0.018537955528626,
+      "lng": -0.028524016835759,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "msg_type": "ticked_simmob",
+    }
+  ]
+}\n</syntaxhighlight>
+
+
+The layout is quite simple. The first 8 bytes contain the hex-encoded length of the remaining bundle (as text, not binary). Following that is a JSON object with a bundle "header" and a "messages" field. Finally, a newline closes the bundle. Note that, in practice, the unneeded spaces, newlines and tabs shown above are removed; this bundle should appear as one lone line of text.
+
+The "header" contains the sending and destination client IDs ("send_client", "dest_client"). A note on IDS: ID 0 is reserved for the Sim Mobility broker, and all clients must have a unique ID. At the moment, we use the IP address of each Android client as its unique ID, but there are other approaches.
+
+The "messages" section contains an array of JSON objects, each of which is a message. The "msg_type" is used to identify different messages by "type". Any other fields in the message object are dependent on the message type; for example, a "location" message type has the "lat" and "lng" fields, as well as "x" and "y". Some fields are optional.
+
+= Bundle Format v1 =
+
+The v1 bundle format is designed for streamlined message reading. It comprises an 8-byte fixed header, followed by a varying-length header and a data section (there is no trailing newline). An example of this format is shown below:
+
+<syntaxhighlight lang="email">01 02 01 0B XXXXXXXX 10000000145 0 YYY ZZZ WWWWWWW...</syntaxhighlight>
+
+The eight-byte header is as follows:
+Byte 1: The current bundle version. This should always be 1.
+Byte 2: The size of the sending agent's ID string.
+Byte 3: The size of the destination agent's ID string.
+Byte 4: The total number of messages in this bundle. Allows up to 255 messages per bundle.
+Bytes 5-8: The remaining number of bytes in the message. Allows up to ~4GB bundles.
+
+The varying-length header is as follows:
+{SendIdSize} Bytes: The sending agent's ID string.
+{DestIdSize} Bytes: The destination agent's ID string.
+{NumMessage} sets of 3 Bytes: Contains the size of each message, in order. Allows up to ~16MB messages.
+
+Following the varying-length header is the data section. Each message is placed back-to-back; the message lengths in the varying-length header are enough to identify the end of one message and the start of the next. The messages themselves can be encoded either as JSON strings, or as binary objects. 
+
+== JSON Message Format ==
+
+The JSON-encoded format for messages is similar to the V0 format of the "data" section. Each message has a "msg_type", which further defines what properties are expected. Note that the "msg_type" is the only required field.
+
+== Binary Message Format ==
+
+The binary format for messages is as follows:
+
+<syntaxhighlight lang="email">BB 01 XX WWWW...</syntaxhighlight>
+
+The first byte is a magic number, 0xBB, which is meant to help distinguish improperly-formatted messages. (Note: if the first byte is "{", then this message is treated as a JSON-formatted message instead.) The number 0xBB is outside the normal range for ASCII-encoded text, and it represents a character that is not often used to begin a string.
+
+The second byte is the message binary format version. This should almost always be 1. (Note to developers: use the JSON format if you plan on changing your format often; once it's stable, THEN you can write a binary version.)
+
+The third byte is the message type, which allows for up to 255 distinct message types. Following that is a varying-length "messages" section, which changes based on the message type. 
+
+
+== Purpose of Each Format ==
+
+You should almost always use the JSON-encoded message format, as it is much easier to change and debug. If you are running performance or scalability tests, then you might need to use the binary format.
+
+Note that the binary format is not complete! Not all messages will have a binary version. Also, note that a bundle can contain a mix of JSON and binary encoded messages; the whole point of this system is to be FLEXIBLE, not to impose a burden on the user. 
+
+'''In other words:''' Don't try to make the JSON format more efficient; it's supposed to be verbose and descriptive. If you need better performance, identify which message is causing the bottleneck and use the binary version of that message instead. Contrarily, don't try to make the binary version more flexible or self-documenting. If you are debugging your app, switch all messages to the JSON format; it's much easier to debug!
+
+
+= Message Types  =
+
+The following table lists the all known "message type" values. The string values are used in the JSON format, and the integer values are used in the binary version. Be very careful to coordinate new additions to this list, especially the binary version. When in doubt, leave the binary version blank until you absolutely need it.
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''type (str)''' || '''type(int)''' || '''description'''
+|-
+| "" || 0 || Reserved; invalid message type.
+|-
+| "id_request" || N/A || Request for client to identify itself.
+|-
+| "id_response" || N/A || (<span style="color:#FF0000;font-weight:bold;">immediate</span>) Client identification response.
+|-
+| "id_ack" || N/A || Indicates that Sim Mobility has recognized and approved a client's connection (sent once).
+|-
+| "new_client" || N/A || (<span style="color:#FF0000;font-weight:bold;">immediate</span>) Informs Sim Mobility that a new client is multiplexing on an existing connection.
+|-
+| "ticked_simmob" || N/A || Indicates that all Sim Mobility has sent all relevant messages for that time tick.
+|-
+| "ticked_client" || N/A || (<span style="color:#FF0000;font-weight:bold;">immediate</span>) Indicates that the client has sent all relevant messages for that time tick.
+|-
+| "location" || N/A || Informs a client of its new, updated Location (x,y,lat,lng) within Sim Mobility.
+|-
+| "regions_and_path" || N/A || Informs a client of its Road Runner regions and current Path.
+|-
+| "reroute_request" || N/A || Requests Sim Mobility to re-route the agent tied to this client (Road Runner only).
+|-
+| "new_agents" || N/A || Informs ns-3 when agents are added to or removed from the simulation.
+|-
+| "all_locations" || N/A || Informs ns-3 of the locations (x,y) of every agent for that time tick.
+|-
+| "opaque_send" || N/A || Send an opaque message between Android clients (via Sim Mobility).
+|-
+| "opaque_receive" || N/A || Receive an opaque message between Android clients (via Sim Mobility).
+|-
+| "remote_log" || N/A || Sends a log-file line from a client to Sim Mobility (useful for logging from clients).
+|-
+| "tcp_connect" || N/A || Request Sim Mobility to connect to a new remote server (or multiplex an existing connection).
+|-
+| "tcp_disconnect" || N/A || Inform Sim Mobility that the existing remote server is no longer needed (it may remain open).
+|-
+| "go_client" || N/A || TODO: Haven't looked at this yet.
+|}
+
+Most message types are buffered and sent to their respective agents only when that Agent is ready for them. Certain messages, marked (<span style="color:#FF0000;font-weight:bold;">immediate</span>), are processed immediately by the Broker, mostly in order to prevent the system from locking up.
+
+Details of each message type follow; this information is mostly complete, so please send an email if something seems wrong, of if you need to change an existing message type's layout.
+
+
+
+== ID Request  ==
+
+When a new client connects (either by establishing a new connection, or via the "new_client" message type), Sim Mobility sends out an "id_request" message to request any unique details for this new client (in particular, the ID and the list of required services). Sim Mobility also sends a "token", which is a string that is used for routing the message; the client should simply return this token as-is.
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "id_request" || &nbsp;
+|-
+| "token" || ''string'' || Used for routing the message.
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "id_request",
+  "token": "0x1055"
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== ID Response ==
+
+When a client (Android or otherwise) receives an "id_request" message, it responds with an "id_response" message containing its own unique ID, the "type" of this client, the routing token (contained in "id_request"), and a list of required "services" that Sim Mobility should provide. The routing token is not needed after the response has been sent, so the client can simply discard it. The id of each Agent must be unique, and cannot be zero. A good token selection strategy is to simply use the IP address of the client in string form. If that is not available, using a "UUID" or "GUID" is a reasonable alternative.
+
+'''NOTE:''' The only supported "types" are "android" and "ns-3" &mdash; you should '''not''' add more types! For example, "Road Runner" and "Super Tux Kart" are both of type "android". Ns-3 performs a completely different role than these Android apps, so that is the reason why it gets its own type.
+
+The following services are currently supported:
+* "srv_location" &mdash; Sim Mobility will inform this client of its Location (x,y,lat,lng) every time tick.
+* "srv_all_locations" &mdash; Sim Mobility will inform this client of the location of every "spatial" Agent in the simulator every time tick. (This should only be used by ns-3.)
+* "srv_regions_and_path" &mdash; Sim Mobility will inform this client of all RoadRunner Regions (whenever that set changes) as well as the Path of this client (as a list of Regions). Should only be used by Android clients running RoadRunner.
+* A previous service, "srv_time", is no longer used; ''all'' Agents implicitly subscribe to this service, which dispatches "ticked_simmob" messages.
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "id_response" || &nbsp;
+|-
+| "token" || ''string'' || Must be the same token sent in "id_request".
+|-
+| "id" || ''string'' || The unique ID of this client (non-zero, non-empty).
+|-
+| "type" || ''string'' || The type of this client. Either "android" or "ns-3".
+|-
+| "services" || ''array[string]'' || A list of services that this client needs. 
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "id_response",
+  "token": "0x1055",
+  "id": "192.168.0.100",
+  "type": "android",
+  "services": ["srv_location","srv_regions_and_path"]
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== ID Acknowledgement  ==
+
+Once Sim Mobility receives the "id_response" message, it will attempt to register the client, which (for the "android") type involves pairing it with a Sim Mobility Agent. Once registration succeeds (which may involve waiting for a free Agent), the "id_ack" message is sent, which tells the client that the connection has been successfully established. At this point, most clients wait for a "ticked_simmob" message, but in some cases additional processing takes place (e.g., the ns-3 simulator expects a "new_agents" message immediately after).
+
+In summary, the connection process always proceeds as follows:
+* A client opens a new TCP connection '''or''' sends a "new_client" message over an existing connection.
+* Sim Mobility send an "id_request" message with a token.
+* The client sends an "id_response" message, returning the token, its unique id, and other properties.
+* Sim Mobility sends an "id_ack" message.
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "id_ack" || &nbsp;
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "id_ack"
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+
+== New Client Message  ==
+
+It is possible to open a new TCP connection for every new client, but this can lead to problems for large numbers of clients. Thus, clients can also connect over an existing "TCP relay", with source in the ''dev/tools/tcp-relay'' folder. The relay accomplishes this by sending a "new_client" message, which causes Sim Mobility to send an "id_request" message, at which point the connection protocol is identical. In summary: this all works behind the scenes; clients will never send this message directly.
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "new_client" || &nbsp;
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "new_client"
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Ticked Sim Mobility  ==
+
+The distributed update loop for commsim proceeds as follows:
+* '''Workers:''' Time tick X begins, update() is called in the Broker.
+* '''Broker:''' Any new agents/clients are registered with Sim Mobility.
+* '''Broker:''' All pending messages are processed.
+* '''Agents:''' The Broker waits for all Agents to complete their update phase. Updating Agents may generate new outgoing messages.
+* '''Broker:''' Sim Mobility processes all "services", usually resulting in new outgoing messages.
+* '''Broker:''' Sim Mobility sends all outgoing messages to clients, along with a "ticked_simmob" message.
+* '''Clients:''' All clients process their incoming messages, resulting in new outgoing messages. 
+* '''Clients:''' All clients send their outgoing messages to Sim Mobility, along with a "ticked_client" message.
+* '''Broker:''' Sim Mobility reads in all messages from clients, until it reaches (and processes) "ticked_client". It posts the other messages to "pending".
+* '''Workers:''' Time tick X ends.
+
+The "ticked_simmob" message is used to inform a single client that Sim Mobility has already sent it all relevant messages, and that this client should begin processing time tick X. Note that, currently, Sim Mobility sends "ticked_simmob" messages to all clients only once all Agents have finished processing. However, this is not strictly necessary. Depending on the types of services a client has registered for, Sim Mobility should be able to send "ticked_simmob" messages much earlier, on a per-agent basis.
+
+The "ticked_simmob" message contains time-tick update information; in particular, the current "tick" number to process, and the "elapsed" time in milliseconds. Currently, "tick" will always increase by 1 every time tick, and "elapsed" will be constant throughout the simulation. 
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "ticked_simmob" || &nbsp;
+|-
+| "tick" || ''integer'' || The current tick to process.
+|-
+| "elapsed" || ''integer'' || The elapsed time in milliseconds.
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "ticked_simmob",
+  "tick": 1059,
+  "elapsed": 100,
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Ticked Client  ==
+
+When a client is done processing the current time tick, it sends the "ticked_client" message. Unlike "ticked_simmob", the current tick and elapsed time are not included.
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "ticked_client" || &nbsp;
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "ticked_client"
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Location  ==
+
+This message is sent every time tick to any client that requested the "srv_location" service. It contains the position of the bound Agent (x,y), as well as an estimated latitude/longitude projection of the (x,y) position. Currently, requesting "srv_location" for a client without a bound Agent (i.e., ns-3) will return (x,y,lat,lng) = (0,0,0,0).
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "location" || &nbsp;
+|-
+| "x" || ''int'' || Position, x component.
+|-
+| "y" || ''int'' || Position, y component.
+|-
+| "lat" || ''double'' || Latitude, estimated.
+|-
+| "lng" || ''double'' || Longitude, estimated.
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "location",
+  "x" : "85709",
+  "y" : "33023",
+  "lat" : "76.89",
+  "lng" : "1.13"
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Regions and Path  ==
+
+If an Agent subscribes to the "srv_regions_and_path" service, the "regions_and_path" message will be sent in several places:
+* On the bound Agent's first time tick, all Road Runner regions will be sent in the "regions" section of this message. In addition, the current path of the connected Agent (as a sequence of regions) will also be sent in "path".
+* If the set of all regions changes (currently this never happens), the set of all regions will be sent again.
+* If the bound Agent's path changes, this updated sequence will be sent in "path".
+* If no agent is bound (i.e., ns-3), then "path" will never be sent. "Regions" may or may not be sent. (There's no reason to request this service as ns-3.)
+
+Note that "regions" and/or "path" can just be an empty array; they are only grouped into the same message for historical reasons.
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "regions_and_path" || &nbsp;
+|-
+| "regions" || ''array[region]'' || List of all RoadRunner regions and their properties.
+|-
+| "path" || ''array[string]'' || List of bound agent's path (sequence of region IDs).
+|}
+
+
+The format of a "region" is as follows:
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "id" || ''string'' || The ID of this Region.
+|-
+| "vertices" || ''array[vertex]'' || Outline of this Region. Currently, there must be exactly 4 vertices arranged (clockwise?).
+|}
+
+
+The format of a "vertex" is as follows:
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "lat" || ''double'' || Latitude of this vertex.
+|-
+| "lng" || ''double'' || Longitude of this vertex.
+|}
+
+
+Sample JSON-encoded message:
+
+[[User:Sethhetu|Sethhetu]]:
+'''NOTE:''' I've given A, B, and C the same vertices, because I'm lazy. These are valid Regions, however, so whatever order the points are listed in (clockwise or counterclockwise) is valid.
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "regions_and_path",
+  "regions" : [
+    {"id":"A","vertices":[
+        {"lat":0.031529,"lng":0.022113},
+        {"lat":0.032920,"lng":0.019973},
+        {"lat":0.031529,"lng":0.017833},
+        {"lat":0.030138,"lng":0.019973}
+      ]
+    },
+    {"id":"B","vertices":[
+        {"lat":0.031529,"lng":0.022113},
+        {"lat":0.032920,"lng":0.019973},
+        {"lat":0.031529,"lng":0.017833},
+        {"lat":0.030138,"lng":0.019973}
+      ]
+    },
+    {"id":"C","vertices":[
+        {"lat":0.031529,"lng":0.022113},
+        {"lat":0.032920,"lng":0.019973},
+        {"lat":0.031529,"lng":0.017833},
+        {"lat":0.030138,"lng":0.019973}
+      ]
+    }
+  ],
+  "path" : ["A","C"]
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Reroute Request  ==
+
+When an Android client running Road Runner determines that it cannot acquire a token for a given Road Runner region, that client will send a "reroute_request" to Sim Mobility with the region that it wishes to blacklist. Sim Mobility will attempt to re-route the bound Agent, which will trigger a "regions_and_path" message to the client if "srv_regions_and_path" is registered (which it should be at this point). If no new route is possible, Sim Mobility will simply do nothing; no message will be sent.
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "reroute_request" || &nbsp;
+|-
+| "blacklisted" || ''string'' || ID of the Road Runner region to blacklist.
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "reroute_request",
+  "blacklisted": "A"
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+
+== New Agents  ==
+
+Sim Mobility will send this message to the ns-3 simulator under the following conditions:
+* When the ns-3 simulator first connects, Sim Mobility will fill the "add" list with the IDs of all agents in the simulation and all agents in "pending". ('''NOTE:''' If more Agents are added to the simulation dynamically (i.e., NOT in the config file), ns-3 will probably crash.)
+* When a new Android client registers, Sim Mobility will send this message with a single ID in "add".
+* Presumably the simulator will send a list of Agent IDs in "remove" every time tick, but this is currently not implemented.
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "new_agents" || &nbsp;
+|-
+| "add" || ''array[string]'' || List of IDs of Agents that are "new" as of this time tick.
+|-
+| "rem" || ''array[string]'' || List of IDs of Agents that have been removed as of this time tick.
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "new_agents",
+  "add": ["100", "101", "102"],
+  "rem": []
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+
+== All (Agent) Locations  ==
+
+If subscribed to the "srv_all_locations" service, Sim Mobility will send the position (x,y) of '''every''' Agent in the simulation on every time tick. Obviously, ns-3 should be the only client subscribing to this service (in the future we may remove it). In addition, currently only "DriverComm" agents' positions are sent, but in the future, any Agent that registers with the Broker should be sent.
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "all_locations" || &nbsp;
+|-
+| "locations" || ''array[agent_loc]'' || List of all Agents and their locations.
+|}
+
+
+The format of an "agent_loc" is as follows:
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "id" || ''string'' || The ID of this Agent.
+|-
+| "x" || ''double'' || The position of this Agent, x component.
+|-
+| "y" || ''double'' || The position of this Agent, y component.
+|}
+
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "all_locations",
+  "locations": [
+    {"id":"100", "x":850060, "y":33100},
+    {"id":"101", "x":739450, "y":32100},
+    {"id":"102", "x":873400, "y":33605}
+  ]
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Opaque Send ==
+
+Clients will often need to send messages between each other, the format of which is irrelevant to Sim Mobility. We call these "opque" messages, since Sim Mobility will not inspect them. Rather, it will either forward them directly to their recipient(s), or it will route them through ns-3 to add a realistic network time delay. The protocol for sending and receiving opaque messages works like this:
+* The client initiates an "opaque_send" to Sim Mobility. It will either specify some Agent IDs in the "toIDs" field, or it will set "broadcast" to true, which will broadcast to any client in range. 
+* Sim Mobility receives an "opaque_send" message. If ns-3 is disabled, it will break the message into one "opaque_receive" for each agent in the "toIDs" field. (It will populate "toIds" with the IDs of nearby Agents if "broadcast" is set to true).
+* If ns-3 is enabled, Sim Mobility will forward the "opaque_send" message to ns-3, which will split up the message into a series of "opaque_receive" messages and route them internally. Eventually, ns-3 will send these "opaque_receive" messages back to Sim Mobility.
+* If Sim Mobility receives an "opaque_receive" message it will forward it directly to the agent specified in "toID". 
+
+Throughout this process, the "fromID" and "toID(s)" fields always represent the actual clients meant to receive the message, while the message bundles' "sender" and "destination" fields will vary based on whoever is currently dealing with the message.
+
+All opaque messages should specify a "format". The format is used by Android clients to decode and encode the data string into a format that is valid JSON. Additionally, Sim Mobility will decode the message using its format string in order to send messages to and from the cloud. The following formats are currently defined:
+* base64escape &mdash; The data string was obtained by binary64-encoding the raw string, and then replacing the following characters to avoid potential json errors:
+** '.' with ".."
+** ';' with ".1"
+** ':' with ".2"
+** '\n' with ".3"
+
+Finally, the technology used to send this message ("tech") is listed. For agent-to-agent communication, use "dsrc". For agent-to-cloud communication, use "lte". This is important for two reasons:
+* It allows ns-3 to properly simulate the time taken for that message to be sent from the origin to the destination.
+* It allows us to efficiently extract "cloud" messages from the stack of all received messages this time tick.
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "opaque_send" || &nbsp;
+|-
+| "format" || ''string'' || Formatting of the data string; used to decode the message.
+|-
+| "tech" || ''string'' || Technology (lte/dsrc) used to send this message.
+|-
+| "from_id" || ''string'' || ID of the client sending this message.
+|-
+| "to_ids" || ''array[string]'' || IDs of the client(s) that will ultimately receive this message. Can be empty.
+|-
+| "broadcast" || ''boolean'' || If true, Sim Mobility will populate "to_ids" with the set of nearby agents (from the Aura Manager).
+|-
+| "data" || ''string'' || The opaque data being sent. ('''NOTE:''' must not contain invalid JSON string characters.)
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "opaque_send",
+  "format" : "base64escape",
+  "tech" : "dsrc",
+  "from_id" : "192.168.1.100"
+  "to_ids" : [],
+  "broadcast" : true,
+  "data" : "Q29uZ3JhdHVsYXRpb25zISBZb3Ugd2luIDEgbWlsbGlvbiBkb2xsYXJzIQ=="
+}</syntaxhighlight>
+
+'''Binary format'''
+
+<span style="color:#FF0000;font-weight:bold;">NOTE for future binary formats:</span> The "format" is not relevant for binary; messages should always be included in raw form (including newlines), since we know the exact length of each message and can simply construct a string from the character pointer and string length. Format may become relevant for extremely long messages (i.e., for compression algorithms), but for v1 binary messages only the raw format should be used.
+
+
+== Opaque Receive ==
+
+See the explanation in Opaque Send. Note that, unlike "opaque_send" messages, "opaque_receive" are always one-to-one. (One-to-many "opaque_send" messages are broken into several one-to-one "opaque_receive" messages either by Sim Mobility or by ns-3.)
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "opaque_receive" || &nbsp;
+|-
+| "format" || ''string'' || Formatting of the data string; used to decode the message.
+|-
+| "tech" || ''string'' || Technology (lte/dsrc) used to send this message.
+|-
+| "from_id" || ''string'' || ID of the client sending this message.
+|-
+| "to_id" || ''string'' || ID of the client receiving this message.
+|-
+| "data" || ''string'' || The opaque data being sent. ('''NOTE:''' must not contain invalid JSON string characters.)
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "opaque_receive",
+  "format" : "base64escape",
+  "tech" : "dsrc",
+  "from_id" : "192.168.1.100"
+  "to_id" : "192.168.1.102",
+  "data" : "SnVzdCBraWRkaW5nIQ=="
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Remote Log ==
+
+A bit of perspective: our Android clients run on QEMU instances that themselves run on Debian nodes which may have no state (e.g., RAM-only machines). As such collecting log messages from each Android client ranges from tedious to impossible. Thus, for very important information, the "remote_log" message can be used to send a message to Sim Mobility which is printed to the console. This should only be used for very important behavior, since it adds network congestion that scales with each client.
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "remote_log" || &nbsp;
+|-
+| "log_msg" || ''string'' || The message to log. ('''NOTE:''' must not contain invalid JSON string characters.)
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "remote_log",
+  "log_msg" : "Android client missed a timestep; simulation may be invalid."
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+
+== Tcp Connect ==
+
+Android clients can open a fake TCP connection to an arbitrary server (called the "cloud") using this command. Sim Mobility will manage connections to this cloud, automatically selecting an ideal number of simultaneous connections. Once the connection is open, Android clients can use standard opaque_send and opaque_receive messages to shuffle data to the server and back again. The id of the server will always be "host:port". Once the client is done, a tcp_disconnect message should be sent, although Sim Mobility may choose to leave the connection open for performance reasons.
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "tcp_connect" || &nbsp;
+|-
+| "host" || ''string'' || The cloud's remote host address.
+|-
+| "port" || ''int'' || The cloud's remote listening port.
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "tcp_connect",
+  "host" : "192.168.0.1",
+  "port" : 5678
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Tcp Disconnect ==
+
+Android clients should send one tcp_disconnect per tcp_connect once the connection is no longer needed. Sim Mobility may or may not close the actual connection once there are zero connected clients.
+
+
+'''JSON format'''
+
+{|style="color:#000000; background-color:#ffffff;" cellpadding="3" cellspacing="0" border="1"
+| '''key''' || '''value''' || '''description'''
+|-
+| "msg_type" || "tcp_disconnect" || &nbsp;
+|-
+| "host" || ''string'' || The cloud's remote host address.
+|-
+| "port" || ''int'' || The cloud's remote listening port.
+|}
+
+Sample JSON-encoded message:
+
+<syntaxhighlight lang="javascript">{
+  "msg_type": "tcp_disconnect",
+  "host" : "192.168.0.1",
+  "port" : 5678
+}</syntaxhighlight>
+
+'''Binary format'''
+
+(''todo'')
+
+
+== Go Client ==
+
+I haven't done much with this message type yet; it involves Wi-Fi direct connections.
+
+
+'''JSON format'''
+
+(''todo'')
+
+Sample JSON-encoded message:
+
+(''todo'')
+
+'''Binary format'''
+
+(''todo'')
