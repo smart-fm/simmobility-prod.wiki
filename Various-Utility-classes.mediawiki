@@ -1,37 +1,7 @@
 == Dynamic Vector ==
-
-<uml>
-skinparam classAttributeIconSize 0
-
-class DPoint {
-    +x : double
-    +y : double
-}
-
-class DynamicVector {
-    -pos : DPoint
-    -mag : DPoint
-
-    +DynamicVector(fromX:double, fromY:double, toX:double, toY:double)
-    +DynamicVector(copyFrom:DynamicVector)
-
-    +getX() : double
-    +getY() : double
-    +getEndX() : double
-    +getEndY() : double
-    +getMagnitude() : double
-
-    +translateVect(dX:double, dY:double) : DynamicVector&
-    +translateVect() : DynamicVector&
-    +scaleVectTo(val: double) : DynamicVector&
-    +flipMirror() : DynamicVector&
-    +flipNormal(clockwise: bool) : DynamicVector&
-    +flipLeft() : DynamicVector&
-    +flipRight() : DynamicVector&
-}
-
-</uml>
-
+<p align="center">
+  <img src="images/dynamicvector.png" alt="framework image" />
+</p>
 
 The Dynamic Vector class is a lightweight class capable of representing and performing transformations on Euclidean (geometric) vectors. It is a very useful class for certain descriptive tasks, and generally performs better than the associated trigonometric approach.
 
