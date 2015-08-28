@@ -5,19 +5,6 @@
 <p align="center">
   <img src="images/top_level_class.png" alt="framework image" height="400" width="400"/>
 </p>
-<uml>
-skinparam classAttributeIconSize 0
-
-class Entity {
-    +update()
-}
-
-Entity <|-- Agent
-Entity <|-- Vehicle
-Entity <|-- Signal
-Entity <|-- LoopDetector
-Entity <|-- ERP_Gantry
-</uml>
 
 An <code>Entity</code> object has an <code>update()</code> function which runs during every
 simulator time-step.  Subclasses must implement the <code>update()</code> function.
@@ -34,16 +21,6 @@ they can be listed in the <code>RoadSegment</code>'s <code>obstacles</code> list
 <p align="center">
   <img src="images/agent_and_role_class.png" alt="framework image" height="400" width="400"/>
 </p>
-<uml>
-Agent <|-- Person
-Person "1" o- "1" Role
-Role <|-- Driver
-Driver <|-- PrivateCarDriver
-Driver <|-- BusDriver
-Role <|-- Pedestrian
-Role <|-- Passenger
-Role <|-- Cyclist
-</uml>
 
 A <code>Person</code> object has a <code>Role</code> object which changes during the simulation
 session.  When a pedestrian boards a bus, the <code>Pedestrian</code> object is deleted and a
@@ -53,10 +30,6 @@ session.  When a pedestrian boards a bus, the <code>Pedestrian</code> object is 
 <p align="center">
   <img src="images/vehicle_class.png" alt="framework image" height="400" width="400"/>
 </p>
-<uml>
-Vehicle <|-- PrivateCar
-Vehicle <|-- Bus
-</uml>
 
 [[User:Fclim|Fclim]] 04:12, 20 October 2011 (UTC): We can extend this hierarchy by adding a <code>Rickshaw</code> class.  Is this object
 driven by a <code>Driver</code> object or <code>Cyclist</code> object?
