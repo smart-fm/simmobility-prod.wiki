@@ -1,5 +1,6 @@
-[[File:Mid_Term_Logic_Flow.jpg|thumb|300px|Flowchart of mid-term simulation logic.]]
-
+<p align="center">
+  <img src="images/300px-Mid_Term_Logic_Flow.jpg" alt="framework image" height="400" width="400"/>
+</p>
 == Quick Note About the Pseudo-Code  ==
 
 The following pseudo-code was intended to be easy to read, not necessarily compilable in any one language. In general, "exec" means "execute this functionality", and "do" means some "if" or "for" loop is being run. "def" is used to define new variables. Comments begin with a hash mark (#).
