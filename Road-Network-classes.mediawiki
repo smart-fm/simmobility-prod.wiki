@@ -15,33 +15,9 @@ A Traffic System, in a generic view, is similar to a graph referred to as '''Roa
 link: todo
 
 == Top-Level ==
-
-<uml>
-skinparam classAttributeIconSize 0
-class RoadNetwork {
-    +drivingSide : enum { DrivesOnLeft, DrivesOnRight }
-    +getLinks() : vector<Link*>&
-    +getNodes() : vector<MultiNode*>&
-    +getUniNodes() : set<UniNode*>&
-    +locateNode(position : Point2D&, includeUniNodes : bool, maxDistCM : int) : Node*
-    -nodes : vector<MultiNode*>
-    -segmentnodes : vector<UniNode*>
-    -links : vector<Link*>
-}
-
-class ParkingLot {
-    +getEntrances() : const vector<const RoadSegment*>&
-    +getExits() : const vector<const RoadSegment*>&
-    +capacity : unsigned int
-    +occupancy : unsigned int
-    +charge_in_cents_per_half_hour : unsigned int
-    +start_of_charging_period : unsigned int
-    +end_of_charging_period : unsigned int
-    +grace_period_in_minutes : unsigned int
-    -entrances : vector<const RoadSegment*>
-    -exits : vector<const RoadSegment*>
-}
-</uml>
+<p align="center">
+  <img src="images/top_level_road.png" alt="framework image" height="400" width="400"/>
+</p>
 
 
 Notes on specific class items:
@@ -51,87 +27,14 @@ Notes on specific class items:
 * '''ParkingLot::grace_period_in_minutes''' &mdash; No fee is imposed if the vehicle leaves before the end of the grace period.
 
 == Under Discussion ==
-
-<uml>
-skinparam classAttributeIconSize 0
-class Sidewalk {
-    #Note: sidewalks are now represented as lanes.
-    #    : If we use a sidewalk class later, 
-    #    : it will likely subclass RoadSegment.
-}
-
-class RoadEquipment {
-}
-
-class StreetSign {
-}
-</uml>
-
+<p align="center">
+  <img src="images/under_discussion.png" alt="framework image" height="400" width="400"/>
+</p>
 
 == Nodes and Intersections  ==
-
-
-<br> <uml>
-skinparam classAttributeIconSize 0
-class Point2D {
-    +Point2D(xPos : int, yPos : int)
-    -xPos : int
-    -yPos : int
-    +getX() : int
-    +getY() : int
-}
-
-class Node {
-    +location : Point2D
-    #Node()
-}
-
-class UniNode {
-    + getOutgoingLane(from : Lane&) : Lane*
-    + getRoadSegments() : vector<RoadSegment*>
-    # connectors : map<Lane*, Lane*>
-    # firstPair : pair<RoadSegment*, RoadSegment*>
-    # secondPair : pair<RoadSegment*, RoadSegment*>
-    # cachedSegmentsList : vector<RoadSegment*>
-}
-
-class MultiNode {
-    + getOutgoingLanes(from : RoadSegment&) : set<LaneConnector*>&
-    + hasOutgoingLanes(from : RoadSegment&) : bool
-    + getRoadSegments() : set<RoadSegment*>&
-    # connectors : map<RoadSegment*, set<LaneConnector*> >
-    # roadSegmentsAt : set<RoadSegment*>
-}
-
-class Intersection {
-    +chunkLengths : vector<int>
-    +separator: vector<bool>
-    +offsets: vector<int>
-    +cornerRadii: vector<float>
-    +additionalDominantLane: vector< Lane* >
-    +additionalSubdominantLane:vector< Lane* >
-    +dominantIslands: vector<bool>
-    +obstacles: vector<RoadItem*>
-}
-
-class Roundabout {
-    +chunkLengths : vector<int>
-    +separator: vector<bool>
-    +offsets: vector<int>
-    +entranceAngle: vector<float>
-    +addDominantlane: vector<Lane*>
-    +roundaboutDominantIslands: float
-    +roundaboutNumLanes: int
-    +obstacles: vector<RoadItem*>
-}
-
-
-Node "1" o- "1" Point2D
-Node <|-- UniNode
-Node <|-- MultiNode
-MultiNode <|-- Intersection
-MultiNode <|-- Roundabout
-</uml> 
+<p align="center">
+  <img src="images/nodes_and_intersection.png" alt="framework image" height="400" width="400"/>
+</p>
 
 
 Notes about class items:
@@ -145,179 +48,15 @@ Notes about class items:
 == Road Items ==
 
 The class hierarchies are shown first, followed by the class details.
-
-<uml>
-skinparam classAttributeIconSize 0
-
-Traversable <|-- Pavement
-Traversable <|-- Link
-
-Pavement <|-- SideWalk
-Pavement <|-- RoadSegment
-
-Link "1" o-- "1..*" RoadSegment
-RoadSegment "1" o- "1..*" Lane
-</uml>
-
-<uml>
-skinparam classAttributeIconSize 0
-
-RoadItem <|-- BusStop
-RoadItem <|-- RoadBump
-RoadItem <|-- ZebraCrossing
-</uml>
-
-<uml>
-skinparam classAttributeIconSize 0
-
-
-class LoopDetector {
-}
-
-class ERP_Gantry {
-}
-
-class ParkingSlot {
-    +orientation : unsigned int
-}
-
-class Traversable {
-    +getStart() : const Node*
-    +getEnd() : const Node*
-    -start : Node*
-    -end : Node*
-}
-
-class RoadItem {
-    +getStart() : const Point2D&
-    +getEnd() : const Point2D&
-    -start : Point2D
-    -end : Point2D
-}
-</uml>
-
+<p align="center">
+  <img src="images/road items.png" alt="framework image" height="400" width="400"/>
+</p>
 
 [[User:Sethhetu|Sethhetu]]: Traversable items seems the simplest way to solve the Point/Node problem. Please see the code comments of the Traversable class for some more thoughts on this.
 
-
-<uml>
-skinparam classAttributeIconSize 0
-
-class RoadItemAndOffsetPair {
-    +RoadItemAndOffsetPair(item : const RoadItem*, offset : unsigned int) 
-    +item : const RoadItem*
-    +offset : unsigned int
-}
-
-class Pavement {
-    +length : int
-    +polyline : vector<Point2D>
-    +obstacles : map<double, const RoadItem*>
-    +width : int
-
-    +nextObstacle(position : const Point2D&, isForward : bool) : RoadItemAndOffsetPair
-    +nextObstacle(offset : int, isForward : bool) : RoadItemAndOffsetPair
-}
-</uml>
-
-
-<uml>
-skinparam classAttributeIconSize 0
-
-class Link {
-    #fwdSegments : vector<RoadSegment*>
-    #revSegments : vector<RoadSegment*>
-    +roadName : string
-
-    +initializeLinkSegments(segments : set<RoadSegment*>)
-    +getLength(isForward : bool) : double
-    +getPath(isForward : bool) : vector<RoadSegment*>
-    +getSegmentName(segment : const RoadSegment*) : string
-}
-
-class BusStop {
-    +location : Lane*
-    +is_bay : bool
-    +is_terminal : bool
-    +busCapacityAsLength : unsigned int
-    +has_shelter : bool
-
-    +getBusLines() : void
-    +getBusArrivalVMS() : void
-}
-</uml>
-
-<uml>
-skinparam classAttributeIconSize 0
-
-class RoadBump {
-}
-
-class ZebraCrossing {
-}
-
-
-class LaneConnector {
-    +getLaneFrom() : const Lane*
-    +getLaneTo() : const Lane*
-    -laneFrom : Lane*
-    -laneTo : Lane*
-}
-</uml>
-
-<uml>
-skinparam classAttributeIconSize 0
-
-class RoadSegment {
-    -lanes : vector<Lane*>
-    -lanesLeftOfDivider : unsigned int
-    -parentLink : Link*
-    +maxSpeed : unsigned int
-    -lanePolylines_cached : vector< vector<Point2D> >
-
-    +RoadSegment(parent:Link*)
-    +getLink() : Link*
-    +getLanes() : vector<Lane*>
-    +isSingleDirectional() : bool
-    +isBiDirectional() : bool
-    +translateRawLaneID(id: unsigned int) : pair<int, const Lane*>
-    +getLanePolyline(laneID : unsigned int) : vector<Point2D>&
-}
-
-class Lane {
-    -movementRules : bitset<256>
-    -LaneRules : enum {can_turn_on_red_signal, is_standard_bus_lane, 
-    -          : is_whole_bus_lane, is_u_turn_allowed, can_change_lane_left, 
-    -          : can_change_lane_right, is_road_shoulder, is_bicycle_lane, 
-    -          : is_high_occ_vehicle_lane, is_pedestrian_lane, is_vehicle_lane, 
-    -          : can_freely_park_here, can_stop_here}
-    -laneID : unsigned int
-    -width : unsigned int
-    -parentSegment : RoadSegment*
-
-    +can_go_straight() : bool
-    +can_turn_left() : bool
-    +can_turn_right() : bool
-    +can_turn_on_red_signal() : bool
-    +is_standard_bus_lane() : bool
-    +is_whole_day_bus_lane() : bool
-    +is_u_turn_allowed() : bool
-    +can_change_lane_left() : bool
-    +can_change_lane_right() : bool
-    +is_road_shoulder() : bool
-    +is_bicycle_lane() : bool
-    +is_pedestrian_lane() : bool
-    +is_vehicle_lane() : bool
-    +is_high_occ_vehicle_lane() : bool
-    +can_freely_park_here() : bool
-    +can_stop_here() : bool
-
-    +getLaneID() : unsigned int
-    +getWidth() : unsigned int
-    +getRoadSegment() : RoadSegment*
-}
-</uml>
-
+<p align="center">
+  <img src="images/roaditems2.png" alt="framework image" height="400" width="400"/>
+</p>
 
 [[User:Sethhetu|Sethhetu]]: translateRawLaneID() is still not properly defined because we have not specified how lanes will appear to be numbered (in the API) to Agents travelling in X direction on an X-directional RoadSegment.
 
@@ -332,23 +71,10 @@ Several classes contain methods (usually static) which are used to help build ob
 
 These methods are listed here, since they represent optional construction techniques.
 
+<p align="center">
+  <img src="images/helper_builders.png" alt="framework image" height="400" width="400"/>
+</p>
 
-<uml>
-skinparam classAttributeIconSize 0
-class Pavement {
-    +generate_polyline(p : Pavement, center : Point2D, bulge : double, segmentLength : int) : vector<Point2D>
-}
-</uml>
-
-<uml>
-skinparam classAttributeIconSize 0
-
-class UniNode {
-    +buildConnectorsFromAlignedLanes(node : UniNode*, pair<unsigned int, unsigned int> fromToLaneIDs1, pair<unsigned int, unsigned int> fromToLaneIDs2)
-}
-
-
-</uml>
 
 == The road network editor ==
 
