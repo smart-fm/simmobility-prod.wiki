@@ -252,8 +252,9 @@ There are 4 classes shown in the framework:
 *Partition Manager Receiver: One thread that works with Partition Manager (as the receiver) to support communication between computers.
 
 === FlowChart ===
-
-[[FlowChartDiagram]]
+<p align="center">
+  <img src="images/uml-f9359c8731266484578abfde2173a6ca-4d8a37cdbdca225bce07b457cf2f45a6.png" alt="framework image" height="400" width="400"/>
+</p>
 
 === Off-line Partitions implementation  ===
 
