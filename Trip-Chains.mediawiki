@@ -1,6 +1,8 @@
 <br> '''Trip chain implementation'''<br>
 
-[[File:TripChainClassDiagram22.jpg]]
+<p align="center">
+  <img src="images/TripChainClassDiagram22.jpg" alt="framework image" />
+</p>
 <center>Fig 1: Trip Chain Class Diagram</center>
 
 <br>Each ''Person'' in the simulation has a trip chain which specifies the sequence of trips and activities for the person. The trip chain is implemented as a vector of ''TripChainItem''-s. As shown in the diagram, classes ''Trip'' and ''Activity'' are derived from the base class TripChainitem. Class ''SubTrip'' is derived from the Trip class. SubTrip is the representation of smaller elements of a Trip and a trip may be viewed as a collection of sub-trips. For example, walking from home to bus stop may be a sub-trip of the trip from home to work. Therefore, class Trip has a vector of SubTrip-s as its private member. 
@@ -13,7 +15,9 @@
 
 <br>'''Database design for trip chains'''<br>
 
-[[File:TripChainTableRelationships.jpeg]]
+<p align="center">
+  <img src="images/TripChainTableRelationships.jpeg" alt="framework image" />
+</p>
 <center>Fig 2: Tables used for Trip Chaining</center>
 
 <br>The data pertinent to trip chains are stored in tables shown in the simplified diagram above. ''Trip_Chain'' is the table which stores the trip chains for each person with sequence numbering. The columns Person_Id links to the ''Person'' table, TripId links to the ''Trips'' table and the ActivityId links to the ''Activities'' table through foreign keys. Trips, which in turn may contain a number of sub-trips is linked to the Sub_Trips table through the Trip_Id column. The data columns that each table contains is shown in the diagram. 
