@@ -77,11 +77,11 @@ The first line is the declaration of copyright. The second two lines are the lic
 The next line is '''#pragma once''', which serves the same purpose as an include guard. If you're curious why we chose this over #ifdefs, there's a page somewhere on the wiki with our rationalization.
 
 <source lang="cpp"> 
-#include <cmath>
-#include <vector>
+#include "cmath"
+#include "vector"
 
-#include <boost/thread.hpp>
-#include <soci.h>
+#include "boost/thread.hpp"
+#include "soci.h"
 
 #include "conf/settings/DisableMPI.h"
 #include "geospatial/Pavement.hpp"
@@ -108,6 +108,7 @@ class BusStop;
 Following the includes, you can start your namespace(s). After that, you should put any forward declarations which you will need in the remainder of that header file. You can read [http://stackoverflow.com/questions/4757565/c-forward-declaration more about forward declarations here]. We will cover them later in this article, too. Essentially, you are required to either forward declare or #include everything that you will need later in the header file, and forward declarations are much, much faster than #include-ing. 
 
 <source lang="cpp"> 
+
 /**
  * Part of a Link with consistent lane numbering. RoadSegments are unidirectional.
  *
@@ -117,6 +118,7 @@ class RoadSegment : public sim_mob::Pavement {
 public:
   //Member functions are declared here.
 };
+
 </source> 
 
 At this point, you should declare your class and its member functions. Make sure you add a Doxygen-style comment above each class with your name as an \author. Also type up a description of the class and its intended usage. If your *.hpp file does not have any classes (e.g., some of the files in "util/"), you can instead use a Doxygen comment with a \file directive directly after the '''#pragma once''' command.
@@ -161,7 +163,9 @@ class Node;
 Now, when the compiler encounters something like the following, it will know that "Node" is an allowed class:
 
 <source lang="cpp"> 
+
 void do_something(Node* myNode);
+
 </source> 
 
 The key observation here is that if you forward-declare "Node", then you '''don't''' need to #include Node.hpp. 
