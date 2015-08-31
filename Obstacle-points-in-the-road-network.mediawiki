@@ -1,0 +1,40 @@
+<center><font size="+3">Obstacle points in the road network</font></center>
+
+The lane polyline contains points that mark out obstacles along the lane.  Examples are road bumps and zebra crossings.
+
+== Yellow Box ==
+
+
+[[File:yellow-box-in-road-network.svg]]
+
+Yellow boxes are added to road network to allow vehicles on side roads to enter major roads.  They are also added to allow buses to change lanes.
+
+Imagine the main road in the drawing is congested because of a red signal upstream.  The driving behavior should estimate whether the vehicle can pass through the yellow box without stopping.  If it estimates that it may be stuck within the yellow box, it should stop before the yellow box to allow vehicles in side-road to enter the main road.
+
+The lane polyline contain obstacle points for the start and end points of the yellow box.  The driving behavior should take note of these obstacle points.
+
+There should be a lane connector for the vehicle on the side road to enter the main road.  The polyline of this lane connector would not contain yellow box obstacle points since vehicles on the side road are allowed to enter and stop within the yellow box.
+
+== Bus zones ==
+
+Bus zones mark out the regions where buses stop to pick up or drop off passengers.  As such, vehicles other than buses should not stop within the bus zones.  The above drawing shows a bus zone at the bus stop.
+
+The lane polyline contains obstacle points of the start and end of the bus zone.  The driving behavior should not stop within the bus zone.
+
+== Bus lanes ==
+
+[[File:bus lanes in road network.svg]]
+
+Bus lanes are lanes that are reserved for buses.  Vehicles other than buses should not be moving along bus lanes, unless they have just entered the bus lane from a side road or need to enter the bus lane in order to turn into a side road.
+
+The lane markings for a bus lane are divided to "dotted" portions and "solid" portions.  The latter portions are strictly reserved for buses.  In the drawing, the green line indicates a path for a non-bus vehicle as it travels from point A to point B.
+
+The lane polyline contains obstacle points 1 and 2 to indicate the start and end (respectively) points of the restricted bus lane portion.  The driving behavior for non-bus vehicles should take note of these obstacle points.
+
+== Zebra crossings ==
+
+Fix this.
+
+== Road bumps ==
+
+Fix this.
