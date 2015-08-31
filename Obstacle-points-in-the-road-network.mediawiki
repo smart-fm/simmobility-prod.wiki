@@ -4,8 +4,10 @@ The lane polyline contains points that mark out obstacles along the lane.  Examp
 
 == Yellow Box ==
 
+<p align="center">
+  <img src="images/300px-yellow-box-in-road-network.svg.png" alt="framework image" height="400" width="400"/>
+</p>
 
-[[File:yellow-box-in-road-network.svg]]
 
 Yellow boxes are added to road network to allow vehicles on side roads to enter major roads.  They are also added to allow buses to change lanes.
 
@@ -23,7 +25,9 @@ The lane polyline contains obstacle points of the start and end of the bus zone.
 
 == Bus lanes ==
 
-[[File:bus lanes in road network.svg]]
+<p align="center">
+  <img src="images/300px-bus_lanes_in_road_network.svg.png" alt="framework image" height="400" width="400"/>
+</p>
 
 Bus lanes are lanes that are reserved for buses.  Vehicles other than buses should not be moving along bus lanes, unless they have just entered the bus lane from a side road or need to enter the bus lane in order to turn into a side road.
 
