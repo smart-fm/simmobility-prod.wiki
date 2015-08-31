@@ -14,7 +14,9 @@ Distributed technology is combined in SimMobility, in order to reduce the time c
 feasible scale of simulated road network. Within the last 20 years, various existing transportation simulation products have been ported to distributed technology, including Paramics, AimSun, TRANSIMS, DYNEMO, MATSIM, etc. However, there is not a
 comprehensive theory to guide the design of distributed transportation simulation. 
 
-[[Image:PartionManager 01.png|thumb|400px|Figure 1:The map of questions in SimMobility-MPI]] 
+<p align="center">
+  <img src="images/400px-PartionManager_01.png" alt="framework image" height="400" width="400"/>
+</p>
 
 In SimMobility, we draw experience from the idea, design and implementation of current transportation simulation products. We plan to give the solution of SimMobility-MPI step by step. The critical questions that considered in Partition Manager is shown in the Figure 1.
 
@@ -99,15 +101,18 @@ Road network is cut by road segment, in order to separate the traffic complexity
 *Short road segment: If the road segment's length < predefined threshold, then the road segment is too short to be cut.
 *Curved road segment: If the road segment has a curved shape, then the road segment can not be cut to simplify the logic.
 
-Boundary area is composed by cut line, upper boundary and down boundary. [[Image:unidirectional road.png|thumb|400px|Figure 2-1: Boundary area on a unidirectional road]] 
-
+Boundary area is composed by cut line, upper boundary and down boundary.<p align="center">
+  <img src="images/400px-unidirectional_road.png" alt="framework image" height="400" width="400"/>
+</p> 
 #Cut link: if one vehicle crosses the cut link, the vehicle will be transferred from one side to the other side. 
 #Upper boundary: The downside agents need the traffic conditions in upper side for behavior models (like: Lane Changing Model); 
 #Down boundary: The upperside agents need the traffic conditions in downside for behavior models (like: Car Following Model); 
 The size of upper boundary and down boundary depend on how far people can look behind/ahead in behavior models and the maximum speed * time step. In SimMobility-MPI version 1, the size of upper boundary and down boundary are fixed values and can be changed by the modeler.
 
-Figure 2-1 and Figure 2-2 display the boundary area on a unidirectional road and on a bidirectional road. [[Image:bidirectional road.png|thumb|400px|Figure 2-2: Boundary area on a bidirectional road]] 
-
+Figure 2-1 and Figure 2-2 display the boundary area on a unidirectional road and on a bidirectional road. 
+<p align="center">
+  <img src="images/400px-bidirectional_road.png" alt="framework image" height="400" width="400"/>
+</p> 
 '''Data Exchange in Boundary Area''' 
 
 In order to make sure that the traffic condition (moving agents) within the boundary area is consistent on different computers. Boundary synchronization is done every simulation time step. 
@@ -123,9 +128,12 @@ The vehicles' conditions in time T is shown in Figure 3-1 and the vehicles' cond
 *For vehicle 2: since vehicle 2 crossed the cut line, so vehicle 2 should be removed from the left computer and added in the right computer. All information should be transferred to the right computer.
 *For vehicle 3,4,5: since these 3 vehicles are in the upper boundary in time T+1 (not crossing cut line), so some information (speed, location) of these vehicles  should be transferred to the right computer.
 *There is no down boundary for the left computer.
-
-[[Image:Vehicles condition 1.png|thumb|400px|Figure 3-1: Vehicles' condition in Time T]] 
-[[Image:Vehicles condition 2.png|thumb|400px|Figure 3-2: Vehicles' condition in Time T+1]] 
+<p align="center">
+  <img src="images/400px-Vehicles_condition_1.png" alt="framework image" height="400" width="400"/>
+</p> 
+<p align="center">
+  <img src="images/400px-Vehicles_condition_2.png" alt="framework image" height="400" width="400"/>
+</p> 
 
 '''Kernel and Modeler'''
 
@@ -457,8 +465,9 @@ Now, let us see what happened in function processBoundary;
 '''Step 1. PM classify the agents in boundary area.''' 
 
 Case 1: Upper Boundary (as shown in Figure 5) 
-
-[[Image:PartionManager 05.png|thumb|400px|Figure 5: Upper Boundary]]
+<p align="center">
+  <img src="images/400px-PartionManager_05.png" alt="framework image" height="400" width="400"/>
+</p> 
 PM build the box (red box + green box), and call AuraManager to get the agents in the box. 
 *The length of green box = maximum speed * simulation time step;
 *The length of red box = user configured value: how far agent can look back;
@@ -467,8 +476,9 @@ PM build the box (red box + green box), and call AuraManager to get the agents i
 *If the agent is in the green box and it is not a fake agent, then it is "crossing agents",and PM will package the agent and send all related information to the Down Boundary side. Besides, PM will delete the local agent and create one fake agent instead.
 
 Case 2: Down Boundary (as shown in Figure 6)
-   
-[[Image:PartionManager 06.png|thumb|400px|Figure 6: Down Boundary]]
+<p align="center">
+  <img src="images/400px-PartionManager_06.png" alt="framework image" height="400" width="400"/>
+</p>    
 PM build the box (red box), and call AraManager to get the agents in the box. 
 *The length of red box = user configured value: how far agent can look ahead;
 *The length of the box can be larger than the segment length;
@@ -480,7 +490,9 @@ Note:
 
 '''Step 2. PM send the agents to the target computer''' 
 
-[[File:PartionManager 07.png|thumb|400px|Figure 7: protocol of Boundary Processing between PM and DMThread]]
+<p align="center">
+  <img src="images/400px-PartionManager_07.png" alt="framework image" height="400" width="400"/>
+</p>  
 
 The modeler must define and maintain 6 functions for each agent in Class AgentPackageManager for boundary processing.
 #role_modes getAgentRoleType(Agent const* agent);
