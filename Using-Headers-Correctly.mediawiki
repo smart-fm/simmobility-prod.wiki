@@ -8,7 +8,7 @@ This wiki page was created to help developers understand why #include files and 
 
 The typical structure of a header file looks something like the following. (Example taken from RoadSegment.hpp, modified).
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 //Copyright (c) 2013 Singapore-MIT Alliance for Research and Technology
 //Licensed under the terms of the MIT License, as described in the file:
 //   license.txt   (http://opensource.org/licenses/MIT)
@@ -40,7 +40,7 @@ public:
 };
 
 }
-</syntaxhighlight>
+</source> 
 
 We will go through this example line-by-line, but first it is essential that you understand what the compiler actually does when it encounters an #include directive. 
 
@@ -62,21 +62,21 @@ From this section, you should take away the following:
 
 We will now walk through the previous header file line-by-line. Remember: this is how a '''header''' file is structured; *.cpp files are set up differently.
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 //Copyright (c) 2013 Singapore-MIT Alliance for Research and Technology
 //Licensed under the terms of the MIT License, as described in the file:
 //   license.txt   (http://opensource.org/licenses/MIT)
-</syntaxhighlight>
+</source> 
 
 The first line is the declaration of copyright. The second two lines are the licensing terms of this file. All files need these exact three lines at the top (possibly excluding XML files). Without them, people won't know if they are legally entitled to use our code or not.
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 #pragma once
-</syntaxhighlight>
+</source> 
 
 The next line is '''#pragma once''', which serves the same purpose as an include guard. If you're curious why we chose this over #ifdefs, there's a page somewhere on the wiki with our rationalization.
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 #include <cmath>
 #include <vector>
 
@@ -86,7 +86,7 @@ The next line is '''#pragma once''', which serves the same purpose as an include
 #include "conf/settings/DisableMPI.h"
 #include "geospatial/Pavement.hpp"
 #include "util/OpaqueProperty.hpp"
-</syntaxhighlight>
+</source> 
 
 Following that is the list of included files, ordered as follows:
 * Standard library includes are first, and are in alphabetical order. These are files without a suffix, such as "vector" or "string". These '''always''' use angle brackets: <>
@@ -99,15 +99,15 @@ Following that is the list of included files, ordered as follows:
 
 Generally speaking, you should not need to add comments to your list of included files. In particular, don't put "//Added by X..." comments --if we want to know who added a specific #include file, we can check the git history.
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 namespace sim_mob {
 class Lane;
 class BusStop;
-</syntaxhighlight>
+</source> 
 
 Following the includes, you can start your namespace(s). After that, you should put any forward declarations which you will need in the remainder of that header file. You can read [http://stackoverflow.com/questions/4757565/c-forward-declaration more about forward declarations here]. We will cover them later in this article, too. Essentially, you are required to either forward declare or #include everything that you will need later in the header file, and forward declarations are much, much faster than #include-ing. 
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 /**
  * Part of a Link with consistent lane numbering. RoadSegments are unidirectional.
  *
@@ -117,13 +117,13 @@ class RoadSegment : public sim_mob::Pavement {
 public:
   //Member functions are declared here.
 };
-</syntaxhighlight>
+</source> 
 
 At this point, you should declare your class and its member functions. Make sure you add a Doxygen-style comment above each class with your name as an \author. Also type up a description of the class and its intended usage. If your *.hpp file does not have any classes (e.g., some of the files in "util/"), you can instead use a Doxygen comment with a \file directive directly after the '''#pragma once''' command.
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 }
-</syntaxhighlight>
+</source> 
 
 Finally, don't forget to close off any namespaces you are using. You can tag this with a comment like "} //End namespace sim_mob" if you want; it's not required if your closing brackets are at the end of the file, though.
 
@@ -144,25 +144,25 @@ Hopefully these rules are simple to understand. The only real question at this p
 
 Both classes and functions are allowed to be "forward-declared", but we usually only speak about forward declaration of classes. Basically, a forward declaration of a class looks something like this:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 class Node;
-</syntaxhighlight>
+</source> 
 
 This simply tells the compiler "there will be a class called "Node" at some point in this file". If you need a class inside a namespace, just declare it there:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 namespace sim_mob {
 class Node;
 }
-</syntaxhighlight>
+</source> 
 
 ...which tells the compiler to expect sim_mob::Node as a class later. 
 
 Now, when the compiler encounters something like the following, it will know that "Node" is an allowed class:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 void do_something(Node* myNode);
-</syntaxhighlight>
+</source> 
 
 The key observation here is that if you forward-declare "Node", then you '''don't''' need to #include Node.hpp. 
 
@@ -181,7 +181,7 @@ The basic idea is simple: If the compiler needs to know anything about a class '
 
 Typically, you will use a forward declaration like so:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 ///In RoadSegment.hpp
 namespace sim_mob {
   class Node; 
@@ -204,7 +204,7 @@ void RoadSegment::do_something_1(Node* item) {
 void RoadSegment::do_something_2(Node& item) { 
   //Do something with item
 }
-</syntaxhighlight>
+</source> 
 
 Take some time to look at this code and convince yourself that it is '''significantly''' better than including Node.hpp in the header file.
 #[comments: 2013-8-12]
@@ -226,7 +226,7 @@ Take some time to look at this code and convince yourself that it is '''signific
 
 The difference between a "declaration" and a "definition" is as follows:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 ///This is a "declaration" of RoadSegment::do_something()
 namespace sim_mob {
   class RoadSegment {
@@ -249,7 +249,7 @@ void sim_mob::RoadSegment::do_something(Node& item)
 {
   item.doSth();
 }
-</syntaxhighlight>
+</source> 
 
 Basically, if you are writing the body of a function, you are writing a "definition". If you are just writing what arguments it takes and what it returns, you are writing a "declaration". The general rule is to have '''no definitions''' in a header file. Instead, declarations should be in the *.hpp file, and definitions should be in the corresponding *.cpp file.
 
@@ -262,7 +262,7 @@ There are, as always, a few areas where we bend the rules:
 
 If you are not sure how to handle templates, please contact one of the senior developers. Basically, it goes like this:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 ///This is ok:
 class MyClass {
   template <class T>
@@ -281,7 +281,7 @@ class MyClass {
     item->doSth();
   }
 };
-</syntaxhighlight>
+</source> 
 
 As always, templates are a major source of pain. 
 
@@ -290,7 +290,7 @@ As always, templates are a major source of pain.
 
 Source (*.cpp) files are structured like so:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 //Copyright (c) 2013 Singapore-MIT Alliance for Research and Technology
 //Licensed under the terms of the MIT License, as described in the file:
 //   license.txt   (http://opensource.org/licenses/MIT)
@@ -317,7 +317,7 @@ const unsigned long sim_mob::RoadSegment::getSegmentID()const
 }
 
 //...more function definitions
-</syntaxhighlight>
+</source> 
 
 The licensing information is the same. A '''#pragma once''' is not needed. The header files needed are included in exactly the same way, '''except''' for the following:
 * The header file associated with this source file is included first. (E.g., "RoadSegment.hpp" for "RoadSegment.cpp"). It is included using a relative path (i.e., '''not''' "geospatial/RoadSegment.hpp").
