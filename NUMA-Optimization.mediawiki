@@ -1,6 +1,7 @@
 == Background ==
-
-[[File:NUMA Problem.png|600px]]
+<p align="center">
+  <img src="images/600px-NUMA_Problem.png" alt="framework image" />
+</p>
 
 == Problem Investigation ==
 
