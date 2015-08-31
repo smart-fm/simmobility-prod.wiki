@@ -1,0 +1,17 @@
+This section introduces 3 types of Transit Database Design.
+
+If you find some errors in this section, please comments and your comments will help to design SimMobility Transit Databases.
+
+[1] :[[ Google Transit Data Processing ]]
+
+As the template to design our own database. (But we find MATSIM, which has better and clear format)
+
+[2] :[[ MATSIM Database Design ]]
+
+As the template to design our own database. (Currently we are checking whether the data in MATSIM matches LTA data)
+
+[3] :[[ Bus Mezzo Database Design ]]
+
+Check whether our "Public Transit Database Design" lost something?
+
+We might borrow ideas from Bus Mezzo to implement "Public Transit" in SimMobility, but note that: Bus Mezzo is on mesoscopic level.
