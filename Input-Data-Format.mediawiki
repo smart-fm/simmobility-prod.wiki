@@ -73,7 +73,7 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
       <xs:enumeration value="BKD"/>
     </xs:restriction>
   </xs:simpleType>
-</source lang="cpp">
+</source>
 <source lang="cpp">  
   <xs:simpleType name="ObstacleType_t">
     <xs:restriction base="xs:string">
@@ -83,7 +83,8 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
       <xs:enumeration value="BUSSTOP"/>
     </xs:restriction>
   </xs:simpleType>
-
+</source> 
+<source lang="cpp"> 
   <xs:simpleType name="LaneType_t">
     <xs:restriction base="xs:string">
       <xs:enumeration value="ROAD_LANE"/>
@@ -91,7 +92,8 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
       <xs:enumeration value="CYCLE_LANE"/>
     </xs:restriction>
   </xs:simpleType>
-
+</source> 
+<source lang="cpp"> 
   <!-- definition of complex elements -->
   <xs:complexType name="obstacle_t">
     <xs:sequence>
@@ -99,7 +101,8 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
       <xs:element name="obstacleType" type="geo:ObstacleType_t"/>
     </xs:sequence>
   </xs:complexType>
-  
+</source> 
+<source lang="cpp">   
     <xs:complexType name="obstacles_t">
     <xs:sequence>
       <xs:element name="obstacle" type="geo:obstacle_t" minOccurs="1" maxOccurs="unbounded"/>
@@ -125,7 +128,8 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
       <xs:element name="PolyPoint" type="geo:PolyPoint_t" maxOccurs="unbounded"/>
     </xs:sequence>
   </xs:complexType>
-
+</source> 
+<source lang="cpp"> 
   <xs:complexType name="lane_t">
     <xs:sequence>
       <xs:element name="laneID" type="xs:string"/>
@@ -151,7 +155,8 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
       <xs:element name="is_u_turn_allowed" type="xs:boolean" minOccurs="0" maxOccurs="1"/>
     </xs:sequence>
   </xs:complexType>
-
+</source> 
+<source lang="cpp"> 
   <xs:complexType name="connector_t">
     <xs:sequence>
       <xs:element name="laneFrom" type="xs:string"/>
@@ -176,7 +181,8 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
       <xs:element name="segmentID" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
     </xs:sequence>
   </xs:complexType>
-
+</source> 
+<source lang="cpp"> 
   <xs:complexType name="segment_t">
     <xs:sequence>
       <xs:element name="segmentID" type="xs:string" minOccurs="1" maxOccurs="1"/>
