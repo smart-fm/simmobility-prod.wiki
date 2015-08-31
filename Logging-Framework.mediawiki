@@ -2,32 +2,32 @@
 
 There are a variety of ways to log messages in C++. You can use std::cerr, std::cout, or std::ofstream(<FILE>). All of these have their pros and cons, but a major issue facing Sim Mobility is the need to disable output at compile time (for performance tests, or other reasons) without placing a burden on our developers. In addition, there is the issue of mutual exclusion; multiple Agents writing to the same file require locking, and locking is something which is easy to accidentally lock the system with. Thus, Sim Mobility now has a small logging framework that should be fairly easy to use to achieve these goals. You can use it by including the light-weight header file Log.hpp.
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 #include "logging/Log.hpp"
-</syntaxhighlight> 
+</source>  
 
 
 = Basic Usage  =
 
 If you want to print something to standard output (std::cout), you can use the following code:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 #include "logging/Log.hpp"
 
 void someFunction() {
   Print() <<"Testing: " <<1 <<2 <<3 <<std::endl;
 }
-</syntaxhighlight> 
+</source>  
 
 Output will be locked with a temporary mutex, and everything (such as the std::endl manipulator) should work as expected. If SIMMOB_DISABLE_OUTPUT is set in your CMakeCache.txt file, this line of code will create a temporary object that performs 5 empty "operator<<" function calls. For extremely time-sensitive code, you can use the following macro to ensure that the log line generates no code whatsoever:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 #include "logging/Log.hpp"
 
 void someFunction() {
   PrintOut("Testing: " <<1 <<2 <<3 <<std::endl);
 }
-</syntaxhighlight> 
+</source> 
 
 The PrintOut() function translates into the equivalent calls to Print() and "operator<<" when SIMMOB_DISABLE_OUTPUT is false, and "do {} while (false);" (i.e., nothing) when SIMMOB_DISABLE_OUTPUT is true. 
 
@@ -36,7 +36,7 @@ The PrintOut() function translates into the equivalent calls to Print() and "ope
 
 From a backend point of view, Print's constructor will acquire a mutex and its destructor will release it. So please '''only''' use Print in one of the following ways:
 
-<syntaxhighlight lang="cpp">
+<source lang="cpp"> 
 //Single-line construct-and-use:
 Print() <<"Testing: " <<1 <<2 <<3 <<std::endl;
 
@@ -47,7 +47,7 @@ PrintOut("Testing: " <<1 <<2 <<3 <<std::endl);
 Print() <<"Testing: " 
         <<1 <<2 <<3
         <<std::endl;
-</syntaxhighlight> 
+</source>  
 
 In other words, '''do not''' keep an object of type Print (or Warn, or Log) around. Always create it and immediately use it, as shown above. If you do not understand the issue, just use the macro, as it is guaranteed to format the output the correct way.
 
