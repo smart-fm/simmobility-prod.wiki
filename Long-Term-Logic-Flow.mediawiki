@@ -1,1 +1,4 @@
-[[File:images/long.JPG]]
+
+<p align="center">
+  <img src="images/long.JPG" alt="framework image" height="400" width="400"/>
+</p>
