@@ -63,7 +63,7 @@ Other reasons include:
 == <big>XML Schema Definition</big><br /> ==
 Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
 <br />
-
+<source lang="cpp">
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:geo="http://www.smart.mit.edu/geo"
   targetNamespace="http://www.smart.mit.edu/geo">
@@ -460,3 +460,4 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
   <!-- And Now Declaring the root element, I called it geo, but fell free to call it anything like Bugis, Clementi, Singapore... -->
   <xs:element name="SimMobility" type="geo:SimMobility_t"/>
 </xs:schema>
+</source>
