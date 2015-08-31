@@ -46,12 +46,6 @@ h.	Perform holding strategy calculation and provide holding time when bus driver
 <br><br>'''Traffic Signal Agent''': it will perform traffic control tasks. 
 
 
-[[File:Bus_Driver_Travel.png]]
-[[File:Bus_driver_Travel_1.png]]
-[[File:Person_Travel.png]]
-[[File:Person_Travel_1.png]]
-
-
 
 ==Traveler & Operator Interaction Behavior==
 ===Passenger boarding & alighting activity (micro)===
@@ -59,5 +53,6 @@ h.	Perform holding strategy calculation and provide holding time when bus driver
 The interaction between Person and their different role during their travel by bus, Bus driver, Bus Controller & the Bus Stop is shown in the following sequence diagram. Each of the role will  carry out different tasks which described in the next section. In the microscopic level passenger boarding & alighting time varies based on agent’s characteristics. Each agent will need different time based on their age, whether able or disable, payment method etc.
 <br>
 
-
-[[File:Micro_Boarding_Alighting.png]]
+<p align="center">
+  <img src="images/Micro_Boarding_Alighting.png" alt="framework image" />
+</p>
