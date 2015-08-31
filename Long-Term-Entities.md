@@ -1,3 +1,3 @@
 <p align="center">
-  <img src="images/LongTerm.jpg" alt="framework image" />
+  <img src="images/LongTerm.JPG" alt="framework image" />
 </p>
