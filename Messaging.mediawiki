@@ -17,7 +17,7 @@ In ''SimMobility'' this pattern can be useful for cases which it is necessary to
 Figure 1, shows that both roles ''(Sender and Receiver)'' are included in the same abstract class '''MessageReceiver'''.
 <br />
 <p align="center">
-  <img src="images/Messaging-ClassDiagram.png" alt="framework image" height="400" width="400"/>
+  <img src="images/500px-Messaging-ClassDiagram.png" alt="framework image" height="400" width="400"/>
 </p>
 <center>
 '''Figure 1''' -  Class diagram.
@@ -31,7 +31,7 @@ There are three methods which are necessary to keep in mind:
 In Figure 3, it is perceptible the communication sequence between other components and '''MessageReceiver''' components.
 <br />
 <p align="center">
-  <img src="images/MessagingPattern-SeqDiagram.png" alt="framework image" height="400" width="400"/>
+  <img src="images/500px-MessagingPattern-SeqDiagram.png" alt="framework image" height="400" width="400"/>
 </p>
 <center>
 '''Figure 3''' -  Asynchronous Messaging sequence diagram.
