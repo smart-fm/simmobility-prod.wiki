@@ -26,7 +26,9 @@ Roadrunner implements vehicular congestion control as an in-vehicle smartphone a
 == Architecture  ==
 With a minor modification, Road Runner Applications, deployed on an emulators, are instructed to do their wireless communication through simmobility using network sockets. Here is how the example Architecture would look like:
 
-[[File:Wikipedesketch1.png|500px|center|An example of Communication Simulation Set up.]]
+<p align="center">
+  <img src="images/500px-Wikipedesketch1.png" alt="framework image" />
+</p>
 
 Here is how it works:
 
@@ -81,7 +83,9 @@ The above snippet, firstly, implies that the communication simulator of Simmobil
 The RoadRunner Application instances should be installed on Android Emulators who will connect to Simmobility's commsim through the specified address and port number. The simulation is ready to run once all the automated settings inside commsim are ready. commsim will run inside Simmobility just like any other agent in Simmobility, i.e. it runs by calling its update() method in a Time Step fashion.
 This way, the communication among android emulators are accomplished using simmobility(commsim) in the middle.<br/>
 
-[[File:AndroidEmulator_1.png|center|500px|A snapshot of RoadRunner deployed on an Android Emulator.]]
+<p align="center">
+  <img src="images/500px-AndroidEmulator_1.png" alt="framework image" />
+</p>
 
 <br/>'''NS3 Simulator :'''<br/>
 Another important feature of this project is to connect Simmobility with a Network Simulator(NS3) which will carry out wireless communication requests submitted from Simmobility(Simmobility request these operations on behalf of Android emulators). A modular similar to commsim is added to NS3 to enable connection with Simmobility. Ns3 will create a topology based on the information supplied by Simmobility. As the simulation (both on Simmobility as well as NS3) proceed, NS3 will perform the communication operations submitted to it by Simmobility. It will then reflects the results back to simmobility.
