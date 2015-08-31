@@ -53,7 +53,7 @@ Before an agent can query the AuraManager, the agent needs to obtain an handle t
 is provided by the <code>Worker::getAuraManager()</code> static method as shown below:
 
 <blockquote>
-  <syntaxhighlight lang="cpp">
+<source lang="cpp">
   class Worker
   {
   public:
@@ -70,7 +70,7 @@ is provided by the <code>Worker::getAuraManager()</code> static method as shown 
       const AuraManager& auraMgr = Worker::getAuraManager();
       ... // queries auraMgr and do other stuff
   }
-  </syntaxhighlight>
+</source>
 </blockquote>
 
 The <code>Agent::update()</code> method runs in the thread that was started by the
@@ -81,7 +81,7 @@ Worker object starts its thread, it must insert an entry to itself into the
 <code>workerByThreadID_</code> class member.
 
 <blockquote>
-  <syntaxhighlight lang="cpp">
+<source lang="cpp">
   AuraManager& Worker::getAuraManager()
   {
       using boost::thread;
@@ -96,7 +96,7 @@ Worker object starts its thread, it must insert an entry to itself into the
       Worker* worker = iter->second;
       return *worker.auraManager_;
   }
-  </syntaxhighlight>
+</source>
 </blockquote>
 
 == Communication between AuraManager instances == 
@@ -112,7 +112,7 @@ the agents that are located within the query rectangle.
 == The AuraManager API ==
 
 <blockquote>
-  <syntaxhighlight lang="cpp">
+<source lang="cpp">
   class AuraManager : public Entity, private boost::noncopyable
   {
   public:
@@ -127,7 +127,7 @@ the agents that are located within the query rectangle.
   private:
       ...
   };
-  </syntaxhighlight>
+</source>
 </blockquote>
 
 It does not make sense to clone an AuraManager.  So its copy constructor and copy assignment
