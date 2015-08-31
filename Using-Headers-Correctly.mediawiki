@@ -268,19 +268,16 @@ If you are not sure how to handle templates, please contact one of the senior de
 
 <source lang="cpp"> 
 ///This is ok:
-class MyClass {
-  template <class T>
+class MyClass {  
   void do_sth(T* item);
 };
 
-template <class T>
 void MyClass::do_sth(T* item) {
   item->doSth();
 }
 
 ///This is not:
-class MyClass {
-  template <class T>
+class MyClass {  
   void do_sth(T* item) {
     item->doSth();
   }
@@ -301,9 +298,9 @@ Source (*.cpp) files are structured like so:
 
 #include "RoadSegment.hpp"
 
-#include <stdexcept>
+#include "stdexcept"
 
-#include <boost/lexical_cast.hpp>
+#include "boost/lexical_cast.hpp"
 
 #include "conf/settings/DisableMPI.h"
 #include "util/DynamicVector.hpp"
