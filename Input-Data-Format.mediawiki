@@ -73,7 +73,8 @@ Finally, the XML Schema Definition(XSD) of the above architecture is as follows:
       <xs:enumeration value="BKD"/>
     </xs:restriction>
   </xs:simpleType>
-  
+<source lang="cpp">
+</source lang="cpp">  
   <xs:simpleType name="ObstacleType_t">
     <xs:restriction base="xs:string">
       <xs:enumeration value="CROSSING"/>
