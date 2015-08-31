@@ -13,7 +13,9 @@ Besides the three observations, the design of Sim-Tree also depends on one speci
 #Supports Parallel Simulation. SimMobility is designed to be a parallel simulator to support large-scale traffic simulations. It is easy to make the range query parallel, while the location update of agents is not. Thus, Sim-Tree is targeting to minimize the location update cost as much as possible. At the same, increasing the number of CPUs can reduce the cost of range queries.
 
 == Design ==
-[[File:SimTree.png|600px]]
+<p align="center">
+  <img src="images/600px-SimTree.png" alt="framework image" />
+</p>
 
 == Implementation ==
 #public functions:
