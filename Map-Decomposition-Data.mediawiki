@@ -1,0 +1,9 @@
+Data List
+== Big-Bugis (2-7) 10K vehicles ==
+*Description: Firstly, we designed for 50K vehicles and then we find that 50K is too slow on one machine, and then we genearte 10K vehicles and decompose based on 10K traffic flow. Vehicles are generated randomly.
+*PC: 2, Partition ID: 12 
+*PC: 3, Partition ID: 13
+*PC: 4, Partition ID: 14 
+*PC: 5, Partition ID: 15 
+*PC: 6, Partition ID: 16 
+*PC: 7, Partition ID: 17
