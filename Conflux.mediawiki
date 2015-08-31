@@ -9,7 +9,10 @@ It seemed logical to group all upstream links of a node into one unit, store the
 === The data-structure ===
 A conflux is a data structure centered on an intersection (multinode). All unidirectional links whose direction flows into the intersection are considered to belong to the conflux. For each link which is immediately upstream to the conflux’s multinode, the conflux maintains a set of ‘''SegmentStats''’ representing the road segments of that link. 
 
-[[File:Confluxes.png]]
+<p align="center">
+  <img src="images/Confluxes.png" alt="framework image" />
+</p>
+
 <br />
 ''Fig 1. Four multinodes and its confluxes (assuming left side driving)''
 
