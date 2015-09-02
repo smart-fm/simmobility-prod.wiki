@@ -506,7 +506,7 @@ Sim Mobility uses the "CMake" build system internally. Most of the details of th
 
 The first time you run this, you should see something like the following for output: 
 
-<source lang="email">
+<source lang="cpp">
 **** Build of configuration Debug_M for project Basic ****
 
 cmake -E chdir Debug/ cmake -G Unix Makefiles ../ -DCMAKE_BUILD_TYPE:STRING=Debug 
