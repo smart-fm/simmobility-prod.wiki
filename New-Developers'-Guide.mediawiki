@@ -456,11 +456,13 @@ psql
 </source>
 
 In the postgres console, run:
-<source lang="email">
+<nowiki>
 create database "SimMobility_DB";
+
 \c  SimMobility_DB
+
 \i  my_SimMobility_DB_bkp.sql
-</source>
+</nowiki>
 
 This will take some time to complete. Then:
 <source lang="email">
@@ -559,7 +561,7 @@ As a side note, do not edit GenConfig.h; either edit GenConfig.h.in or re-run CM
 
 To test that everything is working, click on "Run-&gt;Run", or click the green arrow button in the main toolbar. You should see the following output: 
 
-<source lang="email">
+<nowiki>
 No config file specified; using default.
 Using config file: data/config.xml
 No output file specified; using cout.
@@ -595,7 +597,7 @@ Approximate Tick Boundary: 1799, 179900 ms
 Simulation complete; closing worker threads.
 NOTE: No agents were processed.
 Done
-</source> 
+</nowiki> 
 
 If you get an error about run configurations, don't worry: just go to the next step. 
 
@@ -779,7 +781,7 @@ sudo ldconfig
 </source>
 
 Now, you can use the Sim Mobility library:
-<source lang="cpp">
+<nowiki>
 #include "simmobility/geospatial/xmlLoader/geo10.hpp"
 #include "simmobility/geospatial/RoadNetwork.hpp"
 
@@ -787,8 +789,9 @@ using namespace sim_mob;
 using namespace sim_mob::xml;
 
 RoadNetwork res;
+
 InitAndLoadXML("SimMobilityInput.xml", res);
-</source> 
+</nowiki> 
 
 '''NOTE:''' You might have to #include <simmobility/'''shared'''/geospatial/whatever> for now, just due to how we structured our library code. This will change in the future.
 
@@ -836,7 +839,7 @@ The latest visualizer is written in Qt, and is stored in a separate repository. 
 
 Following that, you'll need to install a few more dependencies:
 
-<source lang="email">sudo apt-get install libqt4-dev qtcreator</source>
+<nowiki>sudo apt-get install libqt4-dev qtcreator</nowiki>
 
 
 === Building the Project in Qt Creator  ===
@@ -859,19 +862,33 @@ At this point, you will be asked to run CMake. Click the "Run CMake" button, and
 {|style="border-style: solid; border-width: 10px 20px 100px 0"
 |
 <nowiki>-- The C compiler identification is GNU 4.7.3
+
 -- The CXX compiler identification is GNU 4.7.3
+
 -- Check for working C compiler: /usr/bin/cc
+
 -- Check for working C compiler: /usr/bin/cc -- works
+
 ### Some more libraries...
+
 -- Found TinyXML: /usr/include  
+
 -- XSD found.
+
 -- XercesC was found
+
 -- Found the SOCI library at /usr/local/lib64/libsoci_core.so
+
 -- Found the SOCI headers at /usr/local/include/soci
+
 -- Found the SOCI PostgreSQL library at /usr/local/lib64/libsoci_postgresql.so
+
 -- Found the SOCI PostgreSQL headers at /usr/local/include/soci/postgresql
+
 -- Configuring done
+
 -- Generating done
+
 -- Build files have been written to: /home/sethhetu/dynavis/visual-build
 </nowiki>
 |}
@@ -945,7 +962,7 @@ Sim Mobility is developed primarily on Linux. If you are compiling on another op
 
 If you simply want to try Sim Mobility out as quickly as possible, we provide binary packages for both the sim_mob library and its GUI. You can use [http://www.hypexr.org/linux_scp_help.php scp] to retrieve the latest packages, or you can use almost any Linux file browser. To access packages from a file browser, type the following into its "location" bar:
 
-<source lang="email">ssh://137.132.22.82:15011/home/sethhetu/packages</source>
+<nowiki>ssh://137.132.22.82:15011/home/sethhetu/packages</nowiki>
 
 Replace "137...." with the public URL of the server (if it's changed). '''Do not''' replace "sethhetu" with your username ---I'm currently hosting the packages on my own userspace. After typing in the correct URL, hit "Enter" and you will be prompted to log in, like so:
 
@@ -968,15 +985,16 @@ The '''VERSION''' should be the highest number; usually something like "X.Y.Z.DA
 
 To retrieve these files, select the ones you want and choose "Copy" and then "Paste" them to your Desktop. Before you install them, it is a good idea to check if soci is available on your system:
 
-<source lang="email">apt-cache showpkg libsoci-core-gcc</source>
+<nowiki>apt-cache showpkg libsoci-core-gcc</nowiki>
 
 If you get "N: Unable to locate package libsoci-core-gcc" as a result, you should read [http://137.132.22.82:15012/simmob/index.php/New_Developers_Guide#Installing_SOCI this section] of the install guide. In particular, you probably forgot to use '''equivs''' to create a fake SOCI package after installing from source.
 
 Assuming SOCI is all set, type the following to install the Sim Mobility packages:
 
-<source lang="email">cd ~/Desktop
+<nowiki>cd ~/Desktop
 sudo dpkg -i simmobility*.deb
-sudo apt-get install -f</source>
+
+sudo apt-get install -f</nowiki>
 
 To test that the install worked, type the following from any open terminal:
 
