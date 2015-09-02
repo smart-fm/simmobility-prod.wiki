@@ -819,7 +819,7 @@ You may need to be aware of the fact that Sim Mobility now uses Position-Indepen
 
 The latest visualizer is written in Qt, and is stored in a separate repository. You'll need to retrieve it:
 
-<source lang="email">git clone ssh://USER@172.25.184.11/home/git/repositories/dynavis2</source>
+<nowiki>git clone ssh://USER@172.25.184.11/home/git/repositories/dynavis2</nowiki>
 
 Following that, you'll need to install a few more dependencies:
 
@@ -843,7 +843,9 @@ If you choose the cmake project file, you will be presented with the following w
 
 At this point, you will be asked to run CMake. Click the "Run CMake" button, and ensure that the generated text looks something like the following:
 
-<source lang="cpp">-- The C compiler identification is GNU 4.7.3
+{|style="border-style: solid; border-width: 10px 20px 100px 0"
+|
+<nowiki>-- The C compiler identification is GNU 4.7.3
 -- The CXX compiler identification is GNU 4.7.3
 -- Check for working C compiler: /usr/bin/cc
 -- Check for working C compiler: /usr/bin/cc -- works
@@ -857,7 +859,9 @@ At this point, you will be asked to run CMake. Click the "Run CMake" button, and
 -- Found the SOCI PostgreSQL headers at /usr/local/include/soci/postgresql
 -- Configuring done
 -- Generating done
--- Build files have been written to: /home/sethhetu/dynavis/visual-build</source>
+-- Build files have been written to: /home/sethhetu/dynavis/visual-build
+</nowiki>
+|}
 
 If you see the line "Build files have been written to..." then your cmake configuration succeeded. Click "Finish". You will have to re-run cmake (from "Build -> Run CMake") after adding a new file or promoting a class to a QOBJECT.
 350px-cmake_build
