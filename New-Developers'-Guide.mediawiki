@@ -376,11 +376,13 @@ To connect to the database, make sure the following properties are set according
 
 Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell Sim Mobility to load from the master database. Note that you will have to download the credentials file, which I have hosted (for now) in my userspace:
 
-<source lang="email">
+<nowiki>
 cd ~/simmobility   #or wherever you have it installed.
+
 cd dev/Basic/private
+
 scp -P15011 USERNAME@137.132.22.82:/home/sethhetu/simmob_data/fm_remote.cred.txt .
-</source>
+</nowiki>
 
 Make sure you replace '''USERNAME''' with your username. This will copy the credentials file into your ''private'' directory; at this point, the remote connection will work just fine.
 
