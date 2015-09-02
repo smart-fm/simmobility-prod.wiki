@@ -352,11 +352,12 @@ Currently, XML constructs are disabled, so you only need to be concerned with da
 Note that the database construct does not list login details (because this is insecure!) or stored-procedure mappings. The '''<credentials>''' and '''<db_proc_groups>''' constructs provide these.
 
 Finally, the following tags determine which constructs are actually used to load the data:
-<source lang="cpp">
-<network_source value="xml"/>
-<network_xml_file value=""/>
+{|style="border-style: solid; border-width: 10px 20px 100px 0"
+|
+<nowiki>
 <network_database database="fm_remote" credentials="fm_remote" proc_map="bugis_small"/>
-</source>
+</nowiki>
+|}
 
 Please read through the documentation on constructs (in the sample config file). The following sections will describe each usage in detail.
 
@@ -365,10 +366,13 @@ Please read through the documentation on constructs (in the sample config file).
 
 To connect to the database, make sure the following properties are set accordingly in your road network file:
 
-<source lang="xml">
+{|style="border-style: solid; border-width: 10px 20px 100px 0"
+|
+<nowiki>
 <network_source value="database"/>
 <network_database database="fm_remote" credentials="fm_remote" proc_map="bugis_small"/>
-</source>
+</nowiki>
+|}
 
 Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell Sim Mobility to load from the master database. Note that you will have to download the credentials file, which I have hosted (for now) in my userspace:
 
@@ -385,10 +389,13 @@ Make sure you replace '''USERNAME''' with your username. This will copy the cred
 
 If you need to run the simulator without an internet connection (or if you just want faster loading times), you can use the XML road network. First, change your config file:
 
-<source lang="email">
-<network_source value="xml"/>
-<network_xml_file value="private/SimMobilityInput.xml"/>
-</source>
+{|style="border-style: solid; border-width: 10px 20px 100px 0"
+|
+<nowiki>
+<network_source value="xml"/></nowiki>
+<nowiki><network_xml_file value="private/SimMobilityInput.xml"/>
+</nowiki>
+|}
 
 This tells the simulation to load the road network from XML, and from the file '''private/SimMobilityInput.xml'''. Since this file is in the '''private/''' folder, we cannot add it to the repository. For now, I've hosted it on my userspace:
 
