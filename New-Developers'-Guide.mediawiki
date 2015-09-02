@@ -392,15 +392,15 @@ If you need to run the simulator without an internet connection (or if you just 
 {|style="border-style: solid; border-width: 10px 20px 100px 0"
 |
 <nowiki>
-<network_source value="xml"/></nowiki>
-<nowiki><network_xml_file value="private/SimMobilityInput.xml"/>
+<network_source value="xml"/>
+<network_xml_file value="private/SimMobilityInput.xml"/>
 </nowiki>
 |}
 
 This tells the simulation to load the road network from XML, and from the file '''private/SimMobilityInput.xml'''. Since this file is in the '''private/''' folder, we cannot add it to the repository. For now, I've hosted it on my userspace:
 
 <source lang="email">
-cd ~/simmobility   #or wherever you have it installed.
+cd ~/simmobility  
 cd dev/Basic/private
 scp -P15011 USERNAME@137.132.22.82:/home/sethhetu/simmob_data/SimMobilityInput.xml .
 </source>
@@ -411,14 +411,19 @@ Make sure you replace '''USERNAME''' with your username. This will copy the XML 
 
 For performance and reliability purposes, it is often desirable to mirror the remote database on your machine and then connect to this. First, change your config file:
 
-<source lang="email">
+{|style="border-style: solid; border-width: 10px 20px 100px 0"
+|
+<nowiki>
 <network_source value="database"/>
 <network_database database="fm_local" credentials="NAME_cred" proc_map="bugis_small"/>
-</source>
+</nowiki>
+|}
 
 Change "NAME_cred" to your own name; e.g., "seth_cred". Then, add a corresponding credentials element in the '''<constructs>''' section:
 
-<source lang="email">
+{|style="border-style: solid; border-width: 10px 20px 100px 0"
+|
+<nowiki>
 <credentials>
     <!-- there will be some existing credentials; don't change them. -->
 
@@ -428,7 +433,8 @@ Change "NAME_cred" to your own name; e.g., "seth_cred". Then, add a correspondin
         <password value="some_password"/>
     </plaintext-credential>
 </credentials>
-</source>
+</nowiki>
+|}
 
 The '''username''' and '''password''' can be anything you choose. '''Be aware that everyone will see this password if you commit it to the repository''', so choose something you don't use anywhere else.
 
@@ -761,8 +767,8 @@ sudo ldconfig
 
 Now, you can use the Sim Mobility library:
 <source lang="cpp">
-#include <simmobility/geospatial/xmlLoader/geo10.hpp>
-#include <simmobility/geospatial/RoadNetwork.hpp>
+#include "simmobility/geospatial/xmlLoader/geo10.hpp"
+#include "simmobility/geospatial/RoadNetwork.hpp"
 
 using namespace sim_mob;
 using namespace sim_mob::xml;
@@ -775,25 +781,31 @@ InitAndLoadXML("SimMobilityInput.xml", res);
 
 Of course, there are a few complications. First, you can get the SimMobilityInput.xml file from '''dev/Basic/data''' in the main simmobility git repository. Open the file in a text editor, and check the top lines:
 
-<source lang="xml">
+{|style="border-style: solid; border-width: 10px 20px 100px 0"
+|
+<nowiki>
 <?xml version="1.0" encoding="utf-8" ?>
 <geo:SimMobility 
 	xmlns:geo="http://www.smart.mit.edu/geo" 
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
 	xsi:schemaLocation="http://www.smart.mit.edu/geo   ../shared/geospatial/xmlLoader/geo10.xsd">
 ...
-</source>
+</nowiki>
+|}
 
 You should copy '''geo10.xsd''' from '''dev/Basic/shared/geospatial/xmlLoader''' and put it in the same directory as SimMobilityInput.xml. Then, change the first few lines of SimMobilityInput.xml to:
 
-<source lang="xml">
+{|style="border-style: solid; border-width: 10px 20px 100px 0"
+|
+<nowiki>
 <?xml version="1.0" encoding="utf-8" ?>
 <geo:SimMobility 
 	xmlns:geo="http://www.smart.mit.edu/geo" 
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
 	xsi:schemaLocation="http://www.smart.mit.edu/geo   geo10.xsd">
 ...
-</source>
+</nowiki>
+|}
 
 We're working on a way to automate the '''xsi:schemaLocation''' tag, but for now this way is easiest for Sim Mobility's developers.
 
