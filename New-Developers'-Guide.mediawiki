@@ -258,7 +258,7 @@ sudo  dpkg  -i  libsoci*.deb</source>
 
 There is a bug in soci which prevents compilation under certain conditions, notably when using clang instead of gcc. This bug has been fixed as of June 2012, however the latest release of soci (3.1.0) does '''not''' include this fix. To fix this bug locally, do the following:
 
-<source lang="email">
+<source lang="cpp">
 sudo gedit /usr/include/soci/type-conversion.h
 </source> 
 
@@ -288,7 +288,7 @@ Note that the only difference is a '''const_cast''' around the parameter '''ind'
 SimMobility is built by CMake 2.8.8 or newer. !!!Please carefully check CMake version before you process through next step.!!!
 
 check CMake version:
-<source lang="email">
+<source lang="cpp">
 cmake --version
 </source> 
 
@@ -305,13 +305,13 @@ After activating your account, you will need to mail one of the Sim Mobility mai
 
 From a terminal, perform the following: 
 
-<source lang="email">
+<source lang="cpp">
 git clone https://github.com/smart-fm/simmobility.git
 </source> 
 
 You will be asked to enter your username and then password. For this to work, you will need a Github account (NOT our standard FM server account) and you will need to be added to the project (email our maintainers with your git username). You will see something like the following if the git repository has been successfully cloned, but with your Github username instead of USERNAME:
 
-<source lang="email">
+<source lang="cpp">
 Cloning into 'simmobility'...
 Username for 'https://github.com': USERNAME
 Password for 'https://USERNAME@github.com': 
@@ -324,9 +324,6 @@ Checking connectivity... done
 </source> 
 
 The repository contains several folders. Most of the code we are interested in is located in the "dev" folder, and the "Basic" sub-folder contains the main Sim Mobility project. This folder will be referred to as "the source folder" or "the main folder" for the remainder of this article. 
-<br>
-Presentation Slide on GIT : [[File:git_guide.pdf]]
-<br> 
 
 == Getting the Data  ==
 The default data input supply for SimMobility is a database called '''SimMobility_DB''' . Since the database content currently do not follow the open source guidelines, the access to the database is subject to Terms and Conditions. However, SimMobility input can be alternatively supplied by ''XML Data File'' with this XML schema[hyperlink]. Depending upon your requirements, you may choose to access Database or XML files. The guidelins to use these data sources is as follows.
@@ -341,7 +338,7 @@ If you open the Sim Mobility config file (e.g., "data/test_road_network.xml"), y
 
 Currently, XML constructs are disabled, so you only need to be concerned with database ones. These looks something like this:
 
-<source lang="email">
+<source lang="xml">
 <database id="fm_remote" dbtype="postgres">
     <host value="172.25.184.11"/>
     <port value="5432"/>
@@ -352,7 +349,7 @@ Currently, XML constructs are disabled, so you only need to be concerned with da
 Note that the database construct does not list login details (because this is insecure!) or stored-procedure mappings. The '''<credentials>''' and '''<db_proc_groups>''' constructs provide these.
 
 Finally, the following tags determine which constructs are actually used to load the data:
-<source lang="email">
+<source lang="xml">
 <network_source value="xml"/>
 <network_xml_file value=""/>
 <network_database database="fm_remote" credentials="fm_remote" proc_map="bugis_small"/>
@@ -365,7 +362,7 @@ Please read through the documentation on constructs (in the sample config file).
 
 To connect to the database, make sure the following properties are set accordingly in your road network file:
 
-<source lang="email">
+<source lang="xml">
 <network_source value="database"/>
 <network_database database="fm_remote" credentials="fm_remote" proc_map="bugis_small"/>
 </source>
