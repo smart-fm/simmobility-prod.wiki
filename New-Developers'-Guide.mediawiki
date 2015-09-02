@@ -338,13 +338,13 @@ If you open the Sim Mobility config file (e.g., "data/test_road_network.xml"), y
 
 Currently, XML constructs are disabled, so you only need to be concerned with database ones. These looks something like this:
 
-<source lang="cpp">
+<code>
      <database id="fm_remote" dbtype="postgres">
         <host value="172.25.184.11"/>
         <port value="5432"/>
     <dbname value="SimMobility_DB"/>
      </database>
-</source>
+</code>
 
 Note that the database construct does not list login details (because this is insecure!) or stored-procedure mappings. The '''<credentials>''' and '''<db_proc_groups>''' constructs provide these.
 
