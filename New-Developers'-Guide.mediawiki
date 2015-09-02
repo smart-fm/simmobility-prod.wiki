@@ -340,7 +340,7 @@ Currently, XML constructs are disabled, so you only need to be concerned with da
 
 {|style="border-style: solid; border-width: 10px 20px 100px 0"
 |
-    <database id="fm_remote" dbtype="postgres"> <br/>
+    <database id="fm_remote" dbtype="postgres"> 
         <host value="172.25.184.11"/>
         <port value="5432"/>
         <dbname value="SimMobility_DB"/>
