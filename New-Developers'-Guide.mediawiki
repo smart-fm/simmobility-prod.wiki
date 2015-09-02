@@ -399,11 +399,13 @@ If you need to run the simulator without an internet connection (or if you just 
 
 This tells the simulation to load the road network from XML, and from the file '''private/SimMobilityInput.xml'''. Since this file is in the '''private/''' folder, we cannot add it to the repository. For now, I've hosted it on my userspace:
 
-<source lang="email">
+<nowiki>
 cd ~/simmobility  
+
 cd dev/Basic/private
+
 scp -P15011 USERNAME@137.132.22.82:/home/sethhetu/simmob_data/SimMobilityInput.xml .
-</source>
+</nowiki>
 
 Make sure you replace '''USERNAME''' with your username. This will copy the XML road network file into your ''private'' directory; at this point, you can run Sim Mobility just fine.
 
