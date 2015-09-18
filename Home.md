@@ -25,6 +25,9 @@
                * Parameters
                * Configurations
 
+    * Integration between the levels
+    * Case studies
+
 * [Developer Documentation]
 
 * [Modeler Documentation]
