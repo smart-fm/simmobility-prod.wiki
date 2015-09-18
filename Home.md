@@ -7,7 +7,24 @@
 * User Documentation
   
     * Introduction
-    * [Installation]
+    * [Installation](https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)
+    * Simulation Inputs
+          * Short-term
+               * Input
+               * Output
+               * Parameters
+               * Configurations
+          * Mid-term
+               * Input
+               * Output
+               * Parameters
+               * Configurations
+          * Long-term
+               * Input
+               * Output
+               * Parameters
+               * Configurations
+
 * [Developer Documentation]
 
 * [Modeler Documentation]
