@@ -26,6 +26,9 @@
                * Configurations
 
     * Integration between the levels
+          * Long-mid term
+          * Mid-short term
+
     * Case studies
 
 * [Developer Documentation]
