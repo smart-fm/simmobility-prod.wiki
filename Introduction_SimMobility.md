@@ -16,3 +16,6 @@ In SimMobility various behavioral models are developed to represent individualâ€
 
 
 ###Multi-scale
+<p align="center">
+  <img src="https://raw.github.com/kakalibasak/wiki-images/master/SimMobility Framework.png" alt="Framework image" height="400" width="400"/>
+</p>
