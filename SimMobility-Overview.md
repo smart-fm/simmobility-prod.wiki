@@ -2,7 +2,7 @@ SimMoblity is the simulation platform of FM that aims to serve as the nexus of F
 SimMobility is a parallel & distributed simulation engine to integrate short, medium and long-term modelling capability of urban mobility. Simulation engine will be heart of the overall framework which will handle the events generated in various parts of the software, responsible for message passing between the processes, distribute the load among various processes.
 
 
-
 <p align="center">
-  <img src="https://raw.github.com/kakalibasak/wiki-images/master/d-sim-02-new-1.png" alt="framework image" height="400" width="400"/>
+  <img src="https://raw.github.com/kakalibasak/wiki-images/master/SimMobility Framework.png" alt="SimMobility Framework image" height="400" width="400"/>
 </p>
+
