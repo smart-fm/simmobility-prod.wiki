@@ -5,8 +5,8 @@ Introduction
 
 Run the installation script on the console
    In the installation package, new user just need run one shell script, which will help complete all the installation for the SimMobility. The installation script is named as ‘install.sh’. When user go to the packages’ folder, he just run the commands as following on the console:
-chmod +x install.sh
-sudo ./install.sh 
+**chmod +x install.sh**
+**sudo ./install.sh **
 
    After installation script execute, all the dependency libraries and SimMobility will be deployed on the local machine, you can run Simmobility or extend source code to do some customised application. The SimMobility will be installed in the folder ‘simmobility’ located in your home folder,  you can use the following command directly to go the SimMobility folder:
     cd ~/simmobility
