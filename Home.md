@@ -6,7 +6,7 @@
 
 * User Documentation
   
-    * [Introduction](https://github.com/smart-fm/simmobility/wiki/_new)
+    * [Introduction](https://github.com/smart-fm/simmobility/wiki/Introduction_SimMobility)
     * [Installation](https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)
     * Simulation Inputs
           * Short-term
