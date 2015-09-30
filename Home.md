@@ -32,6 +32,7 @@
     * Case studies
 
 * [Developer Documentation]
+    * New Developer's guide
 
 * [Modeler Documentation]
 
