@@ -47,50 +47,15 @@ Constants and definitions names should be spelled using all uppercase letters wi
 separators. Enum elements are like class naming, and all enum elements within the same enum should be
 given the same single-word prefix.
 
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
-! Wrong 
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-#define DEBUG_ON 
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-#define DEBUGON
-</syntaxhighlight>
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-const int SIMULATION_END_TIME = 10; 
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-const int SimulationEndTime = 10;
-</syntaxhighlight>
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-enum DriverTypes { 
-  DRIVER_AGGRESSIVE, 
-  DRIVER_DEFENSIVE, 
-  DRIVER_SITUATIONAL 
-};
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-enum driver_types {
-  AGGRESSIVE,
-  DRIVE_TYPE_DEFENSIVE,
-  DriveT_situational
-};
-</syntaxhighlight>
-
-|}
-
+|                 Right                |                 Wrong                 |
+|--------------------------------------|---------------------------------------|
+| #define DEBUG_ON                     |  #define DEBUGON                      |
+| const int SIMULATION_END_TIME = 10;  | const int SimulationEndTime = 10;     |
+| enum DriverTypes {                   | enum DriverTypes {                    |
+|     DRIVER_AGGRESSIVE,               |     AGGRESSIVE,                       |
+|     DRIVER_DEFENSIVE,                |     DRIVE_TYPE_DEFENSIVE,             |
+|     DRIVER_SITUATIONAL               |     DriveT_situational                |
+| };                                   | };                                    |
 
 
 ### Method and Function Names
