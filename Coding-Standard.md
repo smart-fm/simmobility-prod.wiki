@@ -111,61 +111,20 @@ Coders should understand that this requirement is meant to prevent careless unit
 * The function void **GetLength(Meters& result)**, which writes the return value into a parameter of a specific unit type. This does not need to be named **GetLengthM**; the parameter type already limits the unit.
 * A confusing suffix, even if it is standardized, such as **DM**. Does this mean decimeter or decameter? In this case, the coder should spell out, e.g., **GetLengthDeciM()**.
 
-
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
-! Wrong 
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int timeoutMS = 10;
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int timeout = 10;
-</syntaxhighlight>
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-float timeoutSecs = 0.01;
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-float timeoutQ = 0.01;
-</syntaxhighlight>
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int getLengthKM();
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int getLengthLY();
-</syntaxhighlight>
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int getLengthMiles();
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int getLengthDM();
-</syntaxhighlight>
-
-|}
-
+|                 Right                |                 Wrong                 |
+|--------------------------------------|---------------------------------------|
+| int timeoutMS = 10; | int timeout = 10; |
+| float timeoutSecs = 0.01; | float timeoutQ = 0.01; |
+| int getLengthKM(); | int getLengthLY(); |
+| int getLengthMiles(); | int getLengthDM(); |
 
 
 ### Const Syntax 
 
 When naming constant pointer variables, you have two options:
 
-* '''Traditional Syntax''' - Put const before the variable and after the pointer.
-* '''Suffix Syntax''' - Put const after the variable and after the pointer.
+* **Traditional Syntax** - Put const before the variable and after the pointer.
+* **Suffix Syntax** - Put const after the variable and after the pointer.
 
 For non-pointer variables, the syntax choice seems arbitrary. "Traditional" syntax seems easier to read naturally in English, since <tt>const int& x;</tt> can be read as "a constant integer reference named x". The following table compares non-pointer syntax:
 
