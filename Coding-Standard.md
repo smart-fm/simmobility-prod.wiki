@@ -77,45 +77,6 @@ Method and function names follow a set of simple guidelines:
 | //Good: proper use of suffixes <br>  int retryCount(); <br>int retryMax(); | //Bad: unclear; suffixes not used <br> int currentRetryCount(); <br> int maxNumberOfRetries();
 |//Good: prefixes used correctly <br> class NetworkReader { <br> public: <br> int getRetryCount(); <br> void setRetryCount(int newVal); <br> bool isHitRetryLimit(); <br><br> private:<br>int retryCount;<br><br>private:<br>int retryMax;<br>}; | //Bad: Prefixes used inconsistently <br> class NetworkReader {<br>public:<br>int getRetryCount();<br>void setRetryNumber(int newVal);<br>bool hasHitRetryLimit();<br><br>public:<br>int retryCount;<br><br>private:<br>int retryMax;<br>};
 
-
-
-
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-
-class NetworkReader { 
-public: 
-  int getRetryCount(); 
-  void setRetryCount(int newVal); 
-  bool isHitRetryLimit(); 
-
-private:
-  int retryCount;
-
-private:
-  int retryMax;
-};
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-//Bad: Prefixes used inconsistently
-class NetworkReader {
-public:
-  int getRetryCount();
-  void setRetryNumber(int newVal);
-  bool hasHitRetryLimit();
-
-public:
-  int retryCount;
-
-private:
-  int retryMax;
-};
-</syntaxhighlight>
-
-|}
-
-
 ### Function Parameter Names 
 
 Arguments of a method, function, or macro should be named in accordance with the following:
@@ -123,29 +84,10 @@ Arguments of a method, function, or macro should be named in accordance with the
 * All words after the first should begin with an uppercase letter.
 * Underscores should be used similarly to how they are used for class names.
 
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
-! Wrong 
+|                 Right                |                 Wrong                 |
+|--------------------------------------|---------------------------------------|
+| #include "Engine.hpp" <br> class SimulationEngine {<br>public:<br>int Start(Engine& someEngine, const Engine* anotherEngine);<br>}; | #include "Engine.hpp"<br>class SimulationEngine {<br>public:<br>int Start(Engine& SomeEngine, const Engine* another_engine);<br>};|
 
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-#include "Engine.hpp"
-class SimulationEngine {
-public:
-  int Start(Engine& someEngine, const Engine* anotherEngine);
-};
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-#include "Engine.hpp"
-class SimulationEngine {
-public:
-  int Start(Engine& SomeEngine, const Engine* another_engine);
-};
-</syntaxhighlight>
-
-|}
 
 
 
@@ -154,22 +96,10 @@ public:
 All classes shall be in the '''sim_mob''' namespace, or in a sub-namespace of sim_mob. The three most common sub-namespaces are '''sim_mob::short_term''', '''sim_mob::med_term''', and '''sim_mob::long_term'''. If a component's ''primary'' intended usage is in, e.g., the short term simulator, then it should be in the '''short_term''' sub-namespace. Components which are very generic should be directly in the sim_mob namespace. The closing brace for a namespace should be commented; this is optional if that closing brace appears at the
 end of a file.
 
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
+|                 Right                |   
+|--------------------------------------|
+| namespace sim_mob {<br> class RoadNetwork {};<br><br>namespace short_term {<br>class PedestrianModel {};<br>} //<br>short_term namespace<br>} // sim_mob namespace
 
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-namespace sim_mob {
-  class RoadNetwork {};
-  
-  namespace short_term {
-    class PedestrianModel {};
-  } // short_term namespace
-} // sim_mob namespace
-</syntaxhighlight>
-
-|}
 
 
 ### Units 
@@ -178,8 +108,8 @@ If a named entity represents a quantifiable measurement in some unit (such as ti
 
 Coders should understand that this requirement is meant to prevent careless unit conversion errors, and they should use their discretion. Some cases that require discretion include:
 
-* The function void '''GetLength(Meters& result)''', which writes the return value into a parameter of a specific unit type. This does not need to be named '''GetLengthM'''; the parameter type already limits the unit.
-* A confusing suffix, even if it is standardized, such as '''DM'''. Does this mean decimeter or decameter? In this case, the coder should spell out, e.g., '''GetLengthDeciM()'''.
+* The function void **GetLength(Meters& result)**, which writes the return value into a parameter of a specific unit type. This does not need to be named **GetLengthM**; the parameter type already limits the unit.
+* A confusing suffix, even if it is standardized, such as **DM**. Does this mean decimeter or decameter? In this case, the coder should spell out, e.g., **GetLengthDeciM()**.
 
 
 {| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
