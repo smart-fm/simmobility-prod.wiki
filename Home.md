@@ -33,6 +33,8 @@
 
 * [Developer Documentation]
     * New Developer's guide
+         * Installation & Compilation
+              * Coding Styles
 
 * [Modeler Documentation]
 
