@@ -61,51 +61,28 @@ given the same single-word prefix.
 ### Method and Function Names
 
 Method and function names follow a set of simple guidelines:
-* Generally speaking, a function or method exists to perform an '''action''', so its name should clearly indicate what it does. Since classes are usually nouns, treating functions as verbs will allow the source code to be read more naturally.
+* Generally speaking, a function or method exists to perform an **action**, so its name should clearly indicate what it does. Since classes are usually nouns, treating functions as verbs will allow the source code to be read more naturally.
 * Suffixes can help to bring attention to two related functions; e.g.,
-** '''max''' – highest possible value
-** '''count''' – current value
+ * **max** – highest possible value
+ * **count** – current value
 * Prefixes must be used for wrapping access to private fields. They may also be used to structure functions:
-** '''set''' – Change a value
-** '''get''' – Retrieve a value
-** '''is''' – Test a value
+ * **set** – Change a value
+ * **get** – Retrieve a value
+ *  **is** – Test a value
 * Use the same rule as for class names.
 
+|                 Right                |                 Wrong                 |
+|--------------------------------------|---------------------------------------|
+| //Good: self-descriptive <br>   void saveDataToFile();          | //Bad: vague, uninformative <br>   void dataFile();    
+| //Good: proper use of suffixes <br>  int retryCount(); <br>int retryMax(); | //Bad: unclear; suffixes not used <br> int currentRetryCount(); <br> int maxNumberOfRetries();
+|//Good: prefixes used correctly <br> class NetworkReader { <br> public: <br> int getRetryCount(); <br> void setRetryCount(int newVal); <br> bool isHitRetryLimit(); <br><br> private:<br>int retryCount;<br><br>private:<br>int retryMax;<br>}; | //Bad: Prefixes used inconsistently <br> class NetworkReader {<br>public:<br>int getRetryCount();<br>void setRetryNumber(int newVal);<br>bool hasHitRetryLimit();<br><br>public:<br>int retryCount;<br><br>private:<br>int retryMax;<br>};
 
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
-! Wrong 
 
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-//Good: self-descriptive 
-void saveDataToFile();
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-//Bad: vague, uninformative
-void dataFile();
-</syntaxhighlight>
 
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-//Good: proper use of suffixes
-int retryCount();
-int retryMax();
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-//Bad: unclear; suffixes not used
-int currentRetryCount();
-int maxNumberOfRetries();
-</syntaxhighlight>
 
-|- 
 | valign="top" | 
 <syntaxhighlight lang="cpp">
-//Good: prefixes used correctly 
+
 class NetworkReader { 
 public: 
   int getRetryCount(); 
