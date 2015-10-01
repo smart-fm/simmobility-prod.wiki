@@ -128,6 +128,14 @@ When naming constant pointer variables, you have two options:
 
 For non-pointer variables, the syntax choice seems arbitrary. "Traditional" syntax seems easier to read naturally in English, since <tt>const int& x;</tt> can be read as "a constant integer reference named x". The following table compares non-pointer syntax:
 
+
+|          Traditional     |        Suffix         |        Meaning       |
+|--------------------------|-----------------------|----------------------|
+| int radius = 10; | int radius = 10; | Non-constant variable, not a pointer.|
+| const float PI = 3.14;| float const PI = 3.14; | Constant variable (cannot change its value). Not a pointer|
+| int& radius = 10; | int& radius = 10; | Non-constant variable reference. |
+| const int& test = radius; | int& const test = radius; | Constant variable reference (cannot change its value). |
+  
 {| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
 ! Traditional
 ! Suffix
