@@ -136,72 +136,27 @@ For non-pointer variables, the syntax choice seems arbitrary. "Traditional" synt
 | int& radius = 10; | int& radius = 10; | Non-constant variable reference. |
 | const int& test = radius; | int& const test = radius; | Constant variable reference (cannot change its value). |
   
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Traditional
-! Suffix
-! Meaning
-
-|- 
-| <syntaxhighlight lang="cpp">int radius = 10;</syntaxhighlight>
-| <syntaxhighlight lang="cpp">int radius = 10;</syntaxhighlight>
-| valign="top" | Non-constant variable, not a pointer.
-
-|- 
-| <syntaxhighlight lang="cpp">const float PI = 3.14;</syntaxhighlight>
-| <syntaxhighlight lang="cpp">float const PI = 3.14;</syntaxhighlight>
-| valign="top" | Constant variable (cannot change its value). Not a pointer
-
-|- 
-| <syntaxhighlight lang="cpp">int& radius = 10;</syntaxhighlight>
-| <syntaxhighlight lang="cpp">int& radius = 10;</syntaxhighlight>
-| valign="top" | Non-constant variable reference.
-
-|- 
-| <syntaxhighlight lang="cpp">const int& test = radius;</syntaxhighlight>
-| <syntaxhighlight lang="cpp">int& const test = radius;</syntaxhighlight>
-| valign="top" | Constant variable reference (cannot change its value).
-
-|}
-
 
 For pointer types, the choice of syntax becomes more important:
 
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Traditional
-! Suffix
-! Meaning
 
-|- 
-| <syntaxhighlight lang="cpp">int* len = new int(10);</syntaxhighlight>
-| <syntaxhighlight lang="cpp">int* len = new int(10);</syntaxhighlight>
-| valign="top" | Non-constant pointer to integer.
+|          Traditional     |        Suffix         |        Meaning       |
+|--------------------------|-----------------------|----------------------|
+|int* len = new int(10);| int* len = new int(10);| Non-constant pointer to integer.|
+| const int* myLen = len;| int const * myLen = len;| Pointer to constant integer. (Cannot change integer's value.)|
+|int* const yourLen = len;| int *const yourLen = len;| Pointer to an integer, pointer is constant. (Cannot change what pointer is pointing to.)|
+|const int* const ourLen = len;| int const *const ourLen = len;| Pointer to constant integer, pointer is constant. (Cannot change integer's value, cannot change what pointer is pointing to.)   |
 
-|- 
-| <syntaxhighlight lang="cpp">const int* myLen = len;</syntaxhighlight>
-| <syntaxhighlight lang="cpp">int const * myLen = len;</syntaxhighlight>
-| valign="top" | Pointer to constant integer. (Cannot change integer's value.)
 
-|- 
-| <syntaxhighlight lang="cpp">int* const yourLen = len;</syntaxhighlight>
-| <syntaxhighlight lang="cpp">int *const yourLen = len;</syntaxhighlight>
-| valign="top" | Pointer to an integer, pointer is constant. (Cannot change what pointer is pointing to.)
 
-|- 
-| <syntaxhighlight lang="cpp">const int* const ourLen = len;</syntaxhighlight>
-| <syntaxhighlight lang="cpp">int const *const ourLen = len;</syntaxhighlight>
-| valign="top" | Pointer to constant integer, pointer is constant. (Cannot change integer's value, cannot change what pointer is pointing to.)
-
-|}
-
-There are pros and cons to each approach in naming. Suffix-style naming is easy to understand, since the "const" always modifies whatever it comes after. So, for:
-  int const *
-...the "const" modifies the "int", since it comes after it. However, traditional-style naming has the benefit of spacing the consts as far apart as possible, since, these two declarations:
-  int const *
-  int * const
-...look very similar to novice programmers. In addition, traditional naming reads very naturally for all examples except:
-   const int* const
-However, this type of naming is much rarer than all other forms, since pointers which cannot be re-assigned are similar to references. 
-
+There are pros and cons to each approach in naming. Suffix-style naming is easy to understand, since the "const" always modifies whatever it comes after. So, for: <br><br>
+  int const * <br><br>
+...the "const" modifies the "int", since it comes after it. However, traditional-style naming has the benefit of spacing the consts as far apart as possible, since, these two declarations:<br><br>
+  int const * <br><br>
+  int * const <br><br>
+...look very similar to novice programmers. In addition, traditional naming reads very naturally for all examples except:<br><br>
+   const int* const<br><br>
+However, this type of naming is much rarer than all other forms, since pointers which cannot be re-assigned are similar to references. <br><br>
 We do not require the use of one syntax over the other, but we recommend Traditional syntax to those who do not feel strongly either way. However, if you are editing existing code, then matching the style of that code ''is'' required. 
 
 
