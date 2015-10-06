@@ -212,7 +212,7 @@ There are a set of specific, limited circumstances in which #pragma once is not 
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
-|///file: test.hpp <br><br> #pragma once <br><br> class Test { <br> }; | ///file: test.hpp <br><br> #ifndef _test_hpp_ <br> #define _test_hpp_ <br><br> class Test { <br> }; <br><br> #endif  //_test_hpp_
+|///file: test.hpp <br><br> #pragma once <br><br> class Test { <br> }; | ///file: test.hpp <br><br> #ifndef \_test_hpp_ <br> #define \_test_hpp_ <br><br> class Test { <br> }; <br><br> #endif  //_test_hpp_
 
 
 
