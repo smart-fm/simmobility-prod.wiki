@@ -257,32 +257,9 @@ You should include any needed files in the following order:
 * Include files which start from the top level directory.
 * Include files which are in the same folder as this file.
 
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-///file: entities/roles/Stagecoach.cpp
-
-#pragma once
-
-#include "Stagecoach.hpp"
-
-#include <vector>
-#include <cmath>
-
-#include <boost/thread.hpp>
-#include <boost/bind.hpp>
-
-#include "entities/Agent.hpp"
-#include "geospatial/Point2D.hpp"
-
-#include "StagecoachProperties.hpp"
-
-</syntaxhighlight>
-|}
-
+|                 Right                |   
+|--------------------------------------|
+|///file: entities/roles/Stagecoach.cpp <br><br> #pragma once <br><br> #include "Stagecoach.hpp" <br><br> #include <vector> <br> #include <cmath>  <br><br> #include <boost/thread.hpp> <br> #include <boost/bind.hpp> <br><br> #include "entities/Agent.hpp" <br> #include "geospatial/Point2D.hpp" <br><br> #include "StagecoachProperties.hpp"
 
 ### Declaring and Defining Functions 
 
