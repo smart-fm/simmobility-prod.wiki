@@ -28,8 +28,9 @@ When naming a class or struct, the following guidelines apply:
 
 * Name the class after what it is or what it accomplishes.
 * A class should stand on its own. It doesn't matter what it derives from.
-* The first letter of each word in a class's name (including the first word) should be uppercase. Remaining letters are lowercase, except where uppercase makes sense (e.g., acronyms).
+* Use UpperCamelCasing. The first letter of each word in a class's name (including the first word) should be uppercase. Remaining letters are lowercase, except where uppercase makes sense (e.g., acronyms).
 * An underscore, "_", should be used as a seperator between two words if the last letter of the first word is uppercase. Underscores should not otherwise be used in class names.
+* This naming convention also applies to structs, unions and enums.
 
 |           Right              |            Wrong             |
 |------------------------------|------------------------------|
