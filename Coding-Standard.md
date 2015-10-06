@@ -218,7 +218,7 @@ There are a set of specific, limited circumstances in which #pragma once is not 
 
 ### Forward Declarations 
 
-Use forward declarations when possible. Consider the following code segment:
+Use forward declarations when possible. Consider the following code segment: <br>
 <br>
 class RoadSegment { <br> public: <br> Link* parentLink; <br> }; <br>
 
@@ -242,41 +242,10 @@ In each of the above cases, you must use a **header include**, because the compi
 
 You should always include a file by giving its fully qualified path (from the project's root folder), unless that file is in the same folder as the file you are including it from.
 
-
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
-! Wrong 
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-///file: entities/roles/Stagecoach.hpp
-
-#pragma once
-
-#include "entities/Agent.hpp"
-
-#include "StagecoachProperties.hpp"  //Same folder
-
-//Also ok, but the previous line is preferred.
-//#include "entities/roles/StagecoachProperties.hpp" 
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-///file: entities/roles/Stagecoach.hpp
-
-#pragma once
-
-//Going backwards is always wrong.
-#include "../Agent.hpp"
-
-//Technically correct, but confusing.
-#include "./StagecoachProperties.hpp"
-
-//Going backwards is always wrong.
-#include "../../entities/roles/StagecoachProperties.hpp"
-</syntaxhighlight>
-|}
+|                 Right                |                 Wrong                 |
+|--------------------------------------|---------------------------------------|
+|///file: entities/roles/Stagecoach.hpp <br><br> #pragma once <br><br> #include "entities/Agent.hpp" <br><br> #include "StagecoachProperties.hpp"  //Same folder <br><br> //Also ok, but the previous line is preferred. <br>
+//#include "entities/roles/StagecoachProperties.hpp" | ///file: entities/roles/Stagecoach.hpp <br><br> #pragma once <br><br> //Going backwards is always wrong. <br> #include "../Agent.hpp" <br><br> //Technically correct, but confusing. <br> #include "./StagecoachProperties.hpp" <br><br> //Going backwards is always wrong. <br> #include "../../entities/roles/StagecoachProperties.hpp"
 
 
 ### Order of included files 
