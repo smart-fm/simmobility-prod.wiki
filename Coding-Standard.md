@@ -174,50 +174,12 @@ Anonymous (un-named) namespaces are allowed as a means of declaring constants or
 
 Declare local variables as close to their use as is reasonably possible. This makes is much easier to determine the purpose of each variable. If possible, initialize the variable when you declare it. In some cases (e.g., variables local to a loop) you may choose to declare a variable earlier than normal.
 
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
-! Wrong 
+|                 Right                |                 Wrong                 |
+|--------------------------------------|---------------------------------------|
+|int x = 10; <br> int y = 12; <br><br> /* some code */ <br><br> int radius = 30; <br> int circumference = 2 * 3.14 * radius; <br> | int x, y, radius, circumference; <br> x = 10; <br> y = 12; <br><br> /* some code */ <br><br> radius = 30; <br> circumference = 2 * 3.14 * radius; |
 
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int x = 10;
-int y = 12;
+| //Initialize a variable on the same line if possible. <br> int x = 10; | int x; <br> x = 10; |
 
-/* some code */
-
-int radius = 30;
-int circumference = 2 * 3.14 * radius;
-</syntaxhighlight>
-
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int x, y, radius, circumference;
-x = 10;
-y = 12;
-
-/* some code */
-
-radius = 30;
-circumference = 2 * 3.14 * radius;
-</syntaxhighlight>
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-//Initialize a variable on the same line if possible.
-int x = 10;
-</syntaxhighlight>
-
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int x;
-x = 10;
-</syntaxhighlight>
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
 Agent ag;  //It is ok to declare this "early"
 for (size_t i=0; i<1000; i++) {
   ag.setPos(i, i*2);
