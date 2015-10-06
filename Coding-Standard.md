@@ -203,9 +203,9 @@ See also:
 ### Include Guards 
 
 A “header guard” is a way to prevent linking the same file multiple times. All header files (.hpp) must begin with:
-<br>
-#pragma once
-<br>
+
+**#pragma once**
+ 
 ...as the first non-commented, non-empty line of text. This is preferred over defining constants, since it does not introduce arbitrary definitions into the global namespace.
 
 There are a set of specific, limited circumstances in which #pragma once is not effective; in these cases you may use define-based header guards as long as the source includes a comment justifying your needs.
