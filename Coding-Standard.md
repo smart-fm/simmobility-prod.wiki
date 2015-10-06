@@ -204,7 +204,7 @@ See also:
 
 A “header guard” is a way to prevent linking the same file multiple times. All header files (.hpp) must begin with:
 
-**#pragma once**
+<tt>#pragma once</tt>
  
 ...as the first non-commented, non-empty line of text. This is preferred over defining constants, since it does not introduce arbitrary definitions into the global namespace.
 
@@ -219,27 +219,22 @@ There are a set of specific, limited circumstances in which #pragma once is not 
 ### Forward Declarations 
 
 Use forward declarations when possible. Consider the following code segment:
-
-<syntaxhighlight lang="cpp">
-class RoadSegment {
-public:
-    Link* parentLink;
-};
-</syntaxhighlight>
+<br>
+class RoadSegment { <br> public: <br> Link* parentLink; <br> }; <br>
 
 In order to access the Link class, you have two options:
-* '''Header Include''': Add the line <tt>#include "Link.hpp"</tt> to the top of the file. 
-* '''Forward Declaration''': Add the line <tt>class Link;</tt> to the top of the file (within the namespace).
+* **Header Include**: Add the line <tt>#include "Link.hpp"</tt> to the top of the file. 
+* **Forward Declaration**: Add the line <tt>class Link;</tt> to the top of the file (within the namespace).
 
 Using forward declarations leads to faster compile times, because changing Link.hpp will not force RoadSegment.hpp to recompile. You should always use forward declarations, except in these cases:
 * If you are defining a sub-class.
-* If you are using a class by '''value''' (e.g., <tt>Link parentLink</tt>) 
+* If you are using a class by **value** (e.g., <tt>Link parentLink</tt>) 
 * If you are accessing a static method of a class
-* If you are creating or deleting a pointer to an object using ''new''. (This includes deleting pointers to objects which are passed in to functions).
+* If you are creating or deleting a pointer to an object using **new**. (This includes deleting pointers to objects which are passed in to functions).
 
-In each of the above cases, you must use a '''header include''', because the compiler will need specific information about an object's size or layout.
+In each of the above cases, you must use a **header include**, because the compiler will need specific information about an object's size or layout.
 
-'''Note:''' There's a good example of using a forward declaration in a .hpp file and then including the header files in the cpp file. (We use this in the config file loader). Might want to put that in its own section on ''where'' to include header files.
+**Note:** There's a good example of using a forward declaration in a .hpp file and then including the header files in the cpp file. (We use this in the config file loader). Might want to put that in its own section on ''where'' to include header files.
 
 
 
