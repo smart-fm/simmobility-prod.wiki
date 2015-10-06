@@ -276,19 +276,19 @@ Also, as a general rule, you should avoid putting a lot of logic into constructo
 ### Comments 
 
 
-|/**
- * Saves data to the given file.
- *
- * @param fileName to save the data.
- * @return true if data was saved to the file, false otherwise.
- */ |
+\/**
+ \* Saves data to the given file.
+ \*
+ \* @param fileName to save the data.
+ \* @return true if data was saved to the file, false otherwise.
+ \*/ 
 
 bool saveDataToFile(const string& fileName);
 
 
 ### Including C system libraries 
 
-When including C system libraries, prefer the syntax '''#include <cmath>''' over '''#include<math.h>'''. This makes it easier to determine when we are using system libraries and when we are using third-party libraries. 
+When including C system libraries, prefer the syntax **#include <cmath>** over **#include<math.h>**. This makes it easier to determine when we are using system libraries and when we are using third-party libraries. 
 
 This is a minor guideline (e.g., no need to go scouring the code base for "wrong" examples; just consider doing this in any new code.)
 
@@ -296,13 +296,13 @@ This is a minor guideline (e.g., no need to go scouring the code base for "wrong
 
 ### Using Distributed Version Control 
 
-Git distinguishes between the '''local''' repository on your computer, and the '''shared''' repository on the server.
+Git distinguishes between the **local** repository on your computer, and the **shared** repository on the server.
 Make sure you understand the difference, or the following guidelines will not make much sense.
 
 
 ### Single-Purpose Commits; Stable Pushes 
 
-Each commit to your local repository should attempt to accomplish one single task '''or less'''. Do not lump all your changes into a single commit. Finally, once you are sure that your changes do not break existing code, push all your commits to the repository.
+Each commit to your local repository should attempt to accomplish one single task **or less**. Do not lump all your changes into a single commit. Finally, once you are sure that your changes do not break existing code, push all your commits to the repository.
 
 If, for example, you encounter an undocumented bug while adding a new feature, do not present both the bug fix and the feature as one commit. Instead, do one of the following:
 * Stash your changes. Then, fix the bug and commit the bug fix. Un-stash your earlier changes, finish adding the new feature, and commit that. Now, push both commits to the shared repository.
