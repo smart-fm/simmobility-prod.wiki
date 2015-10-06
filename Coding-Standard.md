@@ -18,7 +18,7 @@ If you need help, ask for it. In other words, if you don't understand something 
 
 ### File Names 
 
-Header and source files that contain C++ code shall use the extensions .hpp and .cpp. Only use the extensions .h and .c if the header or source file in question contains only C code and it is intended for C-style compilation. 
+Header and source files that contain C++ code shall use the extensions **.hpp** and **.cpp**. Only use the extensions .h and .c if the header or source file in question contains only C code and it is intended for C-style compilation. 
 
 ''NOTE'': Currently, some temporary files use the .h extension. 
 
