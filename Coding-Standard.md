@@ -263,9 +263,9 @@ You should include any needed files in the following order:
 
 ### Declaring and Defining Functions 
 
-First, note that a function '''declaration''' includes only the function name, its parameters, and return value. This is sometimes called a ''function prototype''. On the other hand, a function '''definition''' contains the entire body of the function. 
+First, note that a function **declaration** includes only the function name, its parameters, and return value. This is sometimes called a ''function prototype''. On the other hand, a function **definition** contains the entire body of the function. 
 
-As a general rule, your header files should contain only '''declarations'''. There are a few exceptions to this rule:
+As a general rule, your header files should contain only **declarations**. There are a few exceptions to this rule:
 * Simple "get" and "set" functions may be defined in the header file if they do not require another file to be #included as a result.
 * Constructors which do not contain any logic should be defined in the header file. Initializer lists are ok, but if you are doing anything inside the braces of the constructor it should go in the cpp file.
 * Un-implemented functions should be defined inside the header file (and should throw a runtime_exception).
@@ -275,15 +275,16 @@ Also, as a general rule, you should avoid putting a lot of logic into constructo
 
 ### Comments 
 
-<syntaxhighlight lang="cpp">
-/**
+
+|/**
  * Saves data to the given file.
  *
  * @param fileName to save the data.
  * @return true if data was saved to the file, false otherwise.
- */
+ */ |
+
 bool saveDataToFile(const string& fileName);
-</syntaxhighlight>
+
 
 ### Including C system libraries 
 
