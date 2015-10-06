@@ -186,10 +186,10 @@ Declare local variables as close to their use as is reasonably possible. This ma
 Avoid declaring global variables, global functions, and macros (which are global by default). Most global variables or functions can be represented as static class items (e.g., <tt>sim_mob::Driver::MAX_DRIVER_SPEED</tt>). Most macros can be represented as enums, constants, or inline functions. If you must #define a macro, try to do it within a local scope and then immediately #undef it.
 
 See also: 
-* [http://www.parashift.com/c++-faq-lite/inline-functions.html#faq-9.5 ]C++ FAQ - Macros are Evil #1]
-* [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.4 ]C++ FAQ - Macros are Evil #2]
-* [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.5 ]C++ FAQ - Macros are Evil #3]
-* [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.6 ]C++ FAQ - Macros are Evil #4]
+* C++ FAQ - Macros are Evil #1 [http://www.parashift.com/c++-faq-lite/inline-functions.html#faq-9.5 ]
+* C++ FAQ - Macros are Evil #2 [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.4 ]
+* C++ FAQ - Macros are Evil #3 [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.5 ]
+* C++ FAQ - Macros are Evil #4 [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.6 ]
 
 
 **NOTE:** The current code has a lot of globally-scoped data. This is slowly being shuffled into classes. 
