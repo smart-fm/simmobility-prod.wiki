@@ -176,8 +176,7 @@ Declare local variables as close to their use as is reasonably possible. This ma
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
-|int x = 10; <br> int y = 12; <br><br> /* some code */ <br><br> int radius = 30; <br> int circumference = 2 * 3.14 * radius; <br> | int x, y, radius, circumference; <br> x = 10; <br> y = 12; <br><br> /* some code */ <br><br> radius = 30; <br> circumference = 2 * 3.14 * radius; |
-
+|int x = 10; <br> int y = 12; <br><br> /* some code */ <br><br> int radius = 30; <br> int circumference = 2 * 3.14 * radius; <br> | int x, y, radius, circumference; <br> x = 10; <br> y = 12; <br><br> /* some code */ <br><br> radius = 30; <br> circumference = 2 * 3.14 * radius;
 | //Initialize a variable on the same line if possible. <br> int x = 10; | int x; <br> x = 10; |
 
 Agent ag;  //It is ok to declare this "early"
