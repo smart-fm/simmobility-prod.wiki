@@ -167,8 +167,8 @@ Anonymous (un-named) namespaces are allowed as a means of declaring constants or
 
 |                 Right                |   
 |--------------------------------------|
-|///file: Signal.hpp <br> <br> enum Phases { <br> PHASE_RED = 1, <br> PHASE_YELLOW = 2, <br> PHASE_GREEN = 3, <br>}; <br> class Signal { <br> bool testChangePhase(int elapsedTime, Phases currPhase); <br>
-}; <br> <br> ///file: Signal.cpp <br> namespace { <br> const int PHASE_TIMING[] = {30, 10, 20}; <br> }  //end anonymous namespace <br> <br> bool Signal::testChangePhase(int elapsedTime, Phases currPhase) <br> { <br> if (elapsedTime > PHASE_TIMING[(int)currPhase]) { <br> return true; <br> } <br> return false; <br> }
+|///file: Signal.hpp <br> <br> enum Phases { <br>    PHASE_RED = 1, <br>    PHASE_YELLOW = 2, <br>    PHASE_GREEN = 3, <br>}; <br> class Signal { <br> bool testChangePhase(int elapsedTime, Phases currPhase); <br>
+}; <br> <br> ///file: Signal.cpp <br> namespace { <br> const int PHASE_TIMING[] = {30, 10, 20}; <br> }  //end anonymous namespace <br> <br>    bool Signal::testChangePhase(int elapsedTime, Phases currPhase) <br> { <br> if (elapsedTime > PHASE_TIMING[(int)currPhase]) { <br> return true; <br> } <br> return false; <br> }
 
 
 ### Declaring Local Variables 
