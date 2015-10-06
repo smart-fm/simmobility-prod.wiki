@@ -34,7 +34,7 @@
 * [Developer Documentation]
     * New Developer's guide
          * Installation & Compilation
-              * Coding Styles
+              * [Coding Styles](https://github.com/smart-fm/simmobility/wiki/Coding-Standard)
 
 * [Modeler Documentation]
 
