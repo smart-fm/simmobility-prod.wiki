@@ -177,43 +177,10 @@ Declare local variables as close to their use as is reasonably possible. This ma
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
 |int x = 10; <br> int y = 12; <br><br> /* some code */ <br><br> int radius = 30; <br> int circumference = 2 * 3.14 * radius; <br> | int x, y, radius, circumference; <br> x = 10; <br> y = 12; <br><br> /* some code */ <br><br> radius = 30; <br> circumference = 2 * 3.14 * radius;
-| //Initialize a variable on the same line if possible. <br> int x = 10; | int x; <br> x = 10; |
-
-Agent ag;  //It is ok to declare this "early"
-for (size_t i=0; i<1000; i++) {
-  ag.setPos(i, i*2);
-  ag.doSomething();
-}
-</syntaxhighlight>
-
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-for (size_t i=0; i<1000; i++) {
-  Agent ag;   //ag will be constructed 1000 times.
-  ag.setPos(i, i*2);
-  ag.doSomething();
-}
-</syntaxhighlight>
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int items[20];
-for (int id=0; id<20; id++) {
-  items[id]++;
-}
-</syntaxhighlight>
-
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-int items[20];
-int id;
-for (id=0; id<20; id++) {
-  items[id]++;
-}
-</syntaxhighlight>
-
-|}
+| //Initialize a variable on the same line if possible. <br> int x = 10; | int x; <br> x = 10; 
+| Agent ag;  //It is ok to declare this "early" <br> for (size_t i=0; i<1000; i++) { <br> ag.setPos(i, i*2); <br> ag.doSomething(); <br> } | for (size_t i=0; i<1000; i++) { <br> Agent ag;   //ag will be constructed 1000 times. <br> ag.setPos(i, i*2); <br> ag.doSomething(); <br> }
+| int items[20]; <br> for (int id=0; id<20; id++) { <br> items[id]++; <br> } <br>
+| int items[20]; <br> int id; <br> for (id=0; id<20; id++) { <br> items[id]++; <br> }
 
 ### Avoid Global Items, Esp. Macros 
 
