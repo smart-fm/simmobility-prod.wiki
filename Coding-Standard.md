@@ -1,4 +1,6 @@
-The C++ Style Guide explains how to structure your code in Sim Mobility. C++ is a very expressive language, and there are some things which should be done one way and not another. This document covers all of these cases. If there is still some confusion, please add your questions to the Discussion page. 
+Every developer has his own preferred style of coding. The objective of this document is to define a code-style for all code within the SimMobility project.
+
+The C++ Style Guide explains how to structure your code in SimMobility. C++ is a very expressive language, and there are some things which should be done one way and not another. This document tries to cover all of these cases. If there is still some confusion, please add your questions to the Discussion page. 
 
 Some of the points here were inspired by the [http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml Google C++ Style Guide].
 
@@ -24,35 +26,34 @@ Header and source files that contain C++ code shall use the extensions **.hpp** 
 
 ### Class Names 
 
-When naming a class or struct, the following guidelines apply:
+When naming a class or struct or union, the following guidelines apply:
 
 * Name the class after what it is or what it accomplishes.
 * A class should stand on its own. It doesn't matter what it derives from.
 * Use UpperCamelCasing. The first letter of each word in a class's name (including the first word) should be uppercase. Remaining letters are lowercase, except where uppercase makes sense (e.g., acronyms).
 * An underscore, "_", should be used as a seperator between two words if the last letter of the first word is uppercase. Underscores should not otherwise be used in class names.
-* This naming convention also applies to structs, unions and enums.
+* This naming convention **also applies to enum names**.
 
 |           Right              |            Wrong             |
 |------------------------------|------------------------------|
 | class AutonomousVehicle {};  | class AutonomousVehicle {};  |
 | class TypeO_Positive {};     | class TYPE_O_POSITIVE {};    |
 | class MainGPS_Receiver {};   | class MainGPSReceiver {};    |
-| class PhD_Student {};        | class PhdStudent {};         |
+| struct PhD_Student {};       | struct PhdStudent {};        |
 
 
 
 
 ### Constant Names 
 
-Constants and definitions names should be spelled using all uppercase letters with underscores, "_" as
-separators. Enum elements are like class naming, and all enum elements within the same enum should be
-given the same single-word prefix.
+Constant names should be spelled using all uppercase letters with underscores, "_" as separators. Enum elements are also considered as constants. All elements within the same enum should be given the same single-word prefix.
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
 | #define DEBUG_ON                     |  #define DEBUGON                      |
 | const int SIMULATION_END_TIME = 10;  | const int SimulationEndTime = 10;     |
-| enum DriverTypes {                   | enum DriverTypes {                    |
+| enum DriverTypes                     | enum DriverTypes                      |
+| {                                    | {                                     |
 |     DRIVER_AGGRESSIVE,               |     AGGRESSIVE,                       |
 |     DRIVER_DEFENSIVE,                |     DRIVE_TYPE_DEFENSIVE,             |
 |     DRIVER_SITUATIONAL               |     DriveT_situational                |
@@ -63,60 +64,57 @@ given the same single-word prefix.
 
 Method and function names follow a set of simple guidelines:
 * Generally speaking, a function or method exists to perform an **action**, so its name should clearly indicate what it does. Since classes are usually nouns, treating functions as verbs will allow the source code to be read more naturally.
+* Use lowerCamelCasing. The first word in the function name must be lower case. The first letter of each of the following words in the function name should be uppercase. Remaining letters of the following words are lowercase, except where uppercase makes sense (e.g., acronyms).
+* An underscore, "_", should be used as a separator between two words if the last letter of the first word is uppercase. Underscores should not otherwise be used in class names.
 * Suffixes can help to bring attention to two related functions; e.g.,
- * **max** – highest possible value
- * **count** – current value
+ * **Max** – highest possible value
+ * **Count** – current value
 * Prefixes must be used for wrapping access to private fields. They may also be used to structure functions:
  * **set** – Change a value
  * **get** – Retrieve a value
- *  **is** – Test a value
-* Use the same rule as for class names.
+ *  **is/has/can** (depending on what makes sense for the variable being tested) – Test a value
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
 | //Good: self-descriptive <br>   void saveDataToFile();          | //Bad: vague, uninformative <br>   void dataFile();    
 | //Good: proper use of suffixes <br>  int retryCount(); <br>int retryMax(); | //Bad: unclear; suffixes not used <br> int currentRetryCount(); <br> int maxNumberOfRetries();
-|//Good: prefixes used correctly <br> class NetworkReader { <br> public: <br> int getRetryCount(); <br> void setRetryCount(int newVal); <br> bool isHitRetryLimit(); <br><br> private:<br>int retryCount;<br><br>private:<br>int retryMax;<br>}; | //Bad: Prefixes used inconsistently <br> class NetworkReader {<br>public:<br>int getRetryCount();<br>void setRetryNumber(int newVal);<br>bool hasHitRetryLimit();<br><br>public:<br>int retryCount;<br><br>private:<br>int retryMax;<br>};
+|//Good: prefixes used correctly <br> class NetworkReader <br> { <br> public: <br> int getRetryCount(); <br> void setRetryCount(int newVal); <br> bool hasHitRetryLimit(); <br><br> private:<br>int retryCount;<br><br>private:<br>int retryMax;<br>}; | //Bad: Prefixes used inconsistently <br> class NetworkReader <br> {<br>public:<br>int getRetryCount();<br>void setRetryNumber(int newVal);<br>bool isHitRetryLimit();<br><br>public:<br>int retryCount;<br><br>private:<br>int retryMax;<br>};
 
 ### Function Parameter Names 
 
-Arguments of a method, function, or macro should be named in accordance with the following:
+Names for arguments of a function or macro should be in lowerCamelCasing.
 * The first character should be lower case.
 * All words after the first should begin with an uppercase letter.
 * Underscores should be used similarly to how they are used for class names.
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
-| #include "Engine.hpp" <br> class SimulationEngine {<br>public:<br>int Start(Engine& someEngine, const Engine* anotherEngine);<br>}; | #include "Engine.hpp"<br>class SimulationEngine {<br>public:<br>int Start(Engine& SomeEngine, const Engine* another_engine);<br>};|
+| #include "Engine.hpp" <br> class SimulationEngine <br> {<br>public:<br>int Start(Engine& someEngine, const Engine* anotherEngine);<br>}; | #include "Engine.hpp"<br>class SimulationEngine <br> {<br>public:<br>int Start(Engine& SomeEngine, const Engine* another_engine);<br>};|
 
 
 
 
 ### Namespaces 
 
-All classes shall be in the '''sim_mob''' namespace, or in a sub-namespace of sim_mob. The three most common sub-namespaces are '''sim_mob::short_term''', '''sim_mob::med_term''', and '''sim_mob::long_term'''. If a component's ''primary'' intended usage is in, e.g., the short term simulator, then it should be in the '''short_term''' sub-namespace. Components which are very generic should be directly in the sim_mob namespace. The closing brace for a namespace should be commented; this is optional if that closing brace appears at the
-end of a file.
+All classes shall be in the '''sim_mob''' namespace, or in a sub-namespace of sim_mob. The three most common sub-namespaces are '''sim_mob::short_term''', '''sim_mob::mid_term''', and '''sim_mob::long_term'''. For example, If the ''primary'' intended usage of a component is in the short term simulator, then it should be defined under the '''sim_mob::short_term''' namespace. Components which are very generic should be directly in the sim_mob namespace. The closing brace for a namespace should be commented to indicate which namespace is being scoped out.
 
 |                 Right                |   
 |--------------------------------------|
-| namespace sim_mob {<br> class RoadNetwork {};<br><br>namespace short_term {<br>class PedestrianModel {};<br>} //<br>short_term namespace<br>} // sim_mob namespace
-
+| namespace sim_mob <br> {<br> class RoadNetwork {};<br><br>namespace short_term <br> {<br>class PedestrianModel {};<br>} //short_term namespace<br>} // sim_mob namespace
 
 
 ### Units 
 
-If a named entity represents a quantifiable measurement in some unit (such as time, length, or mass) then it should include this as a suffix. 
-
-Coders should understand that this requirement is meant to prevent careless unit conversion errors, and they should use their discretion. Some cases that require discretion include:
+If a named entity represents a quantifiable measurement in some unit (such as time, length, or mass) then the name must specify the unit as a suffix. Coders should understand that this requirement is meant to prevent careless unit conversion errors, and they should use their discretion. Some cases that require discretion include:
 
 * The function void **GetLength(Meters& result)**, which writes the return value into a parameter of a specific unit type. This does not need to be named **GetLengthM**; the parameter type already limits the unit.
 * A confusing suffix, even if it is standardized, such as **DM**. Does this mean decimeter or decameter? In this case, the coder should spell out, e.g., **GetLengthDeciM()**.
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
-| int timeoutMS = 10; | int timeout = 10; |
+| int timeoutMs = 10; | int timeout = 10; |
 | float timeoutSecs = 0.01; | float timeoutQ = 0.01; |
-| int getLengthKM(); | int getLengthLY(); |
+| int getLengthKm(); | int getLengthLY(); |
 | int getLengthMiles(); | int getLengthDM(); |
 
 
