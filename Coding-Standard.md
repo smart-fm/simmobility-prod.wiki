@@ -276,14 +276,14 @@ Also, as a general rule, you should avoid putting a lot of logic into constructo
 ### Comments 
 
 
-\/** <br> * Saves data to the given file. <br><br> * @param fileName to save the data. <br> * @return true if data was saved to the file, false otherwise. <br> */ 
+/** <br> * Saves data to the given file. <br><br> * <br><br> * @param fileName to save the data. <br> * @return true if data was saved to the file, false otherwise. <br> */ 
 
 bool saveDataToFile(const string& fileName);
 
 
 ### Including C system libraries 
 
-When including C system libraries, prefer the syntax **#include &ltcmath&lt** over **#include&ltmath.h&lt**. This makes it easier to determine when we are using system libraries and when we are using third-party libraries. 
+When including C system libraries, prefer the syntax **#include &lt;cmath&lt;** over **#include&lt;math.h&lt;**. This makes it easier to determine when we are using system libraries and when we are using third-party libraries. 
 
 This is a minor guideline (e.g., no need to go scouring the code base for "wrong" examples; just consider doing this in any new code.)
 
