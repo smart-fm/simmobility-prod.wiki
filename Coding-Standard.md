@@ -167,28 +167,23 @@ Anonymous (un-named) namespaces are allowed as a means of declaring constants or
 
 |                 Right                |   
 |--------------------------------------|
-|///file: Signal.hpp
-|enum Phases {
-|  PHASE_RED = 1,
-|  PHASE_YELLOW = 2,
-|  PHASE_GREEN = 3,
-|};
-|class Signal {
-|  bool testChangePhase(int elapsedTime, Phases currPhase);
-|};
-|
-|///file: Signal.cpp
-|namespace {
-|  const int PHASE_TIMING[] = {30, 10, 20};
-|}  //end anonymous namespace
-|
-|bool Signal::testChangePhase(int elapsedTime, Phases currPhase) 
-|{
-|  if (elapsedTime > PHASE_TIMING[(int)currPhase]) {
-|    return true;
-|  }
-|  return false;
-|}
+|///file: Signal.hpp <br> <br> enum Phases { <br> PHASE_RED = 1, <br> PHASE_YELLOW = 2, <br> PHASE_GREEN = 3,};
+class Signal {
+  bool testChangePhase(int elapsedTime, Phases currPhase);
+};
+
+///file: Signal.cpp
+namespace {
+  const int PHASE_TIMING[] = {30, 10, 20};
+}  //end anonymous namespace
+
+bool Signal::testChangePhase(int elapsedTime, Phases currPhase) 
+{
+  if (elapsedTime > PHASE_TIMING[(int)currPhase]) {
+    return true;
+  }
+  return false;
+}
 
 
 
