@@ -203,41 +203,18 @@ See also:
 ### Include Guards 
 
 A “header guard” is a way to prevent linking the same file multiple times. All header files (.hpp) must begin with:
-
-<syntaxhighlight lang="cpp">#pragma once</syntaxhighlight>
-
+<br>
+#pragma once
+<br>
 ...as the first non-commented, non-empty line of text. This is preferred over defining constants, since it does not introduce arbitrary definitions into the global namespace.
 
 There are a set of specific, limited circumstances in which #pragma once is not effective; in these cases you may use define-based header guards as long as the source includes a comment justifying your needs.
 
-{| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
-! Right
-! Wrong 
-
-|- 
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-///file: test.hpp
-
-#pragma once
-
-class Test {
-};
-</syntaxhighlight>
-| valign="top" | 
-<syntaxhighlight lang="cpp">
-///file: test.hpp
-
-#ifndef _test_hpp_
-#define _test_hpp_
-
-class Test {
-};
-
-#endif  //_test_hpp_
+|                 Right                |                 Wrong                 |
+|--------------------------------------|---------------------------------------|
+|///file: test.hpp <br><br> #pragma once <br><br> class Test { <br> }; | ///file: test.hpp <br><br> #ifndef _test_hpp_ <br> #define _test_hpp_ <br><br> class Test { <br> }; <br><br> #endif  //_test_hpp_
 </syntaxhighlight>
 |}
-
 
 
 ### Forward Declarations 
