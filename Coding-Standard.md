@@ -163,7 +163,7 @@ We do not require the use of one syntax over the other, but we recommend Traditi
 
 ### Anonymous Namespaces 
 
-Anonymous (un-named) namespaces are allowed as a means of declaring constants or functions which will only be used in a single class. (The alternative, which is also allowed, is to declare them as '''private''' and '''static''' within the class). Anonymous namespaces are guaranteed to be unique to the translational unit (e.g., the file), and are thus  hidden from all other files. 
+Anonymous (un-named) namespaces are allowed as a means of declaring constants or functions which will only be used in a single class. (The alternative, which is also allowed, is to declare them as **private** and **static** within the class). Anonymous namespaces are guaranteed to be unique to the translational unit (e.g., the file), and are thus  hidden from all other files. 
 
 {| border="1" cellspacing="0" cellpadding="5" align="left" style="float:none;"
 ! Right
