@@ -244,8 +244,7 @@ You should always include a file by giving its fully qualified path (from the pr
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
-|///file: entities/roles/Stagecoach.hpp <br><br> #pragma once <br><br> #include "entities/Agent.hpp" <br><br> #include "StagecoachProperties.hpp"  //Same folder <br><br> //Also ok, but the previous line is preferred. <br>
-//#include "entities/roles/StagecoachProperties.hpp" | ///file: entities/roles/Stagecoach.hpp <br><br> #pragma once <br><br> //Going backwards is always wrong. <br> #include "../Agent.hpp" <br><br> //Technically correct, but confusing. <br> #include "./StagecoachProperties.hpp" <br><br> //Going backwards is always wrong. <br> #include "../../entities/roles/StagecoachProperties.hpp"
+|///file: entities/roles/Stagecoach.hpp <br><br> #pragma once <br><br> #include "entities/Agent.hpp" <br><br> #include "StagecoachProperties.hpp"  //Same folder <br><br> //Also ok, but the previous line is preferred. <br> //#include "entities/roles/StagecoachProperties.hpp" | ///file: entities/roles/Stagecoach.hpp <br><br> #pragma once <br><br> //Going backwards is always wrong. <br> #include "../Agent.hpp" <br><br> //Technically correct, but confusing. <br> #include "./StagecoachProperties.hpp" <br><br> //Going backwards is always wrong. <br> #include "../../entities/roles/StagecoachProperties.hpp"
 
 
 ### Order of included files 
