@@ -20,7 +20,7 @@
                * Parameters
                * Configurations
           * Long-term
-               * Input
+               * [Input](https://github.com/smart-fm/simmobility/wiki/Simmobility-Longterm-Input)
                * Output
                * Parameters
                * Configurations
