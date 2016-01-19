@@ -13,12 +13,12 @@
                * [Input](https://github.com/smart-fm/simmobility/wiki/Short-term-Inputs)
                * [Output] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Output)
                * [Parameters] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters)
-               * [Configurations]
+               * [Configurations] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration)
           * Mid-term
-               * [Input]
-               * [Output]
-               * [Parameters]
-               * [Configurations]
+               * [Input] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Input)
+               * [Output] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Output)
+               * [Parameters] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Parameters)
+               * [Configurations] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration)
           * Long-term
                * [Input](https://github.com/smart-fm/simmobility/wiki/Simmobility-Longterm-Input)
                * Output
