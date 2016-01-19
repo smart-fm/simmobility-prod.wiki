@@ -11,7 +11,7 @@
     * Simulation Inputs
           * Short-term
                * [Input](https://github.com/smart-fm/simmobility/wiki/Short-term-Inputs)
-               * Output
+               * [Output] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Output)
                * Parameters
                * Configurations
           * Mid-term
