@@ -10,7 +10,7 @@
     * [Installation](https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)
     * Simulation Inputs
           * Short-term
-               * Input
+               * [Input](https://github.com/smart-fm/simmobility/wiki/Short-term-Inputs)
                * Output
                * Parameters
                * Configurations
