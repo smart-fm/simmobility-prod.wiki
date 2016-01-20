@@ -1,4 +1,4 @@
-&nbsp;&nbsp;&nbsp;&nbsp;SimMobilityMT consists of three main components: Pre-day, Within-day and Supply simulator in which within-day and supply simulator go hand in hand.    
+- SimMobilityMT consists of three main components: Pre-day, Within-day and Supply simulator in which within-day and supply simulator go hand in hand.    
   
    
 PRE_DAY:    
