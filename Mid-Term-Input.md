@@ -1,10 +1,10 @@
-- SimMobilityMT consists of three main components: Pre-day, Within-day and Supply simulator in which within-day and supply simulator go hand in hand.    
+&nbsp;&nbsp;&nbsp;&nbsp;SimMobilityMT consists of three main components: Pre-day, Within-day and Supply simulator in which within-day and supply simulator go hand in hand.    
   
    
 PRE_DAY:    
-&nbsp;&nbsp;&nbsp;&nbsp;The inputs for pre-day are as follows:   
-&nbsp;&nbsp;&nbsp;&nbsp;1) Long-term population    
-&nbsp;&nbsp;&nbsp;&nbsp;2) Socio-demographics (Traffic Analysis Zone (TAZ) data, zone to zone travel times and costs)   
+The inputs for pre-day are as follows:   
+- Long-term population    
+- Socio-demographics (Traffic Analysis Zone (TAZ) data, zone to zone travel times and costs)   
  
    
 WITHIN-DAY:   
