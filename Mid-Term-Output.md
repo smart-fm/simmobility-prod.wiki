@@ -1,18 +1,18 @@
 PRE-DAY:    
-&nbsp;&nbsp;&nbsp;&nbsp;The outputs of pre-day are as follows:       
-&nbsp;&nbsp;&nbsp;&nbsp;1) Daily Activity Schedule    
-&nbsp;&nbsp;&nbsp;&nbsp;The following are configurable outputs:   
-&nbsp;&nbsp;&nbsp;&nbsp;1) Output activity schedule   
-&nbsp;&nbsp;&nbsp;&nbsp;2) Output predictions    
+The outputs of pre-day are as follows:       
+- Day Activity Schedule - It is an initial overall daily activity schedule of the agent, particularly its activity sequence (including tours and sub-tours), with preferred modes, departure times by half hour slots, and destinations    
+The following are configurable outputs:   
+- Output activity schedule - outputs the pre-day predictions as activity schedule in CSV format   
+- Output predictions - outputs the pre-day's predicted tours and stops to MongoDB    
     
 WITHIN-DAY:    
-&nbsp;&nbsp;&nbsp;&nbsp;The outputs of within day are as follows:    
-&nbsp;&nbsp;&nbsp;&nbsp;1) out.txt       
-&nbsp;&nbsp;&nbsp;&nbsp;2) journeytime.csv   
-&nbsp;&nbsp;&nbsp;&nbsp;3) waitingcount.csv    
-&nbsp;&nbsp;&nbsp;&nbsp;4) waitingtime.csv    
-&nbsp;&nbsp;&nbsp;&nbsp;5) subtrip_level_travel_metrics.csv    
-&nbsp;&nbsp;&nbsp;&nbsp;6) link_travel_time.txt   
-&nbsp;&nbsp;&nbsp;&nbsp;7) traveltime.csv    
-&nbsp;&nbsp;&nbsp;&nbsp;The following are configurable outputs:   
-&nbsp;&nbsp;&nbsp;&nbsp;1) screenLineCount.txt   
+The outputs of within day are as follows:    
+- out.txt - Actual movement trajectories to be simulated       
+- journeytime.csv - Gives information on the arrival times, waiting times and occupancy of all the buses that arrive at any given bus stop  
+- waitingcount.csv - Gives information on the number of passengers waiting in a bus stop at a given time    
+- waitingtime.csv - Gives information on the amount of time any given person has waited at a bus stop for a specific bus line    
+- subtrip_level_travel_metrics.csv    
+- link_travel_time.txt   
+- traveltime.csv    
+The following are configurable outputs:   
+- screenLineCount.txt   
