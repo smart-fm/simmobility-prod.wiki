@@ -13,4 +13,4 @@ WITHIN-DAY:
 &nbsp;&nbsp;&nbsp;&nbsp;2) Road network   
 &nbsp;&nbsp;&nbsp;&nbsp;3) Generated pathsets   
 &nbsp;&nbsp;&nbsp;&nbsp;4) Default travel time values   
-&nbsp;&nbsp;&nbsp;&nbsp;5) Real-time travel time values 
+&nbsp;&nbsp;&nbsp;&nbsp;5) Simulated travel time values 
