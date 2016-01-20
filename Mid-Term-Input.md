@@ -3,8 +3,8 @@
    
 PRE_DAY:    
 The inputs for pre-day are as follows:   
-    * 1) Long-term population    
-*     2) Social demographics   
+&nbsp;&nbsp;1) Long-term population    
+&nbsp;&nbsp;2) Social demographics   
  
    
 WITHIN-DAY:   
