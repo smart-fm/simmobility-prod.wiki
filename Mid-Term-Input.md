@@ -4,7 +4,7 @@
 PRE_DAY:    
 &nbsp;&nbsp;&nbsp;&nbsp;The inputs for pre-day are as follows:   
 &nbsp;&nbsp;&nbsp;&nbsp;1) Long-term population    
-&nbsp;&nbsp;&nbsp;&nbsp;2) Social demographics   
+&nbsp;&nbsp;&nbsp;&nbsp;2) Socio-demographics (taz data, zone to zone travel times and costs)   
  
    
 WITHIN-DAY:   
