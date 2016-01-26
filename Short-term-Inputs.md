@@ -19,3 +19,5 @@ The section _network_ in the simrun_ShortTerm.xml file specifies how the network
 &nbsp;&nbsp;&nbsp;`< network_xml_file_output value= <file_path> />`    
 &nbsp;&nbsp;&nbsp;`< network_database database= <database_id> credentials= <credential_id> proc_map=<proc_map_id> />`      
 `</network>`
+
+If the network is supplied through a database, the _network_source_value_ should be specified as "database". In this case it is mandatory to give information on the source and log in credentials for the database in the _network_database_. 
