@@ -86,7 +86,19 @@ The driver characteristics and behaviour are in a file named _driver_param.xml_.
 `<generic_props>`        
 &nbsp;&nbsp;&nbsp;`<property key="driver_behaviour_file" value=<file-path> />`     
 &nbsp;&nbsp;&nbsp;`.`     
-`</generic_props>`       
+`</generic_props>`  
+The _driver_param.xml_ is explained in detail in the parameters section. 
+
+Apart from the above inputs, all the configuration files also act as an input to SimMobilityST.     
+- simulation.xml   
+The simulation.xml file contains execution and simulation parameters related to SimMobility.        
+- simrun_ShortTerm.xml  
+The simrun_ShortTerm.xml contains all short-term specific configuration parameters    
+- pathset_config.xml    
+The pathset_config.xml file contains the configuration settings related to private traffic routechoice.     
+- driver_param.xml       
+The driver_param file contains the driver behaviour parameters and characteristics used by SimMobilityST  
+
 
 
 
