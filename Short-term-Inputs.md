@@ -7,8 +7,8 @@ SimMobilityST requires the following inputs:
                   
 These main inputs are supplied to SimMobilityST through a series of configuration files as follows.          
              
-Road Network:     
-       
+**Road Network:** 
+***    
 The Network Database contains the physical representation of the network. The network in SimMobilityST is composed of a road network layer, a pedestrian layer and a public transportation layer. The network layer, in turn, is composed of Nodes and Links, with Segments, Poly-lines and Lanes, the public transportation layer with bus stops, bus routes etc. This network is supplied as an input to the simulation through the file **simrun_ShortTerm.xml** either as a database or as files.     
 
 The section _network_ in the simrun_ShortTerm.xml file specifies how the network is supplied to the simulation.Sample of the network section is as follows.    
@@ -47,5 +47,51 @@ If the network is supplied through a database, the _network_source_value_ should
 &nbsp;&nbsp;&nbsp;`.`        
 &nbsp;&nbsp;&nbsp;`.`     
 &nbsp;&nbsp;&nbsp;`.`        
-`</db_proc_groups>`      
+`</db_proc_groups>`    
+
+If the network pertaining to this proc_map is to be loaded, then the _proc_map_ in the _network_database_ should be specified as "singapore". This is how network is supplied to a simulation through database.
+
+The other case is to supply the network through files. If so, the _network_source_value_ should be specified as "xml" and the paths for the input and output file should be given in _network_xml_file_input_ and _network_xml_file_output_ respectively. (*Need more explanation*)
+
+**Traveller Trip Chains:**
+***
+SimMobilityST takes the trip chain as input and provides a microscopic level simulation. These trip chains are supplied either through database or through files. The _load_agents tag is used to specify the order in which the agents are to be loaded into the simulation. If the value is set to “drivers” as the following format, 
+`<load_agents order = “drivers”>`, the agents will be loaded from the files that are specified in tripFiles. The tripchain files can be specified in the following format.      
+`<tripFile name = “CarTrips” fileName = <file-path> />`         
+If the value is set to “database” as `<load_agents order = “database”>`, the agents will be loaded from the database based on the stored procedure specified in the proc_map _trip_chains_ pertaining to the network.  
+
+**Pathsets:**
+***
+Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are generated  as a part of the Mid-term model and are passed to SimMobilityST as an input through pathset_config.xml file. All that is required for short-term from the pathset-config file is the name of the table that holds the private traffic pathsets and is set in _pathset_table_ in the _private_pathset_ section. Also, the _private_pathset_ and _public_pathset_ should be enabled and set to normal mode. Sample of the file is as follows.
+
+`<pathset enabled = "true">`          
+`&nbsp;&nbsp;&nbsp;<private_pathset enabled="true" mode="normal">`      
+`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<tables pathset_table=<private_pathset_table> ...../> `        
+`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.`      
+`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.`         
+`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.`      
+`&nbsp;&nbsp;&nbsp;</private_pathset>`      
+`&nbsp;&nbsp;&nbsp;.`      
+`&nbsp;&nbsp;&nbsp;.`        
+`&nbsp;&nbsp;&nbsp;<public_pathset enabled="true" mode="normal">`      
+`&nbsp;&nbsp;&nbsp;.`    
+`&nbsp;&nbsp;&nbsp;.`      
+`&nbsp;&nbsp;&nbsp;.`      
+`&nbsp;&nbsp;&nbsp;</public_pathset>`        
+`</pathset>`  
+
+**Driver Characteristics:**
+***
+The driver characteristics and behaviour are in a file named _driver_param.xml_. This file is given as an input to SimMobilityST by specifying the file name in the _generic_props_ section as follows.
+`<generic_props>`        
+&nbsp;&nbsp;&nbsp;`<property key="driver_behaviour_file" value=<file-path> />`     
+&nbsp;&nbsp;&nbsp;`.`
+`</generic_props>`       
+
+
+
+
+            
+
+  
   
