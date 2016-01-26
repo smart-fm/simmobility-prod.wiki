@@ -85,7 +85,7 @@ Pathsets are a set of paths that are available for any given origin-destination 
 The driver characteristics and behaviour are in a file named _driver_param.xml_. This file is given as an input to SimMobilityST by specifying the file name in the _generic_props_ section as follows.
 `<generic_props>`        
 &nbsp;&nbsp;&nbsp;`<property key="driver_behaviour_file" value=<file-path> />`     
-&nbsp;&nbsp;&nbsp;`.`
+&nbsp;&nbsp;&nbsp;`.`     
 `</generic_props>`       
 
 
