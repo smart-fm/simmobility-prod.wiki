@@ -14,8 +14,8 @@ The Network Database contains the physical representation of the network. The ne
 The section _network_ in the simrun_ShortTerm.xml file specifies how the network is supplied to the simulation.Sample of the network section is as follows.    
 
 `<network>`    
-&nbsp;&nbsp;&nbsp;`< network_source value=<source_value> />`   
-&nbsp;&nbsp;&nbsp;`< network_xml_file_input value=<file_path> />`    
-&nbsp;&nbsp;&nbsp;`< network_xml_file_output value=<file_path> />`    
-&nbsp;&nbsp;&nbsp;`< network_database database=<database_id> credentials=<credential_id> proc_map=<proc_map_id> />`      
+&nbsp;&nbsp;&nbsp;`< network_source value= <source_value> />`   
+&nbsp;&nbsp;&nbsp;`< network_xml_file_input value= <file_path> />`    
+&nbsp;&nbsp;&nbsp;`< network_xml_file_output value= <file_path> />`    
+&nbsp;&nbsp;&nbsp;`< network_database database= <database_id> credentials= <credential_id> proc_map=<proc_map_id> />`      
 `</network>`
