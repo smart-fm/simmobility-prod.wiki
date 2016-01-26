@@ -23,28 +23,28 @@ The section _network_ in the simrun_ShortTerm.xml file specifies how the network
 If the network is supplied through a database, the _network_source_value_ should be specified as "database". In this case it is mandatory to give information on the source and log in credentials for the database in the _network_database_ where _database_ specifies the database id and _credentials_ specifies the credential id. This is used to establish connection with the database that is holding the network data. The database and credential information can be configured in the simulation.xml file. _proc_map_specifies the group of stored procedures that are to be executed in order to load the various components of the network into the simulation. This is specified in the _db_proc_groups_ section in the same file simrun_ShortTerm.xml. Sample of the section is as follows.
 
 `<db_proc_groups>`
-`<proc_map id="singapore" format="aimsun">`
-`<mapping name="nodes" procedure="get_singapore_nodes()"/>`
-`<mapping name="links" procedure="get_singapore_links()"/>`
-`<mapping name="turning_groups" procedure="get_singapore_turning_groups()"/>`
-`<mapping name="turning_paths" procedure="get_singapore_turning_paths()"/>`
-`<mapping name="turning_polylines" procedure="get_singapore_turning_polylines()"/>`
-`<mapping name="turning_conflicts" procedure="get_singapore_turning_conflicts()"/>`
-`<mapping name="road_segments" procedure="get_singapore_road_segments()"/>`
-`<mapping name="segment_polylines" procedure="get_singapore_segment_polylines()"/>`
-`<mapping name="lanes" procedure="get_singapore_lanes()"/>`
-`<mapping name="lane_polylines" procedure="get_singapore_lane_polylines()"/>`
-`<mapping name="lane_connectors" procedure="get_singapore_lane_connectors()"/>`
-`<mapping name="bus_stops" procedure="get_singapore_bus_stops()"/>`
-`<mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_frequency()"/>`
-`<mapping name="pt_bus_routes" procedure="get_pt_bus_routes()"/>`
-`<mapping name="pt_bus_stops" procedure="get_pt_bus_stops()"/>`
-`<mapping name="erp_gantry_zone" procedure="get_erp_gantry_zone()"/>`
-`<mapping name="erp_section" procedure="get_erp_section()"/>`
-`<mapping name="erp_surcharge" procedure="get_erp_surcharge()"/>`
-`</proc_map>`
-`.`
-`.`
-`.`
-`.`
-`</db_proc_groups>`
+`<proc_map id="singapore" format="aimsun">`   
+`<mapping name="nodes" procedure="get_singapore_nodes()"/>`    
+`<mapping name="links" procedure="get_singapore_links()"/>`          
+`<mapping name="turning_groups" procedure="get_singapore_turning_groups()"/>`              
+`<mapping name="turning_paths" procedure="get_singapore_turning_paths()"/>`            
+`<mapping name="turning_polylines" procedure="get_singapore_turning_polylines()"/>`            
+`<mapping name="turning_conflicts" procedure="get_singapore_turning_conflicts()"/>`            
+`<mapping name="road_segments" procedure="get_singapore_road_segments()"/>`          
+`<mapping name="segment_polylines" procedure="get_singapore_segment_polylines()"/>`        
+`<mapping name="lanes" procedure="get_singapore_lanes()"/>`       
+`<mapping name="lane_polylines" procedure="get_singapore_lane_polylines()"/>`        
+`<mapping name="lane_connectors" procedure="get_singapore_lane_connectors()"/>`          
+`<mapping name="bus_stops" procedure="get_singapore_bus_stops()"/>`      
+`<mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_frequency()"/>`      
+`<mapping name="pt_bus_routes" procedure="get_pt_bus_routes()"/>`      
+`<mapping name="pt_bus_stops" procedure="get_pt_bus_stops()"/>`         
+`<mapping name="erp_gantry_zone" procedure="get_erp_gantry_zone()"/>`          
+`<mapping name="erp_section" procedure="get_erp_section()"/>`            
+`<mapping name="erp_surcharge" procedure="get_erp_surcharge()"/>`       
+`</proc_map>`         
+`.`        
+`.`        
+`.`     
+`.`        
+`</db_proc_groups>`        
