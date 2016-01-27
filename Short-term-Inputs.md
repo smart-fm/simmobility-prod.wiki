@@ -63,9 +63,10 @@ If the value is set to “database” as `<load_agents order = “database”>`,
 **Pathsets:**
 ***
 Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are generated  as a part of the Mid-term model and are passed to SimMobilityST as an input through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_ShortTerm.xml as follows.    
-`<path-set-config-file value=<file-path> />`         
- All that is required for short-term from the pathset-config file is the name of the table that holds the private traffic pathsets and is set in _pathset_table_ in the _private_pathset_ section. Also, the _private_pathset_ and _public_pathset_ should be enabled and set to normal mode. Sample of the file is as follows.
-
+`<path-set-config-file value=<file-path> />`       
+In the pathset-config file, it is required that _private_pathset_ and _public_pathset_ are enabled and are set to normal mode. The tables for private pathsets, historical travel time and default travel time are provided. The stored procedures that are required to access the required tables are also mentioned. The other sections such as the _utility_parameters_ etc are used for path choice.     
+Sample of the file is as follows.   
+   
 `<pathset enabled = "true">`          
 &nbsp;&nbsp;&nbsp;`<private_pathset enabled="true" mode="normal">`      
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<tables pathset_table=<private_pathset_table> ...../> `        
