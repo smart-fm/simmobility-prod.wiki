@@ -102,15 +102,15 @@ The key _intersection_driving_model_ specifies the short-term driving model in i
 
 The _workers_ section holds the properties of the worker threads. Sample of this section is as follows.
 `<workers>`      
-`<person count="2" granularity="100 ms"/> <!-- Person agents (with Roles) -->`       
-`<signal count="1" granularity="1 second"/> <!-- Traffic signals -->`     
-`<intersection_manager count="0" granularity="500 ms"/> <!-- Intersection managers -->`      
-`<communication count="0" granularity="100 ms"/>  <!-- Communication simulator -->`       
+`<person count="2" granularity="100 ms"/>`       
+`<signal count="1" granularity="1 second"/>`     
+`<intersection_manager count="0" granularity="500 ms"/>`      
+`<communication count="0" granularity="100 ms"/>`       
 `</workers>`       
 _person_ is for the person agents with roles, _signal_ is for traffic signals, _intersection_manager_ is for intersection managers and _communication_ is for the communication simulator. The granularity of each component must be a multiple of the "base" granularity that is specified in _base_granularity_ in simulation.xml file.    
-
-(*FMOD?*)   
-           
+      
+(*FMOD?*)     
+            
 The _vehicleTypes_ section has information on length, width and capacity properties for various types of vehicles. Sample of this section is as follows.      
 `<vehicleTypes>`  
 `<vehicleType name="Car" length="4.0" width="2.0" capacity="4"/>`   
