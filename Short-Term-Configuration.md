@@ -128,5 +128,5 @@ The _person_characteristics_ section has information on characteristics of peopl
 In order to enable buses in the simulation, the _busController_ should be enabled. Also it is important to make sure that the stored procedures pertaining to bus dispatch frequency, bus routes, bus stops are provided. The _busline_control_type_ is a control strategy for buses. This is used to control or avoid bus bunching where a group of two or more buses, which were scheduled to be evenly spaced running along the same route, instead running in the same location at the same time. The format is as follows.      
 `<property key="busline_control_type" value="headway_based" />`       
 It can take values such as "headway_based", "evenheadway_based", "hybrid_based", or (default) "no_control". The value "headway_based" is commonly used as the consecutive buses of the same line maintain a specific headway, hence avoiding bus bunching.
-
+   
 The _travel_time_update_ specifies the time interval for each of which the link_travel_time file will be updated.   
