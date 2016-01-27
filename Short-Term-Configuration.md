@@ -94,7 +94,7 @@ The _aura_manager_impl_ specifies the method in which the aura manager is implem
 
 The _commsim_ section defines the communication settings. If _commsim_ is disabled, the Broker is never added; Hence, no communication activities take place. (*Explanation*)
 
-The _partitioning_solution_id_ is a property for SimMobility-MPI
+The _partitioning_solution_id_ is a property for SimMobility-MPI.
 
 The _generic_props_ section includes some of the generic properties that are related to short-term. 
 The key _buses_per_stop_ is used to specify the number of buses a bus stop can accommodate. Since we don't have this data currently, we are using it as a generic property.
