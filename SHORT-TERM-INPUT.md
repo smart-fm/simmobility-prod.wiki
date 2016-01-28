@@ -7,7 +7,7 @@ SimMobilityST requires the following inputs:
                   
 These main inputs are supplied to SimMobilityST through a series of configuration files as follows.          
              
-Road Network: 
+###Road Network 
 =    
 The Network Database contains the physical representation of the network. The network in SimMobilityST is composed of a road network layer, a pedestrian layer and a public transportation layer. The network layer, in turn, is composed of Nodes and Links, with Segments, Polylines and Lanes, the public transportation layer with bus stops, bus routes etc.   
 
@@ -69,7 +69,7 @@ The other case is to supply the network through files. If so, the _network_sourc
 ```     
 (Need to add explanation on xml file formats)      
     
-Traveller Trip Chains:   
+###Traveller Trip Chains   
 =
 SimMobilityST takes the trip chain as input and provides a microscopic level simulation. These trip chains are supplied either through database or through files. The _load_agents_ is used to specify the order in which the agents are to be loaded into the simulation.   
    
@@ -105,7 +105,7 @@ A  sample format of the file carTrips is shown below.
    </trips>  
 ```      
    
-Pathsets:   
+###Pathsets   
 =
 Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are to be generated before running SimMobilityST. The procedure to generate these pathsets are explained in the Pathset Generation section.  
     
