@@ -6,7 +6,8 @@ The following are the steps for running SimMobilityMT:
 - Pathset Generation   
 - Within-day Model  
   
-PRE_DAY:   
+##Pre-day   
+***   
      
 The inputs for pre-day are as follows:   
 - Long-term population    
