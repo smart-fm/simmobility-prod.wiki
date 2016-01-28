@@ -19,8 +19,8 @@ In order to supply the network through database, the _network_source_value_ shou
 
 ``` 
 <network>   
-     < network_source value= "database" />   
-     < network_database database= <database_id> credentials= <credential_id> proc_map=simmobilitycity />         
+   < network_source value= "database" />   
+   < network_database database= <database_id> credentials= <credential_id> proc_map=simmobilitycity />         
 </network>   
 ```     
       
