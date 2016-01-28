@@ -12,3 +12,5 @@ If _outputEnabled_ is set to false, the file will not be generated. If it is set
 `<short-term_density-map updateInterval= <user_defined_value> outputEnabled="true" file-name=<file-path> />`       
 If _outputEnabled_ is set to false, the file will not be generated. If it is set to true, vehicle density will be output to the file that is mentioned in the _file-name_ path.   
 (*Need to explain format of o/p file*) 
+   
+- LinkTravelTime.csv -  
