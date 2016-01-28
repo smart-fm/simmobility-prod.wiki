@@ -17,13 +17,13 @@ This network is supplied as an input to the simulation through the network secti
    
 In order to supply the network through database, the _network_source_value_ should be specified as "database". In this case, it is mandatory to give information on the source and log in credentials for the database in the _network_database_ where _database_ specifies the database id and _credentials_ specifies the credential id. Sample of this section is as follows.   
 
-`<network>`
-&nbsp;&nbsp;&nbsp;`< network_source value= "database" />`
-&nbsp;&nbsp;&nbsp;`< network_database database= <database_id> credentials= <credential_id> proc_map=simmobilitycity />`      
-`</network>`
-   
-This is used to establish connection with the database that is holding the network data. The database and credential information can be configured in the simulation.xml file (details mentioned in the configuration section). _proc_map_ specifies the group of stored procedures that are to be executed in order to load the various components of the network into the simulation. This is specified in the _db_proc_groups_ section in the same file simrun_ShortTerm.xml. Sample of the section is as follows.
-
+`<network>`   
+&nbsp;&nbsp;&nbsp;`< network_source value= "database" />`   
+&nbsp;&nbsp;&nbsp;`< network_database database= <database_id> credentials= <credential_id> proc_map=simmobilitycity />`         
+`</network>`     
+      
+This is used to establish connection with the database that is holding the network data. The database and credential information can be configured in the simulation.xml file (details mentioned in the configuration section). _proc_map_ specifies the group of stored procedures that are to be executed in order to load the various components of the network into the simulation. This is specified in the _db_proc_groups_ section in the same file simrun_ShortTerm.xml. Sample of the section is as follows.   
+    
 `<db_proc_groups>`          
 &nbsp;&nbsp;&nbsp;`<proc_map id="simmobilitycity" format="aimsun" >`   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<mapping name="nodes" procedure="get_nodes()" />`    
@@ -51,11 +51,11 @@ This is used to establish connection with the database that is holding the netwo
 &nbsp;&nbsp;&nbsp;`.`     
 &nbsp;&nbsp;&nbsp;`.`        
 `</db_proc_groups>`    
-
-If the network pertaining to this proc_map is to be loaded, then the _proc_map_ in the _network_database_ should be specified as "simmobilitycity". This is how network is supplied to a simulation through database.
-
+   
+If the network pertaining to this proc_map is to be loaded, then the _proc_map_ in the _network_database_ should be specified as "simmobilitycity". This is how network is supplied to a simulation through database.   
+    
 **How to supply network through xml files:**   
-
+    
 The other case is to supply the network through files. If so, the _network_source_value_ should be specified as "xml" and the paths for the input and output file should be given in _network_xml_file_input_ and _network_xml_file_output_ respectively in the following format.   
    
 `<network>`    
@@ -82,9 +82,9 @@ If the value is set to “drivers” as the following format,
 &nbsp;&nbsp;&nbsp;`<tripFile name = “CarTrips” fileName = <file-path> />`         
 &nbsp;&nbsp;&nbsp;`<tripFile name = “TruckTrips” fileName = <file-path> />`         
 `</tripFiles>`  
-
-A  sample format of the file carTrips is shown below.
-
+   
+A  sample format of the file carTrips is shown below.    
+   
 `<?xml version="1.0" encoding="UTF-8"?>`   
 `<trips>`   
 &nbsp;&nbsp;&nbsp;`<trip>`   
@@ -93,19 +93,19 @@ A  sample format of the file carTrips is shown below.
 &nbsp;&nbsp;&nbsp;`<trip>`   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<subTrip mode="Car" originNode="12283" destNode="19650" time="0"/>`    
 &nbsp;&nbsp;&nbsp;`</trip>`   
-&nbsp;&nbsp;&nbsp;`.`
-&nbsp;&nbsp;&nbsp;`.`
+&nbsp;&nbsp;&nbsp;`.`  
+&nbsp;&nbsp;&nbsp;`.`  
 `</trips>`  
    
-**Pathsets:**
+**Pathsets:**   
 ***
-Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are to be generated before running SimMobilityST. The procedure to generate these pathsets are explained in the Pathset Generation section. 
-
-The generated pathsets are passed to SimMobilityST as an input through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_ShortTerm.xml as follows.    
+Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are to be generated before running SimMobilityST. The procedure to generate these pathsets are explained in the Pathset Generation section.  
+    
+The generated pathsets are passed to SimMobilityST as an input through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_ShortTerm.xml as follows.     
 `<path-set-config-file value=<file-path> />`       
 In the pathset-config file, it is required that _private_pathset_ and _public_pathset_ are enabled and are set to normal mode. The tables for private pathsets, historical travel time and default travel time are provided. The stored procedures that are required to access the required tables are also mentioned. The other sections such as the _utility_parameters_ etc are used for path choice.     
 Sample of the file is as follows.   
-   
+    
 `<pathset enabled = "true">`          
 &nbsp;&nbsp;&nbsp;`<private_pathset enabled="true" mode="normal">`      
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<tables pathset_table=<private_pathset_table> ...../> `        
@@ -121,18 +121,17 @@ Sample of the file is as follows.
 &nbsp;&nbsp;&nbsp;`.`      
 &nbsp;&nbsp;&nbsp;`</public_pathset>`        
 `</pathset>`  
-
-**Driver Characteristics:**
+   
+**Driver Characteristics:**   
 ***
-The driver characteristics and behaviour are in a file named _driver_param.xml_. This file is given as an input to SimMobilityST by specifying the filename in the _generic_props_ section as follows.
+The driver characteristics and behaviour are in a file named _driver_param.xml_. This file is given as an input to SimMobilityST by specifying the filename in the _generic_props_ section as follows.   
 `<generic_props>`        
 &nbsp;&nbsp;&nbsp;`<property key="driver_behaviour_file" value=<file-path> />`     
 &nbsp;&nbsp;&nbsp;`.`     
 `</generic_props>`  
-The _driver_param.xml_ is explained in detail in the parameters section. 
-
-
-**Configuration Files:**
+The _driver_param.xml_ is explained in detail in the parameters section.   
+    
+**Configuration Files:**   
 ***
 Apart from the above inputs, all the configuration files also act as an input to SimMobilityST.     
 - simulation.xml   
@@ -143,7 +142,7 @@ The simrun_ShortTerm.xml contains all short-term specific configuration paramete
 The pathset_config.xml file contains the configuration settings related to private traffic route choice.     
 - driver_param.xml       
 The driver_param file contains the driver behaviour parameters and characteristics used by SimMobilityST  
-
+   
 A detailed explanation of all the above given configuration files is provided in the Configuration section.  
 
 
