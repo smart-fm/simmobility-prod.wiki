@@ -65,8 +65,8 @@ The other case is to supply the network through files. If so, the _network_sourc
 `</network>`   
 (Need to add explanation on xml file formats)      
     
-**Traveller Trip Chains:**   
-***
+Traveller Trip Chains:   
+=
 SimMobilityST takes the trip chain as input and provides a microscopic level simulation. These trip chains are supplied either through database or through files. The _load_agents_ is used to specify the order in which the agents are to be loaded into the simulation.   
    
 **How to supply trip chains through database:**  
@@ -97,8 +97,8 @@ A  sample format of the file carTrips is shown below.
 &nbsp;&nbsp;&nbsp;`.`  
 `</trips>`  
    
-**Pathsets:**   
-***
+Pathsets:   
+=
 Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are to be generated before running SimMobilityST. The procedure to generate these pathsets are explained in the Pathset Generation section.  
     
 The generated pathsets are passed to SimMobilityST as an input through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_ShortTerm.xml as follows.     
@@ -122,8 +122,8 @@ Sample of the file is as follows.
 &nbsp;&nbsp;&nbsp;`</public_pathset>`        
 `</pathset>`  
    
-**Driver Characteristics:**   
-***
+Driver Characteristics:   
+=
 The driver characteristics and behaviour are in a file named _driver_param.xml_. This file is given as an input to SimMobilityST by specifying the filename in the _generic_props_ section as follows.   
 `<generic_props>`        
 &nbsp;&nbsp;&nbsp;`<property key="driver_behaviour_file" value=<file-path> />`     
@@ -131,8 +131,8 @@ The driver characteristics and behaviour are in a file named _driver_param.xml_.
 `</generic_props>`  
 The _driver_param.xml_ is explained in detail in the parameters section.   
     
-**Configuration Files:**   
-***
+Configuration Files:   
+=
 Apart from the above inputs, all the configuration files also act as an input to SimMobilityST.     
 - simulation.xml   
 The simulation.xml file contains execution and simulation parameters related to SimMobility.        
