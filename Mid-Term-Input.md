@@ -12,7 +12,7 @@ The inputs for pre-day are as follows:
 - Long-term population    
 - Socio-demographics (Traffic Analysis Zone (TAZ) data, zone to zone travel times and costs)   
    
-**Long-term Population:**
+###Long-term Population:
 ***
 This is the population data that is achieved from SimMobilityLT. This data is present in the database and its source is specified in the _population_       
 WITHIN-DAY:    
