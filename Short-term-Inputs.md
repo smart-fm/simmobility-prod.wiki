@@ -13,13 +13,6 @@ The Network Database contains the physical representation of the network. The ne
 
 This network is supplied as an input to the simulation through the network section in the file **simrun_ShortTerm.xml** either as a database or as files.  
 
-`<network>`    
-&nbsp;&nbsp;&nbsp;`< network_source value= <source_value> />`   
-&nbsp;&nbsp;&nbsp;`< network_xml_file_input value= <file_path> />`    
-&nbsp;&nbsp;&nbsp;`< network_xml_file_output value= <file_path> />`    
-&nbsp;&nbsp;&nbsp;`< network_database database= <database_id> credentials= <credential_id> proc_map=<proc_map_id> />`      
-`</network>`
-
 **How to supply network through database:**   
    
 In order to supply the network through database, the _network_source_value_ should be specified as "database". In this case, it is mandatory to give information on the source and log in credentials for the database in the _network_database_ where _database_ specifies the database id and _credentials_ specifies the credential id. Sample of this section is as follows.   
