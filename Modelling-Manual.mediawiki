@@ -20,19 +20,19 @@ objects, agents...
 
 <br> 
 
-=== Mobility Simulator  ===
+=== DataBase  ===
 
 Text<br>
 
 <br>
 
-=== Control and Operation Systems<br>  ===
+=== Long-Term Simulator  ===
 
 [[Control and Operation Systems]]<br>
 
 <br>
 
-=== Communication Network Simulator<br> ===
+=== Short-Term Simulator ===
 
 Text<br>
 
