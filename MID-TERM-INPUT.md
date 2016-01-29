@@ -9,7 +9,7 @@ The following are the steps for running SimMobilityMT:
 ###PRE-DAY      
 The inputs for pre-day are as follows:   
 - Long-term population    
-- Socio-demographics (Traffic Analysis Zone (TAZ) data, zone to zone travel times and costs)   
+- Mobility performance (Traffic Analysis Zone (TAZ) data, zone to zone travel times and costs)   
    
 #### Long-term Population
 
