@@ -12,17 +12,17 @@ Sections from a sample simulation.xml file are shown below.
       
 The first section consists of the various database connection information in the following format.     
      
-`<databases>`      
-&nbsp;&nbsp;&nbsp;`<database id = <user_defined_id> dbtype=<type_of_database>>`    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<host value = <ip_address_value>/>`     
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<port value = <port_id>/>`    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<dbname value = <name_of_the_database>/>`    
-&nbsp;&nbsp;&nbsp;`</database>`    
-&nbsp;&nbsp;&nbsp;`.`       
-&nbsp;&nbsp;&nbsp;`.`       
-&nbsp;&nbsp;&nbsp;`.`       
-&nbsp;&nbsp;&nbsp;`.`      
-`</databases>`    
+```
+<databases>      
+<database id = <user_defined_id> dbtype=<type_of_database> />    
+<host value = <ip_address_value> />     
+<port value = <port_id> />    
+<dbname value = <name_of_the_database> />    
+</database>    
+.       
+.            
+</databases>    
+```   
       
 This section is followed by the log in credential information that are required to establish connections to the above mentioned databases. The credential information can either be plaintext or file-based or possibly even signed. The plaintext credential format is as follows.    
       
