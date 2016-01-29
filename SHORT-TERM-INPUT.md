@@ -107,7 +107,7 @@ A  sample format of the file carTrips is shown below.
    
 ###Pathsets   
 ***
-Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are to be generated before running SimMobilityST. The procedure to generate these pathsets are explained in the Pathset Generation section.  
+Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are to be generated before running SimMobilityST. The procedure to generate these pathsets is explained in the Pathset Generation section.  
     
 The generated pathsets are passed to SimMobilityST as an input through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_ShortTerm.xml as follows.     
 `<path-set-config-file value=<file-path> />`       
