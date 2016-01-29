@@ -1,5 +1,5 @@
 The following are the outputs of short-term:   
-- out.txt - Actual movement trajectories to be simulated. This file can be used to visualize the simulation.    
+- out.txt - Actual movement trajectories to be simulated. This file is used to visualize the simulation.    
 
 The following are the configurable outputs:    
 ###VehicleCounts.csv
