@@ -26,31 +26,35 @@ The first section consists of the various database connection information in the
       
 This section is followed by the log in credential information that are required to establish connections to the above mentioned databases. The credential information can either be plaintext or file-based or possibly even signed. The plaintext credential format is as follows.    
       
-`<credentials>`      
-&nbsp;&nbsp;&nbsp;`<plaintext-credential id = <user_defined_id>>`    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<username value = <user_name>/>`   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<password value = <password>/>` 	 
-&nbsp;&nbsp;&nbsp;`</plaintext-credential id>`      
-&nbsp;&nbsp;&nbsp;`.`      
-&nbsp;&nbsp;&nbsp;`.`    
-&nbsp;&nbsp;&nbsp;`.`      
-`</credentials>`      
+```
+<credentials>      
+<plaintext-credential id = <user_defined_id> >    
+<username value = <user_name> />   
+<password value = <password> /> 	 
+</plaintext-credential id>      
+.`      
+.`    
+.`      
+</credentials> 
+```        
    
 If the credentials are mentioned as file-based, the following format is used.            
      
-`<credentials>`   
-&nbsp;&nbsp;&nbsp;`<file-based-credential id = <user_defined_id>>`    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<file path = <path_of _the_file>/>`        
-&nbsp;&nbsp;&nbsp;`</file-based-credential id>`        
-`</credentials>`         
+```
+<credentials>   
+<file-based-credential id = <user_defined_id> >    
+<file path = <path_of _the_file> />        
+</file-based-credential id>        
+</credentials>     
+```       
       
 These credentials are loaded from a JSON file with its own special format. It is possible to list more than one file and in that case, the parser will consider the first matching credential information.     
 The credential file format is as follows.     
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	“username” : <user_defined_name>,   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	“password” : <password>,     
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	“algorithm” : <algorithm>       
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}       
+{   
+	“username” : <user_defined_name>,   
+	“password” : <password>,     
+	“algorithm” : <algorithm>       
+}       
         
 The next section defines the information that are related to simulation settings. The start_time and total_runtime determines the overall interval for which traffic is being simulated. The base granularity dictates the smallest unit of time by which the simulation proceeds. The workgroup_assignment specifies the strategy in which the new agents are added are to the workers. If it is specified as “roundrobin”, the agents are assigned to the worker in order. If it is specified as “smallest”, the agent is assigned to the worker with the smallest agent count. The parameters mutex_enforcement and auto_start_id are optional. They specify how we enforce mutual exclusion and at what value we start counting for automatically generated agent ids respectively. Sample format of this section is as follows.      
         
