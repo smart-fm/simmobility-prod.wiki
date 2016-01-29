@@ -13,7 +13,7 @@ If _outputEnabled_ is set to false, the file will not be generated. If it is set
         
 ###DensityMap.csv   
 *** 
-The density of vehicles at every road segment present at the end of the update interval. This file can be generated or not by enabling or disabling _short-term_density-map_ in the _simrun_ShortTerm.xml_ file respectively. Sample of this section is as follows.   
+The density of vehicles at every road segment is updated in the file at the end of update interval. This file can be generated or not by enabling or disabling _short-term_density-map_ in the _simrun_ShortTerm.xml_ file respectively. Sample of this section is as follows.   
 `<short-term_density-map updateInterval= <user_defined_value> outputEnabled="true" file-name=<file-path> />`           
 If _outputEnabled_ is set to false, the file will not be generated. If it is set to true, vehicle density will be output to the file that is mentioned in the _file-name_ path. The generated output file format is given below.       
 
@@ -24,7 +24,7 @@ If _outputEnabled_ is set to false, the file will not be generated. If it is set
 *** 
 The amount of time a vehicle takes to travel a specific link at a certain point of time is updated in this file. The time step for which this file should be updated is mentioned in _travel_time_update_ in the _simrun_ShortTerm.xml_ file as follows.  
 `<travel_time_update interval= "300" alpha= "0.5" />`  
-The file that is generated is later used to update the link_travel_time table in supply schema of the database. These simulated travel time information is fed back into the network as an input as well. The generated output file format is given below.       
+The file that is generated is later used to update the link_travel_time table in supply schema of the database. These simulated travel time information is fed back into the network as an input. The generated output file format is given below.       
 
 | LinkId | DownstreamLinkId | StartTime | EndTime | TravelTime | 
 |---|---|---|---|---|  
