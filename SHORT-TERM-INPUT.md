@@ -143,7 +143,7 @@ The driver characteristics and behaviour are in a file named _driver_param.xml_.
      
 The _driver_param.xml_ is explained in detail in the parameters section.   
     
-Configuration Files:   
+###Configuration Files:   
 =
 Apart from the above inputs, all the configuration files also act as an input to SimMobilityST.     
 - simulation.xml   
