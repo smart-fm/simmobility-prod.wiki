@@ -105,6 +105,10 @@ These parameters decide the acceleration of the vehicle while approaching (non-s
    
 ####Update Step Size (Reaction Time Related) 
 ``` 
+<param name="dec_update_step_size" value="0.537 0.20 0.25 1.05 0.0"/>
+<param name="acc_update_step_size" value="0.750	0.25 0.30 1.55 0.0"/>
+<param name="uniform_speed_update_step_size" value="0.750 0.25 0.30 1.55 0.0"/>
+<param name="stopped_vehicle_update_step_size" value="0.537 0.20 0.25 1.05 0.0"/>
 ``` 
 
 Driver behavior (e.g. responses to stimuli) is updated periodically during simulation depending on the state of the vehicle (i.e. depending on whether the vehicle is decelerating, accelerating, traveling at uniform speed, or is stopped). At each call of the corresponding function (i.e. at the end of each decision instant) a new update state size is drawn from a truncated log-normal distribution.  
