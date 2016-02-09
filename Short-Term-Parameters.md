@@ -248,9 +248,9 @@ Separation time between vehicles following one another (in sec) (also known as T
 <param name="conflict_separation_time" value="2.46"/>
 ```
 Separation time between vehicles with conflicting trajectories (in sec) (also known as T2)   
-   
-```  
-####Other General Parameters
+     
+####Other General Parameters  
+```
 <param name="min_speed" value="0.1"/>
 <param name="LC_Discretionary_Lane_Change_Model_MinTimeInLaneSameDir" value="1"/>
 <param name="LC_Discretionary_Lane_Change_Model_MinTimeInLaneDiffDir" value="1"/>
