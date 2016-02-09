@@ -93,7 +93,6 @@ The simrun_ShortTerm.xml determines the
 - Path of road network schema files
 - Configuration parameters specific to buses
 - List of all worker types and their properties
-- FMOD controller settings
 - Database or file from which the tripchain are to be loaded
 - Vehicle and person characteristics settings
 - Information on output files to be generated
