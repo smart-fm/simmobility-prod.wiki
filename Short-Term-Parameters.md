@@ -119,8 +119,8 @@ Driver behavior (e.g. responses to stimuli) is updated periodically during simul
 ```
 The visibility_distance parameter is used in the car follow model to reduce the follower reaction time when subject vehicle brakes (in meter)  
   
-###Lane Change Model Parameters
-####1. LC Mandatory Probability Model   
+####Lane Change Model Parameters
+#####1. LC Mandatory Probability Model   
 ```
 <param name="MLC_PARAMETERS" value="
 	100.0		#lower bound(meter) 
@@ -130,7 +130,7 @@ The visibility_distance parameter is used in the car follow model to reduce the 
 ```  
 The probability of starting a mandatory lane change or staying in the current lane model requires that the vehicle distance from the downstream node (or lane drop)  be greater than a distance 'lower bound'. This probability is computed using the parameters that are mentioned above. A vehicle must remain in a lane for a minimum of _minimum time in lane_ seconds before considering another lane change.   
    
-####2. Lane Utility Model:  
+#####2. Lane Utility Model:  
 ```
 <param name="lane_utility_model" value="
 	4.2656		# current lane constant
@@ -155,8 +155,8 @@ The probability of starting a mandatory lane change or staying in the current la
 ```   
 This model describes drivers’ choice of lane they would want to travel in. A driver chooses one of up to three alternatives: to stay in the current lane (CL) or to target changing either to the right lane (RL) or to the left lane (LL).   
   
-###Gap Model Parameters  
-####1.Critical Gap Model Parameters    
+####Gap Model Parameters  
+#####1.Critical Gap Model Parameters    
 ```
 <param name="critical_gaps_param" value="
 	0.2			# lead gap constant
@@ -172,7 +172,7 @@ This model describes drivers’ choice of lane they would want to travel in. A d
 ```
 Once a driver has decided to change lanes, he/she will examine adjacent gaps and deem them acceptable or unacceptable for merging. Below are parameters to describe driver (critical) gap acceptance threshold.  
    
-####2.Gap Utility Model Parameters   
+#####2.Gap Utility Model Parameters   
   
 ```
 <param name="GAP_PARAM_0" value="-1.23,		-0.482,		0.224,		-0.0179,	2.10,	0.239"/>   #back
@@ -181,8 +181,8 @@ Once a driver has decided to change lanes, he/she will examine adjacent gaps and
 ```
 These parameters help in making the choice of the target gap (forward, backward or adjacent) depending on the gap utilities  
    
-###Nosing and Yielding Model Parameters   
-####1. Nosing and Yielding Thresholds   
+####Nosing and Yielding Model Parameters   
+#####1. Nosing and Yielding Thresholds   
 ```
 <param name="nosing_param" value="
 	1.0			# time horizon (second) for constant acc
@@ -199,7 +199,7 @@ These parameters help in making the choice of the target gap (forward, backward 
 ```   
 The main threshold parameters for the yielding and nosing states are defined in this section.   
    
-####2. Nosing Model Parameters   
+#####2. Nosing Model Parameters   
 ```
 <param name="kazi_nosing_param" value="-3.159  0.313  -0.027  2.050  0.028  0.6"/>
 <param name="CF_CRITICAL_TIMER_RATIO" value="0.5"/>
@@ -207,7 +207,7 @@ The main threshold parameters for the yielding and nosing states are defined in 
    
 The _kazi_nosing_param_ is directly used in calculating the probability to nose when distance from a point is less than a threshold. The _CF_CRITICAL_TIMER_RATIO_ is used to change driver's reaction time when in a nosing behavior   
    
-####3. Yielding Model Parameters   
+#####3. Yielding Model Parameters   
 ```
 <param name="LC_Yielding_Model" value="
 	0.80		# previously not yielding
@@ -224,7 +224,7 @@ These are parameters that apply to vehicles that currently yield to nosing vehic
 ```   
 These parameters are used to compute probabilities to yield to other vehicles  
    
-###Intersection Driving Parameters   
+####Intersection Driving Parameters   
 ```
 <param name="intersection_attentiveness_factor_min" value="0.3"/>
 <param name="intersection_attentiveness_factor_max" value="0.6"/>
@@ -249,7 +249,8 @@ Separation time between vehicles following one another (in sec) (also known as T
 ```
 Separation time between vehicles with conflicting trajectories (in sec) (also known as T2)   
    
-```
+```  
+####Other General Parameters
 <param name="min_speed" value="0.1"/>
 <param name="LC_Discretionary_Lane_Change_Model_MinTimeInLaneSameDir" value="1"/>
 <param name="LC_Discretionary_Lane_Change_Model_MinTimeInLaneDiffDir" value="1"/>
