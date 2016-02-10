@@ -134,31 +134,31 @@ The visibility_distance parameter is used in the car follow model to reduce the 
 <param name="MLC_PARAMETERS" value="
 	100.0     #lower bound(meter) 
 	190.0     #delta(meter)
-	2.0     #minimum time in lane (sec)   "/>
+	2.0       #minimum time in lane (sec)   "/>
 ```  
 The probability of starting a mandatory lane change or staying in the current lane model requires that the vehicle distance from the downstream node (or lane drop)  be greater than a distance 'lower bound'. This probability is computed using the parameters that are mentioned above. A vehicle must remain in a lane for a minimum of _minimum time in lane_ seconds before considering another lane change.   
    
 #####2. Lane Utility Model:  
 ```
 <param name="lane_utility_model" value="
-	4.2656		# current lane constant
-	0.3213		# right lane constant
-	-1.1683		# right most lane dummy
-	0.0		# currently unused
-	0.0633		# front vehicle speed (all lanes)
-	-1.0		# bus following dummy
-	0.0058		# front vehicle spacing
-	-0.2664		# heavy neighbor in lane
-	-0.0088		# density in lane	
-	-3.3754		# tailgate
-	10		# gap behind threshold for tailgate dummy (meters)
-	19		# density threshold for tailgate dummy	
-	-2.3400		# one lane change required
-	-4.5084		# two lane changes required
-	-2.8257		# each additional lane change required
-	-1.2597		# next exit, one lane change required
-	-0.7239		# next exit, each additional lane changes required
-	-0.3269		# distance to exit    "/>
+	4.2656     # current lane constant
+	0.3213     # right lane constant
+	-1.1683    # right most lane dummy
+	0.0        # currently unused
+	0.0633     # front vehicle speed (all lanes)
+	-1.0       # bus following dummy
+	0.0058     # front vehicle spacing
+	-0.2664    # heavy neighbor in lane
+	-0.0088    # density in lane	
+	-3.3754    # tailgate
+	10         # gap behind threshold for tailgate dummy (meters)
+	19         # density threshold for tailgate dummy	
+	-2.3400    # one lane change required
+	-4.5084    # two lane changes required
+	-2.8257    # each additional lane change required
+	-1.2597    # next exit, one lane change required
+	-0.7239    # next exit, each additional lane changes required
+	-0.3269    # distance to exit    "/>
 ```   
 This model describes drivers’ choice of lane they would want to travel in. A driver chooses one of up to three alternatives: to stay in the current lane (CL) or to target changing either to the right lane (RL) or to the left lane (LL).   
   
@@ -167,15 +167,15 @@ This model describes drivers’ choice of lane they would want to travel in. A d
 #####1.Critical Gap Model Parameters    
 ```
 <param name="critical_gaps_param" value="
-	0.2		# lead gap constant
-	-0.231		# lead gap negative speed difference
-	-2.700		# lead gap positive speed difference
-	1.112		# lead gap standard deviation
-	0.5 		# lag gap constant
-	0.000		# lag gap negative speed difference
-	0.2		# lag gap positive speed difference
-	0.742		# lag gap standard deviation
-	6.0		# max speed difference    "/>
+	0.2     # lead gap constant
+	-0.231  # lead gap negative speed difference
+	-2.700  # lead gap positive speed difference
+	1.112   # lead gap standard deviation
+	0.5     # lag gap constant
+	0.000   # lag gap negative speed difference
+	0.2     # lag gap positive speed difference
+	0.742   # lag gap standard deviation
+	6.0     # max speed difference    "/>
 ```
 Once a driver has decided to change lanes, he/she will examine adjacent gaps and deem them acceptable or unacceptable for merging. Below are parameters to describe driver (critical) gap acceptance threshold.  
    
