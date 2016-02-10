@@ -56,8 +56,7 @@ This is used to establish connection with the database that is holding the netwo
 ```      
 If the network pertaining to this proc_map is to be loaded, then the _proc_map_ in the _network_database_ should be specified as "simmobilitycity". This is how network is supplied to a simulation through database.   
     
-**How to supply network through xml files:**   
-    
+#####How to supply network through xml files:    
 The other case is to supply the network through files. If so, the _network_source_value_ should be specified as "xml" and the paths for the input and output file should be given in _network_xml_file_input_ and _network_xml_file_output_ respectively in the following format.   
 
 ```       
@@ -69,16 +68,14 @@ The other case is to supply the network through files. If so, the _network_sourc
 ```     
 (Need to add explanation on xml file formats)      
     
-###Traveller Trip Chains   
+####Traveller Trip Chains   
 ***
 SimMobilityST takes the trip chain as input and provides a microscopic level simulation. These trip chains are supplied either through database or through files. The _load_agents_ is used to specify the order in which the agents are to be loaded into the simulation.   
    
-**How to supply trip chains through database:**  
-   
+#####How to supply trip chains through database:  
 If the value is set to “database” as `<load_agents order = “database”>`, the agents will be loaded from the database based on the stored procedure specified in the proc_map _trip_chains_ pertaining to the network.  
    
-**How to supply trip chains through xml files:**   
-   
+#####How to supply trip chains through xml files:   
 If the value is set to “drivers” as the following format, 
 `<load_agents order = “drivers”>`, the agents will be loaded from the files that are specified in _tripFiles_. The tripchain files can be specified in the following format.  
    
@@ -105,7 +102,7 @@ A  sample format of the file carTrips is shown below.
    </trips>  
 ```      
    
-###Pathsets   
+####Pathsets   
 ***
 Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are to be generated before running SimMobilityST. The procedure to generate these pathsets is explained in the Pathset Generation section.  
     
@@ -130,7 +127,7 @@ Sample of the file is as follows.
 </pathset> 
 ```     
    
-###Driver Characteristics:   
+####Driver Characteristics:   
 ***
 The driver characteristics and behaviour are in a file named _driver_param.xml_. This file is given as an input to SimMobilityST by specifying the filename in the _generic_props_ section as follows.   
    
@@ -143,8 +140,8 @@ The driver characteristics and behaviour are in a file named _driver_param.xml_.
      
 The _driver_param.xml_ is explained in detail in the parameters section.   
     
-###Configuration Files:   
-=
+####Configuration Files:   
+***
 Apart from the above inputs, all the configuration files also act as an input to SimMobilityST.     
 - simulation.xml   
 The simulation.xml file contains execution and simulation parameters related to SimMobility.        
