@@ -14,7 +14,7 @@
                * [Output] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Output)
                * [Parameters] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters)
                * [Configurations] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration)
-          * Pathset Generation
+          * [Pathset Generation] (https://github.com/smart-fm/simmobility/wiki/Pathset-Generation)
           * Mid-term
                * [Input] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Input)
                * [Output] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Output)
