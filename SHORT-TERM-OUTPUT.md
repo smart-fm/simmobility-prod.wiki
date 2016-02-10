@@ -2,7 +2,7 @@ The following are the outputs of short-term:
 - out.txt - Actual movement trajectories to be simulated. This file is used to visualize the simulation.    
 
 The following are the configurable outputs:    
-###VehicleCounts.csv
+####VehicleCounts.csv
 ***   
 The number of vehicles counted by every loop detector, accumulated over the specified period of time (in milliseconds). This file can be generated or not by enabling or disabling _loop-detector_counts_ in the _simrun_ShortTerm.xml_ file respectively. Sample of this section is as follows.         
 `<loop-detector_counts frequency= <user_defined_value> outputEnabled= "false" file-name= <file-path> />`   
@@ -11,7 +11,7 @@ If _outputEnabled_ is set to false, the file will not be generated. If it is set
 | TimeStep | IntersectionId | SegmentId | LaneId | VehicleCount | 
 |---|---|---|---|---| 
         
-###DensityMap.csv   
+####DensityMap.csv   
 *** 
 The density of vehicles at every road segment is updated in the file at the end of update interval. This file can be generated or not by enabling or disabling _short-term_density-map_ in the _simrun_ShortTerm.xml_ file respectively. Sample of this section is as follows.   
 `<short-term_density-map updateInterval= <user_defined_value> outputEnabled="true" file-name=<file-path> />`           
@@ -20,7 +20,7 @@ If _outputEnabled_ is set to false, the file will not be generated. If it is set
 | CurrentTick | SegmentId | Density |   
 |---|---|---|
    
-###Link_Travel_Time.csv 
+####Link_Travel_Time.csv 
 *** 
 The amount of time a vehicle takes to travel a specific link at a certain point of time is updated in this file. The time step for which this file should be updated is mentioned in _travel_time_update_ in the _simrun_ShortTerm.xml_ file as follows.  
 `<travel_time_update interval= "300" alpha= "0.5" />`  
