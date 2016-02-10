@@ -132,9 +132,9 @@ The visibility_distance parameter is used in the car follow model to reduce the 
 #####1. LC Mandatory Probability Model   
 ```
 <param name="MLC_PARAMETERS" value="
-	100.0		#lower bound(meter) 
-	190.0		#delta(meter)
-	2.0		#minimum time in lane (sec)   "/>
+	100.0     #lower bound(meter) 
+	190.0     #delta(meter)
+	2.0     #minimum time in lane (sec)   "/>
 ```  
 The probability of starting a mandatory lane change or staying in the current lane model requires that the vehicle distance from the downstream node (or lane drop)  be greater than a distance 'lower bound'. This probability is computed using the parameters that are mentioned above. A vehicle must remain in a lane for a minimum of _minimum time in lane_ seconds before considering another lane change.   
    
