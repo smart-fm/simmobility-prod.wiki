@@ -1,4 +1,4 @@
-&nbsp;&nbsp;&nbsp;&nbsp;The SimMobilityMT architecture comprises three interconnecting components, namely the pre-day, within-day and supply simulators among which within-day and supply components work hand in hand.    
+The SimMobilityMT architecture comprises three interconnecting components, namely the pre-day, within-day and supply simulators among which within-day and supply components work hand in hand.    
     
 The following are the steps for running SimMobilityMT:   
 - Pre-day Model - Logsum Computation   
