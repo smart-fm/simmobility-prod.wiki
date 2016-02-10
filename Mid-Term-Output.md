@@ -47,7 +47,8 @@ Subtrip level information for private traffic
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|   
   
 ####link_travel_time.txt  
-Gives information on the amount of time a vehicle takes to travel a link.   
+Gives information on the amount of time a vehicle takes to travel a link. 
+ 
 | LinkId | DownstreamLinkId | StartTime | EndTime | TravelTime |
 |---|---|---|---|---|     
    
