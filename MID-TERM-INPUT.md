@@ -10,6 +10,7 @@ The following are the steps for running SimMobilityMT:
 The inputs for pre-day are as follows:   
 - Long-term population    
 - Mobility performance (Traffic Analysis Zone (TAZ) data, zone to zone travel times and costs)   
+- Logsum Values
    
 #### Long-term Population
 
@@ -47,7 +48,16 @@ There are different socio demographics that are used for preday model. These are
         </mongo_collections>
 ```      
     
-_tcost_bus_ and _tcost_car_ correspond to the time dependent TAZ to TAZ travel times. _AMCosts_, _OPCosts_, _PMCosts_ are skim matrices and _Zone_, _zone_node_, _zone_08_12_ are zonal level information that are required by the pre-day model.    
+_tcost_bus_ and _tcost_car_ correspond to the time dependent TAZ to TAZ travel times. _AMCosts_, _OPCosts_, _PMCosts_ are skim matrices and _Zone_, _zone_node_, _zone_08_12_ are zonal level information that are required by the pre-day model.   
+    
+#### Logsum Values
+These are the values that are computed by the pre-day model when it is run in "logsum" mode. These values act as an input to the same pre-day model while it runs in "simulation" mode. The computed logsums are supplied to pre-day simulation through _simmob_mt_ as follows.   
+  
+```
+<simmob_mt source="pgsql" database="fm_remote" credential="fm_remote_plain"/>
+```   
+     
+The database and credential information of the database that contains the logsum values are mentioned in the above format. 
            
 ###WITHIN-DAY:    
 The inputs for within-day are as follows:  
