@@ -165,5 +165,15 @@ Sample of the file is as follows.
    .            
    </public_pathset>        
 </pathset> 
-```     
+```   
+   
+####Link Travel Time Values   
+(Need to amend)   
+These values are the time taken to travel a link at a specific time period. This table is present in the supply schema and is updated after each simulation. The format of the table is as follows. 
+      
+| LinkId | DownstreamLinkId | StartTime | EndTime | TravelTime |
+|---|---|---|---|---|  
+   
+This data is important in route choice decisions. 
+   
    
