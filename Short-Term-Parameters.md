@@ -3,6 +3,7 @@ The _driver_param.xml_ file sets parameters to define driver behaviour and chara
 The various parameters that define the driving behaviour in SimMobilityST are mentioned in the _general_driver_model_ parameters section. Each column represents the following population percentile
 0.05 0.15 0.25 0.35 0.45 0.55 0.65 0.75 0.85 0.95  
 ####Car Following Parameters
+***
 The first section contains parameters that describe the boundaries of the car following regime. A vehicle is in a car following regime when the time headway between the lead and the following vehicles is between the Car Following upper and lower headway thresholds. The following are the parameters that determine driving behaviour for a vehicle in car following regime. 
   
 `<param name="min_response_distance" value="3"/>`    
@@ -21,6 +22,7 @@ The _Car_following_acceleration_add_on_ has values that correspond to specific p
 Same as _Car_following_acceleration_add_on_, _Car_following_deceleration_add_on_ has values that correspond to specific population percentile. If the following vehicle in a car following regime falls under a population percentile, that corresponding value is added to deceleration calculated using _CF_parameters_2_ and the resulting value is the new deceleration of the vehicle.    
    
 ####Free Flow Parameters 
+***
 ```     
 <param name="FF_Acc_Params_b0" value="10.0"/>
 <param name="FF_Acc_Params_b2" value="0.3091"/>
@@ -30,6 +32,7 @@ Same as _Car_following_acceleration_add_on_, _Car_following_deceleration_add_on_
 When the headway is greater than the threshold, the driver has the freedom to attain its desired speed. In such a case, the above parameters are used to calculate the free flow acceleration rate. 
 
 ####Desired Speed
+***
 ```  
 <param name="speed_factor" value="1.261"/>  
 <param name="speed_limit_add_on" value="-0.3125 -0.1969	-0.1281	-0.0732	-0.0238	0.0238	0.0732	0.1281	0.1969	0.3125"/>
@@ -37,14 +40,16 @@ When the headway is greater than the threshold, the driver has the freedom to at
   
 The parameter _speed_factor_ specified above are used to calculate the desired speed of the vehicles that are constrained by the posted speed limit. _speed_limit_add_on_ has values that correspond to specific population percentile. If the vehicle falls under a population percentile, that corresponding value is added to desired speed that is calculated using _speed_factor_ and the resulting value is the new desired speed of the vehicle.    
    
-####Target Gap Acceleration Parameters   
+####Target Gap Acceleration Parameters 
+***  
 ```  
 <param name="target_gap_acc_parm" value="0.604	0.385	0.323	0.0678	0.217	0.583	-0.596	-0.219	0.0832	0.170	1.478	0.131	0.300"/>   
 ```  
     
 The target gap acceleration model is the acceleration that a vehicle executes to reach an acceptable gap for lane change. The parameter _target_gap_acc_parm_ is used for this model.   
    
-####Acceleration Thresholds   
+####Acceleration Thresholds 
+***  
 The acceleration of the subject vehicle is specified by a set of possible accelerations and decision rules. In general a vehicle accelerates or decelerates in order to:   
 - react to the vehicles ahead (in the same or adjacent lane)  
 - perform a lane changing or merging maneuver   
@@ -52,12 +57,12 @@ The acceleration of the subject vehicle is specified by a set of possible accele
 - achieve its desired speed   
 This section provides the acceleration and deceleration thresholds of the vehicle types used by SimMobility based on grade and speed. Each column represents the following speed bins (m/s) defined in "speed_scaler" below and Each row represents a vehicle class   
    
-#####Maximum Acceleration:   
+#####Maximum Acceleration   
 ```
 <param name="max_acc_car1"	value="6.00	5.50	5.00	4.50	4.00"/>  
 ```   
    
-#####Normal Deceleration:   
+#####Normal Deceleration   
 ```
 <param name="normal_deceleration_car1" value="-2.50	-2.25	-2.00	-1.75	-1.50"/>  
 ```
@@ -83,8 +88,8 @@ For each new vehicle created in SimMobility, a stochastic factor is drawn from t
 ```    
 This section contains other general factors that are used for acceleration/deceleration thresholds   
    
-####Headway Thresholds   
-   
+####Headway Thresholds 
+***     
 Based on a headway threshold, a driver is assumed to be in one of the two following regimes: the car ­following regime and the free ow regime. If the current headway is less than the threshold, the driver is assumed to be in the car following regime and follow its leader. Speed selection and hence the acceleration decision is governed by the speed of the leader. Otherwise, the driver is assumed to be in the free flow regime in which case speed selection is governed by its desired speed.   
    
 A headway buffer is found for each vehicle and is a behavioral parameter that describes the aggressiveness of a driver for accepting a headway gap in lane changing, merging, and car-following. Some value between the lower and upper bound will be added to the minimum headway gaps for the population, which are constants also provided in   
@@ -95,7 +100,7 @@ A headway buffer is found for each vehicle and is a behavioral parameter that de
 ```  
    
 ####Traffic Light Response  
-   
+***   
 ```
 <param name="yellow_stop_headway" value="1.0"/>	<!-- s -->
 <param name="min_speed_yellow" value="2.2352"/>	<!-- m/s -->
@@ -103,7 +108,8 @@ A headway buffer is found for each vehicle and is a behavioral parameter that de
 ```   
 These parameters decide the acceleration of the vehicle while approaching (non-signalized) intersections.   
    
-####Update Step Size (Reaction Time Related) 
+####Update Step Size (Reaction Time Related)
+*** 
 ``` 
 <param name="dec_update_step_size" value="0.537 0.20 0.25 1.05 0.0"/>
 <param name="acc_update_step_size" value="0.750	0.25 0.30 1.55 0.0"/>
@@ -113,13 +119,15 @@ These parameters decide the acceleration of the vehicle while approaching (non-s
 
 Driver behavior (e.g. responses to stimuli) is updated periodically during simulation depending on the state of the vehicle (i.e. depending on whether the vehicle is decelerating, accelerating, traveling at uniform speed, or is stopped). At each call of the corresponding function (i.e. at the end of each decision instant) a new update state size is drawn from a truncated log-normal distribution.  
    
-####Visibility  
+####Visibility
+***  
 ```
 <param name="visibility_distance" value="10"/>
 ```
 The visibility_distance parameter is used in the car follow model to reduce the follower reaction time when subject vehicle brakes (in meter)  
   
 ####Lane Change Model Parameters
+***
 #####1. LC Mandatory Probability Model   
 ```
 <param name="MLC_PARAMETERS" value="
@@ -155,7 +163,8 @@ The probability of starting a mandatory lane change or staying in the current la
 ```   
 This model describes drivers’ choice of lane they would want to travel in. A driver chooses one of up to three alternatives: to stay in the current lane (CL) or to target changing either to the right lane (RL) or to the left lane (LL).   
   
-####Gap Model Parameters  
+####Gap Model Parameters
+***  
 #####1.Critical Gap Model Parameters    
 ```
 <param name="critical_gaps_param" value="
@@ -181,7 +190,8 @@ Once a driver has decided to change lanes, he/she will examine adjacent gaps and
 ```
 These parameters help in making the choice of the target gap (forward, backward or adjacent) depending on the gap utilities  
    
-####Nosing and Yielding Model Parameters   
+####Nosing and Yielding Model Parameters 
+***  
 #####1. Nosing and Yielding Thresholds   
 ```
 <param name="nosing_param" value="
@@ -224,7 +234,8 @@ These are parameters that apply to vehicles that currently yield to nosing vehic
 ```   
 These parameters are used to compute probabilities to yield to other vehicles  
    
-####Intersection Driving Parameters   
+####Intersection Driving Parameters
+***   
 ```
 <param name="intersection_attentiveness_factor_min" value="0.3"/>
 <param name="intersection_attentiveness_factor_max" value="0.6"/>
@@ -238,7 +249,8 @@ These parameters define the minimum and maximum attentiveness factors of the dri
 ```   
 The above parameters are used to evaluate gap and decide acceleration  
    
-####Parameters for Slot Based Intersections   
+####Parameters for Slot Based Intersections
+***   
 ```
 <param name="tailgate_separation_time" value="1"/>
 ```   
@@ -249,7 +261,8 @@ Separation time between vehicles following one another (in sec) (also known as T
 ```
 Separation time between vehicles with conflicting trajectories (in sec) (also known as T2)   
      
-####Other General Parameters  
+####Other General Parameters
+***  
 ```
 <param name="min_speed" value="0.1"/>
 <param name="LC_Discretionary_Lane_Change_Model_MinTimeInLaneSameDir" value="1"/>
@@ -257,4 +270,4 @@ Separation time between vehicles with conflicting trajectories (in sec) (also kn
 <param name="check_stop_point_distance" value="200"/> 
 <param name="density" value="0.0"/>
 ```
-_min_speed_ is the minimum speed to consider for a moving vehicle. The next two parameters decide the minimum time reuired between lane changing decisions. _check_stop_point_distance_ defines the visibility of the vehicles at stopping points. _density_ is the default value that is calculated by SimMobility. 
+_min_speed_ is the minimum speed to consider for a moving vehicle. The next two parameters decide the minimum time required between lane changing decisions. _check_stop_point_distance_ defines the visibility of the vehicles at stopping points. _density_ is the default value that is calculated by SimMobility. 
