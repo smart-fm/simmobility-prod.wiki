@@ -1,4 +1,4 @@
---to be added--####Pathsets  
+####Pathsets  
 Pathsets are a set of paths that are available for any given origin-destination pair. The pathsets are to be generated before running within day model of SimMobilityMT. The procedure to generate these pathsets are explained in the Pathset Generation section.  
     
 The generated pathsets are passed to SimMobilityMT as an input through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_MidTerm.xml as follows.     
