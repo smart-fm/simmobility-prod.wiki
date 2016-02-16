@@ -6,4 +6,4 @@ Simrun Long Term requires the following data:
 
 ===sim_mob_lt===
 
-To connect to the sim_mob_lt database, a local copy can be downloaded and installed on the localhost of the machine running simmobLT. For more info contact: <email:chetan.rogbeer@smart.mit.edu>
+To connect to the sim_mob_lt database, a local copy can be downloaded and installed on the localhost of the machine running simmobLT. For more info contact: <mail:chetan.rogbeer@smart.mit.edu>
