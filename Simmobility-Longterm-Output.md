@@ -27,7 +27,7 @@ This file will contain all the error messages that were generated during the sim
 The Simmobility_LT console output is generally used to monitor the simulation and looks as such:
 
 
-[Tue Feb 16 11:03:37 2016][main_impl.cpp:489] Simulation #:  1
+        [Tue Feb 16 11:03:37 2016][main_impl.cpp:489] Simulation #:  1
 	[Tue Feb 16 11:03:37 2016][main_impl.cpp:219] Starting SimMobility, version 0.1
 	[Tue Feb 16 11:03:40 2016][DataManager.cpp:70] Loaded 171654 buildings.
 	[Tue Feb 16 11:03:41 2016][DataManager.cpp:72] Loaded 116468 postcodes.
@@ -395,5 +395,3 @@ The Simmobility_LT console output is generally used to monitor the simulation an
 	[Tue Feb 16 13:00:27 2016][main_impl.cpp:430] Day 289 Housing market. Units: 26545 Bidders: 8423  Bids: 375 Accepted: 223 Exits: 57 Awakenings: 300 
 	[Tue Feb 16 13:00:59 2016][main_impl.cpp:430] Day 290 Housing market. Units: 26178 Bidders: 8448  Bids: 393 Accepted: 203 Exits: 53 Awakenings: 300 
 	[Tue Feb 16 13:01:28 2016][main_impl.cpp:430] Day 291 Housing market. Units: 25800 Bidders: 8502  Bids: 400 Accepted: 210 Exits: 58 Awakenings: 300 
-
-      
