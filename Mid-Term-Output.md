@@ -1,4 +1,4 @@
-PRE-DAY:    
+###PRE-DAY:    
 The outputs of pre-day are as follows:    
 ####Output Activity Schedule   
 It is an initial overall daily activity schedule of the agent, particularly its activity sequence (including tours and sub-tours), with preferred modes, departure times by half hour slots, and destinations. The pre-day simulation mode produces the activity schedules in csv format.   
@@ -11,11 +11,20 @@ This CSV file that is generated is then imported to the database manually which 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|   
     
 ####Output predictions  
-    
+This is similar to the Output Activity Schedule, the difference being outputting person ids and tour details to MongoDB database mentioned in the _mongo_collections_ section instead of a csv file.  
+  
+`<output_predictions enabled="false"/>`  
+  
+The MongoDB database collections to which these details are to be imported are mentioned as follows in the _mongo_collections_ section.  
+  
+```
+      <mongo_collection name="Output_DayPattern" collection="daypattern"/>
+      <mongo_collection name="Output_Tour" collection="tour"/>
+      <mongo_collection name="Output_Activity" collection="activity"/>
+      <mongo_collection name="Output_SubTour" collection="wbst"/>
+``` 
      
-   
-       
-WITHIN-DAY:    
+###WITHIN-DAY:    
 The outputs of within day are as follows:  
    
 ####Out.txt     
