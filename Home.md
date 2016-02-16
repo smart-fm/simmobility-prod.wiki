@@ -8,8 +8,8 @@
          - Short-term
                - Supply   
                     - [Road Network] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply-Road-Network)  
-                    - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply-Public-Transit) 
-                    - [Traffic Light Phases] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply---Traffic-Light-Phases) 
+                    - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply-Public-Transit)   
+                    - [Traffic Light Phases] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply---Traffic-Light-Phases)    
                - Demand  
                     - [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Demand---Trip-Chains)  
          - Mid-term  
