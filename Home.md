@@ -41,7 +41,7 @@
          - [MT-ST]  (https://github.com/smart-fm/simmobility/wiki/MT-ST-Integration)
     - [Case Studies] (https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
 * Developer Documentation  
-    - New Developer's Guide (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide) 
+    - [New Developer's Guide] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide) 
          - Guide  
          - Installation and Compilation  
          - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)  
