@@ -42,12 +42,7 @@
     - New Developer's Guide  
          - Guide  
          - Installation and Compilation  
-         - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)
-               - Using Headers Correctly  
-               - Code Organization and Compile Time Speedup  
-               - All About Config Files   
-               - Coding Consistency   
-               - Git Repository Cleanup  
+         - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)  
     - Component Diagram  
          - Short  
          - Mid  
