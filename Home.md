@@ -31,8 +31,8 @@
          - [Mid-term]  (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Parameters)
          - Long-term   
     - Simulation Configurations   
-         - [Short-term] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration)
-         - [Mid-term] https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration)    
+         - [Short-term] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration)   
+         - [Mid-term] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration)      
          - Long-term          
     - Integration  
          - [LT-MT] (https://github.com/smart-fm/simmobility/wiki/LT-MT-Integration)  
