@@ -12,7 +12,7 @@
                - [Driver Characteristics] (https://github.com/smart-fm/simmobility/wiki/Driver-Characteristics)  
          - Mid-term
                - Pre-Day   
-                    - [Population] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Demand---Population)  
+                    - [Population] (https://github.com/smart-fm/simmobility/wiki/Population)  
                     - [Socio-Demographics] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Demand---Zone-Information)        
                     - [Logsum Computations] (https://github.com/smart-fm/simmobility/wiki/Logsums)     
                - Within-Day     
