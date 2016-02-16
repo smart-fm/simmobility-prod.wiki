@@ -6,13 +6,16 @@
     - [Installation] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)
     - Simulation Inputs
          - Short-term
-               - Supply   
-                    - [Road Network] (https://github.com/smart-fm/simmobility/wiki/Road-Network)   
-                    - [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Short-Term---Route-Choice)
+               - [Road Network] (https://github.com/smart-fm/simmobility/wiki/Road-Network)   
+               - [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Demand---Trip-Chains)  
+               - [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice)   
+               - [Driver Characteristics] (https://github.com/smart-fm/simmobility/wiki/Driver-Characteristics)  
+                    - 
+                    - 
                     - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply-Public-Transit)   
                     - [Traffic Light Phases] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply---Traffic-Light-Phases)    
                - Demand  
-                    - [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Demand---Trip-Chains)  
+                    - 
          - Mid-term
                - Pre-Day 
                     - [Population] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Demand---Population)
@@ -21,8 +24,6 @@
                - Within-Day  
                     - [Road Network]
                     - [Route Choice]
-                            - [Pathsets]
-                            - [Travel Times]
                     - [Day Activity Schedule]
                - Supply  
                     - [Road Network] 
