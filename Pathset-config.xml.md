@@ -20,7 +20,7 @@ Similar to enabling or disabling the pathset section, the _private_pathset_ sect
 While the _mode_ is "normal", this file is used to make routechoice decisions. The _tables_ and _functions_ tags facilitate this by providing the necessary data. _pathset_table_ defines the table that stores the private traffic paths for various origin destination pairs. _historical_traveltime_ contains the feedback link travel times from previous simulations, whereas _default_traveltime_ contains the default link travel time values. The _functions_ are used to fetch values from the above mentioned tables.  
   
 ```
-<recursive_pathset_generation value="false"/>
+      <recursive_pathset_generation value="false"/>
       <reroute enabled="false" />
 ```   
   
@@ -34,7 +34,7 @@ The _subtrip_travel_metrics_output_, if enabled produces an output file that giv
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|    
      
 ```
-<utility_parameters>
+    <utility_parameters>
           <bTTVOT value="-0.01373"/>
           <bCommonFactor value="1.0"/>
           <bLength value="-0.001025"/>
@@ -49,16 +49,16 @@ The _subtrip_travel_metrics_output_, if enabled produces an output file that giv
           <minDistanceParam value="0.325"/>
           <minSignalParam value="0.256"/>
           <maxHighwayParam value="0.422"/>
-      </utility_parameters>
+    </utility_parameters>
 ```
 _utility_parameters_ are the various parameters that are used in routechoice.   
    
 ```
-<path_generators max_segment_speed="2639"> <!--in cm/s--> <!-- 2639cm/s = 95km/hr -->
-    <k_shortest_path level="5" />
-    <link_elimination types="default,highway" />                         
-    <random_perturbation modes="time" iterations="50" uniform_range="1,100" /> 
-</path_generators>
+   <path_generators max_segment_speed="2639"> <!--in cm/s--> <!-- 2639cm/s = 95km/hr -->
+       <k_shortest_path level="5" />
+       <link_elimination types="default,highway" />                         
+       <random_perturbation modes="time" iterations="50" uniform_range="1,100" /> 
+   </path_generators>
 </private_pathset>
 ```
 whereas _path_generators_ are parameters that are used in pathset generation.  
