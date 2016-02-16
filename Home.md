@@ -22,7 +22,7 @@
                * [Configurations] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration)
           * Long-term
                * [Input](https://github.com/smart-fm/simmobility/wiki/Simmobility-Longterm-Input)
-               * Output
+               * [Output](https://github.com/smart-fm/simmobility/wiki/Simmobility-Longterm-Output)
                * Parameters
                * Configurations
 
