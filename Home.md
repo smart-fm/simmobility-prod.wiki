@@ -36,8 +36,8 @@
          - Long-term          
     - Integration  
          - [LT-MT] (https://github.com/smart-fm/simmobility/wiki/LT-MT-Integration)  
-         - MT-ST  (https://github.com/smart-fm/simmobility/wiki/MT-ST-Integration)
-    - Case Studies (https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
+         - [MT-ST]  (https://github.com/smart-fm/simmobility/wiki/MT-ST-Integration)
+    - [Case Studies] (https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
 * Developer Documentation  
     - New Developer's Guide  
          - Guide  
