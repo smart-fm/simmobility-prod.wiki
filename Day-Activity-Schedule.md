@@ -1,4 +1,4 @@
-This is the output of the SimMobilityMT pre-day model. The format of the DAS is as follows.   
+This is the output of the SimMobilityMT pre-day model that serves as an input for the SimMobilityMT within-day model. The format of the DAS is as follows.   
 
 | PersonId | TourNo | TourType | StopNo | StopType | StopLocation | StopZone | StopMode | PrimaryStop | ArrivalTime | DepartureTime | PrevStopLocation | PrevStopZone | PrevStopDepartureTime | PID |     
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---| 
