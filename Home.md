@@ -8,17 +8,24 @@
          - Short-term
                - Supply   
                     - [Road Network] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply-Road-Network)  
+                    - [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Short-Term---Route-Choice)
                     - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply-Public-Transit)   
                     - [Traffic Light Phases] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Supply---Traffic-Light-Phases)    
                - Demand  
                     - [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Demand---Trip-Chains)  
-         - Mid-term  
+         - Mid-term
+               - Pre-Day 
+                    - [Population] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Demand---Population)
+                    - [Socio-Demographics] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Demand---Zone-Information)      
+                    - [Logsum Computations]
+               - Within-Day  
+                    - [Road Network]
+                    - [Route Choice]
+                            - [Pathsets]
+                            - [Travel Times]
+                    - [Day Activity Schedule]
                - Supply  
-                    - [Road Network]  (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Supply---Road-Network)   
-                    - [Public Transit]  (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Supply---Public-Transit)    
-               - Demand  
-                    - [Population]   (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Demand---Population)   
-                    - [Zone Information]  (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Demand---Zone-Information)      
+                    - [Road Network] 
          - Long-term  
                - Supply  
                - Demand  
