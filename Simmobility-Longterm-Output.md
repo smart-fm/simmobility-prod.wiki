@@ -27,7 +27,7 @@ This file will contain all the error messages that were generated during the sim
 The Simmobility_LT console output is generally used to monitor the simulation and looks as such:
 
 
-        [Tue Feb 16 11:03:37 2016][main_impl.cpp:489] Simulation #:  1
+    [Tue Feb 16 11:03:37 2016][main_impl.cpp:489] Simulation #:  1
 	[Tue Feb 16 11:03:37 2016][main_impl.cpp:219] Starting SimMobility, version 0.1
 	[Tue Feb 16 11:03:40 2016][DataManager.cpp:70] Loaded 171654 buildings.
 	[Tue Feb 16 11:03:41 2016][DataManager.cpp:72] Loaded 116468 postcodes.
