@@ -1,1 +1,3 @@
-/home/Shahita/Desktop/docs/ST_framework.jpg
+<p align="center">
+  <img src="images/ST_framework.jpg" alt="framework image" />
+</p>
