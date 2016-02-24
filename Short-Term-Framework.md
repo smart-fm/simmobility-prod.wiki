@@ -1,1 +1,1 @@
-![](/home/Shahita/Desktop/docs/ST_framework.jpg)
+/home/Shahita/Desktop/docs/ST_framework.jpg
