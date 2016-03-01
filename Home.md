@@ -62,7 +62,7 @@
          - Logging framework   
          - Performance  
          - Route choice  
-               - Private transport  
+               - [Private transport] (https://github.com/smart-fm/simmobility/wiki/Private-Traffic-Route-Choice)  
                - Public transit  
     - Short-term    
          - [Framework] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)      
