@@ -1,6 +1,6 @@
 The benchmark route choice model includes two steps: path choice set generation and the choice model.   
 ###Path choice set generation   
-The path choice set generation is conducted with regards to each destination in the pre-defined ODs (i.e., to generate path choice sets from all other nodes to a given destination), or, if needed, every node in the network. Another option is to generate path choice sets for pre-defined ODs only.   
+The path choice set generation is conducted with regards to each destination in the pre-defined ODs (i.e., to generate path choice sets from all other nodes to a given destination), or, if needed, every node in the network. Another option is to generate path choice sets for pre-defined ODs only.    
     
 The path choice set generation consists of three steps: 1) shortest path calculation; 2) link elimination (link penalty); and 3) random perturbation (simulation method). The path generation algorithm involves three steps:   
     
