@@ -94,11 +94,11 @@ The travel cost C n k for agent n taking path k used for private route choice of
 consists three parts:   
 - ERP cost
 - Petrol Cost
-- Parking Cost
+- Parking Cost   
 #####ERP cost   
-The ERP cost C ERP k for path k can be computed based on the current/proposed EPR gantry locations in Singapore. A pre-defined cost in Singapore dollar (S$) will be added to the ERP cost per passing by the ERP gantry. The total ERP cost for each path is the additive sum of EPR gantry cost along the path.   
+The ERP cost C ERP k for path k can be computed based on the current/proposed ERP gantry locations in Singapore. A pre-defined cost in Singapore dollar (S$) will be added to the ERP cost per passing by the ERP gantry. The total ERP cost for each path is the additive sum of ERP gantry cost along the path.   
 Before moving on to specifying detailed computation of the EPR cost, here are some pre-assumptions on the data structure:
-1) EPR information is embedded as link attribute in the network. for link l, denote its ERP cost of passing through the EPR gantry along link l as l$EPR    
+1) EPR information is embedded as link attribute in the network. for link l, denote its ERP cost of passing through the ERP gantry along link l as l$ERP    
 2) For each path, it is recorded as a sequence of links it traverses. For path k, denote its set of links as {k_1,k_2, ..., k_n_k} where n_k is the total number of links along path k.    
     
 Computing ERP cost:   
@@ -114,10 +114,10 @@ distance as l$dist.
 3) Denote the petrol consumption per km as _Petrolperkm_  
 4) Denote the monetary cost per unit Petrol as _S$Petrol_  
 Computing the Petrol cost:   
-Set Petrol pe r km = 0.066 L/1 km (1)   
-Set S$ Petrol = $2.190 S$/L (2)   
+Set _Petrolperkm_ = 0.066 L/1 km (1)   
+Set _S$Petrol_ = $2.190 S$/L (2)   
 The Petrol cost for path k is then:   
-C Petrol k = S$ Petrol ∗ Petrol pe r km ∗   
+C Petrol k = _S$Petrol_ ∗ Petrol pe r km ∗   
 k i $dist
 Eq. (2)
 k i ∈k
