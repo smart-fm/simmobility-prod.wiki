@@ -9,11 +9,11 @@ The path choice set generation consists of three steps:
   
 The path generation algorithm involves three steps:      
       
-The *shortest path computation* step generates the shortest paths connecting each link in the network to all defined destination nodes.    
+The **shortest path computation** step generates the shortest paths connecting each link in the network to all defined destination nodes.    
      
-A *link elimination* step augments the paths from the shortest path set with alternative paths. This step involves the elimination of each link in the network and the subsequent re-computation of the shortest path, and ensures that an incident on any link will still leave alternative paths open for every OD pair.    
+A **link elimination** step augments the paths from the shortest path set with alternative paths. This step involves the elimination of each link in the network and the subsequent re-computation of the shortest path, and ensures that an incident on any link will still leave alternative paths open for every OD pair.    
       
-A *random perturbation* step is performed in order to obtain a richer path set. The impedance of the links are perturbed randomly to simulate varying travel times. Another set of shortest paths are now computed, and appended to the existing set. The number of random perturbations performed can be controlled by the user. The algorithm also screens the final path set for uniqueness, and eliminates unreasonably long paths.   
+A **random perturbation** step is performed in order to obtain a richer path set. The impedance of the links are perturbed randomly to simulate varying travel times. Another set of shortest paths are now computed, and appended to the existing set. The number of random perturbations performed can be controlled by the user. The algorithm also screens the final path set for uniqueness, and eliminates unreasonably long paths.   
       
 The pseudo code is provided as follows:
 ####PathChoiceSetGeneration(graph G, destination D, link weights W)  
@@ -102,7 +102,7 @@ For each path i in the path choice set PathSet(O, D):
 ```
       
 ###SimMobility Private Route Choice   
-The objective of this supplementary document is to specify how to compute the travel cost in private route choice model for SimMobility project, as well as documenting the coefficient of travel cost used in utility computation. The travel cost computation can be used without loss of generality, however, the proposed specification of travel cost coefficient is only to overcome the missing estimated coefficient on travel cost. Whereas, ideally, if the data is available, travel cost coefficient should be estimated based on real data observations.   
+This specifies how to compute the travel cost in private route choice model for SimMobility project, as well as about the coefficient of travel cost used in utility computation. The travel cost computation can be used without loss of generality, however, the proposed specification of travel cost coefficient is only to overcome the missing estimated coefficient on travel cost. Whereas, ideally, if the data is available, travel cost coefficient should be estimated based on real data observations.   
    
 ####Specification of Travel Cost
 The travel cost C n k for agent n taking path k used for private route choice of SimMobility project
@@ -111,14 +111,19 @@ consists three parts:
 - Petrol Cost
 - Parking Cost   
 #####ERP cost   
-The ERP cost C ERP k for path k can be computed based on the current/proposed ERP gantry locations in Singapore. A pre-defined cost in Singapore dollar (S$) will be added to the ERP cost per passing by the ERP gantry. The total ERP cost for each path is the additive sum of ERP gantry cost along the path.   
-Before moving on to specifying detailed computation of the EPR cost, here are some pre-assumptions on the data structure:
+The ERP cost _CERP(k)_ for path k can be computed based on the current/proposed ERP gantry locations in Singapore. A pre-defined cost in Singapore dollar (S$) will be added to the ERP cost per passing by the ERP gantry. The total ERP cost for each path is the additive sum of ERP gantry cost along the path.   
+    
+Before moving on to specifying detailed computation of the EPR cost, here are some pre-assumptions on the data structure:   
+    
 1) EPR information is embedded as link attribute in the network. for link l, denote its ERP cost of passing through the ERP gantry along link l as l$ERP    
 2) For each path, it is recorded as a sequence of links it traverses. For path k, denote its set of links as {k_1,k_2, ..., k_n_k} where n_k is the total number of links along path k.    
     
-Computing ERP cost:   
+**Computing ERP cost:**
+   
 The ERP cost for path k is then:    
-**ADD IMAGE**     
+<p align="center">
+  <img src="images/erpcostequation.png" alt="framework image" />
+</p>     
 #####Petrol Cost   
 The petrol cost C Petrol k for path k is the total petrol cost needed to travel along path k. It can be computed based on the total travel distance times the petrol consumption per km times the petrol price per unit consumption. The unit of petrol cost will be in (S$).   
     
