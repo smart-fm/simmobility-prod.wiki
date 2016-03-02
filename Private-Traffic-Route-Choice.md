@@ -19,72 +19,77 @@ The pseudo code is provided as follows:
 ####PathChoiceSetGeneration(graph G, destination D, link weights W)  
 Step 1:   
 For each link in G:    
-> Set link weight = link length for W. If needed, highway bias can be applied to adjust the link weight, i.e., link weight = link length * highway_bias for highway links, where highway_bias is a pre-defined number.Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.     
+- Set link weight = link length for W. If needed, highway bias can be applied to adjust the link weight, i.e., link weight = link length * highway_bias for highway links, where highway_bias is a pre-defined number.
+- Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.     
 Step 2:    
 For each link in the shortest path tree calculated in Step 1 (or simply for each link in G):   
-Set link weight = a very large value for W.   
-Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.    
-Set link weight back to normal (the value in Step 1).    
+- Set link weight = a very large value for W.   
+- Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.    
+- Set link weight back to normal (the value in Step 1).    
 Step 3:  
 For each link in G:   
-Set link weight *= a random number for W. If needed, simulation method can be applied in order to generate relatively realistic random perturbations.   
-Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.   
+- Set link weight *= a random number for W. If needed, simulation method can be applied in order to generate relatively realistic random perturbations.   
+- Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.   
 Step 3 can be conducted for multiple times.    
 ###ShortestPathTree(graph G, destination D, link weights W)    
 Step 1:   
 Call Dijkstra(G, D, W) to calculate the shortest path tree from all nodes in G to D with W.   
 Step 2:   
 For each node O in G:    
-Check if the shortest path from O to D calculated in Step 1 is already in the path choice set for this OD pair PathSet(O, D).   
-If not:   
-Add the path into PathSet(O, D).   
+- Check if the shortest path from O to D calculated in Step 1 is already in the path choice set for this OD pair PathSet(O, D).   
+- If not:   
+  - Add the path into PathSet(O, D).   
+    
 ####The choice model
 Path-size logit model is used as the choice model. It calculates the probability for each path in the path choice set for a given OD based on the utility. The utility consists of travel time, path size, travel distance, highway distance, travel cost, number of signalized intersections, number of right turns (left turns in right-hand driving countries), and purpose of travel.  
 The pseudo code is provided as follows:   
 ####ChoiceModel(agent A, graph G, origin O, destination D)  
+```
 Step 1:  
-Set logsum = 0.   
-For each path i in the path choice set PathSet(O, D):   
-Set utility = 0. 
-     
-Obtain the travel time tt of the path.   
-Obtain value of time for the agent A: bTTlowVOT/bTTmedVOT/bTThiVOT.   
-Set utility += tt * bTTVOT   
+Set logsum = 0.    
    
-Obtain the path size PS of the path.   
-Set utility += PS * bCommonFactor.  
+For each path i in the path choice set PathSet(O, D):   
+    Set utility = 0. 
+     
+    Obtain the travel time tt of the path.   
+    Obtain value of time for the agent A: bTTlowVOT/bTTmedVOT/bTThiVOT.   
+    Set utility += tt * bTTVOT   
+   
+    Obtain the path size PS of the path.   
+    Set utility += PS * bCommonFactor.  
     
-Obtain the travel distance l and the highway distance w of the path.   
-Set utility += l * bLength + w * bHighway.  
+    Obtain the travel distance l and the highway distance w of the path.   
+    Set utility += l * bLength + w * bHighway.  
       
-Obtain the travel cost c of the path.   
-Set utility += c * bCost.  
+    Obtain the travel cost c of the path.   
+    Set utility += c * bCost.  
     
-Obtain the number of signalized intersections s of the path.
-Set utility += s * bSigInter.   
+    Obtain the number of signalized intersections s of the path.
+    Set utility += s * bSigInter.   
 
-Obtain the number of right turns f of the path.
-Set utility += f * bLeftTurns.   
+    Obtain the number of right turns f of the path.
+    Set utility += f * bLeftTurns.   
 
-Obtain the trip purpose.
-If the trip purpose = work:    
-Set utility += bWork.   
-If the trip purpose = leisure:    
-Set utility += bLeisure    
+    Obtain the trip purpose.
+    If the trip purpose = work:    
+        Set utility += bWork.   
+    If the trip purpose = leisure:    
+        Set utility += bLeisure    
     
-Set utility = exp(utility).   
-Set utility(i) = utility.    
-Set logsum += utility.    
+    Set utility = exp(utility).   
+    Set utility(i) = utility.    
+    Set logsum += utility.    
     
 Step 2:   
 Set upperProb = 0.   
 Draw a random number X between 0.0 and 1.0 for agent A.    
     
 For each path i in the path choice set PathSet(O, D):    
-Set prob = utility(i) / logsum.    
-Set upperProb += prob.   
-If X <= upperProb:   
-agent A chooses path i from the path choice set.   
+    Set prob = utility(i) / logsum.    
+    Set upperProb += prob.   
+    If X <= upperProb:   
+        agent A chooses path i from the path choice set.   
+```
       
 ###SimMobility Private Route Choice   
 The objective of this supplementary document is to specify how to compute the travel cost in private route choice model for SimMobility project, as well as documenting the coefficient of travel cost used in utility computation. The travel cost computation can be used without loss of generality, however, the proposed specification of travel cost coefficient is only to overcome the missing estimated coefficient on travel cost. Whereas, ideally, if the data is available, travel cost coefficient should be estimated based on real data observations.   
