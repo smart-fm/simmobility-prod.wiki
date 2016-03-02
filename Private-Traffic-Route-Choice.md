@@ -178,13 +178,14 @@ This section presents an practical approach to compute the missing coefficient o
   <img src="images/betacosteqn.png" alt="eq6" />
 </p>  
 Table below tabulates the unit of each variable in Eq. (6) is:
-Table 1: Unit of Variable for Value of Time   
-| Variable in above Equation | Unit | 
-|---|---|   
-|_βcost_|Utility unit/S$|   
-|_βtt_|Utility unit/sec|   
-|3600|Sec/hour|   
-|VOT|S$/hour|  
+Table 1: Unit of Variable for Value of Time 
+       
+| Variable in above Equation | Unit |   
+|---|---|    
+|_βcost_|Utility unit/S$|     
+|_βtt_|Utility unit/sec|      
+|3600|Sec/hour|     
+|VOT|S$/hour|     
 
 If the unit is not the same as in Table, proper conversion is needed before computing the coefficient on travel cost _βcost_.    
 Given the coefficient on travel time _βtt_ be -0.01373 utility unit/sec in SimMobility, if the VOT is adopted to be 24S$/hour, the coefficient on travel cost **_βcost_ is therefore -2.0595.** 
