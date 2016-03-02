@@ -109,7 +109,8 @@ The travel cost C n k for agent n taking path k used for private route choice of
 consists three parts:   
 - ERP cost
 - Petrol Cost
-- Parking Cost   
+- Parking Cost    
+    
 #####ERP cost   
 The ERP cost _CERP(k)_ for path k can be computed based on the current/proposed ERP gantry locations in Singapore. A pre-defined cost in Singapore dollar (S$) will be added to the ERP cost per passing by the ERP gantry. The total ERP cost for each path is the additive sum of ERP gantry cost along the path.   
     
@@ -122,7 +123,7 @@ Before moving on to specifying detailed computation of the EPR cost, here are so
    
 The ERP cost for path k is then:    
 <p align="center">
-  <img src="images/erpcostequation.png" alt="framework image" />
+  <img src="images/erpcostequation.png" alt="eq1" />
 </p>     
 #####Petrol Cost   
 The petrol cost C Petrol k for path k is the total petrol cost needed to travel along path k. It can be computed based on the total travel distance times the petrol consumption per km times the petrol price per unit consumption. The unit of petrol cost will be in (S$).   
@@ -137,37 +138,40 @@ Computing the Petrol cost:
 Set _Petrolperkm_ = 0.066 L/1 km (1)   
 Set _S$Petrol_ = $2.190 S$/L (2)   
 The Petrol cost for path k is then:   
-C Petrol k = _S$Petrol_ ∗ Petrol pe r km ∗   
-k i $dist
-Eq. (2)
-k i ∈k
-**NEED TO BE FIXED**
+<p align="center">
+  <img src="images/petrolcosteqn.png" alt="eq2" />
+</p>
+     
 Note that, here it is assumed the distance attribute of each link is having km as its unite. If it is not, it
 should be converted to km during calculation.   
-To make this computation in consistent with SimMobility Pre-day specification, S$ Petrol ∗ Petrol pe r km = 0.147S$/km can be used.
+To make this computation in consistent with SimMobility Pre-day specification,  
+<p align="center">
+  <img src="images/petrolspceqn.png" alt="eq" />
+</p>   
+    
 #####Parking Cost  
-The parking cost is associated with trip destination and trip end activity duration. Denote the trip destination MTZ zone for agent n along path k as k n $MTZ, and denote the activity duration at trip end for agent n as k n $activity_duration. Inside each MTZ there is a parking rate R MTZ with unit of S$/hour. Ideally, the computation of parking cost C parking ,n (k) is:
-C parking
-,n
-k = k n $MTZ ∗ k n $activity_duration
-Eq. (3)   
-As it is independent of the actual path taking, in route choice models, it should be appropriate to assume a constant activity duration and compute the parking cost with respect to each destination. A simplified computation of parking cost for route choice models could be:  
-C parking k = d$MTZ ∗ 1hour
-∀k ∈ od
-Eq. (4)   
-where d$MTZ is the destination MTZ for destination d of OD pair od; and k is any path in the choice set for OD pair od.   
+The parking cost is associated with trip destination and trip end activity duration. Denote the trip destination MTZ zone for agent n along path k as k n $MTZ, and denote the activity duration at trip end for agent n as k n $activity_duration. Inside each MTZ there is a parking rate R MTZ with unit of S$/hour. Ideally, the computation of parking cost C parking ,n (k) is:    
+<p align="center">
+  <img src="images/parkingcosteqn.png" alt="eq3" />
+</p>   
+As it is independent of the actual path taking, in route choice models, it should be appropriate to assume a constant activity duration and compute the parking cost with respect to each destination. A simplified computation of parking cost for route choice models could be:   
+<p align="center">
+  <img src="images/parkcosteqn.png" alt="eq4" />
+</p>    
+where _d$MTZ_ is the destination MTZ for destination d of OD pair od; and k is any path in the choice set for OD pair od.   
+    
 #####Total Travel Cost
-The total travel cost C n k for agent n taking path k is then the summation of the three types of cost
-specified above.C n k = C ERP k + C Petrol k + C parking
-,n
-k
-Eq. (5)    
+The total travel cost _Cn(k)_ for agent n taking path k is then the summation of the three types of cost
+specified above.
+<p align="center">
+  <img src="images/totaltravelcosteqn.png" alt="eq" />
+</p>  
+       
 ####Specification of Travel Cost Coefficient  
-This section presents an practical approach to compute the missing coefficient of travel cost based on coefficient of travel time and value of time (VOT). Given the coefficient on travel time β tt , the coefficient on travel cost β cos t is then:   
-β cost =
-β tt ∗ 3600
-VOT
-Eq. (6)
+This section presents an practical approach to compute the missing coefficient of travel cost based on coefficient of travel time and value of time (VOT). Given the coefficient on travel time β tt , the coefficient on travel cost _βcost_ is then:   
+<p align="center">
+  <img src="images/betacosteqn.png" alt="eq6" />
+</p>  
 Table below tabulates the unit of each variable in Eq. (6) is:
 Table 1: Unit of Variable for Value of Time
 Variable in Eq. (6)
@@ -180,5 +184,5 @@ Sec/hour
 3600
 S$/hour
 VOT    
-If the unit is not the same as in Table 1, proper conversion is needed before computing the coefficient on travel cost β cost .    
-Given the coefficient on travel time β tt be -0.01373 utility unit/sec in Simmobility, if the VOT is adopted to be 24S$/hour, the coefficient on travel cost β cost is therefore -2.0595. 
+If the unit is not the same as in Table, proper conversion is needed before computing the coefficient on travel cost _βcost_.    
+Given the coefficient on travel time _βtt_ be -0.01373 utility unit/sec in SimMobility, if the VOT is adopted to be 24S$/hour, the coefficient on travel cost **_βcost_ is therefore -2.0595.** 
