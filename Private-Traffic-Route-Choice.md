@@ -138,6 +138,7 @@ distance as l$dist.
 2) For each path, it is recorded as a sequence of links it traverses. For path k, denote its set of links as {k_1,k_2, ..., k_n_k} where n_k is the total number of links along path k.   
 3) Denote the petrol consumption per km as _Petrolperkm_  
 4) Denote the monetary cost per unit Petrol as _S$Petrol_  
+     
 Computing the Petrol cost:   
 Set _Petrolperkm_ = 0.066 L/1 km (1)   
 Set _S$Petrol_ = $2.190 S$/L (2)   
