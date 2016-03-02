@@ -9,17 +9,17 @@ The path choice set generation consists of three steps:
   
 The path generation algorithm involves three steps:      
       
-The shortest path computation step generates the shortest paths connecting each link in the network to all defined destination nodes.    
+The *shortest path computation* step generates the shortest paths connecting each link in the network to all defined destination nodes.    
      
-A link elimination step augments the paths from the shortest path set with alternative paths. This step involves the elimination of each link in the network and the subsequent re-computation of the shortest path, and ensures that an incident on any link will still leave alternative paths open for every OD pair.    
+A *link elimination* step augments the paths from the shortest path set with alternative paths. This step involves the elimination of each link in the network and the subsequent re-computation of the shortest path, and ensures that an incident on any link will still leave alternative paths open for every OD pair.    
       
-A random perturbation step is performed in order to obtain a richer path set. The impedance of the links are perturbed randomly to simulate varying travel times. Another set of shortest paths are now computed, and appended to the existing set. The number of random perturbations performed can be controlled by the user. The algorithm also screens the final path set for uniqueness, and eliminates unreasonably long paths.   
+A *random perturbation* step is performed in order to obtain a richer path set. The impedance of the links are perturbed randomly to simulate varying travel times. Another set of shortest paths are now computed, and appended to the existing set. The number of random perturbations performed can be controlled by the user. The algorithm also screens the final path set for uniqueness, and eliminates unreasonably long paths.   
       
 The pseudo code is provided as follows:
 ####PathChoiceSetGeneration(graph G, destination D, link weights W)  
 Step 1:   
 For each link in G:    
-Set link weight = link length for W. If needed, highway bias can be applied to adjust the link weight, i.e., link weight = link length * highway_bias for highway links, where highway_bias is a pre-defined number.Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.   
+&ensp;Set link weight = link length for W. If needed, highway bias can be applied to adjust the link weight, &ensp;i.e., link weight = link length * highway_bias for highway links, where highway_bias is a pre-defined &ensp;number.Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to &ensp;D with W set in the previous step.   
 Step 2:    
 For each link in the shortest path tree calculated in Step 1 (or simply for each link in G):   
 Set link weight = a very large value for W.   
