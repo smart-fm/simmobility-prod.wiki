@@ -177,7 +177,7 @@ This section presents an practical approach to compute the missing coefficient o
 <p align="center">
   <img src="images/betacosteqn.png" alt="eq6" />
 </p>  
-Table below tabulates the unit of each variable in Eq. (6) is:
+Table below tabulates the unit of each variable in the above equation is:     
 Table 1: Unit of Variable for Value of Time 
        
 | Variable in above Equation | Unit |   
