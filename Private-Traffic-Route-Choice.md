@@ -19,7 +19,7 @@ The pseudo code is provided as follows:
 ####PathChoiceSetGeneration(graph G, destination D, link weights W)  
 Step 1:   
 For each link in G:    
-&ensp;Set link weight = link length for W. If needed, highway bias can be applied to adjust the link weight, &ensp;i.e., link weight = link length * highway_bias for highway links, where highway_bias is a pre-defined &ensp;number.Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to &ensp;D with W set in the previous step.   
+> Set link weight = link length for W. If needed, highway bias can be applied to adjust the link weight, i.e., link weight = link length * highway_bias for highway links, where highway_bias is a pre-defined number.Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step. >   
 Step 2:    
 For each link in the shortest path tree calculated in Step 1 (or simply for each link in G):   
 Set link weight = a very large value for W.   
