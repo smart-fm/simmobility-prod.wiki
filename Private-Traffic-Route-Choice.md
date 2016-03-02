@@ -21,19 +21,23 @@ The pseudo code is provided as follows:
 Step 1:   
 For each link in G:    
     Set link weight = link length for W. 
-    If needed, highway bias can be applied to adjust the link weight, i.e., link weight = link length * highway_bias for highway links, where highway_bias is a pre-defined number.
+    If needed, highway bias can be applied to adjust the link weight, 
+    i.e., link weight = link length * highway_bias for highway links, where highway_bias is a pre-defined number.
     Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.  
       
 Step 2:    
 For each link in the shortest path tree calculated in Step 1 (or simply for each link in G):   
     Set link weight = a very large value for W.   
-    Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.    
+    Call ShortestPathTree(G, D, W) to compute.
+    Store the shortest paths from all other nodes in G to D with W set in the previous step.    
     Set link weight back to normal (the value in Step 1).   
      
 Step 3:  
 For each link in G:   
-    Set link weight *= a random number for W. If needed, simulation method can be applied in order to generate relatively realistic random perturbations.   
-    Call ShortestPathTree(G, D, W) to compute and store the shortest paths from all other nodes in G to D with W set in the previous step.   
+    Set link weight *= a random number for W. 
+    If needed, simulation method can be applied in order to generate relatively realistic random perturbations.   
+    Call ShortestPathTree(G, D, W) to compute.   
+    Store the shortest paths from all other nodes in G to D with W set in the previous step.   
    
 Step 3 can be conducted for multiple times.    
 ``` 
