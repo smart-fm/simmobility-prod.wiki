@@ -136,8 +136,7 @@ This section defines a common glossary that will be used throughout the technica
 |MRT|Mass Rapid Transit system. The name of Singapore’s urban rail network. It should be noted that since 2011 Singapore does not have an overground network|
 |Operational Day|This describes a day used in a schedule. An operational day allows for the fact that vehicle journeys on a line can straddle two calendar days or even start after midnight. A 29 hour day is typically used with timings after midnight having a start hour more than 23. An Operational day runs from around 02:00 to 05:00 the next Calendar day – i.e. 02:00 to 29:00|
 |Path|Describes the sequence of access walk, rides, transfer walks, and egress walks that a passenger took on a trip|
-|Pattern|Describes the exact sequence of stopping points that a PT vehicle takes on a given vehicle journey.
-Typically a line has two patterns, one in each direction. If a line has short working vehicle journeys then there will be more than one pattern for the line-direction|
+|Pattern|Describes the exact sequence of stopping points that a PT vehicle takes on a given vehicle journey. Typically a line has two patterns, one in each direction. If a line has short working vehicle journeys then there will be more than one pattern for the line-direction|
 |Ride|Describes a single movement on a single vehicle carried out as part of a Trip|
 |Stand|A location where a PT vehicle will wait in between in-service vehicle journeys|
 |Stopping Point|Describes a location where a passenger may board or alight a Public Transport vehicle. In practice this is either a bus stop or platform|
