@@ -150,91 +150,16 @@ It is important to review the requirements for modelling the movement of public 
 4.1 Requirements on data to be measured       
 A summary of all the data outputs required from the supply AND demand simulator is given in table below. The output files for each entity must be common between the short term and mid term simulator. However some attributes will only be available in the Short Term simulator. These are indicated by a ‘*’. The “model used” attribute can be used to indicate if the data came from a short term or mid term simulator.   
   
-|No|Name|Description|  
-|---|---|---|
-|01|PT vehicle stopping point observation|Every time a Public Transport vehicle departs from a stopping point a record with the following attributes must be provided:   
-- Vehicle id
-- Vehicle Journey Id (including operational day, line, etc)
-- Stop Point id
-- Sequence in vehicle journey
-- Scheduled Arrival time
-- Scheduled Departure time
-- Observed Arrival time
-- Observed Departure time
-- List of Passengers boarding
-- List of Passengers which failed to board
-- List of Passengers alighting
-- List of Passengers on board
-- Dwell time
-- Time lost arriving**
-- Time lost departing**
-- Model used
-NB. Terms marked by ‘**’ may be implemented at a later date|   
-|02|Public Transport Vehicle Location|Every x seconds each PT vehicle should output information about its location.  The attributes of each vehicle location record are given below:
-- Vehicle id
-- Timestamp
-- Location of vehicle: Local (see requirement 11)*
-- Location of vehicle: WGS84 (see requirement 12)*
-- Location of vehicle: Linear Reference System (see requirement 13)
-- Vehicle journey id
-- Heading in degrees*
-- Speed in kph
-- List of passengers on board
-- Model used|
-|03|Stopping Point Status|The supply simulator must be able to output the following information at each stopping point at each advance phase:
-- Stop Point id
-- Timestamp
-- List of Passengers waiting at the stop
-- Model Used|
-|04|Bus Arrival Prediction|A “Bus Arrival Prediction” provides a prediction of the arrival time of a bus at a bus stop.  There is a single record for each combination of bus, journey id, and stopping point id.  The attributes in each record are given below:
-- Vehicle id
-- Vehicle journey id
-- Stop Point id
-- Timestamp that prediction was made
-- Predicted Arrival Time
-- Model used|
-|05|Stop Link Status|A “Stop Link” describes the section of road between two adjacent stopping points on a transit line.  Every x seconds the status of each “Stop Link” will be provided in the “Stop Link Status” object.  The attributes of this object are given below:
-- Start Stop Point
-- End Stop Point
-- Timestamp
-- Travel time
-- Model Used|
-|11|PT Trip|A “PT Trip” describes a series of rides made by a passenger so that they can travel between a given origin and destination.  For every PT trip completed the following attributes will be output in a record:
-- Passenger Id
-- Timestamp trip started
-- Timestamp trip ended
-- Origin location
-- Destination location
-- List of completed rides, access, egress and transfer walks|
-|12|Ride|For each completed Ride the following data will be output
-- Passenger Id
-- PT Trip Id
-- Timestamp boarding
-- Timestamp alighting
-- Stop Point boarding
-- Stop Point alighting
-- Vehicle Id
-- Vehicle journey id
-- Line Id|
-|13|Walk: Access, Egress, Transfer|For each completed transfer walk the following data will be output:
-- Passenger Id
-- PT Trip Id
-- Type of walk: access, egress, or transfer
-- Timestamp departed start stop point
-- Timestamp arrived end stop point
-- Stop Point start: can be null for access walks
-- Stop Point end: can be null for egress walks
-- Location start: can be null for egress or transfer walks
-- Location end: can be null for access or transfer walks|
-|21|Location in local format|The system must be able to provide the location of a vehicle in local coordinate system|
-|22|Location in WGS84 format|The system must be able to provide the location of a vehicle in WGS84 format|
-|23|Location of vehicle: Linear Reference System|The system must be able to provide the location of a vehicle using a linear referencing system. Typically this will include the following attributes:
-- Segment Id
-- Distance from start of segment|
-|31|Format of data|All records stated above shall be stored as UTF-8 files. These files can be compressed as required|   
-
-   
-
-   
-
-   
+| 01 | PT vehicle stopping point observation        | Every time a Public Transport vehicle departs from a stopping point a record with the following attributes must be provided: - Vehicle id - Vehicle Journey Id (including operational day,,line, etc) - Stop Point id - Sequence in vehicle journey - Scheduled Arrival time - Scheduled Departure time - Observed Arrival time - Observed Departure time - List of Passengers boarding - List of Passengers which failed to board - List of Passengers alighting - List of Passengers on board - Dwell time - Time lost arriving** - Time lost departing** - Model used |
+|----|----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 02 | Public Transport Vehicle Location            | hgh                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 03 | Stopping Point Status                        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 04 | Bus Arrival Prediction                       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 05 | Stop Link Status                             |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 11 | PT Trip                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 12 | Ride                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 13 | Walk: Access, Egress, Transfer               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 21 | Location in local format                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 22 | Location in WGS84 format                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 23 | Location of vehicle: Linear Reference System |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 31 | Format of data                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
