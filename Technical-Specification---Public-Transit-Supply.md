@@ -48,16 +48,104 @@ There are three types of models commonly used in simulators which are briefly de
    
 - **Macroscopic**: Entities are aggregated together and not modelled individually.  In the context of modelling traffic, demand will be modelled at the level of each OD, and estimates of the travel time through each link will be modelled using equations relating speed to the average density of traffic on the road.  These models tend to be less accurate than microscopic models but are often orders of magnitude quicker to run.
 
-**Mesoscopic**: Entities are implemented using both aggregated and disaggregated models.  In the context of modelling traffic, demand will be modelled at a disaggregate level (i.e. individual passengers are modelled).  However calculations on the travel time on a link will be undertaken at the aggregate level.
-The reasons for modelling at different levels of detail are:
-Computational performance: macroscopic models are often orders of magnitude quicker than microscopic models
-Accuracy: Microscopic models tend to provide more accurate simulations than macroscopic models
-Data availability: Macroscopic models tend to require less detailed information about the network.
-Therefore the decision on what level to model is primarily a trade off between accuracy and computational speed.  There is therefore a requirement to know how accurate the results need to be when making a choice of how to model the various entities.  Software that simulates public transport has been implemented using microscopic, mesoscopic, and macroscopic models.  Some of these are described below.
-
-3.3.2 BusMezzo
+- **Mesoscopic**: Entities are implemented using both aggregated and disaggregated models.  In the context of modelling traffic, demand will be modelled at a disaggregate level (i.e. individual passengers are modelled).  However calculations on the travel time on a link will be undertaken at the aggregate level.
+The reasons for modelling at different levels of detail are:    
+- **Computational performance**: macroscopic models are often orders of magnitude quicker than microscopic models
+- **Accuracy**: Microscopic models tend to provide more accurate simulations than macroscopic models
+- **Data availability**: Macroscopic models tend to require less detailed information about the network.  
+      
+Therefore the decision on what level to model is primarily a trade off between accuracy and computational speed.  There is therefore a requirement to know how accurate the results need to be when making a choice of how to model the various entities.  Software that simulates public transport has been implemented using microscopic, mesoscopic, and macroscopic models.  Some of these are described below.     
+            
+##### 3.3.2 BusMezzo    
 BusMezzo is a dynamic transit operations and assignment model, that simulates and evaluates the operation of Public Transport [3].  It is integrated with the Mezzo road simulator.  It is probably the most comprehensive implementation of a public transport simulator to date.  BusMezzo and Mezzo differ from DynaMIT in that they are event based simulators.  BusMezzo models bus travel time as being the summation of riding time between stops and dwell time.  It should be noted that the definition of dwell time includes the component of travel time spent decelerating and accelerating to the stop.
 
-3.3.2.1 Riding time between stops
-The riding time of the bus is modelled in the same way as the standard Mezzo, with events generated to model the bus entering and exiting links, as well as entering stops.  This is the key difference with DynaMIT which uses a time-based approach.
-In BusMezzo the speed on the link is determined using a speed-density relationship.    
+**3.3.2.1 Riding time between stops**    
+The riding time of the bus is modelled in the same way as the standard Mezzo, with events generated to model the bus entering and exiting links, as well as entering stops.  This is the key difference with DynaMIT which uses a time-based approach.             
+In BusMezzo the speed on the link is determined using a speed-density relationship.  
+      
+**3.3.2.2 Dwell time**    
+The dwell time models in BusMezzo are a feature which Mezzo does not have.  Bus dwell time in BusMezzo is given by the folowing equation.       
+  
+<p align="center">
+  <img src="images/Dteqn.png" alt="Dwell time" />
+</p>   
+_DTs,l,k,f_ = Dwell Time at stop s on line l for trip k and vehicle type f   
+_lost_times,f_ = constant delay time for stop s and vehicle type f to take into account time lost accelerating and decelerating from the stop s   
+_PSTs,l,k,f_ = Passenger service time    
+_v­­s,l,k,f_ = error term     
+   
+Lost time is given in more detail in the below equation.      
+<p align="center">
+  <img src="images/losttime.png" alt="Lost time" />
+</p>   
+_βt_ = delays associated with stop type t      
+_δdts_ = indicator of stop type       
+_βf_ = delays associated with vehicle type f        
+_δf_ = indicator of vehicle type        
+_βc_ = delay caused by stop capacity limitations (i.e. vehicle has to queue to use stop)              
+_δs,kc_ = indicator of whether stop s if fully occupied when vehicle on trip k reaches it    
+  
+In this equation the first term corresponds to the fixed delay of visiting a stop. The second term corresponds to increased fixed delay caused by different stop types (e.g. bay stops have more delay usually than in-road stops). The third term corresponds to increased fixed delay caused by differing vehicle types (e.g. some buses have slower acceleration). The fourth term corresponds to additional delay caused by the bus having to queue at the stop. This was added so that the vehicle movement logic of Mezzo would not have to model this.The passenger service time (PST) gives the time taken for all the passengers to board and alight from the bus.  BusMezzo allows the end user to choose from four such models.  Two of these will be described below. The more basic of these gives the PST assumes the bus has two doors, one for entering and one for existing, and gives the PST as the maximum of the total alighting time and the total boarding time. It is given by equation below:  
+<p align="center">
+  <img src="images/pst.png" alt="PST" />
+</p>      
+_βa,f_ = service time per alighting passenger from vehicle type f  
+_As,l,k_= number of alighting passengers at stop s on trip k of line l       
+_βb,f_ = service time per alighting passenger from vehicle type f      
+_Bs,l,k_= number of boarding passengers at stop s on trip k of line l      
+   
+A more advanced equation of PST takes into account how crowded the bus is and is given by the below equation.  
+<p align="center">
+  <img src="images/advpst.png" alt="PST" />
+</p>   
+_Ls,l,k_­ = passenger load on trip k of live l at stop s      
+_capf_ = capacity of bus type f   
+_seatsf_ = number of seats on bus type f   
+
+##### 3.3.3 DynusT and FAST TrIPS
+DynusT (Dynamic urban systems for transport) is a traffic simulator developed at the University of Arizona. It is an offshoot of the DynaSMART traffic simulator.   
+TO BE FINISHED   
+    
+##### 3.3.4 Vissim and Visum 
+TO BE FINISHED   
+    
+#### 3.4 How vehicle movement is currently modeled in SimMobility
+The objective of this work is to integrate Public Transport into SimMobility. It is therefore necessary to ensure that the solution on moving buses proposed is compatible with the existing supply simulator of SimMobility. This section provides a short review of this. A more complete review of the movement of a vehicle in a link is described in section 2.3 of reference [5] and section 11 of reference [6].      
+A list of the key principles in the movement of vehicles in SimMobility is given below:    
+Every vehicle is modeled explicitly in the network as a packet. The location of the vehicle is denoted by the segment ID and the distance traveled along the segment id        
+Each vehicle is moved along the network every “advance phase”. This value is configurable and currently set to 5 seconds.   
+Each segment is dis-aggregated into a “moving” section with a “queuing section” at the end of the segment. The total travel time in the segment is given by the travel time through the “moving section” plus the travel time through the “queuing section”. This is illustrated in the following figure.   
+<p align="center">
+  <img src="images/qm.png" alt="Lost time" />
+</p>    
+- The average speed through the moving section is estimated using a speed-density equation. This average speed is calculated in the “update phase”. This value is configurable and is currently set to 60 seconds.
+- The travel time though the queue is based upon the length of the queue and the speed through the queue. This in turn is dependent on the output capacity of the current segment as well as the acceptance capacity of the downstream segment.
+- The average speed through the queue is dependent on the output capacity of the queue.
+    
+#### 3.5 Glossary of terminology
+This section defines a common glossary that will be used throughout the technical specification documents. This is particularly necessary when modelling Public Transport as certain words can mean different things to different people – in particular the words “route” and “trip”.The glossary is in alphabetical order.   
+   
+|Word|Description|
+|---|---|
+|Access Walk|This is the movement of a person from their origin point to the first stopping point in the trip|
+|Block|Describes the sequence of vehicle journeys scheduled to be performed by the same PT vehicle on any given operational day|
+|Direction|Determines which way of the line the vehicle journey is running in e.g. direction 1 = Bedok to NUS, direction 2 = NUS to Bedok|
+|Duty|Reference to an arbitrary driver. On a given operational day a specific person (driver) will be allocated to a given duty. This is similar to the concept of a block number which references an arbitrary vehicle|
+|Egress Walk|This is the movement of a person from their last stopping point in the trip to their final destination D|
+|Line|A service which is known to passengers by a common number or name.  For example the “33” is a line between NUS Kent Ridge and Bedok, operated by a bus|
+|MRT|Mass Rapid Transit system. The name of Singapore’s urban rail network. It should be noted that since 2011 Singapore does not have an overground network|
+|Operational Day|This describes a day used in a schedule. An operational day allows for the fact that vehicle journeys on a line can straddle two calendar days or even start after midnight. A 29 hour day is typically used with timings after midnight having a start hour more than 23. An Operational day runs from around 02:00 to 05:00 the next Calendar day – i.e. 02:00 to 29:00|
+|Path|Describes the sequence of access walk, rides, transfer walks, and egress walks that a passenger took on a trip|
+|Pattern|Describes the exact sequence of stopping points that a PT vehicle takes on a given vehicle journey.
+Typically a line has two patterns, one in each direction. If a line has short working vehicle journeys then there will be more than one pattern for the line-direction|
+|Ride|Describes a single movement on a single vehicle carried out as part of a Trip|
+|Stand|A location where a PT vehicle will wait in between in-service vehicle journeys|
+|Stopping Point|Describes a location where a passenger may board or alight a Public Transport vehicle. In practice this is either a bus stop or platform|
+|Transfer Walk|Describes the movement of a passenger between different vehicles in a trip|
+|Trip (PT Trip)|Describes the movement of a person between an origin point O, and a destination point D|
+|Vehicle Journey|An instance of the service on a given line provided between a starting stopping point A and end stopping point B|
+   
+
+   
+
+   
