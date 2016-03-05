@@ -28,7 +28,7 @@ The MongoDB database collections to which these details are to be imported are m
 The outputs of within day are as follows:  
    
 ####Out.txt     
-Actual movement trajectories that are to be simulated. This file is used by the visualizer    
+Actual movement trajectories that are to be simulated. This file is used to visualize the simulation.       
    
 ####journeytime.csv   
    
