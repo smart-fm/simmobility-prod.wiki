@@ -63,7 +63,9 @@
          - Performance  
          - Route choice  
                - [Private transport] (https://github.com/smart-fm/simmobility/wiki/Private-Traffic-Route-Choice)  
-               - Public transit  
+               - Public transit 
+                      - [Technical Specification - Supply] (https://github.com/smart-fm/simmobility/wiki/Technical-Specification---Public-Transit-Supply)   
+                      - [Technical Specification - Demand] (https://github.com/smart-fm/simmobility/wiki/Technical-Specification---Public-Transit-Demand)    
     - Short-term    
          - [Framework] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)      
          - Aura Manager      
