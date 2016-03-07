@@ -68,8 +68,9 @@ The dwell time models in BusMezzo are a feature which Mezzo does not have.  Bus 
   
 <p align="center">
   <img src="images/Dteqn.png" alt="Dwell time" />
+  "Eqn (2.1)"
 </p>   
--> Eqn (2.1) <-   
+ 
 _DTs,l,k,f_ = Dwell Time at stop s on line l for trip k and vehicle type f   
 _lost_times,f_ = constant delay time for stop s and vehicle type f to take into account time lost accelerating and decelerating from the stop s   
 _PSTs,l,k,f_ = Passenger service time    
