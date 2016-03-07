@@ -68,7 +68,10 @@ The dwell time models in BusMezzo are a feature which Mezzo does not have.  Bus 
   
 <p align="center">
   <img src="images/Dteqn.png" alt="Dwell time" />
-</p>   
+</p> 
+<center>  
+Eqn (2.1)
+</center>
 _DTs,l,k,f_ = Dwell Time at stop s on line l for trip k and vehicle type f   
 _lost_times,f_ = constant delay time for stop s and vehicle type f to take into account time lost accelerating and decelerating from the stop s   
 _PSTs,l,k,f_ = Passenger service time    
@@ -176,3 +179,132 @@ A summary of all the data outputs required from the supply AND demand simulator 
 | 213 | Data availability     | Data required to model bus stops to great detail, such as the bus stop type and length, may not be available. Therefore the solution should be robust to less than perfect data |   
    
 #### 4.3 MRT specific requirements   
+   
+| NO  | NAME               | DESCRIPTION                                                                |
+|-----|--------------------|----------------------------------------------------------------------------|
+| 301 | Common Mode design | A common design for modelling MRT and buses should be used where possible. |
+    
+#### 4.4 Bus specific requirements  
+   
+A list of bus specific requirements for the modelling of Public Transport is given in the below table   
+   
+| NO  | NAME                                      | DESCRIPTION                                                                                                                                  |
+|-----|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| 401 | Overtaking at stops                       | The system must allow for buses to overtake one another at bus stops                                                                         |
+| 402 | Queuing at stop even with space available | The system must take into account the reluctance of bus drivers to stop at a bus stop immediately ahead of a bus already stopped at the stop |
+| 403 | Bus stop types                            | The system must be able to take into account the different type of bus stops typically encountered (on road, bus bay, bus station)           |
+| 404 | Bus types                                 | The system must support different bus types that will have varying:,Length,Capacity,Height                                                   |  
+   
+#### 4.5 Use case of modelling a block of trips   
+As a validation stage in eliciting requirements it is useful to produce a flow diagram indicating the key processes in the movement of a bus in a block of vehicle journeys (refer to section 3.5). This flow diagram should indicate all possible processes that might occur and should therefore be incorporated into the design. Such a diagram was produced and is shown in the following figure. There are three main “actors”:    
+- Controller:  This is a manager who is in overall charge of the operation of the line   
+- Vehicle: This is the actual PT vehicle    
+- Driver: This is the person who operates the PT vehicle   
+  
+<p align="center">
+  <img src="images/Flow diagram indication the movement of a bus in a block of trips.png" alt="Flow diagram indication the movement of a bus in a block of trips" />
+</p>   
+  
+Each process is described briefly in the table below. The primary flow refers to processes which will definitely occur. The “alternative flows” refers to processes which may or may not happen.   
+   
+| Name                                                             | Description                                                                                                                                                                                                                                                                                               |
+|------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Primary Flow                                                     |                                                                                                                                                                                                                                                                                                           |
+| C.01: Controller assigns a vehicle to a block                    | The controller begins the use case by assigning a PT vehicle in the garage to a block number in the schedule. It should be noted that the block will consist of a sequence of in-service journeys (where passengers are allowed) and out-of-service journey (where passengers are not allowed on the bus) |
+| V.01: Vehicle logged onto block at garage                        | The PT vehicle will then be logged into the block so that the PT vehicle now has a sequence of scheduled vehicle journeys to perform during the day                                                                                                                                                       |
+| DV.01: Driver decides to start vehicle journey                   | The first vehicle journey should begin at the scheduled start time. However this is dependent on the driver ensuring this happens. The driver might start early or late depending on his mood and other necessities.                                                                                      |
+| V.02: Vehicle moves to first actual stop of next vehicle journey | The vehicle will move to the first stopping point of the next vehicle journey.                                                                                                                                                                                                                            |
+| V.03: Vehicle moves between stops                                | The vehicle then moves from one stop to the next along the road or track.                                                                                                                                                                                                                                 |
+| V.05 Vehicle serves bus stop                                     | As the vehicle passes a stop it will serve it. If passengers wish to alight or board the bus then the bus will stop and allow them to do so. Otherwise the bus will continue. MRT trains will stop at all scheduled stopping points.                                                                      |
+| V.06: Vehicle moves to stand                                     | Once the in-service vehicle journey has been completed, the vehicle will then move to the stand                                                                                                                                                                                                           |
+| V.07: vehicle drives to garage                                   | Once all in-service vehicle journeys have been completed the vehicle will return to the garage.                                                                                                                                                                                                           |
+| Alternative Flows                                                |                                                                                                                                                                                                                                                                                                           |
+| DV.02: Duty start or end                                         | At certain points within a vehicle block the driver will be changed.,This typically occurs at stands but can occur at any point in the route.                                                                                                                                                             |
+| C.02: Controller curtails a vehicle journey                      | If a vehicle journey is badly behind schedule or there is bunching on a line then the controller may decide to prematurely end a vehicle journey so that the service in the other direction will not be badly impacted.                                                                                   |
+| C.03: Controller holds bus                                       | The controller may choose to force a bus to remain stationary at a bus stop. This is either to ensure the bus does not leave the stop early.                                                                                                                                                              |
+| C.04: Controller diverts vehicle journey                         | The controller can choose to divert the vehicle journey if there is an accident or other blockage on the scheduled path.                                                                                                                                                                                  |
+| C.05: controller gives bus priority                              | The controller can give the vehicle priority at some locations in the network.,For example UTC systems can give buses priority at traffic lights.                                                                                                                                                         |   
+   
+These processes act as a good set of requirements and reference model against which the proposed design can be checked against.   
+    
+### 5 Overview of modelling movement of buses     
+   
+This section provides an overview of how it is proposed to model the movement of buses    
+#### 5.1 Stages of bus movement    
+Elaborating on the use case described in section 4.5 it can be seen that there are three stages of movement that have to be considered which are illustrated by the following figure.    
+- Stage 1: Moving between bus stops    
+- Stage 2: Moving in the vicinity of the bus stop. This can be split into three parts:    
+        - Entering the bus stop    
+        - Leaving the bus stop and re-join the main traffic stream    
+        - Interaction between bus stop and surrounding traffic stream (queue spillback)     
+- Stage 3: Dwell time of the bus at the bus stop.   
+   
+<p align="center">
+  <img src="images/Stages of bus movement.png" alt="Stages of bus movement" />
+</p>   
+These stages will be elaborated on below. Section 6 describes stage 2. Section 7 describes stage 3, and section 8 describes stage 1.    
+   
+### 6 Modelling movement of buses in the vicinity of a stop    
+This section describes in detail stage 2 of above figure, i.e. the movement of buses in the vicinity of a stop. It describes the different types of bus stops, provides the attributes of a bus stop, and introduces the concept of a “virtual stop” to show how each type of stop should be modeled. It then describes how buses move into and out of the bus stops.    
+#### 6.1 Types of bus stops to be modeled    
+There are typically three major types of bus stops which need to be modeled. These are described below. For each bus stop type an indication of where queuing might occur for other traffic is indicated.
+6.1.1 On-road bus stop     
+The first type of bus stop is an on-road bus stop and is illustrated in the following figure. Buses will stop on a normal traffic lane temporarily blocking that lane. The front of the bus stop is typically marked by a flag.  Drivers are trained to open the front doors next to the flag when possible. The length of this bus stop is typically not well defined as it depends partly on the driver making a decision as to where the stop starts and ends.   
+<p align="center">
+  <img src="images/diagram of on-road bus stop.png" alt="diagram of on-road bus stop" />
+</p>     
+Queuing will typically begin at the back of the leading bus and is shown by the line AB. Since a bus is typically 10m long a “rule of thumb” is that the line AB should be defined 10 metres upstream of the flag.   
+   
+#### 6.1.2 Bus-Bay bus stop
+The second type of bus stop is the bus-bay type and is illustrated in figure below. In these layouts there is typically a small lane added by the side of the road which the buses move into before opening their doors to allow passengers to alight and board. The length of these bus stops is clearly defined by the length of the bay.   
+   
+<p align="center">
+  <img src="images/diagram of bus-bay bus stop.png" alt="diagram of bus-bay bus stop" />
+</p>        
+   
+Queuing will occur on these bus stops when the bus bay is full and a bus has to wait at the rear of the bus stop to enter the bus stop. Therefore the line AB is defined at the rear of the bus bay.   
+   
+#### 6.1.3 Bus Station     
+The final type of bus stop is the bus station and is illustrated in the figure below. Bus stations are located away from the main road links. Typically a node will have been defined for the entrance and exit of a bus station to the main road network. The capacity of a bus station, can for all practical purposes, be deemed as unlimited, so queuing is not expected at AB.   
+<p align="center">
+  <img src="images/diagram of bus station style bus stop.png" alt="diagram of bus station style bus stop" />
+</p>   
+   
+### 6.2 Planned and Effective Storage Capacity of a bus stop    
+The number of buses that can be served by a bus stop at any one time is defined as the storage capacity of the bus stop. The capacity of a bus stop is dependent on the length of the bus stop. Typically the planned capacity of the bus stop is given by the length of the bus stop divided by the average length of a bus.    
+However, in reality the effective capacity is typically less than this planned capacity. This is because buses will not optimally use the length of the bus stop. As an example, Figure 7 shows bus #3 wanting to serve a bus stop. However in the first time step T1 there are already two buses at the stop so it cannot enter. In time step T2 bus #1 has departed. However buses entering a bus stop tend to be reluctant to overtake a bus already at the stop as they will not be able to align the bus close to the pavement. The driver is therefore likely to wait until bus #2 has departed. In time step T3, bus #3 then chooses to stop at the front of the bay.    
+  
+<p align="center">
+  <img src="images/The effective storage capacity of a bus may not be as big as the planned storage capacity.png" alt="The effective storage capacity of a bus may not be as big as the planned storage capacity" />
+</p>     
+Some business rules are proposed for determining whether a bus is able to park in a bus stop.  These rules would apply to both on-road and bus-bay stops:  
+- Rule 1: A bus waiting to enter a bus stop will NOT overtake a bus already parked at the stop unless it can park more than X metres in front of the bus.   
+- Rule 2: A bus will always choose to park behind an existing parked bus if possible    
+- Rule 3: A bus will always choose to park as forward as possible (subject to rules 1 and 2).      
+     
+A small study could be undertaken to observe and validate such rules.   
+For each bus in the stop it should be possible to calculate the following:    
+- Distance between front of bus and front of virtual stop   
+- Distance between rear of bus and front of virtual stop   
+- Time that this bus will depart the stop, in seconds   
+These are illustrated in the following figure.    
+<p align="center">
+  <img src="images/Attributes of buses in a bus stop.png" alt="Attributes of buses in a bus stop" />
+</p>    
+     
+### 6.3 Design concepts   
+Three important design concepts regarding modelling bus stops in existing DynaMIT network structure are proposed:    
+- Concept 1: By splitting the original road segment (with single bus stop) into two new segments from the location of entry point (shown by AB), DynaMIT can fully capture the potential impact of queue spillback from the bus stop;   
+- Concept 2: The operational characteristics of all three types of bus stops can be modelled uniformly with a single logical unit if designed properly. (The logical unit is called a virtual bus stop)   
+- Concept 3: Buses can only enter a virtual bus stop if there is spare capacity in the virtual stop.   
+    
+### 6.4 Proposed approach to model bus stops   
+This section summarises how bus stops will be modelled in SimMobility. There are two key stages; network re-segmentation and creation of a “virtual stop”.   
+     
+#### 6.4.1 Network re-segmentation    
+The first approach to modelling bus stops in SimMobility is to split the existing segment where a bus stop is located. The split will occur at the location AB given in Figure 4, Figure 5, and Figure 6.  This process is illustrated by Figure 9.
+In this diagram it can be seen that the existing segment is split into two at the location where queuing may form due to the presence of the bus stop.  This is indicated by the lines AB in the figure.  A “virtual bus” stop is defined at the intersection between the two segments – i.e. at AB.
+   
+
+
+  
