@@ -67,7 +67,7 @@ In BusMezzo the speed on the link is determined using a speed-density relationsh
 The dwell time models in BusMezzo are a feature which Mezzo does not have.  Bus dwell time in BusMezzo is given by the folowing equation.       
   
 <p align="center">
-  <img src="images/Dteqn.png" alt="Dwell time" />
+  <img src="images/Dteqn.png" alt="Dwell time" />    
   "Eqn (2.1)"
 </p>   
  
