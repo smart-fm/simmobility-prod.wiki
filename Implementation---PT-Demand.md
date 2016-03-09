@@ -67,7 +67,7 @@ The final edges are having the following format:
 | Waiting_time     | Estimated waiting time to embark on current edge. Data obtained from scheduled service line information.                                                                                                                                                                                                                                                                                                                                                                                          |   
    
 Note that the edge here is corresponding to both the route segments and walking legs.    
-iGraph package in R is utilized to build up the graph for shortest path searching with input of vertex and edges as specified in Table 4 & Table 5. An embedded shortest path searching algorithm is used for shortest path searching in which Bellman-Ford algorithm is used to allow parallel edges between two vertices. The output path format can be either a list consisting of edge ids in sequence or vertices in sequence. Due to the existing of parallel edges in the network, the path format is restricted to list of edge ids in this work.    
+iGraph package in R is utilized to build up the graph for shortest path searching with input of vertex and edges as specified in tables. An embedded shortest path searching algorithm is used for shortest path searching in which Bellman-Ford algorithm is used to allow parallel edges between two vertices. The output path format can be either a list consisting of edge ids in sequence or vertices in sequence. Due to the existing of parallel edges in the network, the path format is restricted to list of edge ids in this work.    
 Below is an example of R code of building network based on vertices and edges provided, as well as searching for shortest path.     
     
 - #build up network based on vertices (stops) and edges (links)    
@@ -75,7 +75,7 @@ Below is an example of R code of building network based on vertices and edges pr
 - #searching shortest path from origin to dest with edge attributes specified in weights. Output = “epath” specifies the path format is a list of edges along the path.    
 - new_path<- get.shortest.paths(temp_g, origin, to = dest, weights = E(temp_g)$link_travel_time+E(temp_g)$transfer_penalty+E(temp_g)$waiting_time, output= "epath")   
      
-### 3 IMPLEMENT STOP PAIR CHOICE SET   
+### 3 Implement Stop Pair Choice Set   
 This section presents how to generate stop pair choice set given an origin and destination. Here, the stop pair means an initial boarding stop and a final alighting stop. The origin and destination is given from pre-day module with exact geometry location in terms of latitude and longitude. Firstly, aA selection criteria based on geometry regions will be adopted for stop pair selection.   
           
 #### 3.1 Geometry Selection of Stop-Pair     
@@ -136,10 +136,10 @@ BS<-BS union {stop}
     
 ### 4 Implementing stop-to-stop Choice set generation methods      
     
-Four choice set generation methods will be implemented, and there are: Labelling approach, Link Elimination Approach, K shortest Paths Approach and Simulation Approach.  
+Four choice set generation methods will be implemented, and there are: Labeling approach, Link Elimination Approach, K shortest Paths Approach and Simulation Approach.  
           
 **Path Feasibility**      
-A path feasibility check is imposed on all approaches to filter out infeasible paths. The feasibility check ensures that for each path, the first link and the last link should not be a walking link and only a single walking link or a direct transfer is allowed between two stops.        
+A path feasibility check is imposed on all approaches to filter out unfeasible paths. The feasibility check ensures that for each path, the first link and the last link should not be a walking link and only a single walking link or a direct transfer is allowed between two stops.        
          
 #### 4.1 Desired Path format      
 As the shortest paths generated at this step will be firstly concatenated with an origin point and destination point, and subsequently send to supply side for simulation. The desired path format is a list of transfer points along the path.     
