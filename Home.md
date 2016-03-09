@@ -62,11 +62,6 @@
          - Logging framework   
          - Performance  
          - Route choice  
-               - [Private transport] (https://github.com/smart-fm/simmobility/wiki/Private-Traffic-Route-Choice)  
-               - Public transit   
-                      - [Technical Specification - Supply] (https://github.com/smart-fm/simmobility/wiki/Technical-Specification---Public-Transit-Supply)   
-                      - [Technical Specification - Demand] (https://github.com/smart-fm/simmobility/wiki/Technical-Specification---Public-Transit-Demand)      
-                      - [Implementation of Public Transit - Demand] (https://github.com/smart-fm/simmobility/wiki/Implementation---PT-Demand)           
     - Short-term    
          - [Framework] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)      
          - Aura Manager      
@@ -104,9 +99,12 @@
          - Eligibility model  
 * Modeling documentation  
     - Shared Components  
-         - Route choice  
-               - Private transport   
+         - Route choice
+               - [Private transport] (https://github.com/smart-fm/simmobility/wiki/Private-Traffic-Route-Choice)  
                - Public transit   
+                      - [Technical Specification - Supply] (https://github.com/smart-fm/simmobility/wiki/Technical-Specification---Public-Transit-Supply)   
+                      - [Technical Specification - Demand] (https://github.com/smart-fm/simmobility/wiki/Technical-Specification---Public-Transit-Demand)      
+                      - [Implementation of Public Transit - Demand] (https://github.com/smart-fm/simmobility/wiki/Implementation---PT-Demand)             
          - Road network   
          - Public Transit   
          - Integration between the levels   
