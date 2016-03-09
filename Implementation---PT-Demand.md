@@ -1,5 +1,10 @@
-6 Network Data Model   
-6.1 Input Data   
+### 1 References         
+[1]“Tech_Specs_Public_Transport_Demand_DynaMIT_SimMobility”, version 0.4        
+[2]Yen, J. Y. (1971). Finding the k shortest loopless paths in a network. management Science, 17(11), 712-716.  
+[3]Tan, Rui; Robinson, S; Lee, D.H.; Ben-Akiva, M (2014) Evaluation of Choice Set Generation Algorithms for Modeling Route Choice with Smart Card Data in Large-Scale Public Transport Network.      
+          
+### 2 Network Data Model   
+#### 2.1 Input Data   
 The Network data used is from Google Transit Network Data. It consists information on stops and service line schedules including trains (MRT, LRT) and buses.      
 Train stops are having the following format as listed in the following table.    
    
@@ -33,7 +38,7 @@ Train service schedule information and bus services schedule information is extr
 | Stop_id        | Stop id for the current stop along service line as specified in trip_id. Example “66009”                    |
 | Stop_sequence  | The sequence number for current stop as specified in stop_id along the service line as specified in trip_id |    
    
-6.3 Build Network   
+#### 2.2 Build Network   
     
 The final vertex and edges for network built up are of the following format respectively:    
     
@@ -70,17 +75,17 @@ Below is an example of R code of building network based on vertices and edges pr
 - #searching shortest path from origin to dest with edge attributes specified in weights. Output = “epath” specifies the path format is a list of edges along the path.    
 - new_path<- get.shortest.paths(temp_g, origin, to = dest, weights = E(temp_g)$link_travel_time+E(temp_g)$transfer_penalty+E(temp_g)$waiting_time, output= "epath")   
      
-7 IMPLEMENT STOP PAIR CHOICE SET   
+### 3 IMPLEMENT STOP PAIR CHOICE SET   
 This section presents how to generate stop pair choice set given an origin and destination. Here, the stop pair means an initial boarding stop and a final alighting stop. The origin and destination is given from pre-day module with exact geometry location in terms of latitude and longitude. Firstly, aA selection criteria based on geometry regions will be adopted for stop pair selection.   
           
-7.1 Geometry Selection of Stop-Pair     
+#### 3.1 Geometry Selection of Stop-Pair     
 Denote the geometry points of given OD pair is characterized by    
 - origin$lat for latitude of origin point  
 - origin$lon for longitude of origin point   
 - dest$lat for latitude of destination point   
 - dest$lon for longitude of destination point   
          
-7.1.1 Selection Criteria   
+##### 3.1.1 Selection Criteria   
 Denote the geometry location of stops as stop$lat, and stop$lon, Any SStops (Bus stop or MRT/LRT stations) that are within satisfies the following condition is selected as a candidate boarding stop with respect to the origin:   
      
 - Origin$lat-g_interval<=Stop$lat<=origin$lat + g_interval   
@@ -91,7 +96,7 @@ Denote the geometry location of stops as stop$lat, and stop$lon, Any SStops (Bus
     
 All combinations of candidate boarding stop and candidate alighting stop forms the stop pair choice set.  
       
-7.1.2 Pseudo code 
+##### 3.1.2 Pseudo code 
 ```    
 Given OD, origin$lat, dest$lat, origin$lon, dest$lon,
 
@@ -129,14 +134,14 @@ From Stop-Pair Choice Set for OD:
 BS<-BS union {stop}
 ```    
     
-8 Implementing stop-to-stop Choice set generation methods      
+### 4 Implementing stop-to-stop Choice set generation methods      
     
 Four choice set generation methods will be implemented, and there are: Labelling approach, Link Elimination Approach, K shortest Paths Approach and Simulation Approach.  
           
 **Path Feasibility**      
 A path feasibility check is imposed on all approaches to filter out infeasible paths. The feasibility check ensures that for each path, the first link and the last link should not be a walking link and only a single walking link or a direct transfer is allowed between two stops.        
          
-8.1 Desired Path format      
+#### 4.1 Desired Path format      
 As the shortest paths generated at this step will be firstly concatenated with an origin point and destination point, and subsequently send to supply side for simulation. The desired path format is a list of transfer points along the path.     
 The desired stop-to-stop paths choice set _PSsSt_ for stop-to-stop pair {_Ss,St_} contains set of paths specified in the following format:    
 <p align="center">
@@ -146,7 +151,7 @@ The desired stop-to-stop paths choice set _PSsSt_ for stop-to-stop pair {_Ss,St_
 Where _Pi_ is the ith path in _PSsSt_, _Ss_ is the starting stop, _S1i,S2i,S3i,....,Sqki_ are the transfer nodes in sequence where _Qk_ denotes the number of the last transfer node before reaching ending stop _St_.
 A necessary conversion from the generated path format by embedded shortest path search algorithm to the desired format is needed.   
    
-8.2 Labelling Approach
+#### 4.2 Labeling Approach
 Labeling approach searches shortest paths based on different cost functions as defined as “Labels”. In current implementation, the following labels can be included.  
     
 | Labels | Label Description                                          |
@@ -162,7 +167,7 @@ Labeling approach searches shortest paths based on different cost functions as d
 | 9      | Minimal total travel time 3( in-vehilce+5waiting+5walking) |
 | 10     | Minimal total travel time 3( in-vehilce+5waiting+8walking) |   
    
-6.3.1 Pseudo code     
+##### 4.3.1 Pseudo code     
 Below is an example of pseudo code for labeling approach:    
 ```
 Initialization:   
@@ -212,7 +217,7 @@ Label 10. Minimal total travel time4 (in-vehicle +5waiting +8walking)
 - b. Set waiting_time=5*waiting_time   
 - c. Cost function = Link_Travel_time+transfer_penalty+Waiting         
       
-6.4 Link Elimination Approach     
+#### 4.4 Link Elimination Approach     
         
 The main purpose of link elimination is to demonstrate how a passenger will react when there is a certain blockage in the network. Link elimination is analogous to simulating a blockage at certain road segments. During the search for the least cost path it is assumed that people will always chose the current least cost path given the current network conditions.      
     
@@ -232,7 +237,7 @@ Match_Table_RtoE identifies the actual road segments by the specified edge_id, w
 | road_id          | Id for road segments, as listed in road_edge_id in edge data table and Match_Table_EtoR table.,Each Id refers to an actual road segment between two adjacent stops, which is traversed by at least one service line/direction. |
 | affected_edge_id | Strings of affected edge ids given a blockage happens at the road segment as specified in road_id.,Example:” 1/6670/6674/6675/6676/6677/6678/6679/6680”, each number corresponds to an edge in edge data table.                |   
      
-6.4.1 Pseudo code     
+##### 4.4.1 Pseudo code     
 Below is an example of pseudo code for Link Elimination Approach:    
 ```
 Initialization:  
@@ -261,11 +266,11 @@ Stop Criteria:
 All link along p_1 has been eliminated once ( j>J)   
 ```    
          
-6.5 K shortest Path Approach      
+#### 4.5 K shortest Path Approach      
 
 The K-shortest path algorithm of reference 2- Yen (1971) is adopted in this paper, with the following modifications to make it suitable for multimodal PT network: 1) instead of comparing node sequences, it has been modified to compare link sequences for determining links to eliminate, as parallel links are existing in our PT network; 2)all walking links at origin are eliminated. K is set to 30 in this paper as the maximum size of observed choice sets is only 15 from the smart card data.    
     
-6.5.1 Pseudo code
+##### 4.5.1 Pseudo code
 ```
 Initialization:
           Cost function = Link_Travel_time+transfer_penalty+Waiting_time
@@ -299,11 +304,11 @@ Stop Criteria:
 	B is empty, or k=K
 ```    
     
-6.6 Simulation Approach    
+#### 4.6 Simulation Approach    
     
 In-vehicle travel time and walking time are both randomized following an independent and identically distributed normal distribution with mean equals to its original value and standard deviation is set to 5 times the original value. To avoid drawing a negative value, the absolute value is taken. 50 draws of randomized travel times were performed for each sample OD. The selection of sampling distribution and number of draws takes into consideration of the maximum size of observed choice set, coverage, and computational time.     
       
-6.6.1 Pseudo code    
+##### 4.6.1 Pseudo code    
 ```
 Initialization:
 	Draws = N, assign distribution = f(u, m)
@@ -321,7 +326,7 @@ Stop Criteria:
 	n>=N
 ```     
     
-7 Computing path attributes       
+### 5 Computing path attributes       
 
 Path attributes is computed based on the path composition and link attributes. Given a path consisting of a sequence of edges: {r1, r2, r3, r4….}, the following path attributes are to be computed:Total In_vehicle Travel - Time    
 - Total Waiting Time       
@@ -329,7 +334,7 @@ Path attributes is computed based on the path composition and link attributes. G
 - Total Number of Transfers        
 - Path-Size     
     
-7.1 Pseudo code for Computing Total In-Vehicle Time, Total Walking Time. Total Waiting Time and Total Number of Transfers   
+#### 5.1 Pseudo code for Computing Total In-Vehicle Time, Total Walking Time. Total Waiting Time and Total Number of Transfers   
 ```
 Initialization:
 Total in-vehicle time = 0.0
@@ -351,7 +356,7 @@ Stop Criteria:
         Assign total in-vehicle time, total walking time, total waiting time and number of transfer to the path.
 ```    
          
-7.2 Pseudo code for Computing Path-Size
+#### 5.2 Pseudo code for Computing Path-Size
 Computing the path-size involving checking the overlapped edges of current path with respect to other paths in the same choice set. Given a choice set C_n for OD pair n, it contains N_n paths with path i having the format of {r_1, r_2,…, r_Ki} where Ki is the maximum number of edges/route segments along path_i. The mathematical formulation of the path-size function is:    
     
 
@@ -386,7 +391,7 @@ Stop Criteria:
 	i>N_n
 ```      
           
-7.3 Pseudo Code for Computing Access Walk and Egress Walk         
+#### 5.3 Pseudo Code for Computing Access Walk and Egress Walk         
        
 This section presents how to compute the 1) Access walk from origin to boarding stop and 2) Egress walk from alighting stop to destination given the origin and destination from pre-day and the stop pair choice set with respect to the origin and destination.     
      
@@ -406,7 +411,7 @@ Denote the geometry points for each stop pair {BS_i, AS_i} in stop pair choice s
        
 There are two ways to compute the access walk and egress walkthem: 1) direct distance method and 2) shortest path method     
       
-7.3.1 Method 1 – Direct Distance      
+##### 5.3.1 Method 1 – Direct Distance      
 ```
 For each stop pair {BS_i, AS_i} in the stop choice set of given OD: 
 
@@ -423,9 +428,9 @@ The egress walk time in minute is then time_egress_i = dis_egress_i/4*60
 Store them as attributes to each stop pair in the stop pair choice set of given OD.   
 ```   
         
-7.3.2 Method 2 – Shortest Path Method      
+##### 5.3.2 Method 2 – Shortest Path Method      
 
-Shorest path method makes use of the pedestrian network, or road network if pedestrian network is not available.   
+Shortest path method makes use of the pedestrian network, or road network if pedestrian network is not available.   
     
 ``` 
 Step 1: map origin and destination to the nearest link on the road network, denote as l_origin, and l_dest
@@ -439,7 +444,7 @@ Step 2: for each stop pair {BS_i, AS_i} in the stop pair choice set for given OD
 Store them as attributes to each stop pair in the stop pair choice set of given OD.
 ```    
    
-8 Route Choice Model    
+### 6 Route Choice Model    
     
 The pre-trip route choice model for public transportation in SimMobility is a two-level nested logit model. The first level is selection of stop pair given origin and destination and the second level is selection of stop-to-stop path given stop pair. The modelling framework is illustrated as in the Figure below.    
     
@@ -447,7 +452,7 @@ The pre-trip route choice model for public transportation in SimMobility is a tw
   <img src="images/Overview of route choice models.png" alt="Overview of route choice models" />
 </p>      
         
-8.1 Stop-to-Stop Path Utility given Stop pair    
+#### 6.1 Stop-to-Stop Path Utility given Stop pair    
     
 The utility for stop-to-stop path _i_ in the choice set _Cs_ given stop pair s = {boarding stop, alighting stop} will be computed based on:    
     
@@ -459,14 +464,14 @@ where _twait_ represents total waiting time _ti vehicle_,  stands for total in-v
        
 In an agent-based simulation environmental, there are two ways to assign the passengers to each path in the choice set. The first approach is to follow path selection probability and assign the same portion of passengers to each path. Another way is to simulate each agent’s path selection.        
         
-8.2 Stop-to-Stop Path selection probability:    
+#### 6.2 Stop-to-Stop Path selection probability:    
     
 The path selection can be computed by:    
 <p align="center">
   <img src="images/eqnpic.png" alt="eqnpic" />
 </p>    
     
-8.3 Stop Pair Utility   
+#### 6.3 Stop Pair Utility   
     
 In this benchmark model, the stop pair utility only contains three parts:    
 - Logsum from lower level stop-to-stop path selection     
@@ -474,8 +479,9 @@ In this benchmark model, the stop pair utility only contains three parts:
 - Egress walk from alighting stop to destination        
 *TO BE ADDED*    
            
-Computation for the logsum is . Please refer to the pre-day nested logit structure for detailed implementation notes.       
-8.4 Stop Pair selection probability:     
+Computation for the logsum is . Please refer to the pre-day nested logit structure for detailed implementation notes.   
+         
+#### 6.4 Stop Pair selection probability:     
           
 The Stop pair  path selection probability can be computed by:
 *TO BE ADDED*    
@@ -483,10 +489,10 @@ The Stop pair  path selection probability can be computed by:
 
 Where _s_ denotes the stop pair including initial boarding stop and final alighting stop, _Cod_ is the stop pair choice set for OD pair od; _Vs_ is the deterministic utility part for stop pair utility including the logsum.    
     
-8.5 Simulating passenger’s path selection      
+#### 6.5 Simulating passenger’s path selection      
 To simulate passenger’s path selection, the error component for each path in the choice that agent is facing is to be drawn from the Gumbel distribution with mean = 0, and variation = (π*π)/6. The final path with maximum utility will be chosen by that agent.         
      
-Appendix 1 - R code for Labeling Approach    
+### #Appendix 1 - R code for Labeling Approach    
 ```
 #Labeling approach on route segment network
 #V3 is used for CSG test. Alone
@@ -676,7 +682,7 @@ Labeling_V3<-function(origin, dest, links, stops)
 }
 ```   
     
-Appendix 2 - R code for Link Elimination Method        
+### Appendix 2 - R code for Link Elimination Method        
    
 ```
 #LinkElimination_SingleOD_V2.R
@@ -781,7 +787,7 @@ LinkElimination_Road_SingleOD_V2<-function(origin, dest, links, stops)
 }
 ```   
      
-Appendix 3 - R code for K shortest path approach    
+### Appendix 3 - R code for K shortest path approach    
    
 ```
 #Kshortest_edge.R
