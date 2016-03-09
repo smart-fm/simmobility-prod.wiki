@@ -69,13 +69,15 @@ Below is an example of R code of building network based on vertices and edges pr
 - new_path<- get.shortest.paths(temp_g, origin, to = dest, weights = E(temp_g)$link_travel_time+E(temp_g)$transfer_penalty+E(temp_g)$waiting_time, output= "epath")   
      
 7 IMPLEMENT STOP PAIR CHOICE SET   
-This section presents how to generate stop pair choice set given an origin and destination. Here, the stop pair means an initial boarding stop and a final alighting stop. The origin and destination is given from pre-day module with exact geometry location in terms of latitude and longitude. FirsltyFirstly, aA selection criteria based on geometry regions will be adopted for stop pair selection.    
+This section presents how to generate stop pair choice set given an origin and destination. Here, the stop pair means an initial boarding stop and a final alighting stop. The origin and destination is given from pre-day module with exact geometry location in terms of latitude and longitude. FirsltyFirstly, aA selection criteria based on geometry regions will be adopted for stop pair selection. 
+          
 7.1 Geometry Selection of Stop-Pair     
 Denote the geometry points of given OD pair is characterized by    
 - origin$lat for latitude of origin point  
 - origin$lon for longitude of origin point   
 - dest$lat for latitude of destination point   
 - dest$lon for longitude of destination point   
+         
 7.1.1 Selection Criteria   
 Denote the geometry location of stops as stop$lat, and stop$lon, Any SStops (Bus stop or MRT/LRT stations) that are within satisfies the following condition is selected as a candidate boarding stop with respect to the origin:   
 - Origin$lat-g_interval<=Stop$lat<=origin$lat + g_interval   
@@ -83,7 +85,8 @@ Denote the geometry location of stops as stop$lat, and stop$lon, Any SStops (Bus
  Any Stop (Bus stop or MRT/LRT stations) that satisfies the following condition is selected as a candidate alighting stop with respect to the destination:    
 - Dest$lat-g_interval<=Stop$lat<=dest$lat + g_interval   
 - Dest$lon – g_interval <= Sstop$lon <= dest$lon + g_interval      
-All combinations of candidate boarding stop and candidate alighting stop forms the stop pair choice set.     
+All combinations of candidate boarding stop and candidate alighting stop forms the stop pair choice set.  
+      
 7.1.2 Pseudo code     
 Given OD, origin$lat, dest$lat, origin$lon, dest$lon,     
 Let g_interval = 0.02 ( can be adjusted accordingly, 0.02 is to select a square with 500-meter radius)
@@ -118,6 +121,7 @@ BS<-BS union {stop}
 Four choice set generation methods will be implemented, and there are: Labelling approach, Link Elimination Approach, K shortest Paths Approach and Simulation Approach.        
 **Path Feasibility**      
 A path feasibility check is imposed on all approaches to filter out infeasible paths. The feasibility check ensures that for each path, the first link and the last link should not be a walking link and only a single walking link or a direct transfer is allowed between two stops.        
+         
 8.1 Desired Path format      
 As the shortest paths generated at this step will be firstly concatenated with an origin point and destination point, and subsequently send to supply side for simulation. The desired path format is a list of transfer points along the path.     
 The desired stop-to-stop paths choice set _PSsSt_ for stop-to-stop pair {_Ss,St_} contains set of paths specified in the following format:    
