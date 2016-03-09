@@ -46,9 +46,9 @@
          - Installation and Compilation  
          - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)  
     - Component Diagram  
-         - Short  
-         - Mid  
-         - Long  
+         - [Short] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)        
+         - [Mid] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)    
+         - [Long] (https://github.com/smart-fm/simmobility/wiki/Long-term-Framework)    
     - Database Design  
     - Shared Components  
          - Agents   
@@ -63,7 +63,7 @@
          - Performance  
          - Route choice  
     - Short-term    
-         - [Framework] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)      
+         - Framework
          - Aura Manager      
          - Behaviour and movement       
                - Driver  
@@ -79,7 +79,7 @@
                - FMOD   
                - Loop detectors   
     - Mid-term  
-         - [Framework] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)  
+         - Framework
          - Pre-day  
          - Within-day   
                - Route-choice   
@@ -90,7 +90,7 @@
                - Private Transport  
                - Public Transit  
     - Long-term   
-         - [Framework] (https://github.com/smart-fm/simmobility/wiki/Long-term-Framework)   
+         - Framework
          - Housing market   
          - Developer market  
          - Vehicle ownership  
