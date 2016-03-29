@@ -49,7 +49,7 @@
          - [Short] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)        
          - [Mid] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)    
          - [Long] (https://github.com/smart-fm/simmobility/wiki/Long-term-Framework)    
-    - [Database] 
+    - Database
          - [Database Design] (https://github.com/smart-fm/simmobility/wiki/Database-Design)      
     - Shared Components  
          - Agents   
