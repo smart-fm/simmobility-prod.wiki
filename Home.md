@@ -49,7 +49,8 @@
          - [Short] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)        
          - [Mid] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)    
          - [Long] (https://github.com/smart-fm/simmobility/wiki/Long-term-Framework)    
-    - [Database Design] (https://github.com/smart-fm/simmobility/wiki/Database-Design)      
+    - [Database] 
+         - [Database Design] (https://github.com/smart-fm/simmobility/wiki/Database-Design)      
     - Shared Components  
          - Agents   
          - Road Network (and loader)  
