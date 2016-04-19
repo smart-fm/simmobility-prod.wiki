@@ -85,5 +85,7 @@ Gives information on the amount of time a vehicle takes to travel a link.
 ####screenLineCount.txt   
 | LinkId | DownstreamLinkId | StartTime | EndTime | TravelTime |
 |---|---|---|---|---|         
- 
-
+    
+####ptstopstats.csv  
+| Interval | BusStopCode | BusLine | AverageWaitingTime | AverageDwellTime | NumberofBusArrivals | Numberof PersonsBoarding |   
+|---|---|---|---|---|---|---|         
