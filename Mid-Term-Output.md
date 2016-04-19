@@ -78,14 +78,22 @@ Gives information on the amount of time a vehicle takes to travel a link.
 |---|---|---|---|---|     
    
 ####traveltime.csv  
-  
+    
+`<travel_time file="traveltime.csv"/>`   
+     
 | PersonId | Origin | Destination | SubtripOrigin | SubtripDestination | SubtripOriginType | SubtripDestinationType | TravelMode | ArrivalTime | TravelTime |
 |---|---|---|---|---|---|---|---|---|---|     
       
 ####screenLineCount.txt   
+   
+`<screen-line-count interval="900" file-name="screenLineCount.txt" enabled="true" />`   
+    
 | LinkId | DownstreamLinkId | StartTime | EndTime | TravelTime |
 |---|---|---|---|---|         
     
-####ptstopstats.csv  
+####ptstopstats.csv    
+     
+`<pt_stop_stats file="ptstopstats.csv"/>`    
+    
 | Interval | BusStopCode | BusLine | AverageWaitingTime | AverageDwellTime | NumberofBusArrivals | Numberof PersonsBoarding |   
 |---|---|---|---|---|---|---|         
