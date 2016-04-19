@@ -95,5 +95,5 @@ Gives information on the amount of time a vehicle takes to travel a link.
      
 `<pt_stop_stats file="ptstopstats.csv"/>`    
     
-| Interval | BusStopCode | BusLine | AverageWaitingTime | AverageDwellTime | NumberofBusArrivals | Numberof PersonsBoarding |   
+| Interval | BusStopCode | BusLine | AverageWaitingTime | AverageDwellTime | NumberofBusArrivals | NumberofPersonsBoarding |   
 |---|---|---|---|---|---|---|         
