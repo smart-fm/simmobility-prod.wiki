@@ -188,9 +188,18 @@ The next section is the supply section. This holds the configuration settings th
       <waiting_count file="waitingcount.csv"/>
       <travel_time file="traveltime.csv"/>
    </output_pt_statistics>
+   <speed_density_params>
+      <param category="1" alpha="3.0" beta="1.5"/>
+      <param category="2" alpha="3.0" beta="1.5"/>
+      <param category="3" alpha="3.0" beta="1.5"/>
+      <param category="4" alpha="3.0" beta="1.5"/>
+      <param category="5" alpha="3.0" beta="1.5"/>
+      <param category="6" alpha="3.0" beta="1.5"/>
+      <param category="7" alpha="3.0" beta="1.5"/>
+   </speed_density_params>
 </supply>
 ```   
-_update_interval_ defines the step size in which the output files of the supply simulator are to be updated. _dwell_time_parameters_ are a set of parameters that are used to calculate the amount of time buses wait at the bus stops. The first two columns of _dwell_time_parameters_ denote the minimum and maximum of fixed dwelling time and the next two denote the minimum and maximum of individual dwelling time. _pedestrian_walk_speed_ determines the walking speed of the pedestrians in cm/s. _bus_default_capacity_, as the name implies, mentions the default capacity of the buses. The _output_pt_statistics_ holds the parameters that suggest file names for the output files that are to be generated during the simulation.   
+_update_interval_ defines the step size in which the output files of the supply simulator are to be updated. _dwell_time_parameters_ are a set of parameters that are used to calculate the amount of time buses wait at the bus stops. The first two columns of _dwell_time_parameters_ denote the minimum and maximum of fixed dwelling time and the next two denote the minimum and maximum of individual dwelling time. _pedestrian_walk_speed_ determines the walking speed of the pedestrians in cm/s. _bus_default_capacity_, as the name implies, mentions the default capacity of the buses. The _output_pt_statistics_ holds the parameters that suggest file names for the output files that are to be generated during the simulation. _speed_density_params_ gives the various parameter values that are used to calculate speed depending on the category of the road segment the vehicle is in.     
 
 The _supply_ section is followed by the _preday_ section. This section holds the configuration settings that are specific to preday model.  
    
