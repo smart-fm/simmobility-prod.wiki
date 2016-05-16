@@ -6,28 +6,34 @@ After the installation, the user can run SimMobility from the console, and reuse
 > NOTE: This method is applicable to Ubuntu 14.04 
 
 **Step 1**
-Download the [installation packages](https://drive.google.com/file/d/0B-3PW57yvvD8WllTTWxVNkF1bnc/view?usp=sharing) to your local machine (it can be in `/home/<user>/Downloads`
+
+Download the [installation packages](https://drive.google.com/file/d/0B-3PW57yvvD8WllTTWxVNkF1bnc/view?usp=sharing) to your local machine (it can be in `/home/<user>/Downloads`).
 
 **Step 2**
 
-**step 3**
- and run the installation script on the console. In the installation package, new user just need run one shell script, which will help complete all the installation for the SimMobility. The installation script is named as ‘install.sh’. When user go to the packages’ folder, he just run the commands as following on the console:
+Extract the contents of the downloaded zip file using the file manager or the terminal (`unzip packages.zip -d destination_folder`) and open the extracted folder.
+
+**Step 3**
+
+Run the installation script in the terminal, `install.sh`, by runing:
 <pre><code>chmod +x install.sh
 sudo ./install.sh </code></pre>
 
-After installation script execute, all the dependency libraries and SimMobility will be deployed on the local machine, you can run Simmobility or extend source code to do some customised application. The SimMobility will be installed in the folder ‘simmobility’ located in your home folder,  you can use the following command directly to go the SimMobility folder:
+
+SimMobility will be installed in folder `simmobility` located in your home folder,  you can use the following command directly to go to the SimMobility folder:
 <pre><code>cd ~/simmobility</pre></code>
 
-In the SimMobility folder, you can see two sub-folders, one is named as ‘exe’,which include executive files; the other is named as ‘source’, which include all the source code.
+In the SimMobility folder, you can see two sub-folders, one is named as `exe`,which include executive files; the other is named as `source`, which include all the source code.
 
 #Running SimMobility
 
-SimMobility is a command-line application, typically a command-line application communicates with the console instead of graphical window. SimMobility read input parameter from the console and write out some information to the console, and finally generate some simulation result stored in the files. User can do the further processing from those statistics. The only one input parameter in SimMobility is configuration filename, in the configuration file, many elements are defined for simulation environment.  Run the following commands, you can experience how to run the SimMobility:
+SimMobility is a command-line application. For output visualization please see **XXXXXXXXX MISSING LINK XXXXXXXX**. 
+To run it, use the following commands:
 <pre><code>cd ~/simmobility/exe
 ./SimMobility_Medium data/simrun_MidTerm.xml
 </pre></code>
  
-When user start to run the SimMobility, you can see the runtime information on the console like as :
+Information on the simulation run is provided through the console, e.g.:
 <pre><code>
 >Using config file: data/simrun_MidTerm.xml
 >Starting SimMobility, version 0:1
