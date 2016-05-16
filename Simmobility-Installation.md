@@ -7,34 +7,27 @@ Before you run installation, you can download the [installation packages](https:
 sudo ./install.sh </code></pre>
 
 After installation script execute, all the dependency libraries and SimMobility will be deployed on the local machine, you can run Simmobility or extend source code to do some customised application. The SimMobility will be installed in the folder ‘simmobility’ located in your home folder,  you can use the following command directly to go the SimMobility folder:
-'cd ~/simmobility'
+<pre><code>cd ~/simmobility</pre></code>
 
 In the SimMobility folder, you can see two sub-folders, one is named as ‘exe’,which include executive files; the other is named as ‘source’, which include all the source code.
 
-#Running the SimMobility
+#Running SimMobility
 
 SimMobility is a command-line application, typically a command-line application communicates with the console instead of graphical window. SimMobility read input parameter from the console and write out some information to the console, and finally generate some simulation result stored in the files. User can do the further processing from those statistics. The only one input parameter in SimMobility is configuration filename, in the configuration file, many elements are defined for simulation environment.  Run the following commands, you can experience how to run the SimMobility:
-##### cd ~/simmobility/exe
-#####./SimMobility_Medium data/simrun_MidTerm.xml
+<pre><code>cd ~/simmobility/exe
+./SimMobility_Medium data/simrun_MidTerm.xml
+</pre></code>
  
 When user start to run the SimMobility, you can see the runtime information on the console like as :
-
+<pre><code>
     Using config file: data/simrun_MidTerm.xml
-
     Starting SimMobility, version 0:1`
-
     Warning: No viable options for road_network schema file.
-
     Mid-term run mode: supply
-
     Agent Load order: database  
-
     XML (road network) schema file: <default>
-
     Loading Road Network from the database.
-
     Attempting to connect to database (generic)
-
-    >Success.
-
+>Success.
+</pre></code>
 
