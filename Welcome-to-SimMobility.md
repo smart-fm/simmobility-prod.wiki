@@ -1,6 +1,4 @@
-#SimMobility 
 
-* [Home](https://bitbucket.org/smartfmlt/docs/wiki/Home)
 * User Documentation
     - [Overview] (https://github.com/smart-fm/simmobility/wiki/Introduction to SimMobility)
     - [Installation] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)
