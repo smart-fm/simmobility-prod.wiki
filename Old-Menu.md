@@ -28,10 +28,8 @@
     - Short-term    
          - Framework
          - [[The AuraManager (aka BigBrother)]] 
-         - Microscopic movement       
-             
-         - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)  
-                     
+         - Microscopic movement               
+         - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)                     
          - Controllers 
                - Traffic       
                - Bus  
