@@ -31,12 +31,7 @@
          - Microscopic movement               
          - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)                     
          - Controllers 
-               - Traffic       
-               - Bus  
-               - AMOD  
-               - Road Runner  
-               - [FMOD] (https://github.com/smart-fm/simmobility/wiki/FMOD)   
-               - Loop detectors   
+             
     - Mid-term  
          - Framework
          - Pre-day  
