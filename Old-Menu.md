@@ -31,7 +31,7 @@
                - Bus driver  
                - Pedestrian     
                - Passenger   
-         - Communication simulator                        
+         - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)                       
          - Controllers 
                - Traffic       
                - Bus  
