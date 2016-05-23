@@ -22,7 +22,7 @@
     - [Component Diagram] (https://github.com/smart-fm/simmobility/wiki/Component-Diagram)
     - [Database Design]  (https://github.com/smart-fm/simmobility/wiki/Database-Design)   
     - [Shared Components] (https://github.com/smart-fm/simmobility/wiki/Shared-Components) 
-    - [Event Framework] (https://drive.google.com/open?id=1t5t91m5q8fLMsJdYjQqm8LRCt17E6Z52XWhrQ6QP1bM)
+    
   
 
     - Short-term    
