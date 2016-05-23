@@ -1,4 +1,4 @@
-Flexible Mobility on Demand (FMOD) and innovative transportation concept, provides personalized services to passengers.
+Flexible Mobility on Demand (FMOD) is an innovative transportation concept, provides personalized services to passengers.
 
 * [FMOD Controller and integration with SimMobility] (https://drive.google.com/open?id=0B7nY3SIrOWlSal84VFM3X2R5cWc)
 
