@@ -6,6 +6,6 @@
 * Street Directory  
 * Public Transit  
 * Logsum calculation   
-* Parallel and Distributed SimMobility framework   
+* [Parallel and Distributed SimMobility framework] (https://github.com/smart-fm/simmobility/wiki/Parallel-&-Distributed-SimMobility-Framework)   
 * Logging framework     
 * Route choice  
