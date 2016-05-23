@@ -26,7 +26,7 @@
 
     - Short-term    
          - Framework
-         - [[The AuraManager (aka BigBrother)]] Describes the <code>AuraManager</code> class and how agents can quickly get a list of nearby agents.      
+         - [[The AuraManager (aka BigBrother)]] 
          - Microscopic movement       
              
          - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)  
