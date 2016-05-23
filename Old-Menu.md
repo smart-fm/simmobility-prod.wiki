@@ -16,10 +16,8 @@
 <br>
 <br>
 * Developer Documentation  
-    - [New Developer's Guide] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide) 
-         - Guide  
-         - Installation and Compilation  
-         - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)  
+    - [New Developer's Guide] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide)  
+    - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)  
     - Component Diagram  
          - [Short] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)        
          - [Mid] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)    
