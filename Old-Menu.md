@@ -2,7 +2,7 @@
 * User Documentation
     - [Overview] (https://github.com/smart-fm/simmobility/wiki/Introduction to SimMobility)
     - [Installation] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)
-    - Simulation Inputs
+    - [Simulation Inputs] (https://github.com/smart-fm/simmobility/wiki/Simulation-Inputs)
          - Short-term
                - [Road Network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-(ShortTerm))   
                - [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Demand---Trip-Chains)  
