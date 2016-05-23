@@ -1,0 +1,6 @@
+  - Traffic       
+  - Bus  
+  - AMOD  
+  - Road Runner  
+  - [FMOD] (https://github.com/smart-fm/simmobility/wiki/FMOD)   
+  - Loop detectors   
