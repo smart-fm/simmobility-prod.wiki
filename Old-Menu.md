@@ -22,17 +22,7 @@
         
     - [Database Design] (https://github.com/smart-fm/simmobility/wiki/Database-Design)      
     - Shared Components  
-         - Agents   
-         - Road Network (and loader)  
-         - Messaging system  
-         - Worker   
-         - Street Directory  
-         - Public Transit  
-         - Logsum calculation   
-         - Parallel and Distributed SimMobility framework   
-         - Logging framework   
-         - Performance  
-         - Route choice  
+        
     - Short-term    
          - Framework
          - [[The AuraManager (aka BigBrother)]] Describes the <code>AuraManager</code> class and how agents can quickly get a list of nearby agents.      
