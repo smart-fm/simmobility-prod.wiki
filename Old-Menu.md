@@ -43,7 +43,7 @@
     - Shared Components  
          - Route choice
                - [Private transport] (https://github.com/smart-fm/simmobility/wiki/Private-Traffic-Route-Choice)  
-               - [Public transit]  
+               - [Public transit]  (https://github.com/smart-fm/simmobility/wiki/Public-Route-Choice-modeling)
                            
          - Road network   
          - Public Transit   
