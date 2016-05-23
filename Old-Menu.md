@@ -15,23 +15,22 @@
     - [Case Studies] (https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
 <br>
 <br>
+
 * Developer Documentation  
-    - [New Developer's Guide] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide)  <br><br>
+    - [New Developer's Guide] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide)
     - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)
-    - [Component Diagram] (https://github.com/smart-fm/simmobility/wiki/Component-Diagram) 
-        
-    - [Database Design] (https://github.com/smart-fm/simmobility/wiki/Database-Design)      
-    - [Shared Components] (https://github.com/smart-fm/simmobility/wiki/Shared-Components)
-        
+    - [Component Diagram] (https://github.com/smart-fm/simmobility/wiki/Component-Diagram)
+    - [Database Design]  (https://github.com/smart-fm/simmobility/wiki/Database-Design)   
+    - [Shared Components] (https://github.com/smart-fm/simmobility/wiki/Shared-Components) 
+  
+
     - Short-term    
          - Framework
          - [[The AuraManager (aka BigBrother)]] Describes the <code>AuraManager</code> class and how agents can quickly get a list of nearby agents.      
-         - Behaviour and movement       
-               - Driver  
-               - Bus driver  
-               - Pedestrian     
-               - Passenger   
-         - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)                       
+         - Microscopic movement       
+             
+         - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)  
+                     
          - Controllers 
                - Traffic       
                - Bus  
