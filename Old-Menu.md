@@ -72,7 +72,7 @@
                - LT-MT  
                - MT-ST   
     - Short-term 
-         - [[Driving Behavior]] Describes the Driving Behavior Models <span style="color:#009000"> TEXT </span> 
+         - Driving Behavior 
     - Mid-term   
     - Long-term   
       
