@@ -43,8 +43,6 @@
          - Framework
          - Pre-day  
          - Within-day   
-               - Route-choice    
-               - Departure time choice   
          - [Supply] (https://docs.google.com/document/d/1Fv-d5Zds1G9TQfAHgSjH9alYzKXIUC0zQYCMhwhdEhA/edit) 
               
   
