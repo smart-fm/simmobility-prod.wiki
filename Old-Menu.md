@@ -3,11 +3,8 @@
     - [Overview] (https://github.com/smart-fm/simmobility/wiki/Introduction to SimMobility)
     - [Installation] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)
     - [Simulation Inputs] (https://github.com/smart-fm/simmobility/wiki/Simulation-Inputs)
-        
-    - [Simulation Outputs]  (https://github.com/smart-fm/simmobility/wiki/Simulation-output)
-         
-    - [Simulation Parameters] (https://github.com/smart-fm/simmobility/wiki/Simulation-Parameters)
-         
+    - [Simulation Outputs]  (https://github.com/smart-fm/simmobility/wiki/Simulation-output)   
+    - [Simulation Parameters] (https://github.com/smart-fm/simmobility/wiki/Simulation-Parameters)  
     - [Simulation Configurations] (https://github.com/smart-fm/simmobility/wiki/SimMobility-Configuration)  
    
     - Integration  
