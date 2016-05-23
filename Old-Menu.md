@@ -35,7 +35,7 @@
          - Route choice  
     - Short-term    
          - Framework
-         - Aura Manager      
+         - [[The AuraManager (aka BigBrother)]] Describes the <code>AuraManager</code> class and how agents can quickly get a list of nearby agents.      
          - Behaviour and movement       
                - Driver  
                - Bus driver  
