@@ -4,4 +4,4 @@
 
 * [FMOD server configuration] (https://drive.google.com/open?id=0B7nY3SIrOWlSRGIzaUxUeVVIaFU)
 
-* [Published paper] ()
+* [Published paper] (https://drive.google.com/open?id=0B7nY3SIrOWlSWWFfUHdoMVNyWTg)
