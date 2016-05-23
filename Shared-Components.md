@@ -7,6 +7,5 @@
          - Public Transit  
          - Logsum calculation   
          - Parallel and Distributed SimMobility framework   
-         - Logging framework   
-         - Performance  
+         - Logging framework     
          - Route choice  
