@@ -30,7 +30,7 @@
          - [[The AuraManager (aka BigBrother)]] 
          - Microscopic movement               
          - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)                     
-         - Controllers 
+         - [Service Controllers] (https://github.com/smart-fm/simmobility/wiki/Controllers) 
              
     - Mid-term  
          - Framework
