@@ -1,11 +1,9 @@
 ## Introduction
-
 If you are a new developer, welcome to Sim Mobility! This page will help you get started with acquiring the source code, compiling it, and learning where to go for information on the various files and classes in the project.
 
 ## Installing Third-Party Libraries
 
 ### The Easy Libraries
-
 You will need the following libraries to compile Sim Mobility: 
 
 *Tiny XML 
@@ -28,69 +26,65 @@ You will need the following libraries to compile Sim Mobility:
 *libglpk
 
 
-Note : To build the unit tests you need cppunit lib.
+Note: To build the unit tests you need cppunit lib.
 
 On Ubuntu, most of these can simply be installed via apt-get. Open a console, and type:
 
-<source lang="bash">sudo apt-get install libtinyxml-dev libpq-dev libxerces-c-dev libjsoncpp-dev xsdcxx liblua5.2-dev mongodb g++ git qgit cmake libcppunit-dev</source>
+```bash
+sudo apt-get install libboost-all-dev libtinyxml-dev libpq-dev libxerces-c-dev libjsoncpp-dev xsdcxx liblua5.2-dev mongodb g++ git qgit cmake libcppunit-dev
+```
 
+Note: The version of boost must be 1.54 or higher. Install the libboost-all-dev metapackage only if you have a fairly recent version of Ubuntu. Please double check before installing.
 
-=== Installing boost  ===
+### Installing boost
+Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if you require good runtime performance for short-term. If your package tool (apt-get) lists a lower version or if you need a specific (possibly higher than listed) version of boost, folow the instructions below.
 
-<Boost> version should be higher than 1.48 (preferred 1.52). 
-
-==== Ubuntu PPA ====
+### Ubuntu PPA
 If you're using Ubuntu, you can install boost by adding the relevant repository and using apt-get. Either do the following or use the "From Source" method in the following section (not both!).
 
 1. Add the PPA using the line below by replacing UBUNTUVERSION with your ubuntu version name, i.e., one of the following:
-* lucid (10.04)
-* precise (12.04)
-* quantal (12.10)
-* raring (13.04)
-* saucy (13.10)
 * trusty (14.04)
+* wily (15.10)
+* xenial (16.04)
 
+```bash
+deb http://ppa.launchpad.net/boost-latest/ppa/ubuntu UBUNTUVERSION main
+```
 
-<source lang="bash">
-deb http://ppa.launchpad.net/boost-latest/ppa/ubuntu UBUNTUVERSION main  </source>
+For example, for Ubuntu 14.04, the command would be:
 
-For example, for Ubuntu 12.04, the command would be:
-
-<source lang="bash">
-deb http://ppa.launchpad.net/boost-latest/ppa/ubuntu precise main</source>
+```bash
+deb http://ppa.launchpad.net/boost-latest/ppa/ubuntu trusty main
+```
 
 This line needs to be added in the sources.list file. Locate the file, take a backup of it and add this line. Once the ppa is added, you can install boost via your favorite GUI package manager (e.g., synaptic) or from the command line via apt-get:
 
-<source lang="bash">
+```bash
 sudo apt-get update
 sudo apt-get install libboost1.54-all-dev
-</source>
+```
 
 Note:
 After running <source lang="bash"> sudo apt-get update </source> you may receive an error like the following:
 
-W: GPG error: http://ppa.launchpad.net precise Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 0CFB84AE029DB5C7
+W: GPG error: http://ppa.launchpad.net trusty Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 0CFB84AE029DB5C7
 
 This is a new feature of the apt-get system that guarantees the authenticity of servers for updating Debian.
 Simply type the following commands, taking care to replace the number below with that of the key that was displayed in the error message:
 
-<source lang="bash">
+```bash
 gpg --keyserver pgpkeys.mit.edu --recv-key  0CFB84AE029DB5C7      
 gpg -a --export 0CFB84AE029DB5C7 | sudo apt-key add -
-</source>
+```
 
 and continue:
 
-<source lang="bash">
+```bash
 sudo apt-get update
-sudo apt-get install libboost1.55-all-dev
-</source>
-
+sudo apt-get install libboost1.54-all-dev
+```
 
 with proper replacements for the boost version to be installed.
-
-
-
 
 ==== From Source ====
 To install boost do the following:
