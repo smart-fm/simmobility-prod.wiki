@@ -8,8 +8,8 @@
 
 * Modeling Manual
     - [Short-term] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)
-    - Mid-term
-    - Long-term
+    - [Mid-term] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)
+    - [Long-term] (https://github.com/smart-fm/lt-data/wiki)
     - Integration
 <br><br>
 * [Case Studies] (https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
