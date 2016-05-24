@@ -456,97 +456,18 @@ cmake -E chdir Debug/ cmake -G Unix Makefiles ../ -DCMAKE_BUILD_TYPE:STRING=Debu
 
 
 ### A Note About Compilers
-
-Sim Mobility has been tested on GCC 4.4, 4.5, 4.6, 4.7, and Clang, and has been shown to build with no errors. The project currently uses no new features of C++11, so it should build in earlier versions of GCC as well. However, these versions are currently untested.
+Sim Mobility has been tested on GCC 4.7 and 4.8 and has been shown to build with no errors. The project currently uses new features of C++11, so it would noy build in earlier versions of GCC.
 
 ### A Note About CMake Build Flags
-
-There are some flags in CMakeLists.txt, like "SIMMOB_DISABLE_MPI", which you may want to change. It is important that you **do not edit** CMakeLists.txt to change these. Instead, browse to dev/Basic/Debug or dev/Basic/Release and change CMakeCache.txt. Then, re-run CMake. This way, no-one else will be affected by your changes (since the cache is not part of the repository). The only time that CMakeLists.txt should be changed is if a feature becomes stable, and that flag should now be permanently on. 
+There are some flags in CMakeLists.txt, like "SIMMOB_DISABLE_OUTPUT", which you may want to change. It is important that you **do not edit** CMakeLists.txt to change these. Instead, browse to dev/Basic/Debug or dev/Basic/Release and change CMakeCache.txt. Then, re-run CMake. This way, no-one else will be affected by your changes (since the cache is not part of the repository). The only time that CMakeLists.txt should be changed is if a feature becomes stable, and that flag should now be permanently on. 
 
 As a side note, do not edit GenConfig.h; either edit GenConfig.h.in or re-run CMake to re-generate the header file.
 
-== Running Sim Mobility  ==
-
-To test that everything is working, click on "Run-&gt;Run", or click the green arrow button in the main toolbar. You should see the following output: 
-
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
-No config file specified; using default. 
-
-Using config file: data/config.xml
-
-No output file specified; using cout.
-
-Random Seed Init: 1320047829
-
-Config parameters:
-
-------------------
-
-  Base Granularity: 100 ms
-
-  Total Runtime: 1800 ticks
-
-  Total Warmup: 100 ticks
-
-  Agent Granularity: 1 ticks
-
-  Signal Granularity: 10 ticks
-
-  Paths Granularity: 100 ticks
-
-  Decomp Granularity: 600 ticks
-
-  Agents Initialized: 0
-
-------------------
-
-XML config file loaded.
-
-Configuration complete.
-
-Server is configured.
-
-Network has been loaded.
-
-Beginning Initialization
-
-  Starting threads...
-
-  Closing all work groups...
-
-  Initialization done
-
-  ...Sanity Check Passed
-
-Approximate Tick Boundary: 0, 0 ms
-
-  Warmup; output ignored.
-
-Approximate Tick Boundary: 1, 100 ms
-
-  Warmup; output ignored.
-
-...
-...
-Approximate Tick Boundary: 1798, 179800 ms
-
-Approximate Tick Boundary: 1799, 179900 ms
-
-Simulation complete; closing worker threads.
-
-NOTE: No agents were processed.
-
-Done
-
-</nowiki> 
-|}
-
+## Running Sim Mobility
+To test that everything is working, click on "Run-&gt;Run", or click the green arrow button in the main toolbar. 
 If you get an error about run configurations, don't worry: just go to the next step. 
 
 ### Creating a Run Configuration
-
 The previous output was just a test run of the simulator. No agents were created, and no actual simulation took place. You should take the time now to create a "Run Configuration", which will help you manage your own experiment runs. 
 
 Click on "Run-&gt;Run Configuations...". You should see a box with several options. Double-click on "C++ Application" and Eclipse will try to guess the configuration you want. 
@@ -555,10 +476,10 @@ Click on "Run-&gt;Run Configuations...". You should see a box with several optio
   <img src="images/400px-Eclipse_runconf.png" alt="framework image" height="400" width="400"/>
 </p>
 
-If you see something similar (or anything sensible, really), click on "Run" and you should see the same output as in the previous section. Now, go back into the Run Configurations dialog, select your "Basic Debug" configuration, and click on the "Arguments" tab. Here, you can specify the command-line arguments the simulator will receive using the "Program Arguments" box. Sim Mobility has two command-line paramaters, both optional: 
+If you see something similar (or anything sensible, really), click on "Run" and you should see the same output as in the previous section. Now, go back into the Run Configurations dialog, select your "Basic Debug" configuration, and click on the "Arguments" tab. Here, you can specify the command-line arguments the simulator will receive using the "Program Arguments" box. SimMobility has two command-line paramaters, both optional: 
 
-*The first parameter specifies the config file to use to set up the simulation. 
-*The second parameter specifies where to save "relevant" output data. Non-essential data are simply displayed in the console.
+* The first parameter specifies the generic config file to use to set up the simulation. 
+* The second parameter specifies the level specific config file for running mid-term or short-term.
 
 Add the following two parameters to your Program Arguments tab and run the simulation again: 
 ```bash
@@ -569,50 +490,49 @@ data/simrun_basic.xml
   <img src="images/400px-Eclipse_args.png" alt="framework image" height="400" width="400"/>
 </p>
 
-**NOTE:** The test_road_network.xml file uses a road network stored in the database, so you will have to be connected to the VPN in order to run this code. Otherwise, the program will hang at the line ''Attempting to connect to remote database...''. 
-
-At this point, the simulation should run to completion. You will see much of the same output on the console, but you will also have a new file called out.txt which contains much more detailed output of each time step and each agent. (If you do not have a file named out.txt anywhere, check your configuration file for a flag called "merge_log_files" and make sure it is set to "true".)
+At this point, the simulation should run to completion. You will see much of the same output on the console, but you will also have a new file called out.txt which contains much more detailed output from the simulation. (If you do not have a file named out.txt anywhere, check your configuration file for a flag called "merge_log_files" and make sure it is set to "true".)
 
 Have a look in the **data** folder inside the Basic project; it contains a lot of other configuration files you can try out. 
 
-== Distributed Version: SimMobility-MPI  ==
+## Distributed Version: SimMobility-MPI
+NOTE: The SimMobility MPI code does not work at the moment.
 
-*Assumptions: 
-**You are familiar with the process to download, install, compile, run and visualize SimMobility. 
-**You are familiar with Ubuntu, SSH, Eclipse. 
-**You have basic knowledge about MPI and OpenMPI. 
-*Notes: 
-**SimMobility-MPI has been merged into SimMobility, so SimMobility-MPI is just the same code with SimMobility, but with different configurations. 
-**SimMobility-MPI can be run on one PC. 
-**SimMobility-MPI can be run by command: mpiexec -n 2 ./Debug/Basic data/test_road_network data/output mpi 
-**SimMobility-MPI also can be run by command: ./Debug/Basic data/test_road_network.xml output.txt 
-**SimMobility-MPI can not run on more than 2 computers. (sorry, and will be solved soon)
+* Assumptions: 
+** You are familiar with the process to download, install, compile, run and visualize SimMobility. 
+** You are familiar with Ubuntu, SSH, Eclipse. 
+** You have basic knowledge about MPI and OpenMPI. 
+* Notes: 
+** SimMobility-MPI has been merged into SimMobility, so SimMobility-MPI is just the same code with SimMobility, but with different configurations. 
+** SimMobility-MPI can be run on one PC. 
+** SimMobility-MPI can be run by command: mpiexec -n 2 ./Debug/Basic data/test_road_network data/output mpi 
+** SimMobility-MPI also can be run by command: ./Debug/Basic data/test_road_network.xml output.txt 
+** SimMobility-MPI can not run on more than 2 computers. (sorry, and will be solved soon)
 
 ### Step 1: Additional Package
 
 You need some addition packages to compile and run SimMobility-MPI. 
 
-*libboost-mpi-dev
-*openmpi-bin
-*ssh (If you want to test SimMobility-MPI in one PC, no need to install ssh )
+* libboost-mpi-dev
+* openmpi-bin
+* ssh (If you want to test SimMobility-MPI in one PC, no need to install ssh )
 
 ### Step 2: MPI configuration
 
 By default, MPI is disabled. In order to enable MPI, you need to set the falg SIMMOB_DISABLE_MPI to be OFF; 
 
-*Step 1: Run CMake to generate the makefile. Assume we are using CMake_Debug, you will find the make file as Debug/CMakeCache.txt. 
-*Step 2: Find the line with "SIMMOB_DISABLE_MPI:BOOL=ON" 
-*Step 3: Change the flag to be "SIMMOB_DISABLE_MPI:BOOL=OFF" 
-*Step 4: Run CMake again. (for example CMake_Debug in my case) 
-*Step 5: Compile and Build Project SimMobility-MPI. 
-*Step 6: Run SimMobility-MPI. (explain later)
+* Step 1: Run CMake to generate the makefile. Assume we are using CMake_Debug, you will find the make file as Debug/CMakeCache.txt. 
+* Step 2: Find the line with "SIMMOB_DISABLE_MPI:BOOL=ON" 
+* Step 3: Change the flag to be "SIMMOB_DISABLE_MPI:BOOL=OFF" 
+* Step 4: Run CMake again. (for example CMake_Debug in my case) 
+* Step 5: Compile and Build Project SimMobility-MPI. 
+* Step 6: Run SimMobility-MPI. (explain later)
 
 ### Step 3: Run SimMobility-MPI
 In this section, we introduce how to:
-*test SimMobility-MPI on only 1 PC. (for testing)
-*run SimMobility-MPI on more than 1 PC.
-*run SimMobility-MPI on a Cluster.
-*run SimMobility-MPI on Tilera Servers.
+* test SimMobility-MPI on only 1 PC. (for testing)
+* run SimMobility-MPI on more than 1 PC.
+* run SimMobility-MPI on a Cluster.
+* run SimMobility-MPI on Tilera Servers.
 
 ### Step 3 (1): Run SimMobility-MPI on 1 PC
 
@@ -623,53 +543,53 @@ In this section, we introduce how to:
   <img src="images/400px-SimMobility-MPI_Eclipse_Setting_Two.png" alt="framework image" height="400" width="400"/>
 </p>
 
-*You can run SimMobility-MPI just like SimMobility. (MPI will not be started) 
-**command: ./Debug/Basic data/test_road_network.xml output.txt 
-**Notes&nbsp;: ./Debug/Basic -&gt; executable program 
-**Notes&nbsp;: data/test_road_network.xml -&gt; input configuration file, include database information 
-**Notes&nbsp;: output.txt -&gt; output file, (If not set, the output will be displayed on screen) 
-*You can also run SimMobility-MPI with MPI on 1 PC. 
-**command: mpiexec -n 2 ./Debug/Basic data/test_road_network data/output mpi 
-**Notes&nbsp;: mpiexec -&gt; Start MPI 
-**Notes&nbsp;: -n 2 -&gt; define 2 processors are started. (currently, &gt; 2 is not supported, to be solved soon) 
-**Notes&nbsp;: ./Debug/Basic -&gt; executable program. 
-**Notes&nbsp;: data/test_road_network -&gt; input configuration file, different input files for different processors. (should be the same in future) 
-**Notes&nbsp;: data/output -&gt; output file, different output files for different processors 
-**Notes&nbsp;: mpi -&gt; one flag to tell program to start MPI. (in order to support non-MPI program)
+* You can run SimMobility-MPI just like SimMobility. (MPI will not be started) 
+- command: ./Debug/Basic data/test_road_network.xml output.txt 
+- Notes&nbsp;: ./Debug/Basic -&gt; executable program 
+- Notes&nbsp;: data/test_road_network.xml -&gt; input configuration file, include database information 
+- Notes&nbsp;: output.txt -&gt; output file, (If not set, the output will be displayed on screen) 
+* You can also run SimMobility-MPI with MPI on 1 PC. 
+- command: mpiexec -n 2 ./Debug/Basic data/test_road_network data/output mpi 
+- Notes&nbsp;: mpiexec -&gt; Start MPI 
+- Notes&nbsp;: -n 2 -&gt; define 2 processors are started. (currently, &gt; 2 is not supported, to be solved soon) 
+- Notes&nbsp;: ./Debug/Basic -&gt; executable program. 
+- Notes&nbsp;: data/test_road_network -&gt; input configuration file, different input files for different processors. (should be the same in future) 
+- Notes&nbsp;: data/output -&gt; output file, different output files for different processors 
+- Notes&nbsp;: mpi -&gt; one flag to tell program to start MPI. (in order to support non-MPI program)
 
-*If you want to use Eclipse GUI to run SimMobility-MPI, you need to do 3 steps.
-**(1) New A Run Configuration
-**(2) Set start application. as shown in Figure 3-1-1: SimMobility-MPI Eclipse Setting One
-**(3) Set the parameters. as shown in Figure 3-1-2: SimMobility-MPI Eclipse Setting Two
-**Now, you can run SimMobility-MPI using Eclipse
+* If you want to use Eclipse GUI to run SimMobility-MPI, you need to do 3 steps.
+1. New A Run Configuration
+2. Set start application. as shown in Figure 3-1-1: SimMobility-MPI Eclipse Setting One
+3. Set the parameters. as shown in Figure 3-1-2: SimMobility-MPI Eclipse Setting Two
+4. Now, you can run SimMobility-MPI using Eclipse
 
 ### Step 3 (2): Run SimMobility-MPI on more PCs
 In order to explain the PC configurations, we take 2 PCs as one example.
 
 Image to run SimMobility-MPI on 2 PCs. (Note: you should have root access to the PCs)
-*PC 1: IP(192.168.0.1) name(smart_user_01)
-*PC 2: IP(192.168.0.2) name(smart_user_02)
+* PC 1: IP(192.168.0.1) name(smart_user_01)
+* PC 2: IP(192.168.0.2) name(smart_user_02)
 
 There are 4 steps to run SimMobility-MPI on 2 different PCs. 
 
-*Firstly, update /etc/hosts of PC 1 and PC 2, add 2 records as below. So that PCs can know each other.
-**192.168.0.1 smart_user_01
-**192.168.0.2 smart_user_02
-**restart setting using command: sudo /etc/init.d/networking restart
+* Firstly, update /etc/hosts of PC 1 and PC 2, add 2 records as below. So that PCs can know each other.
+- 192.168.0.1 smart_user_01
+- 192.168.0.2 smart_user_02
+- restart setting using command: sudo /etc/init.d/networking restart
 
-*Secondly, you need to perform SSH login without password
-**Create public and private keys using ssh-key-gen
-**Copy the public key to remote-host using ssh-copy-id
-**Test login to remote-host without entering the password
-**(More information available in http://www.thegeekstuff.com/2008/11/3-steps-to-perform-ssh-login-without-password-using-ssh-keygen-ssh-copy-id/)
+* Secondly, you need to perform SSH login without password
+- Create public and private keys using ssh-key-gen
+- Copy the public key to remote-host using ssh-copy-id
+- Test login to remote-host without entering the password
+- (More information available in http://www.thegeekstuff.com/2008/11/3-steps-to-perform-ssh-login-without-password-using-ssh-keygen-ssh-copy-id/)
 
-*Thirdly, create a file "ipserver" in project, which shows the PCs you want to run SimMobility-MPI on. In this example. the file looks like:
-**File name: ipserver
-**Line 1: 192.168.0.1 
-**Line 2: 192.168.0.2
+* Thirdly, create a file "ipserver" in project, which shows the PCs you want to run SimMobility-MPI on. In this example. the file looks like:
+- File name: ipserver
+- Line 1: 192.168.0.1 
+- Line 2: 192.168.0.2
 
-*Finally, you can run SimMobility-MPI using command:
-**mpiexec -hostfile ipserver -n 2 ./Debug/Basic data/test_road_network data/output mpi
+* Finally, you can run SimMobility-MPI using command:
+- mpiexec -hostfile ipserver -n 2 ./Debug/Basic data/test_road_network data/output mpi
 
 ### Step 3 (3): Run SimMobility-MPI on Cluster
 To be continue ...
@@ -682,18 +602,18 @@ To be continue ...
 
 If you succeed to run SimMobility-MPI, you will get N output files (N: number of processors) 
 
-*data/output1.txt 
-*data/output2.txt 
-*data/...... 
-*data/outputN.txt
+* data/output1.txt 
+* data/output2.txt 
+* data/...... 
+* data/outputN.txt
 
 Then, you need to start many UI to display them. One example is shown in Figure 4;
 
-== Installing the Sim Mobility XML Library  ==
+## Installing the Sim Mobility XML Library
 
 **Who needs this:** If you are developing something that uses Sim Mobility's Road Network data structures, and you need access to our XML parser, you need to install the Sim Mobility library. This includes the Qt visualizer team, and perhaps others, but does **not** include normal Sim Mobility developers.
 
-**What this does:** This will "install" Sim Mobility, putting the header files and shared object (library) files in a place where your compiler can find them. After installation, you can treat Sim Mobility like any other shared library (TinyXML, Xerces, etc.)
+** What this does:** This will "install" Sim Mobility, putting the header files and shared object (library) files in a place where your compiler can find them. After installation, you can treat Sim Mobility like any other shared library (TinyXML, Xerces, etc.)
 
 ### Installation
 
