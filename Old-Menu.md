@@ -3,9 +3,7 @@
 * [Installation instructions] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation) <br><br>
 * [Input/Output] (https://github.com/smart-fm/simmobility/wiki/Input-Output) <br><br>
 * [Software Architecture]  (https://github.com/smart-fm/simmobility/wiki/SimMobility-Software-Architecture)
-    
 <br><br>
-
 * Modeling Manual
     - [Short-term] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)
     - [Mid-term] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)
