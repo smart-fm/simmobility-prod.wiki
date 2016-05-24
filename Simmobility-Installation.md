@@ -28,9 +28,14 @@ In the SimMobility folder, you can see two sub-folders, one is named as `exe`, w
 #Running SimMobility
 
 SimMobility is a command-line application. For output visualization please see **XXXXXXXXX MISSING LINK XXXXXXXX**. 
-To run it, use the following commands:
+To run the mid-term simulator, use the following commands:
 <pre><code>cd ~/simmobility/exe
-./SimMobility_Medium data/simrun_MidTerm.xml
+./SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
+</pre></code>
+
+Similarly, the short-term simulator can be executed as follows:
+<pre><code>cd ~/simmobility/exe
+./SimMobility_Short data/simulation.xml data/simrun_ShortTerm.xml
 </pre></code>
  
 Information on the simulation run is provided through the console, e.g.:
