@@ -23,7 +23,7 @@ sudo ./install.sh </code></pre>
 SimMobility will be installed in folder `simmobility` located in your home folder,  you can use the following command directly to go to the SimMobility folder:
 <pre><code>cd ~/simmobility</pre></code>
 
-In the SimMobility folder, you can see two sub-folders, one is named as `exe`,which include executive files; the other is named as `source`, which include all the source code.
+In the SimMobility folder, you can see two sub-folders, one is named as `exe`, which contains the executable files; the other is named as `source`, which contains the source code.
 
 #Running SimMobility
 
