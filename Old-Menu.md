@@ -7,7 +7,7 @@
 <br><br>
 
 * Modeling Manual
-    - [Short-term] (https://github.com/smart-fm/simmobility/wiki/Short-term-modeling)
+    - [Short-term] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)
     - Mid-term
     - Long-term
     - Integration
