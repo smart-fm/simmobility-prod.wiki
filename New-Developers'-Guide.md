@@ -284,6 +284,7 @@ Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bu
 
 ### Running SimMobility using XML Data File
 **NOTE: This functionality is broken at the moment. We do not have an XML file for the latest version of the network. **
+
 If you need to run the simulator without an internet connection (or if you just want faster loading times), you can use the XML road network. First, change your config file:
 
 ```xml
@@ -550,6 +551,7 @@ Then, you need to start many UI to display them. One example is shown in Figure 
 
 ## Installing the Sim Mobility XML Library
 **NOTE: This functionality is broken at the moment**
+
 **Who needs this:** If you are developing something that uses Sim Mobility's Road Network data structures, and you need access to our XML parser, you need to install the Sim Mobility library. This includes the Qt visualizer team, and perhaps others, but does **not** include normal Sim Mobility developers.
 
 ** What this does:** This will "install" Sim Mobility, putting the header files and shared object (library) files in a place where your compiler can find them. After installation, you can treat Sim Mobility like any other shared library (TinyXML, Xerces, etc.)
@@ -572,6 +574,7 @@ Optionally, if you have [http://maestric.com/doc/unix/ubuntu_sudo_without_passwo
 
 ### Using the Library
 **NOTE: This functionality is broken at the moment**
+
 At this point, Sim Mobility's header files have been copied to **/usr/local/include**, and the library file has been copied to **/usr/local/lib**. In order to find the header files, you'll have to add **/usr/local/include** to your include paths (how you do this differs between CMake and QMake). 
 
 To get the library to load, edit **/etc/ld.so.conf**, and add the following line at the end of the file
