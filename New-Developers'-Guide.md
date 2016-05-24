@@ -65,7 +65,7 @@ sudo apt-get install libboost1.54-all-dev
 ```
 
 Note:
-After running <source lang="bash"> sudo apt-get update </source> you may receive an error like the following:
+After running ```sudo apt-get update``` you may receive an error like the following:
 
 W: GPG error: http://ppa.launchpad.net trusty Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 0CFB84AE029DB5C7
 
@@ -76,58 +76,35 @@ Simply type the following commands, taking care to replace the number below with
 gpg --keyserver pgpkeys.mit.edu --recv-key  0CFB84AE029DB5C7      
 gpg -a --export 0CFB84AE029DB5C7 | sudo apt-key add -
 ```
-
 and continue:
-
 ```bash
 sudo apt-get update
 sudo apt-get install libboost1.54-all-dev
 ```
-
 with proper replacements for the boost version to be installed.
 
-==== From Source ====
+### From Source
 To install boost do the following:
-
 1. Download from http://www.boost.org/users/history/
-
-
 2. Go to where you downloaded the directory and uncompress it:
-
-<source lang="bash">cd download_location
-tar xjf boost_1_52_0.tar.bz2</source>
-
-
+```bash
+cd download_location
+tar xjf boost_1_52_0.tar.bz2
+```
 3. Then change directory into the boost directory:
-
-<source lang="bash">
+```bash
 cd boost_1_52_0/
-</source>
-
-
+```
 4. Next, you'll need to consider where you want the library installed to. By default, the header files are installed to /usr/local/include, and the libraries themselves are installed to /usr/local/lib. These locations will be more than adequate (it's not recommended to install stuff to /usr/include, /usr/include/lib or /lib). Therefore run this command:
-
-<source lang="bash">./bootstrap.sh</source>
-
-
+```bash ./bootstrap.sh ```
 But, if you do want/need to specify a different location, you'll need to run bootstrap.sh like this:
-
-<source lang="bash">./bootstrap.sh --libdir=/usr/lib --includedir=/usr/include</source>
-
-
+```bash ./bootstrap.sh --libdir=/usr/lib --includedir=/usr/include ```
 5. Run the command to compile boost:
-
-<source lang="bash">./b2</source>
-
-
+```bash ./b2 ```
 6. Installation. Immediately after compiling, and before we install them, the header files will be in the directory boost, and the libraries in the directory stage/lib. To install them, just run:
-
-<source lang="bash">sudo ./b2 install</source>
-
-
+```bash sudo ./b2 install ```
 7. Soft link to boost library:
-
-<source lang="bash">
+```bash
 cd /usr/lib/
 sudo ln -s libboost_random.so.1.52.0 libboost_random-mt.so
 sudo ln -s libboost_regex.so.1.52.0 libboost_regex-mt.so
@@ -137,11 +114,9 @@ sudo ln -s libboost_filesystem.so.1.52.0 libboost_filesystem-mt.so
 sudo ln -s libboost_thread.so.1.52.0 libboost_thread-mt.so
 sudo ln -s libboost_system.so.1.52.0 libboost_system-mt.so
 sudo ln -s libboost_program_options.so.1.52.0 libboost_program_options-mt.so
-</source>
-
-
+```
 '''Note:''' boost 1.55 and newer no longer uses the '-mt' suffix in the library names. If your compiler requests you some some libraries with the -mt suffix, just do a soft link for those as well.
-<source lang="bash">
+```bash
 cd /usr/local/lib/
 sudo ln -s libboost_regex.so.1.55.0 libboost_regex-mt.so
 sudo ln -s libboost_date_time.so.1.55.0 libboost_date_time-mt.so
@@ -151,54 +126,48 @@ sudo ln -s libboost_thread.so.1.55.0 libboost_thread-mt.so
 sudo ln -s libboost_system.so.1.55.0 libboost_system-mt.so
 sudo ln -s libboost_program_options.so.1.55.0 libboost_program_options-mt.so
 sudo ln -s libboost_system.so.1.55.0 libboost_system-mt.so
-</source>
-
-
-
+```
+### Installing SOCI
 Unfortunately, SOCI will be slightly more complicated.
-
-=== Installing SOCI  ===
-
 SOCI is no longer bundled with Ubuntu for some reason. Previously, we've been pulling packages from natty and lucid, but both of those options will eventually disappear (in 2015, at the latest). Moreover, there does not appear to be a viable PPA for SOCI. We recommend building and installing SOCI from source, as you will get all the latest updates and will avoid a nasty bug in older versions of the software. However, we will also cover installing SOCI from the Ubuntu updates site (and then patching the bug).
 
-Note that you '''only''' have to follow one of the following sections ("From Source" or "From Updates"), '''NOT''' both.
+Note that you **only** have to follow one of the following sections ("From Source" or "From Updates"), **NOT** both.
 
-==== From Source  ====
-
-First, make sure you've installed '''libpq-dev''' (this should have already been done in the previous section)  ---you need this to enable PostgreSQL support. Next, make sure that '''cmake''' is installed (this is covered further down in the New Developer's Guide). Finally, retrieve the source from [http://sourceforge.net/projects/soci/files/ the SOCI web site]. The latest version is 3.2.1, which you can [http://sourceforge.net/projects/soci/files/latest/download?source=files download here].
+#### From Source
+First, make sure you've installed **libpq-dev** (this should have already been done in the previous section)  ---you need this to enable PostgreSQL support. Next, make sure that **cmake** is installed (this is covered further down in the New Developer's Guide). Finally, retrieve the source from [the SOCI website](http://sourceforge.net/projects/soci/files/). You can download the latest version [here](http://sourceforge.net/projects/soci/files/latest/download?source=files).
 
 Now, unzip the file you downloaded, open a terminal, and change to that directory:
-
-<source lang="cpp">cd ~/Downloads
+```bash
+cd ~/Downloads
 unzip soci-3.2.1.zip
-cd soci-3.2.1</source>
-
+cd soci-3.2.1
+```
 Now we create a build directory and run cmake:
-
-<source lang="cpp">mkdir build
+```bash
+mkdir build
 cd build
-cmake ../</source>
-
+cmake ../
+```
 You should see the text "Build files have been written to:..." when the build is complete. You should ''also'' look above that line and make sure that you see "SOCI_POSTGRESQL = ON" in the console output. Once that's done, just build the library and install it:
-
-<source lang="cpp">make
-sudo make install</source>
-
+```bash
+make
+sudo make install
+```
 At this point, Sim Mobility will build correctly. However, ''apt-get'' will not know that you installed SOCI, so you may run into problems later when trying to install the GUI. To solve this, we can create a fake package using '''equivs'''. Note that you can skip this step if you intend to build the GUI from source.
-
-<source lang="cpp">sudo apt-get install equivs</source>
-
+```bash
+sudo apt-get install equivs
+```
 Now, tell equivs to make three packages. You can execute this command in any directory; we choose "Downloads".
-
-<source lang="cpp">cd ~/Downloads
+```bash
+cd ~/Downloads
 equivs-control libsoci-core-gcc-dev
 equivs-control libsoci-core-gcc
-equivs-control libsoci-postgresql-gcc</source>
-
+equivs-control libsoci-postgresql-gcc
+```
 You should now have three new files in that directory. Open them one-by-one in '''gedit''' and change them to look like so:
-
-'''libsoci-core-gcc-dev'''
-<source lang="cpp">Section: misc
+**libsoci-core-gcc-dev**
+```bash
+Section: misc
 Priority: optional
 Standards-Version: 3.9.2
 
@@ -206,10 +175,12 @@ Package: libsoci-core-gcc-dev
 Version: 3.2.1
 Maintainer: Your Name <yourname@example.com>
 Description: Fake package for SOCI
- Fake package for SOCI.</source>
+ Fake package for SOCI.
+```
 
-'''libsoci-core-gcc'''
-<source lang="cpp">Section: misc
+**libsoci-core-gcc**
+```bash
+Section: misc
 Priority: optional
 Standards-Version: 3.9.2
 
@@ -217,10 +188,12 @@ Package: libsoci-core-gcc
 Version: 3.2.1
 Maintainer: Your Name <yourname@example.com>
 Description: Fake package for SOCI
- Fake package for SOCI.</source>
+ Fake package for SOCI.
+```
 
-'''libsoci-postgresql-gcc'''
-<source lang="cpp">Section: misc
+**libsoci-postgresql-gcc**
+```bash
+Section: misc
 Priority: optional
 Standards-Version: 3.9.2
 
@@ -228,84 +201,87 @@ Package: libsoci-postgresql-gcc
 Version: 3.2.1
 Maintainer: Your Name <yourname@example.com>
 Description: Fake package for SOCI
- Fake package for SOCI.</source>
-
+ Fake package for SOCI.
+```
 Now build these packages, making sure that you see "The package has been created." each time.
-
-<source lang="cpp">equivs-build libsoci-core-gcc-dev
+```bash
+equivs-build libsoci-core-gcc-dev
 equivs-build libsoci-core-gcc
-equivs-build libsoci-postgresql-gcc</source>
-
+equivs-build libsoci-postgresql-gcc
+```
 Finally, install them:
-<source lang="cpp">sudo dpkg -i libsoci*.deb</source>
-
+```bash
+sudo dpkg -i libsoci*.deb
+```
 That's it! Just remember that these are fake packages; the real SOCI source is in "/usr/local".
 
-==== From Updates  ====
+#### From Updates
 
 ''WARNING: If you followed the directions in the previous section ("From Source"), you should '''SKIP''' this section.''
 
 Download the following files: [http://www.ubuntuupdates.org/package/core/natty/universe/base/libsoci-core-gcc libsoci-core-gcc], [http://www.ubuntuupdates.org/package/core/natty/universe/base/libsoci-core-gcc-dev libsoci-core-gcc-dev], [http://www.ubuntuupdates.org/package/core/natty/universe/base/libsoci-postgresql-gcc libsoci-postgresql-gcc]. Once that's done, open a terminal and type:
 
-<source lang="cpp">cd ~/Downloads
-sudo  dpkg  -i  libsoci*.deb</source> 
+```bash
+cd ~/Downloads
+sudo  dpkg  -i  libsoci*.deb
+``` 
 
 There is a bug in soci which prevents compilation under certain conditions, notably when using clang instead of gcc. This bug has been fixed as of June 2012, however the latest release of soci (3.1.0) does '''not''' include this fix. To fix this bug locally, do the following:
 
-<source lang="cpp">
+```bash
 sudo gedit /usr/include/soci/type-conversion.h
-</source> 
+``` 
 
 Then, in gedit click on "Search", then "Go to line", type 216 and press Enter. You should see the following code:
 
-<source lang="cpp">conversion_use_type(std::vector<T> & value,
+```cpp
+conversion_use_type(std::vector<T> & value,
   std::vector<indicator> const & ind,
   std::string const & name=std::string())
   : details::base_vector_holder<T>(value.size()),
     use_type<BASE_TYPE>(details::base_vector_holder<T>::vec_,
       ind, name),
-    value_(value), ind_(ind) {}</source> 
+    value_(value), ind_(ind) {}
+``` 
 
 Change it to the following:
 
-<source lang="cpp">conversion_use_type(std::vector<T> & value,
+```cpp
+conversion_use_type(std::vector<T> & value,
   std::vector<indicator> const & ind,
   std::string const & name=std::string())
   : details::base_vector_holder<T>(value.size()),
     use_type<BASE_TYPE>(details::base_vector_holder<T>::vec_,
       ind, name),
-    value_(value), ind_(const_cast< std::vector<indicator>& >(ind)) {}</source> 
+    value_(value), ind_(const_cast< std::vector<indicator>& >(ind)) {}
+``` 
 
 Note that the only difference is a '''const_cast''' around the parameter '''ind'''. Save the file and close it; this should fix compilation errors until the next release of soci.
 
-== Installing CMake 2.8.8 (or newer)  ==
-SimMobility is built by CMake 2.8.8 or newer. !!!Please carefully check CMake version before you process through next step.!!!
+## Installing CMake 2.8.8 (or newer)
+SimMobility is built by CMake 2.8.8 or newer. Please carefully **check CMake version** before you process through next step.
 
 check CMake version:
-<source lang="cpp">
+```bash
 cmake --version
-</source> 
+``` 
 
 if it is not installed or the version is not 2.8.8 or newer, you have to go to [http://www.cmake.org/cmake/resources/software.html CMake download] to download and install CMake 2.8.8
 
-== Getting the Source  ==
-
-You will need git installed to retrieve the source and push your own updates to it. You should also install 'qgit'; it is a nicer graphical interface than the default. 
+## Getting the Source
+You will need git installed to retrieve the source and push your own updates to it. 
 
 In order to retrieve the source code, you will need a Github user account. Register for one here:
-https://github.com/
+[https://github.com/](https://github.com/)
 
-After activating your account, you will need to mail one of the Sim Mobility maintainers to be added to the "simmobility" Github project. You may also find it helpful to have an account on the FM server, which holds most of our network data for Sim Mobility. Note that an FM account is not strictly required however. 
+After activating your account, you will need to mail one of the SimMobility maintainers to be added to the "simmobility" Github project. You may also find it helpful to have an account on the FM server, which holds most of our network data for SimMobility. Note that an FM account is not strictly required however. 
 
 From a terminal, perform the following: 
-
-<source lang="cpp">
+```bash
 git clone https://github.com/smart-fm/simmobility.git
-</source> 
-
+``` 
 You will be asked to enter your username and then password. For this to work, you will need a Github account (NOT our standard FM server account) and you will need to be added to the project (email our maintainers with your git username). You will see something like the following if the git repository has been successfully cloned, but with your Github username instead of USERNAME:
-
-<source lang="cpp">
+```bash
 Cloning into 'simmobility'...
 Username for 'https://github.com': USERNAME
 Password for 'https://USERNAME@github.com': 
@@ -315,20 +291,18 @@ remote: Total 52946 (delta 35357), reused 52485 (delta 34907)
 Receiving objects: 100% (52946/52946), 19.19 MiB | 2.32 MiB/s, done.
 Resolving deltas: 100% (35357/35357), done.
 Checking connectivity... done
-</source> 
-
+```
 The repository contains several folders. Most of the code we are interested in is located in the "dev" folder, and the "Basic" sub-folder contains the main Sim Mobility project. This folder will be referred to as "the source folder" or "the main folder" for the remainder of this article. 
 
-== Getting the Data  ==
-The default data input supply for SimMobility is a database called '''SimMobility_DB''' . Since the database content currently do not follow the open source guidelines, the access to the database is subject to Terms and Conditions. However, SimMobility input can be alternatively supplied by ''XML Data File'' with this XML schema[hyperlink]. Depending upon your requirements, you may choose to access Database or XML files. The guidelins to use these data sources is as follows.
+## Getting the Data
+The default data input supply for SimMobility is a database called **simmobility**. Since the database content currently do not follow the open source guidelines, the access to the database is subject to Terms and Conditions. 
 
-'''WARNING:''' Never commit anything into the folder ''dev/Basic/private''  ---this is intended for login credentials and other sensitive data. (You can and should store some files there; just don't commit them. See ''dev/Basic/private/README.txt'' for more details.)
+WARNING: Never commit anything into the folder **dev/Basic/private**  ---this is intended for login credentials and other sensitive data. (You can and should store some files there; just don't commit them. See **dev/Basic/private/README.txt** for more details.)
 
-'''Note:''' If you have not signed an NDA, we cannot provide you with our private network data. However, we have several generated road networks that you can use to demo Sim Mobility or test its performance. Please contact us for details; we can provide these to you. (TODO: Host these somewhere.)
+Note: If you have not signed an NDA, we cannot provide you with our private network data. However, we have several generated road networks that you can use to demo SimMobility or test its performance. Please contact us for details; we can provide these to you. 
 
-
-===Constructs: Describing Potential Data Sources===
-If you open the Sim Mobility config file (e.g., "data/test_road_network.xml"), you will see a section called '''<constructs>'''. This is used to define various XML and database configurations. Note that declaring a construct does '''not''' cause it to load; you will also have to select it (later).
+### Constructs: Describing Potential Data Sources
+If you open the Sim Mobility config file (e.g., "data/test_road_network.xml"), you will see a section called **<constructs>**. This is used to define various XML and database configurations. Note that declaring a construct does **not** cause it to load; you will also have to select it (later).
 
 Currently, XML constructs are disabled, so you only need to be concerned with database ones. These looks something like this:
 
@@ -343,7 +317,7 @@ Currently, XML constructs are disabled, so you only need to be concerned with da
 </nowiki>
 |}
 
-Note that the database construct does not list login details (because this is insecure!) or stored-procedure mappings. The '''<credentials>''' and '''<db_proc_groups>''' constructs provide these.
+Note that the database construct does not list login details (because this is insecure!) or stored-procedure mappings. The **<credentials>** and **<db_proc_groups>** constructs provide these.
 
 Finally, the following tags determine which constructs are actually used to load the data:
 {|style="border-style: solid; border-width: 10px 20px 100px 0"
@@ -356,7 +330,7 @@ Finally, the following tags determine which constructs are actually used to load
 Please read through the documentation on constructs (in the sample config file). The following sections will describe each usage in detail.
 
 
-===Connecting to the remote database===
+### Connecting to the remote database
 
 To connect to the database, make sure the following properties are set accordingly in your road network file:
 
@@ -378,10 +352,10 @@ cd dev/Basic/private
 scp -P15011 USERNAME@137.132.22.82:/home/sethhetu/simmob_data/fm_remote.cred.txt .
 </nowiki>
 
-Make sure you replace '''USERNAME''' with your username. This will copy the credentials file into your ''private'' directory; at this point, the remote connection will work just fine.
+Make sure you replace **USERNAME** with your username. This will copy the credentials file into your ''private'' directory; at this point, the remote connection will work just fine.
 
 
-===Running SimMbility using XML Data File===
+### Running SimMbility using XML Data File
 
 If you need to run the simulator without an internet connection (or if you just want faster loading times), you can use the XML road network. First, change your config file:
 
@@ -393,7 +367,7 @@ If you need to run the simulator without an internet connection (or if you just 
 </nowiki>
 |}
 
-This tells the simulation to load the road network from XML, and from the file '''private/SimMobilityInput.xml'''. Since this file is in the '''private/''' folder, we cannot add it to the repository. For now, I've hosted it on my userspace:
+This tells the simulation to load the road network from XML, and from the file **private/SimMobilityInput.xml**. Since this file is in the **private/** folder, we cannot add it to the repository. For now, I've hosted it on my userspace:
 
 <nowiki>
 cd ~/simmobility  
@@ -403,9 +377,9 @@ cd dev/Basic/private
 scp -P15011 USERNAME@137.132.22.82:/home/sethhetu/simmob_data/SimMobilityInput.xml .
 </nowiki>
 
-Make sure you replace '''USERNAME''' with your username. This will copy the XML road network file into your ''private'' directory; at this point, you can run Sim Mobility just fine.
+Make sure you replace **USERNAME** with your username. This will copy the XML road network file into your ''private'' directory; at this point, you can run Sim Mobility just fine.
 
-===Copying and then connecting to a local database===
+### Copying and then connecting to a local database
 
 For performance and reliability purposes, it is often desirable to mirror the remote database on your machine and then connect to this. First, change your config file:
 
@@ -417,7 +391,7 @@ For performance and reliability purposes, it is often desirable to mirror the re
 </nowiki>
 |}
 
-Change "NAME_cred" to your own name; e.g., "seth_cred". Then, add a corresponding credentials element in the '''<constructs>''' section:
+Change "NAME_cred" to your own name; e.g., "seth_cred". Then, add a corresponding credentials element in the **<constructs>** section:
 
 {|style="border-style: solid; border-width: 10px 20px 100px 0"
 |
@@ -434,7 +408,7 @@ Change "NAME_cred" to your own name; e.g., "seth_cred". Then, add a correspondin
 </nowiki>
 |}
 
-The '''username''' and '''password''' can be anything you choose. '''Be aware that everyone will see this password if you commit it to the repository''', so choose something you don't use anywhere else.
+The **username** and **password** can be anything you choose. **Be aware that everyone will see this password if you commit it to the repository**, so choose something you don't use anywhere else.
 
 At this point, your config file is all set up. Now you need to clone the database. Follow the following instructions on your Ubuntu box to obtain a copy of the above database:
 
@@ -452,11 +426,11 @@ pg_dump -h 172.25.184.11  -U postgres SimMobility_DB > my_SimMobility_DB_bkp.sql
 
 At this point you will have to supply the remote database password (just ask for it). Or put Sim Mobility in Debug mode and grab the unencrypted password from the credentials file. Then:
 
-<source lang="email">
+```bash
 chmod 777  my_SimMobility_DB_bkp.sql
 su postgres
 psql
-</source>
+```
 
 In the postgres console, run:
 {|style="border-style: solid; border-width: 10px 20px 100px 0"
@@ -471,11 +445,11 @@ create database "SimMobility_DB";
 |}
 
 This will take some time to complete. Then:
-<source lang="email">
+```bash
 \password postgres
-</source>
+```
 
-It will ask for the password twice. At this point, enter '''YOUR OWN''' password (the one you put in the '''<constructs>''' section. '''WARNING:''' do NOT use the remote password here, since you will then have to add it to the constructs file in plain text.
+It will ask for the password twice. At this point, enter **YOUR OWN** password (the one you put in the **<constructs>** section. **WARNING:** do NOT use the remote password here, since you will then have to add it to the constructs file in plain text.
 
 At this point, you can run Sim Mobility and it should connect to the local database without issue.
 
@@ -499,14 +473,14 @@ Once the project(s) has loaded, you should see "Basic" on the left in the Projec
 
 If you are not familiar with Eclipse, you should take some time to read up on it --there are some excellent Eclipse guides on the web. There are a few things you may consider in addition: 
 
-*Eclipse tries to constantly build your project as you are coding. You may find this restrictive; in that case click "Project" and then '''un-tick''' "Build automatically". Now, you will have to choose "Project-&gt;Build Project" every time you want to compile your new code. 
+*Eclipse tries to constantly build your project as you are coding. You may find this restrictive; in that case click "Project" and then **un-tick** "Build automatically". Now, you will have to choose "Project-&gt;Build Project" every time you want to compile your new code. 
 *Eclipse uses "make", which tries to only rebuild the files that need rebuilding. Obviously, C++ is a very complicated language, and things such as macros and templates occasionally trip make up. In that case, right-click on your project in the Project Explorer and choose "Clean Project". This will remove all object files and will force a full rebuild.
 
 == Building Sim Mobility  ==
 
-=== Generate Makefiles by CMake  ===
+### Generate Makefiles by CMake
 
-Sim Mobility uses the "CMake" build system internally. Most of the details of this are hidden by Eclipse. Still, you should be aware of a few things. First, CMake is used to generate the Makefiles which Eclipse then uses to build the project. Any file named '''CMakeLists.txt''' is a CMake file. To force CMake to run, click on "Windown -&gt; Show View -&gt; Make Targets" in Eclipse. Then, expand the "Basic" project, right-click on '''CMake [D.1] Short''' and choose "Build Target". 
+Sim Mobility uses the "CMake" build system internally. Most of the details of this are hidden by Eclipse. Still, you should be aware of a few things. First, CMake is used to generate the Makefiles which Eclipse then uses to build the project. Any file named **CMakeLists.txt** is a CMake file. To force CMake to run, click on "Windown -&gt; Show View -&gt; Make Targets" in Eclipse. Then, expand the "Basic" project, right-click on **CMake [D.1] Short** and choose "Build Target". 
 
 <p align="left">
   <img src="images/400px-Cmake_run.png" alt="framework image" height="400" width="400"/>
@@ -553,13 +527,13 @@ cmake -E chdir Debug/ cmake -G Unix Makefiles ../ -DCMAKE_BUILD_TYPE:STRING=Debu
 *If you are making lots of changes to CMakeLists.txt, or if you want to be sure that you are running a clean build.
 
 
-=== A Note About Compilers ===
+### A Note About Compilers
 
 Sim Mobility has been tested on GCC 4.4, 4.5, 4.6, 4.7, and Clang, and has been shown to build with no errors. The project currently uses no new features of C++11, so it should build in earlier versions of GCC as well. However, these versions are currently untested.
 
-=== A Note About CMake Build Flags  ===
+### A Note About CMake Build Flags
 
-There are some flags in CMakeLists.txt, like "SIMMOB_DISABLE_MPI", which you may want to change. It is important that you '''do not edit''' CMakeLists.txt to change these. Instead, browse to dev/Basic/Debug or dev/Basic/Release and change CMakeCache.txt. Then, re-run CMake. This way, no-one else will be affected by your changes (since the cache is not part of the repository). The only time that CMakeLists.txt should be changed is if a feature becomes stable, and that flag should now be permanently on. 
+There are some flags in CMakeLists.txt, like "SIMMOB_DISABLE_MPI", which you may want to change. It is important that you **do not edit** CMakeLists.txt to change these. Instead, browse to dev/Basic/Debug or dev/Basic/Release and change CMakeCache.txt. Then, re-run CMake. This way, no-one else will be affected by your changes (since the cache is not part of the repository). The only time that CMakeLists.txt should be changed is if a feature becomes stable, and that flag should now be permanently on. 
 
 As a side note, do not edit GenConfig.h; either edit GenConfig.h.in or re-run CMake to re-generate the header file.
 
@@ -643,7 +617,7 @@ Done
 
 If you get an error about run configurations, don't worry: just go to the next step. 
 
-=== Creating a Run Configuration  ===
+### Creating a Run Configuration
 
 The previous output was just a test run of the simulator. No agents were created, and no actual simulation took place. You should take the time now to create a "Run Configuration", which will help you manage your own experiment runs. 
 
@@ -658,19 +632,20 @@ If you see something similar (or anything sensible, really), click on "Run" and 
 *The first parameter specifies the config file to use to set up the simulation. 
 *The second parameter specifies where to save "relevant" output data. Non-essential data are simply displayed in the console.
 
-Add the following two parameters to your Program Arguments tab and run the simulation again: <source lang="email">
+Add the following two parameters to your Program Arguments tab and run the simulation again: 
+```bash
 data/simrun_basic.xml
-</source> 
+``` 
 
 <p align="left">
   <img src="images/400px-Eclipse_args.png" alt="framework image" height="400" width="400"/>
 </p>
 
-'''NOTE:''' The test_road_network.xml file uses a road network stored in the database, so you will have to be connected to the VPN in order to run this code. Otherwise, the program will hang at the line ''Attempting to connect to remote database...''. 
+**NOTE:** The test_road_network.xml file uses a road network stored in the database, so you will have to be connected to the VPN in order to run this code. Otherwise, the program will hang at the line ''Attempting to connect to remote database...''. 
 
 At this point, the simulation should run to completion. You will see much of the same output on the console, but you will also have a new file called out.txt which contains much more detailed output of each time step and each agent. (If you do not have a file named out.txt anywhere, check your configuration file for a flag called "merge_log_files" and make sure it is set to "true".)
 
-Have a look in the '''data''' folder inside the Basic project; it contains a lot of other configuration files you can try out. 
+Have a look in the **data** folder inside the Basic project; it contains a lot of other configuration files you can try out. 
 
 == Distributed Version: SimMobility-MPI  ==
 
@@ -685,7 +660,7 @@ Have a look in the '''data''' folder inside the Basic project; it contains a lot
 **SimMobility-MPI also can be run by command: ./Debug/Basic data/test_road_network.xml output.txt 
 **SimMobility-MPI can not run on more than 2 computers. (sorry, and will be solved soon)
 
-=== Step 1: Additional Package  ===
+### Step 1: Additional Package
 
 You need some addition packages to compile and run SimMobility-MPI. 
 
@@ -693,7 +668,7 @@ You need some addition packages to compile and run SimMobility-MPI.
 *openmpi-bin
 *ssh (If you want to test SimMobility-MPI in one PC, no need to install ssh )
 
-=== Step 2: MPI configuration  ===
+### Step 2: MPI configuration
 
 By default, MPI is disabled. In order to enable MPI, you need to set the falg SIMMOB_DISABLE_MPI to be OFF; 
 
@@ -704,14 +679,14 @@ By default, MPI is disabled. In order to enable MPI, you need to set the falg SI
 *Step 5: Compile and Build Project SimMobility-MPI. 
 *Step 6: Run SimMobility-MPI. (explain later)
 
-=== Step 3: Run SimMobility-MPI ===
+### Step 3: Run SimMobility-MPI
 In this section, we introduce how to:
 *test SimMobility-MPI on only 1 PC. (for testing)
 *run SimMobility-MPI on more than 1 PC.
 *run SimMobility-MPI on a Cluster.
 *run SimMobility-MPI on Tilera Servers.
 
-=== Step 3 (1): Run SimMobility-MPI on 1 PC ===
+### Step 3 (1): Run SimMobility-MPI on 1 PC
 
 <p align="left">
   <img src="images/400px-SimMobility-MPI_Eclipse_Setting_One.png" alt="framework image" height="400" width="400"/>
@@ -740,7 +715,7 @@ In this section, we introduce how to:
 **(3) Set the parameters. as shown in Figure 3-1-2: SimMobility-MPI Eclipse Setting Two
 **Now, you can run SimMobility-MPI using Eclipse
 
-=== Step 3 (2): Run SimMobility-MPI on more PCs ===
+### Step 3 (2): Run SimMobility-MPI on more PCs
 In order to explain the PC configurations, we take 2 PCs as one example.
 
 Image to run SimMobility-MPI on 2 PCs. (Note: you should have root access to the PCs)
@@ -768,13 +743,13 @@ There are 4 steps to run SimMobility-MPI on 2 different PCs.
 *Finally, you can run SimMobility-MPI using command:
 **mpiexec -hostfile ipserver -n 2 ./Debug/Basic data/test_road_network data/output mpi
 
-=== Step 3 (3): Run SimMobility-MPI on Cluster ===
+### Step 3 (3): Run SimMobility-MPI on Cluster
 To be continue ...
 
-=== Step 3 (4): Run SimMobility-MPI on Tilera Server===
+### Step 3 (4): Run SimMobility-MPI on Tilera Server
 To be continue ...
 
-=== Step 4: Output Display  ===
+### Step 4: Output Display
 [[Image:SimMobility-MPI Results.png|thumb|400px|Figure 4: UI to display SimMobility-MPI on 2 PCs]]
 
 If you succeed to run SimMobility-MPI, you will get N output files (N: number of processors) 
@@ -788,39 +763,39 @@ Then, you need to start many UI to display them. One example is shown in Figure 
 
 == Installing the Sim Mobility XML Library  ==
 
-'''Who needs this:''' If you are developing something that uses Sim Mobility's Road Network data structures, and you need access to our XML parser, you need to install the Sim Mobility library. This includes the Qt visualizer team, and perhaps others, but does '''not''' include normal Sim Mobility developers.
+**Who needs this:** If you are developing something that uses Sim Mobility's Road Network data structures, and you need access to our XML parser, you need to install the Sim Mobility library. This includes the Qt visualizer team, and perhaps others, but does **not** include normal Sim Mobility developers.
 
-'''What this does:''' This will "install" Sim Mobility, putting the header files and shared object (library) files in a place where your compiler can find them. After installation, you can treat Sim Mobility like any other shared library (TinyXML, Xerces, etc.)
+**What this does:** This will "install" Sim Mobility, putting the header files and shared object (library) files in a place where your compiler can find them. After installation, you can treat Sim Mobility like any other shared library (TinyXML, Xerces, etc.)
 
-=== Installation ===
+### Installation
 
-First, run either a Debug or Release build, and make sure it completes successfully. The library component of Sim Mobility is built automatically, and located in '''Debug/libsimmob_geoxml.so''' (or '''Release/libsimmob_geoxml.so'''). At this point, you can simply open a terminal and type the following to install the library:
+First, run either a Debug or Release build, and make sure it completes successfully. The library component of Sim Mobility is built automatically, and located in **Debug/libsimmob_geoxml.so** (or **Release/libsimmob_geoxml.so**). At this point, you can simply open a terminal and type the following to install the library:
 
-<source lang="email">
+```bash
 cd Debug
 sudo make install
-</source> 
+``` 
 
-Optionally, if you have [http://maestric.com/doc/unix/ubuntu_sudo_without_password auto-sudo] set up, you can click on the '''Install [Debug]''' target in the "Make Targets" window in Eclipse. (In general, though, you should prefer the command line for administrative work.)
+Optionally, if you have [http://maestric.com/doc/unix/ubuntu_sudo_without_password auto-sudo] set up, you can click on the **Install [Debug]** target in the "Make Targets" window in Eclipse. (In general, though, you should prefer the command line for administrative work.)
 
 <p align="left">
   <img src="images/500px-Eclipse_make_install.png" alt="framework image" height="400" width="400"/>
 </p>
 
 
-=== Using the Library ===
+### Using the Library
 
-At this point, Sim Mobility's header files have been copied to '''/usr/local/include''', and the library file has been copied to '''/usr/local/lib'''. In order to find the header files, you'll have to add '''/usr/local/include''' to your include paths (how you do this differs between CMake and QMake). 
+At this point, Sim Mobility's header files have been copied to **/usr/local/include**, and the library file has been copied to **/usr/local/lib**. In order to find the header files, you'll have to add **/usr/local/include** to your include paths (how you do this differs between CMake and QMake). 
 
-To get the library to load, edit '''/etc/ld.so.conf''', and add the following line at the end of the file
-<source lang="email">
+To get the library to load, edit **/etc/ld.so.conf**, and add the following line at the end of the file
+```bash
 /usr/local/lib
-</source>
+```
 
 ...then run the following command:
-<source lang="email">
+```bash
 sudo ldconfig
-</source>
+```
 
 Now, you can use the Sim Mobility library:
 <nowiki>
@@ -835,9 +810,9 @@ RoadNetwork res;
 InitAndLoadXML("SimMobilityInput.xml", res);
 </nowiki> 
 
-'''NOTE:''' You might have to #include <simmobility/'''shared'''/geospatial/whatever> for now, just due to how we structured our library code. This will change in the future.
+**NOTE:** You might have to #include <simmobility/**shared**/geospatial/whatever> for now, just due to how we structured our library code. This will change in the future.
 
-Of course, there are a few complications. First, you can get the SimMobilityInput.xml file from '''dev/Basic/data''' in the main simmobility git repository. Open the file in a text editor, and check the top lines:
+Of course, there are a few complications. First, you can get the SimMobilityInput.xml file from **dev/Basic/data** in the main simmobility git repository. Open the file in a text editor, and check the top lines:
 
 {|style="border-style: solid; border-width: 10px 20px 100px 0"
 |
@@ -851,7 +826,7 @@ Of course, there are a few complications. First, you can get the SimMobilityInpu
 </nowiki>
 |}
 
-You should copy '''geo10.xsd''' from '''dev/Basic/shared/geospatial/xmlLoader''' and put it in the same directory as SimMobilityInput.xml. Then, change the first few lines of SimMobilityInput.xml to:
+You should copy **geo10.xsd** from **dev/Basic/shared/geospatial/xmlLoader** and put it in the same directory as SimMobilityInput.xml. Then, change the first few lines of SimMobilityInput.xml to:
 
 {|style="border-style: solid; border-width: 10px 20px 100px 0"
 |
@@ -865,11 +840,11 @@ You should copy '''geo10.xsd''' from '''dev/Basic/shared/geospatial/xmlLoader'''
 </nowiki>
 |}
 
-We're working on a way to automate the '''xsi:schemaLocation''' tag, but for now this way is easiest for Sim Mobility's developers.
+We're working on a way to automate the **xsi:schemaLocation** tag, but for now this way is easiest for Sim Mobility's developers.
 
 Finally, make sure you have installed all of the libraries recommended in this (New Developer's) guide. Otherwise, Sim Mobility won't link correctly.
 
-=== A note about -fPIC ===
+### A note about -fPIC
 
 You may need to be aware of the fact that Sim Mobility now uses Position-Independent Code (PIC) as a default in the Debug build. This is mostly relevant on 64-bit systems, as 32-bit instruction sets had a few ways of getting around the need for PIC. What this means is that Debug builds ''may'' run slower (although I haven't noticed any difference), and Release builds are now twice as long. This shouldn't really matter; if you're building a Release build then you're probably not on a tight time constraint anyway.
 
@@ -884,7 +859,7 @@ Following that, you'll need to install a few more dependencies:
 <nowiki>sudo apt-get install libqt4-dev qtcreator</nowiki>
 
 
-=== Building the Project in Qt Creator  ===
+### Building the Project in Qt Creator
 
 Start Qt Creator and then click on "File -> Open File or Project...". In the dialog box that opens, browse to the ''dynavis/visual'' directory. At this point, you have two options:
 
@@ -945,13 +920,13 @@ Regardless of if you are using qmake or cmake, your next step is the same. Click
 
 == Building the old (Java) visualizer  ==
 
-The older visualizer, written in Java, still has some useful features that may not be incorporated into the new GUI. The source is in the '''simmobility''' repository, in the folder ''dev/visualizer''. The following directions can be used to build this as an Eclipse project:
+The older visualizer, written in Java, still has some useful features that may not be incorporated into the new GUI. The source is in the **simmobility** repository, in the folder ''dev/visualizer''. The following directions can be used to build this as an Eclipse project:
 
 #Open Eclipse. 
 #Click File-&gt; Import...
 #In the window that pops up, expand the "General" folder and choose "Existing Projects into Workspace". Click "Next"
 #In the next window, click the "Browse..." button next to "Select root directory". Browse to the location of your "simmobility" repository and press "Ok". (You do not need to browse to ''dev/visualizer'', but you can if you want to.
-#This will cause a large number of projects to appear. Click "Deselect All", and then click once on the check box next to "Large Network Visualizer". (Note: Make sure you do '''not''' select the version "With Piccolo 2D", unless you specifically want that version.)
+#This will cause a large number of projects to appear. Click "Deselect All", and then click once on the check box next to "Large Network Visualizer". (Note: Make sure you do **not** select the version "With Piccolo 2D", unless you specifically want that version.)
 #On the left hand side, in the Package Explorer panel, right click on Large Network Visualizer, click Debug As, and click on Java Application. 
 #If multiple choices are presented, click Main-sim_mob.vis.Main to build and run the visualizer.
 
@@ -1006,7 +981,7 @@ If you simply want to try Sim Mobility out as quickly as possible, we provide bi
 
 <nowiki>ssh://137.132.22.82:15011/home/sethhetu/packages</nowiki>
 
-Replace "137...." with the public URL of the server (if it's changed). '''Do not''' replace "sethhetu" with your username ---I'm currently hosting the packages on my own userspace. After typing in the correct URL, hit "Enter" and you will be prompted to log in, like so:
+Replace "137...." with the public URL of the server (if it's changed). **Do not** replace "sethhetu" with your username ---I'm currently hosting the packages on my own userspace. After typing in the correct URL, hit "Enter" and you will be prompted to log in, like so:
 
 <p align="left">
   <img src="images/400px-ssh_packages.png" alt="framework image" height="400" width="400"/>
@@ -1020,16 +995,16 @@ You should see a list of packages like so:
 [[File:list_of_packages.png|400px]]
 
 You'll need two packages from this list:
-* simmobility-'''VERSION'''-Linux.deb
-* simmobility-gui-'''VERSION'''-Linux.deb
+* simmobility-**VERSION**-Linux.deb
+* simmobility-gui-**VERSION**-Linux.deb
 
-The '''VERSION''' should be the highest number; usually something like "X.Y.Z.DATE" for Debug builds. Also, make sure that the version is the same for both packages (this is not strictly required, but it will minimize the possibility of bugs). 
+The **VERSION** should be the highest number; usually something like "X.Y.Z.DATE" for Debug builds. Also, make sure that the version is the same for both packages (this is not strictly required, but it will minimize the possibility of bugs). 
 
 To retrieve these files, select the ones you want and choose "Copy" and then "Paste" them to your Desktop. Before you install them, it is a good idea to check if soci is available on your system:
 
 <nowiki>apt-cache showpkg libsoci-core-gcc</nowiki>
 
-If you get "N: Unable to locate package libsoci-core-gcc" as a result, you should read [http://137.132.22.82:15012/simmob/index.php/New_Developers_Guide#Installing_SOCI this section] of the install guide. In particular, you probably forgot to use '''equivs''' to create a fake SOCI package after installing from source.
+If you get "N: Unable to locate package libsoci-core-gcc" as a result, you should read [http://137.132.22.82:15012/simmob/index.php/New_Developers_Guide#Installing_SOCI this section] of the install guide. In particular, you probably forgot to use **equivs** to create a fake SOCI package after installing from source.
 
 Assuming SOCI is all set, type the following to install the Sim Mobility packages:
 
@@ -1040,7 +1015,7 @@ sudo apt-get install -f</nowiki>
 
 To test that the install worked, type the following from any open terminal:
 
-<source lang="email">simmobility_gui</source>
+```bash simmobility_gui```
 
 If the Sim Mobility GUI opens, your installation was successful.
 
