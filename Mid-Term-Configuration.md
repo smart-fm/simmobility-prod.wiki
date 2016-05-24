@@ -172,6 +172,7 @@ The following section determines the run mode of SimMobilityMT.
 ```  
 The values _mid_term_run_mode_ can take are "preday", "withinday" and "supply". As the name implies, _mid_term_run_mode_ is set to whatever model of SimMobilityMt one wants to run. For example, in order to run pre-day, _mid_term_run_mode_ should be set to preday. Although the values, "withinday" and "supply" run the same code, two different values are allowed for convenience.   
    
+### Supply:
 The next section is the supply section. This holds the configuration settings that are specific to supply simulator.   
   
 ```
@@ -201,7 +202,8 @@ The next section is the supply section. This holds the configuration settings th
 ```   
 _update_interval_ defines the step size in which the output files of the supply simulator are to be updated. _dwell_time_parameters_ are a set of parameters that are used to calculate the amount of time buses wait at the bus stops. The first two columns of _dwell_time_parameters_ denote the minimum and maximum of fixed dwelling time and the next two denote the minimum and maximum of individual dwelling time. _pedestrian_walk_speed_ determines the walking speed of the pedestrians in cm/s. _bus_default_capacity_, as the name implies, mentions the default capacity of the buses. The _output_pt_statistics_ holds the parameters that suggest file names for the output files that are to be generated during the simulation. _speed_density_params_ gives the various parameter values that are used to calculate speed depending on the category of the road segment the vehicle is in.     
 
-The _supply_ section is followed by the _preday_ section. This section holds the configuration settings that are specific to preday model.  
+### Preday:
+The _supply_ section is followed by the **_preday_** section. This section holds the configuration settings that are specific to preday model.  
    
 ```
 <run_mode value="simulation"/>
