@@ -3,7 +3,7 @@
 * [Installation instructions] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation) <br><br>
 * [Input/Output] (https://github.com/smart-fm/simmobility/wiki/Input-Output) <br><br>
 * [Software Architecture]  (https://github.com/smart-fm/simmobility/wiki/SimMobility-Software-Architecture)
-    - Visualization
+    
 <br><br>
 
 * Modeling Manual
@@ -14,7 +14,7 @@
 <br><br>
 * Case Studies
 
-* Simulation output visualization
+* Simulation output visualization <br> <br>
 <!---
    
     - Integration  
