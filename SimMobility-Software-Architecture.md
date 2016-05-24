@@ -11,11 +11,11 @@
  - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)
     
     
-/*
+<!---
  - Short-term    
          - Framework
          - [[The AuraManager (aka BigBrother)]] 
          - Microscopic movement               
          - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)                     
          - [Service Controllers] (https://github.com/smart-fm/simmobility/wiki/Controllers) 
-  */           
+  ---->           
