@@ -53,7 +53,7 @@ The target gap acceleration model is the acceleration that a vehicle executes to
 ***  
 The acceleration of the subject vehicle is specified by a set of possible accelerations and decision rules. In general a vehicle accelerates or decelerates in order to:   
 - react to the vehicles ahead (in the same or adjacent lane)  
-- perform a lane changing or merging maneuver   
+- perform a lane changing or merging manoeuvre   
 - respond to events e.g. red signals and incidents  
 - achieve its desired speed   
 This section provides the acceleration and deceleration thresholds of the vehicle types used by SimMobility based on grade and speed. Each column represents the following speed bins (m/s) defined in "speed_scaler" below and Each row represents a vehicle class   
@@ -93,7 +93,7 @@ This section contains other general factors that are used for acceleration/decel
 ***     
 Based on a headway threshold, a driver is assumed to be in one of the two following regimes: the car ­following regime and the free ow regime. If the current headway is less than the threshold, the driver is assumed to be in the car following regime and follow its leader. Speed selection and hence the acceleration decision is governed by the speed of the leader. Otherwise, the driver is assumed to be in the free flow regime in which case speed selection is governed by its desired speed.   
    
-A headway buffer is found for each vehicle and is a behavioral parameter that describes the aggressiveness of a driver for accepting a headway gap in lane changing, merging, and car-following. Some value between the lower and upper bound will be added to the minimum headway gaps for the population, which are constants also provided in   
+A headway buffer is found for each vehicle and is a behavioural parameter that describes the aggressiveness of a driver for accepting a headway gap in lane changing, merging, and car-following. Some value between the lower and upper bound will be added to the minimum headway gaps for the population, which are constants also provided in   
    
 ```  
 <param name="hbuffer_lower" value="0.80"/>   
@@ -107,7 +107,7 @@ A headway buffer is found for each vehicle and is a behavioral parameter that de
 <param name="min_speed_yellow" value="2.2352"/>	<!-- m/s -->
 <param name="driver_signal_perception_distance" value="150.0"/>  
 ```   
-These parameters decide the acceleration of the vehicle while approaching (non-signalized) intersections.   
+These parameters decide the acceleration of the vehicle while approaching (signalized) intersections.   
    
 ####Update Step Size (Reaction Time Related)
 *** 
@@ -118,7 +118,7 @@ These parameters decide the acceleration of the vehicle while approaching (non-s
 <param name="stopped_vehicle_update_step_size" value="0.537 0.20 0.25 1.05 0.0"/>
 ``` 
 
-Driver behavior (e.g. responses to stimuli) is updated periodically during simulation depending on the state of the vehicle (i.e. depending on whether the vehicle is decelerating, accelerating, traveling at uniform speed, or is stopped). At each call of the corresponding function (i.e. at the end of each decision instant) a new update state size is drawn from a truncated log-normal distribution.  
+Driver behaviour (e.g. responses to stimuli) is updated periodically during simulation depending on the state of the vehicle (i.e. depending on whether the vehicle is decelerating, accelerating, travelling at uniform speed, or is stopped). At each call of the corresponding function (i.e. at the end of each decision instant) a new update state size is drawn from a truncated log-normal distribution.  
    
 ####Visibility
 ***  
@@ -148,7 +148,7 @@ The probability of starting a mandatory lane change or staying in the current la
 	0.0633     # front vehicle speed (all lanes)
 	-1.0       # bus following dummy
 	0.0058     # front vehicle spacing
-	-0.2664    # heavy neighbor in lane
+	-0.2664    # heavy neighbour in lane
 	-0.0088    # density in lane	
 	-3.3754    # tailgate
 	10         # gap behind threshold for tailgate dummy (meters)
