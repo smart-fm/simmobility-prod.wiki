@@ -2,29 +2,29 @@
 If you are a new developer, welcome to Sim Mobility! This page will help you get started with acquiring the source code, compiling it, and learning where to go for information on the various files and classes in the project.
 
 ## Installing Third-Party Libraries
+SimMobility is being developed, compiled and tested in Debian based operating systems. Most developers in the team have Ubuntu running on their computers. If you are new to Linux, we recommend Ubuntu. SimMobility has been tested successfully on Debian and Linux Mint as well. If you have your own preference for the OS, feel free to work with it and let us know if you have managed to compile and run SimMobility on it. The instructions below will be easy to follow if you have Ubuntu. 
 
 ### The Easy Libraries
 You will need the following libraries to compile Sim Mobility: 
 
-*Tiny XML 
-*SOCI (database access)
-*SOCI PostgreSQL plugin 
-*Boost::Thread 
-*Boost::Random 
-*Boost::System
-*Boost::program_options
-*Boost::MPI (optional)
-*The Xerces-C XML parser (>2.6, or >3.0)
-*CodeSynthesis: XSD  (>= V3.3.0)
-*Json Cpp
-*Lua
-*MongoDB
-*g++
-*git
-*cmake
-*libcppunit-dev
-*libglpk
-
+* Tiny XML 
+* SOCI (database access)
+* SOCI PostgreSQL plugin 
+* Boost::Thread 
+* Boost::Random 
+* Boost::System
+* Boost::program_options
+* Boost::MPI (optional)
+* The Xerces-C XML parser (>2.6, or >3.0)
+* CodeSynthesis: XSD  (>= V3.3.0)
+* Json Cpp
+* Lua
+* MongoDB
+* g++
+* git
+* cmake
+* libcppunit-dev
+* libglpk
 
 Note: To build the unit tests you need cppunit lib.
 
