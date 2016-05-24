@@ -1,11 +1,10 @@
-<center><font size="+3">New Developers' Guide</font></center> 
-== Introduction  ==
+## Introduction
 
-If you are a new developer, welcome to Sim Mobility! This page will help you get started acquiring the code, compiling it, and learning where to go for information on the various files and classes in the project.
+If you are a new developer, welcome to Sim Mobility! This page will help you get started with acquiring the source code, compiling it, and learning where to go for information on the various files and classes in the project.
 
-== Installing Third-Party Libraries  ==
+## Installing Third-Party Libraries
 
-=== The Easy Libraries  ===
+### The Easy Libraries
 
 You will need the following libraries to compile Sim Mobility: 
 
