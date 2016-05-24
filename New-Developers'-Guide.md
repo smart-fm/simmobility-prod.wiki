@@ -128,8 +128,7 @@ sudo ln -s libboost_program_options.so.1.55.0 libboost_program_options-mt.so
 sudo ln -s libboost_system.so.1.55.0 libboost_system-mt.so
 ```
 ### Installing SOCI
-Unfortunately, SOCI will be slightly more complicated.
-SOCI is no longer bundled with Ubuntu for some reason. Previously, we've been pulling packages from natty and lucid, but both of those options will eventually disappear (in 2015, at the latest). Moreover, there does not appear to be a viable PPA for SOCI. We recommend building and installing SOCI from source, as you will get all the latest updates and will avoid a nasty bug in older versions of the software. However, we will also cover installing SOCI from the Ubuntu updates site (and then patching the bug).
+Unfortunately, SOCI will be slightly more complicated. SOCI is no longer bundled with Ubuntu for some reason. Previously, we've been pulling packages from natty and lucid, but both of those options are now infeasible. Moreover, there does not appear to be a viable PPA for SOCI. We recommend building and installing SOCI from source, as you will get all the latest updates and will avoid a nasty bug in older versions of the software. 
 
 Note that you **only** have to follow one of the following sections ("From Source" or "From Updates"), **NOT** both.
 
@@ -215,18 +214,7 @@ sudo dpkg -i libsoci*.deb
 ```
 That's it! Just remember that these are fake packages; the real SOCI source is in "/usr/local".
 
-#### From Updates
-
-''WARNING: If you followed the directions in the previous section ("From Source"), you should '''SKIP''' this section.''
-
-Download the following files: [http://www.ubuntuupdates.org/package/core/natty/universe/base/libsoci-core-gcc libsoci-core-gcc], [http://www.ubuntuupdates.org/package/core/natty/universe/base/libsoci-core-gcc-dev libsoci-core-gcc-dev], [http://www.ubuntuupdates.org/package/core/natty/universe/base/libsoci-postgresql-gcc libsoci-postgresql-gcc]. Once that's done, open a terminal and type:
-
-```bash
-cd ~/Downloads
-sudo  dpkg  -i  libsoci*.deb
-``` 
-
-There is a bug in soci which prevents compilation under certain conditions, notably when using clang instead of gcc. This bug has been fixed as of June 2012, however the latest release of soci (3.1.0) does '''not''' include this fix. To fix this bug locally, do the following:
+There is a bug in soci which prevents compilation under certain conditions, notably when using clang instead of gcc. This bug has been fixed as of June 2012, however the latest release of soci (3.1.0) does *not* include this fix. To fix this bug locally, do the following:
 
 ```bash
 sudo gedit /usr/include/soci/type-conversion.h
@@ -266,7 +254,7 @@ check CMake version:
 cmake --version
 ``` 
 
-if it is not installed or the version is not 2.8.8 or newer, you have to go to [http://www.cmake.org/cmake/resources/software.html CMake download] to download and install CMake 2.8.8
+if it is not installed or the version is not 2.8.8 or newer, you have to go to [CMake download](http://www.cmake.org/cmake/resources/software.html) to download and install CMake 2.8.8
 
 ## Getting the Source
 You will need git installed to retrieve the source and push your own updates to it. 
@@ -296,8 +284,6 @@ The repository contains several folders. Most of the code we are interested in i
 
 ## Getting the Data
 The default data input supply for SimMobility is a database called **simmobility**. Since the database content currently do not follow the open source guidelines, the access to the database is subject to Terms and Conditions. 
-
-WARNING: Never commit anything into the folder **dev/Basic/private**  ---this is intended for login credentials and other sensitive data. (You can and should store some files there; just don't commit them. See **dev/Basic/private/README.txt** for more details.)
 
 Note: If you have not signed an NDA, we cannot provide you with our private network data. However, we have several generated road networks that you can use to demo SimMobility or test its performance. Please contact us for details; we can provide these to you. 
 
