@@ -7,12 +7,12 @@
 <br><br>
 
 * Modeling Manual
-    - Short-term
+    - [Short-term] (https://github.com/smart-fm/simmobility/wiki/Short-term-modeling)
     - Mid-term
     - Long-term
     - Integration
 <br><br>
-* Case Studies
+* [Case Studies] (https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
 
 * Simulation output visualization <br> <br>
 <!---
@@ -22,7 +22,7 @@
          - [MT-ST]  (https://github.com/smart-fm/simmobility/wiki/MT-ST-Integration)
 <br>
 <br>
-    - [Case Studies] (https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
+    - 
 <br>
 <br>
 
