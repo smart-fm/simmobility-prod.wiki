@@ -305,97 +305,53 @@ Note: If you have not signed an NDA, we cannot provide you with our private netw
 If you open the Sim Mobility config file (e.g., "data/test_road_network.xml"), you will see a section called **<constructs>**. This is used to define various XML and database configurations. Note that declaring a construct does **not** cause it to load; you will also have to select it (later).
 
 Currently, XML constructs are disabled, so you only need to be concerned with database ones. These looks something like this:
-
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
-    <database id="fm_remote" dbtype="postgres"> 
-        <host value="172.25.184.11"/>
-        <port value="5432"/>
-        <dbname value="SimMobility_DB"/>
-     </database>
-</nowiki>
-|}
-
+```xml
+<database id="fm_remote" dbtype="postgres"> 
+    <host value="172.25.184.11"/>
+    <port value="5432"/>
+    <dbname value="SimMobility_DB"/>
+</database>
+```
 Note that the database construct does not list login details (because this is insecure!) or stored-procedure mappings. The **<credentials>** and **<db_proc_groups>** constructs provide these.
-
 Finally, the following tags determine which constructs are actually used to load the data:
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
+```xml
 <network_database database="fm_remote" credentials="fm_remote" proc_map="bugis_small"/>
-</nowiki>
-|}
-
+```
 Please read through the documentation on constructs (in the sample config file). The following sections will describe each usage in detail.
 
-
 ### Connecting to the remote database
-
 To connect to the database, make sure the following properties are set accordingly in your road network file:
-
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
+```xml
 <network_source value="database"/>
 <network_database database="fm_remote" credentials="fm_remote" proc_map="bugis_small"/>
-</nowiki>
-|}
+```xml
 
-Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell Sim Mobility to load from the master database. Note that you will have to download the credentials file, which I have hosted (for now) in my userspace:
+Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell SimMobility to load from the master database. Note that you will have to put the credentials file into the **private** directory. Just ask for it from one of the developers in the team.
 
-<nowiki>
-cd ~/simmobility   #or wherever you have it installed.
-
-cd dev/Basic/private
-
-scp -P15011 USERNAME@137.132.22.82:/home/sethhetu/simmob_data/fm_remote.cred.txt .
-</nowiki>
-
-Make sure you replace **USERNAME** with your username. This will copy the credentials file into your ''private'' directory; at this point, the remote connection will work just fine.
-
-
-### Running SimMbility using XML Data File
+### Running SimMobility using XML Data File
 
 If you need to run the simulator without an internet connection (or if you just want faster loading times), you can use the XML road network. First, change your config file:
 
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
+```xml
 <network_source value="xml"/>
 <network_xml_file value="private/SimMobilityInput.xml"/>
-</nowiki>
-|}
+```
 
-This tells the simulation to load the road network from XML, and from the file **private/SimMobilityInput.xml**. Since this file is in the **private/** folder, we cannot add it to the repository. For now, I've hosted it on my userspace:
+This tells the simulation to load the road network from XML, and from the file **private/SimMobilityInput.xml**. Since this file is in the **private/** folder, we cannot add it to the repository. 
 
-<nowiki>
-cd ~/simmobility  
-
-cd dev/Basic/private
-
-scp -P15011 USERNAME@137.132.22.82:/home/sethhetu/simmob_data/SimMobilityInput.xml .
-</nowiki>
-
-Make sure you replace **USERNAME** with your username. This will copy the XML road network file into your ''private'' directory; at this point, you can run Sim Mobility just fine.
+NOTE: This functionality will not work at the moment. We do not have an XML file for the latest version of the network. 
 
 ### Copying and then connecting to a local database
 
 For performance and reliability purposes, it is often desirable to mirror the remote database on your machine and then connect to this. First, change your config file:
-
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
+```xml
 <network_source value="database"/>
 <network_database database="fm_local" credentials="NAME_cred" proc_map="bugis_small"/>
-</nowiki>
-|}
+```
 
 Change "NAME_cred" to your own name; e.g., "seth_cred". Then, add a corresponding credentials element in the **<constructs>** section:
 
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
+```xml
 <credentials>
     <!-- there will be some existing credentials; don't change them. -->
 
@@ -405,26 +361,18 @@ Change "NAME_cred" to your own name; e.g., "seth_cred". Then, add a correspondin
         <password value="some_password"/>
     </plaintext-credential>
 </credentials>
-</nowiki>
-|}
-
+```
 The **username** and **password** can be anything you choose. **Be aware that everyone will see this password if you commit it to the repository**, so choose something you don't use anywhere else.
 
 At this point, your config file is all set up. Now you need to clone the database. Follow the following instructions on your Ubuntu box to obtain a copy of the above database:
 
 From the command line:
 
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
+```bash
 sudo apt-get install postgresql
-
-pg_dump -h 172.25.184.11  -U postgres SimMobility_DB > my_SimMobility_DB_bkp.sql
-
-</nowiki>
-|}
-
-At this point you will have to supply the remote database password (just ask for it). Or put Sim Mobility in Debug mode and grab the unencrypted password from the credentials file. Then:
+pg_dump -h 172.25.184.48  -U postgres simmobility > my_SimMobility_DB_bkp.sql
+```
+At this point you will have to supply the remote database password (just ask for it). Or put SimMobility in Debug mode and grab the unencrypted password from the credentials file. Then:
 
 ```bash
 chmod 777  my_SimMobility_DB_bkp.sql
@@ -433,16 +381,11 @@ psql
 ```
 
 In the postgres console, run:
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
+```bash
 create database "SimMobility_DB";
-
 \c  SimMobility_DB
-
 \i  my_SimMobility_DB_bkp.sql
-</nowiki>
-|}
+```
 
 This will take some time to complete. Then:
 ```bash
@@ -453,11 +396,11 @@ It will ask for the password twice. At this point, enter **YOUR OWN** password (
 
 At this point, you can run Sim Mobility and it should connect to the local database without issue.
 
-== Loading the Project in Eclipse  ==
+## Loading the Project in Eclipse
 
 For now, all building takes place in Eclipse --specifically the Eclipse CDT. Once you have that installed (along with gcc, g++ and the java sdk), open Eclipse and click on "File" then "Import...", then choose "Existing Projects into Workspace" from the "General" tab. 
 
-In this new dialog, select "Browse" from the line "Select root directory" and browse to the folder "dev" in the main source folder. You should see several projects, including "Basic", which contains the main Sim Mobility code. You might also choose the "Large Network Visualizer" if you want to represent output. 
+In this new dialog, select "Browse" from the line "Select root directory" and browse to the folder "dev" in the main source folder. You should see several projects, including "Basic", which contains the main SimMobility code. 
 
 <p align="left">
   <img src="images/300px-Eclipse_load_simmob.png" alt="framework image" height="400" width="400"/>
@@ -473,52 +416,37 @@ Once the project(s) has loaded, you should see "Basic" on the left in the Projec
 
 If you are not familiar with Eclipse, you should take some time to read up on it --there are some excellent Eclipse guides on the web. There are a few things you may consider in addition: 
 
-*Eclipse tries to constantly build your project as you are coding. You may find this restrictive; in that case click "Project" and then **un-tick** "Build automatically". Now, you will have to choose "Project-&gt;Build Project" every time you want to compile your new code. 
-*Eclipse uses "make", which tries to only rebuild the files that need rebuilding. Obviously, C++ is a very complicated language, and things such as macros and templates occasionally trip make up. In that case, right-click on your project in the Project Explorer and choose "Clean Project". This will remove all object files and will force a full rebuild.
+* Eclipse tries to constantly build your project as you are coding. You may find this restrictive; in that case click "Project" and then **un-tick** "Build automatically". Now, you will have to choose "Project-&gt;Build Project" every time you want to compile your new code. 
+* Eclipse uses "make", which tries to only rebuild the files that need rebuilding. Obviously, C++ is a very complicated language, and things such as macros and templates occasionally trip make up. In that case, right-click on your project in the Project Explorer and choose "Clean Project". This will remove all object files and will force a full rebuild.
 
-== Building Sim Mobility  ==
+## Building SimMobility
 
 ### Generate Makefiles by CMake
 
-Sim Mobility uses the "CMake" build system internally. Most of the details of this are hidden by Eclipse. Still, you should be aware of a few things. First, CMake is used to generate the Makefiles which Eclipse then uses to build the project. Any file named **CMakeLists.txt** is a CMake file. To force CMake to run, click on "Windown -&gt; Show View -&gt; Make Targets" in Eclipse. Then, expand the "Basic" project, right-click on **CMake [D.1] Short** and choose "Build Target". 
+SimMobility uses the "CMake" build system internally. Most of the details of this are hidden by Eclipse. Still, you should be aware of a few things. First, CMake is used to generate the Makefiles which Eclipse then uses to build the project. Any file named **CMakeLists.txt** is a CMake file. To force CMake to run, click on "Windown -&gt; Show View -&gt; Make Targets" in Eclipse. Then, expand the "Basic" project, right-click on **CMake [D.1] Short** and choose "Build Target". 
 
 <p align="left">
   <img src="images/400px-Cmake_run.png" alt="framework image" height="400" width="400"/>
 </p>
 
 The first time you run this, you should see something like the following for output: 
-
-<nowiki>
+```bash
 **** Build of configuration Debug_M for project Basic ****
-
 cmake -E chdir Debug/ cmake -G Unix Makefiles ../ -DCMAKE_BUILD_TYPE:STRING=Debug 
-
 -- The C compiler identification is GNU
-
 -- The CXX compiler identification is GNU
-
 -- Check for working C compiler: /usr/bin/gcc
-
 -- Check for working C compiler: /usr/bin/gcc -- works
-
 -- Detecting C compiler ABI info
-
 -- Detecting C compiler ABI info - done
-
 -- Check for working CXX compiler: /usr/bin/c++
-
 -- Check for working CXX compiler: /usr/bin/c++ -- works
-
 -- Detecting CXX compiler ABI info
-
 -- Detecting CXX compiler ABI info - done
-
 -- Configuring done
-
 -- Generating done
-
 -- Build files have been written to: /home/me/simmobility/dev/Basic/Debug
-</nowiki> 
+```
 
 <br> Normally, the Makefiles generated by CMake will link back to CMakeLists.txt, so if the latter changes, the former will force a full re-compile. There are a few cases where you have to force a rebuild: 
 
