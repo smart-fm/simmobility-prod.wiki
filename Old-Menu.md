@@ -27,21 +27,11 @@
 <br>
 
 * Developer Documentation  
-    - [New Developer's Guide] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide)
-    - [Coding Styles] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)
-    - [Component Diagram] (https://github.com/smart-fm/simmobility/wiki/Component-Diagram)
-    - [Database Design]  (https://github.com/smart-fm/simmobility/wiki/Database-Design)   
-    - [Shared Components] (https://github.com/smart-fm/simmobility/wiki/Shared-Components) 
+   
     
   
 
-    - Short-term    
-         - Framework
-         - [[The AuraManager (aka BigBrother)]] 
-         - Microscopic movement               
-         - [Communication simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)                     
-         - [Service Controllers] (https://github.com/smart-fm/simmobility/wiki/Controllers) 
-             
+   - [Component Diagram] (https://github.com/smart-fm/simmobility/wiki/Component-Diagram)
     - Mid-term  
          - Framework
          - Pre-day  
