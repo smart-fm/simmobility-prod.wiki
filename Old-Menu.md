@@ -1,7 +1,21 @@
 
-* User Documentation
-    - [Overview] (https://github.com/smart-fm/simmobility/wiki/Introduction to SimMobility)
-    - [Installation] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)
+* [Overview of SimMobility] (https://github.com/smart-fm/simmobility/wiki/Introduction to SimMobility) <br><br>
+* [Installation instructions] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation) <br><br>
+* Input/Output <br><br>
+* Software Architecture 
+    - SimMobility
+    - Visualization
+<br><br>
+
+* Modeling Manual
+    - Short-term
+    - Mid-term
+    - Long-term
+    - Integration
+<br><br>
+* Case Studies
+
+<!---
     - [Simulation Inputs] (https://github.com/smart-fm/simmobility/wiki/Simulation-Inputs)
     - [Simulation Outputs]  (https://github.com/smart-fm/simmobility/wiki/Simulation-output)   
     - [Simulation Parameters] (https://github.com/smart-fm/simmobility/wiki/Simulation-Parameters)  
@@ -55,6 +69,6 @@
     - Mid-term   
     - Long-term   
       
-    
+ ---->   
      
     
