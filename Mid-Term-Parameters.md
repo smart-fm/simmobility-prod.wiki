@@ -15,3 +15,5 @@ A Multinomial Logit model predicts the number of tours. The choice of an individ
 
 The utility expression is expressed as a function of alternative-specific constants, combination of constants, person type based on employment for alternatives, age groups of adults, adult gender per children, household composition, personal income, work at home,  zero car ownership, owns single car, owns two or more cars, availability of motorcycle, constants for single tour, two tours and three tours, and logsums. Details about the specification of the model, utility equation and coefficients can be found in dpt.lua.
 
+**Model to predict the exact number of stops (dps.lua)**
+This day pattern model that predicts the exact number of stops was also estimated using Multinomial Logit model. 
