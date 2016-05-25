@@ -11,9 +11,11 @@ Pre-day consists of models that predict if an individual will travel or not to m
 A binary logit model predicts if an individual will travel or not. The utility is expressed as a function of alternative-specific variable (cons_travel), characteristics of the individual (employment type,age, adult gender/children, household composition, personal income, work at home_travel, two plus_car, one_car,motorcycle availability, logsums from the binary model for tour). More details can be found in the lua file (dpb.lua).
 
 **Model to predict the number of tours (dpt.lua)**
-A Multinomial Logit model predicts the number of tours. The choice of an individual making a simple tour (work, education, shopping and others), complex tours (work and education; work and shopping; work and others; education and shopping; education and others; shopping and others; work, education and shopping; education, shopping and others). 
+A Multinomial Logit model predicts the number of tours. The choice of an individual making a simple tour (work, education, shopping and others), complex tours (work and shopping; work and others; education and shopping; education and others; shopping and others; work, education and shopping; education, shopping and others). 
 
 The utility expression is expressed as a function of alternative-specific constants, combination of constants, person type based on employment for alternatives, age groups of adults, adult gender per children, household composition, personal income, work at home,  zero car ownership, owns single car, owns two or more cars, availability of motorcycle, constants for single tour, two tours and three tours, and logsums. Details about the specification of the model, utility equation and coefficients can be found in dpt.lua.
 
 **Model to predict the exact number of stops (dps.lua)**
-This day pattern model that predicts the exact number of stops was also estimated using Multinomial Logit model. 
+This day pattern model that predicts the exact number of stops was also estimated using Multinomial Logit model. The choice of an individual making a tour with no stop, single stop (work, education, shopping and others), multiple stops (work and shopping; work and others; education and shopping; education and others; shopping and others). 
+
+Alternative-specific stop constants, person type, adult age group, adult gender/children, household composition, personal income, work at home, zero car, one car, two or more cars, availability of motorcycle availability, logsums and combination constants are part of the utility equation for the different alternatives. 
