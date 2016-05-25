@@ -41,13 +41,7 @@ Constant names should be spelled using all uppercase letters with underscores, "
 |--------------------------------------|---------------------------------------|
 | #define DEBUG_ON                     |  #define DEBUGON                      |
 | const int SIMULATION_END_TIME = 10;  | const int SimulationEndTime = 10;     |
-| enum DriverTypes                     | enum DriverTypes                      |
-| {                                    | {                                     |
-|     DRIVER_AGGRESSIVE,               |     AGGRESSIVE,                       |
-|     DRIVER_DEFENSIVE,                |     DRIVE_TYPE_DEFENSIVE,             |
-|     DRIVER_SITUATIONAL               |     DriveT_situational                |
-| };                                   | };                                    |
-
+| enum DriverTypes <br> { <br> DRIVER_AGGRESSIVE, <br> DRIVER_DEFENSIVE, <br> DRIVER_SITUATIONAL <br> };   | enum DriverTypes <br> { <br> AGGRESSIVE, <br> DRIVE_TYPE_DEFENSIVE, <br> DriveT_situational <br> }; |
 
 ### Method and Function Names
 Method and function names follow a set of simple guidelines:
@@ -76,23 +70,24 @@ Names for arguments of a function or macro should be in lowerCamelCasing.
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
-| #include "Engine.hpp" <br> class SimulationEngine <br> {<br>public:<br>int Start(Engine& someEngine, const Engine* anotherEngine);<br>}; | #include "Engine.hpp"<br>class SimulationEngine <br> {<br>public:<br>int Start(Engine& SomeEngine, const Engine* another_engine);<br>};|
-
-
-
+| #include "Engine.hpp" <br> class SimulationEngine <br> {<br>public:<br>int start(Engine& someEngine, const Engine* anotherEngine);<br>}; | #include "Engine.hpp"<br>class SimulationEngine <br> {<br>public:<br>int start(Engine& SomeEngine, const Engine* another_engine);<br>};|
 
 ### Namespaces 
+All classes should be defined directly under the **sim_mob** namespace or in one of its sub-namespaces. The three most common sub-namespaces are sim_mob::short_term, sim_mob::mid_term, and sim_mob::long_term. For example, If the primary intended usage of a component is in the short term simulator, then it should be defined under the sim_mob::short_term namespace. Components which are generic and usable in across sub-namespaces can be directly defined the sim_mob namespace. The closing brace for a namespace must be commented to indicate which namespace is being scoped out. An example is below.
 
-All classes shall be in the '''sim_mob''' namespace, or in a sub-namespace of sim_mob. The three most common sub-namespaces are '''sim_mob::short_term''', '''sim_mob::mid_term''', and '''sim_mob::long_term'''. For example, If the ''primary'' intended usage of a component is in the short term simulator, then it should be defined under the '''sim_mob::short_term''' namespace. Components which are very generic should be directly in the sim_mob namespace. The closing brace for a namespace should be commented to indicate which namespace is being scoped out.
-
-|                 Right                |   
-|--------------------------------------|
-| namespace sim_mob <br> {<br> class RoadNetwork {};<br><br>namespace short_term <br> {<br>class PedestrianModel {};<br>} //short_term namespace<br>} // sim_mob namespace
-
+```cpp
+namespace sim_mob
+{
+    class RoadNetwork {};
+    namespace short_term 
+    {
+        class PedestrianModel {};
+    } //short_term namespace
+} // sim_mob namespace
+```
 
 ### Units 
-
-If a named entity represents a quantifiable measurement in some unit (such as time, length, or mass) then the name must specify the unit as a suffix. Coders should understand that this requirement is meant to prevent careless unit conversion errors, and they should use their discretion. Some cases that require discretion include:
+If a named entity represents a quantifiable measurement in some unit (such as time, length, or mass) then the name may specify the unit as a suffix. Coders should understand that this requirement is meant to prevent careless unit conversion errors, and they should use their discretion. Some cases that require discretion include:
 
 * The function void **GetLength(Meters& result)**, which writes the return value into a parameter of a specific unit type. This does not need to be named **GetLengthM**; the parameter type already limits the unit.
 * A confusing suffix, even if it is standardized, such as **DM**. Does this mean decimeter or decameter? In this case, the coder should spell out, e.g., **GetLengthDeciM()**.
@@ -106,14 +101,12 @@ If a named entity represents a quantifiable measurement in some unit (such as ti
 
 
 ### Const Syntax 
-
 When naming constant pointer variables, you have two options:
 
 * **Traditional Syntax** - Put const before the variable and after the pointer.
 * **Suffix Syntax** - Put const after the variable and after the pointer.
 
 For non-pointer variables, the syntax choice seems arbitrary. "Traditional" syntax seems easier to read naturally in English, since <tt>const int& x;</tt> can be read as "a constant integer reference named x". The following table compares non-pointer syntax:
-
 
 |          Traditional     |        Suffix         |        Meaning       |
 |--------------------------|-----------------------|----------------------|
@@ -133,8 +126,6 @@ For pointer types, the choice of syntax becomes more important:
 |int* const yourLen = len;| int *const yourLen = len;| Pointer to an integer, pointer is constant. (Cannot change what pointer is pointing to.)|
 |const int* const ourLen = len;| int const *const ourLen = len;| Pointer to constant integer, pointer is constant. (Cannot change integer's value, cannot change what pointer is pointing to.)   |
 
-
-
 There are pros and cons to each approach in naming. Suffix-style naming is easy to understand, since the "const" always modifies whatever it comes after. So, for: <br><br>
   int const * <br><br>
 ...the "const" modifies the "int", since it comes after it. However, traditional-style naming has the benefit of spacing the consts as far apart as possible, since, these two declarations:<br><br>
@@ -147,29 +138,51 @@ We do not require the use of one syntax over the other, but we recommend Traditi
 
 
 ## Scope 
-
 ### Anonymous Namespaces 
+Anonymous (un-named) namespaces are allowed as a means of declaring constants or functions which will only be used in the same source file where it is defined. (The alternative, is to declare them as **private** and **static** within the class. This is allowed as well). Anonymous namespaces are guaranteed to be unique to the translational unit (e.g., the file), and are thus hidden from all other files. 
 
-Anonymous (un-named) namespaces are allowed as a means of declaring constants or functions which will only be used in a single class. (The alternative, which is also allowed, is to declare them as **private** and **static** within the class). Anonymous namespaces are guaranteed to be unique to the translational unit (e.g., the file), and are thus  hidden from all other files. 
+```cpp
+//file: Signal.hpp 
+enum Phases 
+{
+    PHASE_RED = 1,
+    PHASE_YELLOW = 2,
+    PHASE_GREEN = 3
+}; 
 
-|                 Right                |   
-|--------------------------------------|
-|///file: Signal.hpp <br> <br> enum Phases { <br> PHASE_RED = 1, <br> PHASE_YELLOW = 2, <br> PHASE_GREEN = 3, <br>}; <br> class Signal { <br> bool testChangePhase(int elapsedTime, Phases currPhase); <br> }; <br> <br> ///file: Signal.cpp <br> namespace { <br> const int PHASE_TIMING[ ] = {30, 10, 20}; <br> }  //end anonymous namespace <br> <br>    bool Signal::testChangePhase(int elapsedTime, Phases currPhase) <br> { <br> if (elapsedTime > PHASE_TIMING[(int)currPhase]) <br> { <br> return true; <br> } <br> return false; <br> }
+class Signal 
+{
+    bool testChangePhase(int elapsedTime, Phases currPhase); 
+}; 
 
+
+//file: Signal.cpp 
+namespace 
+{
+const int PHASE_TIMING[ ] = {30, 10, 20}; //PHASE_TIMING is visible only in Signal.cpp
+} //anonymous namespace 
+
+bool Signal::testChangePhase(int elapsedTime, Phases currPhase)
+{
+    if (elapsedTime > PHASE_TIMING[(int)currPhase])
+    {
+        return true;
+    }
+    return false;
+}
+```
 
 ### Declaring Local Variables 
-
-Declare local variables as close to their use as is reasonably possible. This makes is much easier to determine the purpose of each variable. If possible, initialize the variable when you declare it. In some cases (e.g., variables local to a loop) you may choose to declare a variable earlier than normal.
+Declare local variables as close to their use as is reasonably possible. This makes it much easier to determine the purpose of each variable. If possible, initialize the variable when you declare it. In some cases (e.g., variables local to a loop) you may choose to declare a variable earlier than normal.
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
 |int x = 10; <br> int y = 12; <br><br> /* some code */ <br><br> int radius = 30; <br> int circumference = 2 * 3.14 * radius; <br> | int x, y, radius, circumference; <br> x = 10; <br> y = 12; <br><br> /* some code */ <br><br> radius = 30; <br> circumference = 2 * 3.14 * radius;
 | //Initialize a variable on the same line if possible. <br> int x = 10; | int x; <br> x = 10; 
-| Agent ag;  //It is ok to declare this "early" <br> for (size_t i=0; i<1000; i++) { <br> ag.setPos(i, i*2); <br> ag.doSomething(); <br> } | for (size_t i=0; i<1000; i++) { <br> Agent ag;   //ag will be constructed 1000 times. <br> ag.setPos(i, i*2); <br> ag.doSomething(); <br> }
-| int items[20]; <br> for (int id=0; id&lt;20; id++) { <br> items[id]++; <br> } <br> | int items[20]; <br> int id; <br> for (id=0; id&lt;20; id++) { <br> items[id]++; <br> }
+| Agent ag;  //It is ok to declare this "early" <br> for (size_t i=0; i&lt;1000; i++) <br> { <br> ag.setPos(i, i*2); <br> ag.doSomething(); <br> } | for (size_t i=0; i&lt;1000; i++) <br> { <br> Agent ag;   //ag will be constructed 1000 times. <br> ag.setPos(i, i*2); <br> ag.doSomething(); <br> }
+| int items[20]; <br> for (int id=0; id&lt;20; id++) <br>  { <br> items[id]++; <br> } <br> | int items[20]; <br> int id; <br> for (id=0; id&lt;20; id++) <br> { <br> items[id]++; <br> }
 
 ### Avoid Global Items, Esp. Macros 
-
 Avoid declaring global variables, global functions, and macros (which are global by default). Most global variables or functions can be represented as static class items (e.g., <tt>sim_mob::Driver::MAX_DRIVER_SPEED</tt>). Most macros can be represented as enums, constants, or inline functions. If you must #define a macro, try to do it within a local scope and then immediately #undef it.
 
 See also: 
@@ -178,15 +191,9 @@ See also:
 * C++ FAQ - Macros are Evil #3 [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.5 ]
 * C++ FAQ - Macros are Evil #4 [http://www.parashift.com/c++-faq-lite/misc-technical-issues.html#faq-39.6 ]
 
-
 **NOTE:** The current code has a lot of globally-scoped data. This is slowly being shuffled into classes. 
 
-
-
-
-
 ## Header Files 
-
 ### Include Guards 
 
 A “header guard” is a way to prevent linking the same file multiple times. All header files (.hpp) must begin with:
@@ -199,15 +206,14 @@ There are a set of specific, limited circumstances in which #pragma once is not 
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
-|///file: test.hpp <br><br> #pragma once <br><br> class Test { <br> }; | ///file: test.hpp <br><br> #ifndef \_test_hpp_ <br> #define \_test_hpp_ <br><br> class Test { <br> }; <br><br> #endif  //\_test_hpp_
+|///file: test.hpp <br><br> #pragma once <br><br> class Test <br> { <br> }; | ///file: test.hpp <br><br> #ifndef \_test_hpp_ <br> #define \_test_hpp_ <br><br> class Test <br> { <br> }; <br><br> #endif  //\_test_hpp_
 
 
 
 ### Forward Declarations 
-
 Use forward declarations when possible. Consider the following code segment: <br>
 <br>
-class RoadSegment { <br> public: <br> Link* parentLink; <br> }; <br>
+class RoadSegment <br> { <br> public: <br> Link* parentLink; <br> }; <br>
 
 In order to access the Link class, you have two options:
 * **Header Include**: Add the line <tt>#include "Link.hpp"</tt> to the top of the file. 
@@ -223,10 +229,7 @@ In each of the above cases, you must use a **header include**, because the compi
 
 **Note:** There's a good example of using a forward declaration in a .hpp file and then including the header files in the cpp file. (We use this in the config file loader). Might want to put that in its own section on ''where'' to include header files.
 
-
-
 ### Include paths 
-
 You should always include a file by giving its fully qualified path (from the project's root folder), unless that file is in the same folder as the file you are including it from.
 
 |                 Right                |                 Wrong                 |
@@ -272,18 +275,11 @@ bool saveDataToFile(const string& fileName);
 
 When including C system libraries, prefer the syntax **#include &lt;cmath&gt;** over **#include&lt;math.h&gt;**. This makes it easier to determine when we are using system libraries and when we are using third-party libraries. 
 
-This is a minor guideline (e.g., no need to go scouring the code base for "wrong" examples; just consider doing this in any new code.)
-
 ## Repository Conventions 
-
 ### Using Distributed Version Control 
-
-Git distinguishes between the **local** repository on your computer, and the **shared** repository on the server.
-Make sure you understand the difference, or the following guidelines will not make much sense.
-
+Git distinguishes between the **local** repository on your computer, and the **shared** repository on the server. Make sure you understand the difference, or the following guidelines will not make much sense.
 
 ### Single-Purpose Commits; Stable Pushes 
-
 Each commit to your local repository should attempt to accomplish one single task **or less**. Do not lump all your changes into a single commit. Finally, once you are sure that your changes do not break existing code, push all your commits to the repository.
 
 If, for example, you encounter an undocumented bug while adding a new feature, do not present both the bug fix and the feature as one commit. Instead, do one of the following:
