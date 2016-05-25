@@ -8,4 +8,4 @@ The SimMobility mid-term architecture comprises three interconnecting components
 Pre-day consists of models that predict if an individual will travel or not to models that predicts the mode chosen by an individual choses for an intermediate stop. 
 
 **Binary model to predict if an individual travels or not (dpb.lua)**
-A binary logit model predicts if an individual will travel or not. 
+A binary logit model predicts if an individual will travel or not. The utility is expressed as a function of alternative-specific variable (cons_travel), characteristics of the individual (employment type,age, adult gender/children, household composition, personal income, work at home_travel, two plus_car, one_car,motorcycle availability, logsums from the binary model for tour).
