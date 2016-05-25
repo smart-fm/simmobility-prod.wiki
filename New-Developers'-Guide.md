@@ -283,7 +283,7 @@ To connect to the database, make sure the following properties are set according
 Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell SimMobility to load from the master database. Note that you will have to put the credentials file into the **private** directory. Just ask for it from one of the developers in the team.
 
 ### Running SimMobility using XML Data File
-**NOTE: This functionality is broken at the moment. We do not have an XML file for the latest version of the network. **
+** NOTE: This functionality is broken at the moment. We do not have an XML file for the latest version of the network. **
 
 If you need to run the simulator without an internet connection (or if you just want faster loading times), you can use the XML road network. First, change your config file:
 
