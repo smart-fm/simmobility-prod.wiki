@@ -12,3 +12,6 @@ A binary logit model predicts if an individual will travel or not. The utility i
 
 **Model to predict the number of tours (dpt.lua)**
 A Multinomial Logit model predicts the number of tours. The choice of an individual making a simple tour (work, education, shopping and others), complex tours (work and education; work and shopping; work and others; education and shopping; education and others; shopping and others; work, education and shopping; education, shopping and others). 
+
+The utility expression is expressed as a function of alternative-specific constants, combination of constants, person type based on employment for alternatives, age groups of adults, adult gender per children, household composition, personal income, work at home,  zero car ownership, owns single car, owns two or more cars, availability of motorcycle, constants for single tour, two tours and three tours, and logsums. Details about the specification of the model, utility equation and coefficients can be found in dpt.lua.
+
