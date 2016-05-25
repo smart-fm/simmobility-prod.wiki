@@ -1,52 +1,41 @@
-Every developer has his own preferred style of coding. The objective of this document is to define a code-style for all code within the SimMobility project.
+Every developer has his own preferred style of coding. The objective of this document is not to contradict with your style of coding, but to define a code-style for all code within the SimMobility project. It is important for all programmers in the team to follow a uniform style of coding for the source-code of the project to look uniform, clean, readable and professional.
 
 The C++ Style Guide explains how to structure your code in SimMobility. C++ is a very expressive language, and there are some things which should be done one way and not another. This document tries to cover all of these cases. If there is still some confusion, please add your questions to the Discussion page. 
 
-Some of the points here were inspired by the [http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml Google C++ Style Guide].
+Some of the points here were inspired by the [https://google.github.io/styleguide/cppguide.html Google C++ Style Guide].
 
 
 ## The Most Important Rule 
+In general, **follow the style of existing code**. For example, if you are editing someone's code, and that person does not use const-correctness, then do not re-write every function call to be const-correct. If someone's code uses C-style elements like char* instead of std::string, there is no need to "fix" everything just because you are making a few minor changes.
 
-In general, '''follow the style of existing code'''. For example, if you are editing someone's code, and that person does not use const-correctness, then do not re-write every function call to be const-correct. If someone's code uses C-style elements like char* instead of std::string, there is no need to "fix" everything just because you are making a few minor changes.
-
-That said, there is plenty of existing code that was written before these guidelines came into place which ''should'' be re-written. If you intend to do a stylistic re-write, please email the list first and explain what you intend to do.
+That said, there is plenty of existing code that was written before these guidelines came into place which should be re-written. If you intend to do a stylistic re-write, please email the list first and explain what you intend to do.
 
 ###  The Second Most Important Rule 
-
 If you need help, ask for it. In other words, if you don't understand something in the Coding Standards, or if, for example, you don't know how to program something without using macros, then send an email to the coders list and ask for help. (Try it first yourself, of course, but if you're really stuck we're happy to help you.)
 
-
 ## Naming Conventions 
-
 ### File Names 
-
 Header and source files that contain C++ code shall use the extensions **.hpp** and **.cpp**. Only use the extensions .h and .c if the header or source file in question contains only C code and it is intended for C-style compilation. 
 
-''NOTE'': Currently, some temporary files use the .h extension. 
+NOTE: Currently, some temporary files use the .h extension. 
 
 ### Class Names 
-
-When naming a class or struct or union, the following guidelines apply:
+When naming a class, struct, union or enum, the following guidelines apply:
 
 * Name the class after what it is or what it accomplishes.
 * A class should stand on its own. It doesn't matter what it derives from.
 * Use UpperCamelCasing. The first letter of each word in a class's name (including the first word) should be uppercase. Remaining letters are lowercase, except where uppercase makes sense (e.g., acronyms).
-* An underscore, "_", should be used as a seperator between two words if the last letter of the first word is uppercase. Underscores should not otherwise be used in class names.
-* This naming convention **also applies to enum names**.
+* An underscore, "_", should be used as a separator between two words if the last letter of the first word is uppercase. Underscores should not otherwise be used in class names.
 
 |           Right              |            Wrong             |
 |------------------------------|------------------------------|
-| class AutonomousVehicle {};  | class AutonomousVehicle {};  |
+| class AutonomousVehicle {};  | class Autonomousvehicle {};  |
 | class TypeO_Positive {};     | class TYPE_O_POSITIVE {};    |
 | class MainGPS_Receiver {};   | class MainGPSReceiver {};    |
 | struct PhD_Student {};       | struct PhdStudent {};        |
 
-
-
-
 ### Constant Names 
-
-Constant names should be spelled using all uppercase letters with underscores, "_" as separators. Enum elements are also considered as constants. All elements within the same enum should be given the same single-word prefix.
+Constant names should be spelled using all uppercase letters with underscores, "_" as separators. Enum elements are also considered as constants. All elements within the same enum should be given identical single-word prefix.
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
@@ -61,27 +50,25 @@ Constant names should be spelled using all uppercase letters with underscores, "
 
 
 ### Method and Function Names
-
 Method and function names follow a set of simple guidelines:
 * Generally speaking, a function or method exists to perform an **action**, so its name should clearly indicate what it does. Since classes are usually nouns, treating functions as verbs will allow the source code to be read more naturally.
-* Use lowerCamelCasing. The first word in the function name must be lower case. The first letter of each of the following words in the function name should be uppercase. Remaining letters of the following words are lowercase, except where uppercase makes sense (e.g., acronyms).
+* Use lowerCamelCasing. The first word in the function name must be lowercase. The first letter of each of the following words in the function name should be uppercase. Remaining letters of the following words are lowercase, except where uppercase makes sense (e.g., acronyms).
 * An underscore, "_", should be used as a separator between two words if the last letter of the first word is uppercase. Underscores should not otherwise be used in class names.
 * Suffixes can help to bring attention to two related functions; e.g.,
- * **Max** – highest possible value
- * **Count** – current value
+ * **Max** – highest possible value in a list
+ * **Count** – count of values in a the list
 * Prefixes must be used for wrapping access to private fields. They may also be used to structure functions:
  * **set** – Change a value
  * **get** – Retrieve a value
- *  **is/has/can** (depending on what makes sense for the variable being tested) – Test a value
+ * **is/has/can** (depending on what makes sense for the variable being tested) – Test a value
 
 |                 Right                |                 Wrong                 |
 |--------------------------------------|---------------------------------------|
 | //Good: self-descriptive <br>   void saveDataToFile();          | //Bad: vague, uninformative <br>   void dataFile();    
-| //Good: proper use of suffixes <br>  int retryCount(); <br>int retryMax(); | //Bad: unclear; suffixes not used <br> int currentRetryCount(); <br> int maxNumberOfRetries();
-|//Good: prefixes used correctly <br> class NetworkReader <br> { <br> public: <br> int getRetryCount(); <br> void setRetryCount(int newVal); <br> bool hasHitRetryLimit(); <br><br> private:<br>int retryCount;<br><br>private:<br>int retryMax;<br>}; | //Bad: Prefixes used inconsistently <br> class NetworkReader <br> {<br>public:<br>int getRetryCount();<br>void setRetryNumber(int newVal);<br>bool isHitRetryLimit();<br><br>public:<br>int retryCount;<br><br>private:<br>int retryMax;<br>};
+| //Good: proper use of suffixes <br>  int getRetryCount(); <br>int getRetryMax(); | //Bad: unclear; suffixes not used <br> int currentRetryCount(); <br> int maxNumberOfRetries();
+|//Good: prefixes used correctly <br> class NetworkReader <br> { <br> public: <br> int getRetryCount(); <br> void setRetryCount(int newVal); <br> bool isRetryLimitExceeded(); <br><br> private:<br>int retryCount;<br><br>private:<br>int retryMax;<br>}; | //Bad: Prefixes used inconsistently <br> class NetworkReader <br> {<br>public:<br>int getRetryCount();<br>void setRetryNumber(int newVal);<br>bool isNotHitRetryCountLimit();<br><br>public:<br>int retryCount;<br><br>private:<br>int retryMax;<br>};
 
 ### Function Parameter Names 
-
 Names for arguments of a function or macro should be in lowerCamelCasing.
 * The first character should be lower case.
 * All words after the first should begin with an uppercase letter.
