@@ -18,4 +18,5 @@ The utility expression is expressed as a function of alternative-specific consta
 **Model to predict the exact number of stops (dps.lua)**
 This day pattern model that predicts the exact number of stops was also estimated using Multinomial Logit model. The choice of an individual making a tour with no stop, single stop (work, education, shopping and others), multiple stops (work and shopping; work and others; education and shopping; education and others; shopping and others). 
 
-Alternative-specific stop constants, person type, adult age group, adult gender/children, household composition, personal income, work at home, zero car, one car, two or more cars, availability of motorcycle availability, logsums and combination constants are part of the utility equation for the different alternatives. 
+Alternative-specific stop constants, person type, adult age group, adult gender/children, household composition, personal income, work at home, zero car, one car, two or more cars, availability of motorcycle availability, logsums and combination constants are part of the utility equation for the different alternatives. More details could be found in dps.lua.
+
