@@ -23,39 +23,4 @@ Alternative-specific stop constants, person type, adult age group, adult gender/
 **Model to predict the Mode/destination choice for work tour to unusual location**
 The multinomail logit model is used for predict the combined choice of mode and destination for a given work tour to an unusual location. The choices available will depend on the number of modes and destinations available. For example, for 'n' modes and 'm' destinations, the number of alternatives will be 'n * m'.
 
-Alternative-specific coefficients specific to modes are used in this specification. The variables included in the model include travel cost, travel time, dummy variables for work and shopping, CBD Dummy (to be confirmed), distance, zero cars, one or more cars, two or more cars, three or more cars
-
-local beta_zero_share2 = 0
-local beta_oneplus_share2 = 2.17
-local beta_twoplus_share2 = 0
-local beta_threeplus_share2 = 0
-
-local beta_zero_share3 = 0
-local beta_oneplus_share3 = 2.26
-local beta_twoplus_share3 = 0
-local beta_threeplus_share3 = 0
-
-local beta_zero_motor = 0
-local beta_oneplus_motor = 4.82
-local beta_twoplus_motor = 0
-local beta_threeplus_motor = 0
-
-local beta_female_bus = 0.568
-local beta_female_mrt = 0.622
-local beta_female_private_bus = 1.45
-local beta_female_drive1 = 0
-local beta_female_share2 = 0.393
-local beta_female_share3 = 0.162
-local beta_female_motor = 0.283
-local beta_female_taxi = 1.40
-local beta_female_walk = 0
-
-local beta_cons_bus = 5.607
-local beta_cons_mrt = 5.511
-local beta_cons_private_bus = 3.3
-local beta_cons_drive1 = 1.128
-local beta_cons_share2 = 4.29
-local beta_cons_share3 = 3.4
-local beta_cons_motor = -1.27
-local beta_cons_walk = -100
-local beta_cons_taxi = -4.10
+Alternative-specific coefficients specific to modes are used in addition to the alternative-specific constants in this specification. The variables included in the model include travel cost, travel time, dummy variables for work and shopping, CBD Dummy (to be confirmed), distance, zero cars, one or more cars, two or more cars, three or more cars, zero motorcycle, one or more motorcycles, two or more motorcycles, three or more motorcycles, gender.
