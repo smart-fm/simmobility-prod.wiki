@@ -43,7 +43,7 @@ The logit model used predicts the exact number of tours. The alternatives consid
 Alternative-specific coefficients for employment type, age, adults by gender per child, household composition, personal income, work at home, availability of car, availability of motorcycles and constant for education. Please refer to nte.lua.
 
 **Model for exact number of tours for other activites (nto.lua)**
-A multinomial logit model that predicts the exact number of tours for 'other' activities. The alternatives considered include 1,2 and 3. 
+A multinomial logit model that predicts the exact number of tours for 'other' activities. The alternatives considered include 1, 2 and 3. 
 
 Person type, age group of adults, number of adult based on gender per child, household composition, personal income, work at home, availability of car, availability of motorcycles, logsums and alternative-specific constants are included in the specification. More details about the specification can be obtained from nto.lua.
 
@@ -53,6 +53,9 @@ This binary logit model predicts if an individual will pursue one or two tours f
 Availability of car, availability of motorcycle, logsums and alternative-specific constant are the parameters used in the utility equation. Please refer to nts.lua for more details.
 
 **Model for exact number of tours for work (ntw.lua)**
+This binary logit model predicts if an individual will pursue one or two tours for shopping in a given day.
+
+Number of adults by gender per child, work at home, availability of car, motorcycle, logsum and alternative-specific constants are included in the utility equation. Please refer to ntw.lua for more details.
 
 
 
