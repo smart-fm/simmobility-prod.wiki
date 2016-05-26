@@ -3,7 +3,7 @@
 > NOTE: This method is applicable to Ubuntu 14.04 
 
 **Step 1**  
-Download the [installation package](https://drive.google.com/open?id=0B2UDfqbW7B_0QThfc084clZTVFU) to a directory of your choice (for example `/home/<user>/Downloads`).
+Download the [installation package](https://drive.google.com/file/d/0B2UDfqbW7B_0REZZcV9paUJoUms/view?usp=sharing) to a directory of your choice (for example `/home/<user>/Downloads`).
 
 **Step 2**  
 Extract the contents of the downloaded file using the file manager or the terminal using the command below and open the extracted folder. 
