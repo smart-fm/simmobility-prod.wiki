@@ -1,7 +1,8 @@
 The Network Database contains the physical representation of the network. The network in SimMobilityST is composed of a road network layer, a pedestrian layer and a public transportation layer. The network layer, in turn, is composed of Nodes and Links, with Segments, Polylines and Lanes, the public transportation layer with bus stops, bus routes etc.   
 
 This network is supplied as an input to the simulation through the network section in the file **simrun_MidTerm.xml** either as a database or as files.  
-_**Note: Providing the network as input through XML files is yet to be implemented**_
+
+>Note: Providing the network as input through XML files is yet to be implemented
 
 **How to supply network through database:**   
    
