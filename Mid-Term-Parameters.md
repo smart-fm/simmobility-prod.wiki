@@ -27,9 +27,22 @@ The multinomail logit model is used for predict the combined choice of mode and 
 
 Alternative-specific coefficients specific to modes are used in addition to the alternative-specific constants in this specification. The variables included in the model include travel cost, travel time, dummy variables for work and shopping, CBD Dummy (to be confirmed), distance, zero cars, one or more cars, two or more cars, three or more cars, zero motorcycle, one or more motorcycles, two or more motorcycles, three or more motorcycles, gender. Please refer to imd.lua.
 
-**Model for Intermediate stop generation (isg.lua)**
+**Model for intermediate stop generation (isg.lua)**
 A multinomial logit model that predicts if an individual will pursue an intermediate stop for work, education, shopping, others or no intermediate stop at all.
 
 The specification involves the inclusion of alternative-specific constants, constants for first, second and three plus stops in the inbound or outbound leg of the tour, constants for quitting in the first, second or two plus tours. Indicator variables for being female, driver, passenger, travel in a public transport in work tour, education tour, shopping tour, time window of first stop, second stop or 3 or more stops in the first or second leg of work, educational, shopping or other tours are also part of the utility equation. Distance to work, education, shopping and others are included in the expression. Variables indicating stops for the different tour types in the six discrete time intervals (7:00 A.M. to 9:30 A.M., 9:30 A.M. to 12:00 noon, 3:00 P.M. to 5:30 P.M., 5:30 P.M. to 7:30 P.M., 7:30 P.M. to 10:00 P.M. and 10:00 P.M. to 7:00 A.M.) are also part of the utility equation. Kindly refer to isg.lua.
+
+**Model for intermediate stop time of day (itd.lua)**
+Time-of-day model at the stop level is a single model, applied to stops in both half tours, that predicts the arrival or departure time of stops. This model predicts one time point, which could be the departure time or arrival time depending on whether the stop is in the inbound or outbound half-tour. For stops in the first half-tour, departure time is known (departure time equals arrival time of the next stop or tour primary activity, minus travel time), making it necessary to only predict arrival time. Similar logic could be applied to predict only departure time for second half-tour. 48 30-minute time blocks are considered. For stops in the first half-tour, available alternatives are bound by the time of arrival at home from the previous tour and departure time of current stop. For stops in the second half-tour, available alternatives are bounded by arrival time of the current stop and the end of day. Multinomial logit model is used for predicting it. 
+
+Utility equations are expressed as functions of trigonometric functions, constants and income. Please refer to itd.lua
+
+**Model for exact number of tours for education (nte.lua)**
+The logit model used predicts the exact number of tours. The alternatives considered are 1 and 2 or more. 
+
+Alternative-specific coefficients for employment type, age, adults by gender per child, household composition, personal income, work at home, availability of car, availability of motorcycles and constant for education. Please refer to nte.lua.
+
+
+
 
 ***
