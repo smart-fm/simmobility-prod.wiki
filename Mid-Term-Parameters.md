@@ -38,15 +38,21 @@ Time-of-day model at the stop level is a single model, applied to stops in both 
 Utility equations are expressed as functions of trigonometric functions, constants and income. Please refer to itd.lua
 
 **Model for exact number of tours for education (nte.lua)**
-The logit model used predicts the exact number of tours. The alternatives considered are 1 and 2 or more. 
+The logit model used predicts the exact number of tours. The alternatives considered are 1 and 2. 
 
 Alternative-specific coefficients for employment type, age, adults by gender per child, household composition, personal income, work at home, availability of car, availability of motorcycles and constant for education. Please refer to nte.lua.
 
 **Model for exact number of tours for other activites (nto.lua)**
-A logit model that predicts the exact number of tours for 'other' activities. The alternatives considered include 1,2 and 3. 
+A multinomial logit model that predicts the exact number of tours for 'other' activities. The alternatives considered include 1,2 and 3. 
 
 Person type, age group of adults, number of adult based on gender per child, household composition, personal income, work at home, availability of car, availability of motorcycles, logsums and alternative-specific constants are included in the specification. More details about the specification can be obtained from nto.lua.
 
+**Model for exact number of tours for shopping (nts.lua)**
+This binary logit model predicts if an individual will pursue one or two tours for shopping in a given day. 
+
+Availability of car, availability of motorcycle, logsums and alternative-specific constant are the parameters used in the utility equation. Please refer to nts.lua for more details.
+
+**Model for exact number of tours for work (ntw.lua)**
 
 
 
