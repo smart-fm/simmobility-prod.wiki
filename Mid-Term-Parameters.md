@@ -62,6 +62,12 @@ Multinomail logit model is used for predict the combined choice of mode and dest
 
 Alternative-specific coefficients for cost, travel time, log term for the size, mode used for the work tour and alternative-specific constant are used in the utility equation. Please refer to stmd.lua for more details.
 
+**Model for tour time-of-day for other tours (sttd.lua)**
+Tour time-of-day model for other tours single model, that predicts the choice of the 30 minute time window for pursuing the tour. 48 30-minute time blocks are considered. Multinomial logit model is used for predicting it. 
+
+Utility equations are expressed as functions of trigonometric functions and constants. Please refer to sttd.lua
+
+
 
 
 ### Within-Day Models
