@@ -57,12 +57,17 @@ This binary logit model predicts if an individual will pursue one or two tours f
 
 Number of adults by gender per child, work at home, availability of car, motorcycle, logsum and alternative-specific constants are included in the utility equation. Please refer to ntw.lua for more details.
 
+**Model for mode and destination choice for work-based tour (stmd.lua)**
+Multinomail logit model is used for predict the combined choice of mode and destination for a work-based tour. The choices available will depend on the number of modes and destinations available. For example, for 'n' modes and 'm' destinations, the number of alternatives will be 'n * m'.
+
+Alternative-specific coefficients for cost, travel time, log term for the size, mode used for the work tour and alternative-specific constant are used in the utility equation. Please refer to stmd.lua for more details.
+
 
 
 ### Within-Day Models
 The within-day module of the mid-term simulator is designed to simulate travelers’ various decision making process before and during their trips. The pre-trip behavior model converts the day activity schedule into more detail travel itinerary which is traveler trip chain through a series of choice models. Then the traveler trip chain is feed into a multi-modal supply simulator where the actual movement trajectories are simulated. The within-day module is an event driven system where all the behavior models are triggered by assorted events. From traveler’s perspective, the simulation flow is driven by a cycle called within-day simulation cycle which is divided into two distinct states: performing activity and undertaking a trip. When a traveler is performing activity, incoming events are handled by corresponding pre-trip behavior models; while when a traveler is undertaking a trip, events are handled by en-route behavior models.
 
-**Public route choice model**
+**Public route choice model (pvtrc.lua)**
 The choice set for this includes the set of all feasible paths for the public transportation system and varies from individual to individual. A multinomial logit model is used.
 
 In vehicle travel times, indicator for walking leg, waiting time, number of transfers, cost for travel and path size logit are part of the utility equation. Please refer to pvtrc.lua for more details. 
