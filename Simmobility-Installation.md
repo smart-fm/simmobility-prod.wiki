@@ -7,7 +7,7 @@ After the installation, the user can run SimMobility from the console, and reuse
 
 **Step 1**
 
-Download the [installation packages](https://drive.google.com/file/d/0B-3PW57yvvD8WllTTWxVNkF1bnc/view?usp=sharing) to your local machine (it can be in `/home/<user>/Downloads`).
+Download the [installation packages](https://github.com/smart-fm/simmobility/blob/master/installation%20packages.tar.gz) to your local machine (it can be in `/home/<user>/Downloads`).
 
 **Step 2**
 
