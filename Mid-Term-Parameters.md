@@ -59,6 +59,9 @@ Number of adults by gender per child, work at home, availability of car, motorcy
 
 
 
-### Pre-day Models
+### Within-Day Models
+The within-day module of the mid-term simulator is designed to simulate travelers’ various decision making process before and during their trips. The pre-trip behavior model converts the day activity schedule into more detail travel itinerary which is traveler trip chain through a series of choice models. Then the traveler trip chain is feed into a multi-modal supply simulator where the actual movement trajectories are simulated. The within-day module is an event driven system where all the behavior models are triggered by assorted events. From traveler’s perspective, the simulation flow is driven by a cycle called within-day simulation cycle which is divided into two distinct states: performing activity and undertaking a trip. When a traveler is performing activity, incoming events are handled by corresponding pre-trip behavior models; while when a traveler is undertaking a trip, events are handled by en-route behavior models.
+
+
 
 ***
