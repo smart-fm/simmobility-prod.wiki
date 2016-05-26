@@ -67,7 +67,12 @@ Tour time-of-day model for other tours single model, that predicts the choice of
 
 Utility equations are expressed as functions of trigonometric functions and constants. Please refer to sttd.lua
 
+**Model for predicting the mode and destination choice for other tours (tmdo.lua)**
+Multinomial logit model predict the combined choice of mode and destination choice for other tours. The choice set includes n (modes) * m (destinations) = n * m alternatives. 
 
+Variables included in the specification can be categorized into two, the first related to personal (gender) and household demographic variables (zero cars, one of more cars, two or more cars, three or more cars) and the second related to destination and the mode to destination (travel cost, travel time, central business district, distance, alternative-specific constants). Purpose-specific size (log_size) variables derived from land-use characteristics are included in the model as attractiveness of the zone.
+
+ 
 
 
 ### Within-Day Models
