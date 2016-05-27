@@ -25,7 +25,7 @@ Alternative-specific stop constants, person type, adult age group, adult gender/
 **Model to predict the Mode/destination choice for work tour to unusual location (imd.lua)**
 The multinomail logit model is used for predict the combined choice of mode and destination for a given work tour to an unusual location. The choices available will depend on the number of modes and destinations available. For example, for 'n' modes and 'm' destinations, the number of alternatives will be 'n * m'.
 
-Alternative-specific coefficients specific to modes are used in addition to the alternative-specific constants in this specification. The variables included in the model include travel cost, travel time, dummy variables for work and shopping, CBD Dummy (to be confirmed), distance, zero cars, one or more cars, two or more cars, three or more cars, zero motorcycle, one or more motorcycles, two or more motorcycles, three or more motorcycles, gender. Please refer to imd.lua.
+Alternative-specific coefficients specific to modes are used in addition to the alternative-specific constants in this specification. The variables included in the model include travel cost, travel time, dummy variables for work and shopping, CBD Dummy, distance, zero cars, one or more cars, two or more cars, three or more cars, zero motorcycle, one or more motorcycles, two or more motorcycles, three or more motorcycles, gender. Please refer to imd.lua.
 
 **Model for intermediate stop generation (isg.lua)**
 A multinomial logit model that predicts if an individual will pursue an intermediate stop for work, education, shopping, others or no intermediate stop at all.
