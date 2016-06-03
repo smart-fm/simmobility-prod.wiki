@@ -27,12 +27,12 @@ SimMobility is a command-line application which is to be executed as follows:
 
 * Executing the Mid-term Simulator  
 ```
-./runSimMobility.sh ./SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
+./SimMobility_Medium ./SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
 ```
 
 * Executing the Short-term Simulator  
 ```
-./runSimMobility.sh ./SimMobility_Short data/simulation.xml data/simrun_ShortTerm.xml
+./SimMobility_Short ./SimMobility_Short data/simulation.xml data/simrun_ShortTerm.xml
 ```
 
 Information on the simulation run is provided through the console, e.g.:
