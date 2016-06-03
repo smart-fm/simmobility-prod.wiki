@@ -425,7 +425,7 @@ If you see something similar (or anything sensible, really), click on "Run" and 
 
 Add the following two parameters to your Program Arguments tab and run the simulation again: 
 ```bash
-data/simrun_basic.xml
+data/simulation.xml data/simrun_<Short/Mid>Term.xml
 ``` 
 
 <p align="left">
