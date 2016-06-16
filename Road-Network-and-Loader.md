@@ -9,6 +9,7 @@ The SimMobility road network is comprised of various building blocks. These comp
 * **Turning path** is a path connecting specific lanes of two connected links
 * **Turning group** is a set of all turning paths that connect the same pair of links
 * **Turning conflicts** are points at which two turning paths overlap each other 
+* **Poly-line** is a sequence of points defining the shape of road network constructs such as segments, lanes, links and turning paths
 
 The SimMobility road network is structured in a hierarchical manner. This hierarchy is described [here](https://drive.google.com/open?id=1wTrVowOPKkk7392Ds9O6OrCRd8tZ1wVusZW5d5_XAoQ).  
 
