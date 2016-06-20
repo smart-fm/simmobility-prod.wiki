@@ -38,7 +38,7 @@ Gives information on the arrival times, waiting times and occupancy of all the b
   
 The CSV file that is generated is in the following format.  
    
-| BusStop | BusLine | TripId | Occupancy | SequenceID | ArrivalTime | WaitingTime |
+| BusStop | BusLine | TripId | Occupancy | SequenceID | ArrivalTime | DwellTime |
 |---|---|---|---|---|---|---|     
    
 ####waitingcount.csv   
