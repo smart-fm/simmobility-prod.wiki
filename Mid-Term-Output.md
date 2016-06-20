@@ -95,6 +95,11 @@ Gives information on the amount of time a vehicle takes to travel a link.
      
 `<pt_stop_stats file="ptstopstats.csv"/>`    
     
-| Interval | BusStopCode | BusLine | AverageWaitingTime | AverageDwellTime | NumberofBusArrivals | NumberofPersonsBoarding |   
+| Interval | StopCode | PT-Line | AverageWaitingTime | AverageDwellTime | NumPT-Arrivals | NumberofPersonsBoarding |   
 |---|---|---|---|---|---|---|         
- Interval id is 5 min
+
+**Interval** column contains an index of a 5 min interval in the day. 0 => 12:00 to 12:05 AM; 1 => 12:05 to 12:10 AM; ... 287 => 11:55 PM to 12:00 AM.   
+**AverageWaitingTime** value of a record is the average time a person is expected to wait if he arrives at the corresponding _StopCode_ at the corresponding _Interval_ and wants to board the corresponding _PT-Line_ in that record.   
+**AverageDwellTime** value of a record is the average time a PT vehicle of the corresponding _PT-Line_ dwells at the corresponding _StopCode_ if it arrives at the corresponding _Interval_ in that record.   
+**NumPT-Arrivals** value of a record is the count of PT vehicles of the corresponding _PT-Line_ arriving at the corresponding _StopCode_ at the corresponding _Interval_ in that record.   
+**NumPersonsBoarding** value of a record is the count of individuals boarding the corresponding _PT-Line_ from the corresponding _StopCode_ at the corresponding _Interval_ in that record.
