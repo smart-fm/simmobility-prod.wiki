@@ -97,3 +97,4 @@ Gives information on the amount of time a vehicle takes to travel a link.
     
 | Interval | BusStopCode | BusLine | AverageWaitingTime | AverageDwellTime | NumberofBusArrivals | NumberofPersonsBoarding |   
 |---|---|---|---|---|---|---|         
+ Interval id is 5 min
