@@ -41,13 +41,13 @@ The CSV file that is generated is in the following format.
 | PTStop | PTLine | TripId | PCTOccupancy | SequenceID | ArrivalTime | DwellTime |
 |---|---|---|---|---|---|---|     
    
-pt_stop: Public transit stop code
-pt_line: Public Transit line id
-trip_id: The run number of that pt line
-pct_occupancy: Percentage of occupancy of that vehicle at that stop
-sequence_id: Sequence id of the stop in the route
-arrival_time: Arrival time of the vehicle at that stop
-dwell_time: How long the vehicle stopped at the stop
+pt_stop: Public transit stop code <br>
+pt_line: Public Transit line id <br>
+trip_id: The run number of that pt line <br>
+pct_occupancy: Percentage of occupancy of that vehicle at that stop <br>
+sequence_id: Sequence id of the stop in the route <br>
+arrival_time: Arrival time of the vehicle at that stop <br>
+dwell_time: How long the vehicle stopped at the stop <br>
 
 ####waitingcount.csv   
 List of number of passengers waiting at any given bus stop at a given time. The name of this file is configurable and is mentioned in _output_pt_statistics_ section of the _simrun_MidTerm.xml_ file as follows.  
