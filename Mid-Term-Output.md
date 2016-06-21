@@ -92,7 +92,8 @@ Gives information on the amount of time a vehicle takes to travel a link.
 |---|---|---|---|---|         
     
 ####ptstopstats.csv    
-     
+Gives PT statistics collected for every 5 minute interval of the simulation. This output is meant to be fed back into the supply.pt_stop_stats table to guide the route choices of subsequent withinday+supply simulations.
+
 `<pt_stop_stats file="ptstopstats.csv"/>`    
     
 | Interval | StopCode | PT-Line | AverageWaitingTime | AverageDwellTime | NumPT-Arrivals | NumberofPersonsBoarding |   
