@@ -1,12 +1,12 @@
 
-* Software framework
+## Software framework
  - Overall framework
  - [Shared Components] (https://github.com/smart-fm/simmobility/wiki/Shared-Components) 
  - Short-term specific framework
  - Mid-term specific framework
  - [Database Design]  (https://github.com/smart-fm/simmobility/wiki/Database-Design)   
 
-* Software developer guide
+## Software developer guide
  - [Getting started] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide)
  - [Code style manual] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)
     
