@@ -1,4 +1,5 @@
 ## Pathset generation steps  
+
 ### 1. Create OD tables (if required)
 When we run simmobility mid-term in pathset generation mode, we need to store the input ODs for pathset generation in a table in the simmobility database. There are separate tables created to store the ODs for public transit pathset generation and private traffic pathset generation. Below are the sql scripts to create the OD tables in case the OD tables do not already exist in the database.  
 ```sql
@@ -63,7 +64,7 @@ delete from routechoice.pvt_od where exists
 );
 ```
 **Tip:** After eliminating the redundant ODs, we can cut the data in these OD tables into multiple mutually exclusive and exhaustive subsets based on the availability of computational resources, and generate the paths for those subsets in parallel by following the steps below.  
-### 4. Configure SimMobility for pathset generation
+### 4. Configure and run SimMobility for pathset generation
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright Singapore-MIT Alliance for Research and Technology -->
@@ -101,5 +102,9 @@ Above is the structure of pathset configuration xml input file.
 2. The value of _mode_ in `<private_pathset enabled="true" mode="generation">` controls whether SimMobility runs in private pathset _generation_ mode or _normal_ mode. The value of _mode_ in `<public_pathset enabled="true" mode="generation">` controls whether SimMobility runs in public transit pathset _generation_ mode or _normal_ mode. **NOTE:** Ideally we must not set both private_pathset and public_pathset elements to generation mode for the same run for the reason that either pathset generation is a long running process by itself. We do not want to allow for chaining of private and public transit pathsets one after the other and hence slow down the process of pathset generation. If both modes are set to generation only private pathsets are generated (just because its mode value is checked first) and then the program exits.  
 3. The name of the input table to read ODs for pathset generation is specified in the `<od_source/>` element.  
 4. The name of the output file to write the generated pathsets is specified in the `<bulk_generation_output_file/>` element. This file is created in the same directory where SimMobility is executed from.  
-For more information about the other configurations in the file please see here.  
-
+For more information about the other configurations in the file please see here **(must point to wiki page for pathset config)**.  
+After editing the config file as required, we can run SimMobility as usual. During execution, the code looks for the mode values and generates pathsets for the ODs provided and outputs the same into the specified file. After the process completes, we need to import the generated pathsets into the corresponding pathset table.
+**PT**
+```sql
+copy routechoice.<pathset_table> from '/path/to/generated/pathset/file' csv;
+```
