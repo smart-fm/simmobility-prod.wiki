@@ -1,6 +1,5 @@
 # Road Network
-The SimMobility road network is comprised of various building blocks. These components are described below.  
-
+The building blocks of SimMobility road network are described below.  
 * **Links** are contiguous stretches of uni-directional roads
 * **Nodes** are the end points of links
 * **Segments** are sub-divisions of a link. These are typically based on changes in the link geometry, such as change in the number of lanes.
