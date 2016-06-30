@@ -1,5 +1,4 @@
-SimMobility is predominantly a time stepped simulation platform. The interval of time in each step varies drastically between each of short, mid and long term levels.  
-Generically speaking, an **agent** is any entity in the simulation which has some task to do in every time step (or periodically every few time steps) of the simulation. The concept of agents is used as a powerful encapsulation technique to model anything which temporally changes  state.   
+SimMobility is predominantly a time stepped simulation platform. The interval of time in each step varies drastically between each of short, mid and long term levels. Generally speaking, an **agent** is any entity in the simulation which has some task to do in every time step (or periodically every few time steps) of the simulation. The concept of agents is used as a powerful encapsulation technique to model anything which temporally changes  state.   
 
 Software agents are entities which  
 * can sense the world around them
@@ -10,3 +9,10 @@ Software agents are entities which
 **Disambiguation:** The word _agent_ in this document does not (only) refer to persons making trips and activities in the simulation. The word refers to SimMobility software agents which include a wide range of entities like persons, traffic lights, loop-detectors, bus and train controllers, bus-stop and train-station agents etc.  
 
 ### Agent class hierarchy
+![agent class hierarchy](https://github.com/smart-fm/simmobility/wiki/images/Agent.png)  
+
+The base for all agents is the **Entity** class. It encapsulates fundamental data members like agent id, start time etc., and functions like update() which are common to all agents across SimMobility levels. Every _entity_ is a message handler and an event listener by way of inheritance. A message handler can receive and react to messages sent to it through our messaging system. An event listener can subscribe to events and react to the occurrence of a subscribed event.  
+
+We have distinct agent base classes for long-term and short & mid-term. The Agent and Agent_LT classes are derived from the Entity class. **Agent** class forms the base for all software agents in the short and mid-term. Both short-term and mid-term has a supply simulator to simulate the road network traffic and there is considerable overlapping in the functionality of agents to necessitate a common base class. On the other hand, **Agent_LT** class is the base for all agents in the long-term. Agent_LT is very different in functionality from the short and mid-term agents and therefore is kept separate.  
+
+
