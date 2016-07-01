@@ -92,7 +92,9 @@ Gives information on the amount of time a vehicle takes to travel a link.
 `<travel_time file="traveltime.csv"/>`   
      
 This file/table contains the travel time for each person for each trip by each mode. <br>
-Travel time = In-vehicle time + waiting time <br>
+
+Travel Time file also includes the waiting time for Public Transit <br>
+
 Currently it includes the following modes<br>
 ON_BUS<br>
 ON_MRT<br>
