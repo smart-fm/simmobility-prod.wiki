@@ -89,8 +89,8 @@ Gives information on the amount of time a vehicle takes to travel a link.
     
 `<travel_time file="traveltime.csv"/>`   
      
-| PersonId | Origin | Destination | SubtripOrigin | SubtripDestination | SubtripOriginType | SubtripDestinationType | TravelMode | ArrivalTime | TravelTime |
-|---|---|---|---|---|---|---|---|---|---|     
+| PersonId | Origin | Destination | SubtripOrigin | SubtripDestination | SubtripOriginType | SubtripDestinationType | |TravelMode | ArrivalTime | TravelTime |
+    
       
 ####screenLineCount.txt   
    
