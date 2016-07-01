@@ -89,17 +89,17 @@ Gives information on the amount of time a vehicle takes to travel a link.
     
 `<travel_time file="traveltime.csv"/>`   
      
-This file/table contains the travel time for each person for each trip by each mode. 
-Travel time = In-vehicle time + waiting time
-Currently it includes the following modes
-ON_BUS
-ON_MRT
-ON_PBUS (private bus)
-WALK
-WAIT_BUS
-WAIT_MRT
-ON_CAR
-ON_TAXI
+This file/table contains the travel time for each person for each trip by each mode. <br>
+Travel time = In-vehicle time + waiting time <br>
+Currently it includes the following modes<br>
+ON_BUS<br>
+ON_MRT<br>
+ON_PBUS (private bus)<br>
+WALK<br>
+WAIT_BUS<br>
+WAIT_MRT<br>
+ON_CAR<br>
+ON_TAXI<br>
 
 | PersonId | Origin | Destination | SubtripOrigin | SubtripDestination | SubtripOriginType | SubtripDestinationType | |TravelMode | ArrivalTime | TravelTime |
     
