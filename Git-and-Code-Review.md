@@ -1,48 +1,51 @@
 # Git
 
-**Branch Naming:** all branches (without exceptions) should follow the following prefixes:
+**Branch Naming:** all branches (without exception) must follow the following prefixes:
 
-`<long/mid/short/shared>-<fix_ftr_enh>-<branch description>`
+`<long/mid/short/shared>-<fix/ftr/enh>-<branch description>`
 
 * **fix:** Bug fix
 * **ftr:** New feature
 * **enh:** Enhancement
 * **Examples:**
-  *   shared-ftr-message-bus
-  *   long-fix-market-model
+  *   shared-ftr-messagebus
+  *   long-fix-marketmodel
 
-**Commits:** All commits shall be short and with short commit messages as well. Some rules:
-* Avoid large commits.
-* Commit message **shall** have a maximum of 70 chars. 
-* Avoid punctuation
-* Verbs in present (**Add** file X or **Fix** bug X).
+If the purpose of the branch is not any of fix/ftr/enh, it is recommended to discuss with the team and update this page.
 
+**Commits:** 
+* Commit short. Commit frequently. Avoid large commits with many files or unrelated changes. 
+* Give meaningful commit messages. A commit message must roughly try to answer the question "what is in this commit?" Example: "fix for issue with _some specific component_" or "new file _filename_ added for _whatever reason_" or "code refactoring for _some crazy time consuming function_".
+* As a guideline, limit the length of the commit message to a maximum of 70 chars if possible. 
+* If the message is long, break it into multiple lines and capture the gist of the commit in the first line.  
 
 # Code Review
 
-**How does it work?** It will be guarantee that all people will do code review. All members of the team shall learn something about this process but keep in mind that the reviewer has part of the responsibility about an accepted Pull Request.
+**How does it work?** All developers in the team will have to review other team members' pull requests. The  reviewer can sometimes even learn cool coding tricks from the code submitted for pull requests by a fellow developer. During review, the reviewer must keep in mind that he takes part of the responsibility if something goes wrong in the code in a pull request accepted by him.
 
-**But my code is perfect!** Nobody has perfect code, the first thing that we need to guarantee is that the code is following the code style and is well documented. We are all learners on this process but keep in mind, as a reviewer you shall not give permission to merge a pull request if it does not follow the minimal requirements of code style and documentation. As reviewer you are also responsible for the branch.
+**But my code is perfect!** Nobody's code is perfect. The code review must guarantee that the code is follows our code style and is well documented. A reviewer shall not give permission to merge a pull request if it does not follow the minimal requirements of code style and documentation. Any suggestions on code refactoring and any visible bugs that escaped unit-testing must also be reported during code review.  
 
-If you have a student working with you will **always** review his/her code and you are responsible to pass these *guidelines* to him/her.
+The developer of a branch needs to understand that the objective of the reviewer is not to criticize his work, but to improve the quality of our code base. Any criticism needs to be taken constructively. The reviewers on the other hand must be polite in suggesting changes and pointing out mistakes.  
+
+If you have a student or intern working with you, you will **always** review his code and you are responsible to pass these *guidelines* to him.
 
 
 # Merging Process
-
-After the reviewer approval, **the developer** is responsible for:
-
+**Before creating the pull request, the developer is responsible to **
+1. Test your branch well
 1. Checkout **master**
 1. Pull **master**
-1. Checkout **shared_ftr_mbus**
-1. Merge **master** into **shared_ftr_mbus**
+1. Checkout the branch which needs to be pulled
+1. Merge **master** into this branch
 1. Resolve conflicts (if any)
 1. Compile the code
 1. Test the code again
-1. Commit&Push conflicts resolution
-1. Checkout master
-1. Merge **shared_ftr_mbus** into **master**
-1. Delete **shared_ftr_mbus**
+1. Commit & push conflict resolutions 
 
+After the reviewer's approval, **the developer** is responsible to:
+1. Checkout master
+1. Merge pull request into **master**
+1. Delete the development branch right away from github.
 
 # Code Style
 
