@@ -19,6 +19,7 @@ If the purpose of the branch is not any of fix/ftr/enh, kindly discuss with the 
 * Commit short. Commit frequently. Avoid large commits with many files.
 * Each commit should have one purpose. All changes in a commit should be semantically related. Avoid unrelated changes in the same commit.  
 * Give meaningful commit messages. A commit message must roughly try to answer the question "what is in this commit?" Example: "fix for issue with _some specific component_" or "new file _filename_ added for _whatever reason_" or "code refactoring for _some crazy time consuming function_".
+* If the commit fixes an issue reported on Github, the issue number must be mentioned in the commit message.  
 * As a guideline, limit the length of the commit message to a maximum of 70 chars if possible. 
 * If the message is long, break it into multiple lines and capture the gist of the commit in the first line.  
 
