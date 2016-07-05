@@ -9,7 +9,7 @@
 ## Software developer guide
  - [Getting started] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide)
  - [Code style manual] (https://github.com/smart-fm/simmobility/wiki/Coding-Standard)
-    
+ - [Code review and Git] (https://github.com/smart-fm/simmobility/wiki/Git-and-Code-Review)
     
 <!---
  - Short-term    
