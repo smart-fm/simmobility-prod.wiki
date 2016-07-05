@@ -1,4 +1,6 @@
 # Git
+Every new feature, bug fix or enhancement for SimMobility must be implemented in its own git branch. It is important for all developers to understand how the [Git](https://git-scm.com/book/en/v2/Getting-Started-Git-Basics) works.  
+
 **Branch Naming:** all branches (without exception) must follow the following naming convention.  
 
 `<long/mid/short/shared>-<fix/ftr/enh>-<branch description>`
