@@ -23,7 +23,7 @@ If the purpose of the branch is not any of fix/ftr/enh, kindly discuss with the 
 * If the message is long, break it into multiple lines and capture the gist of the commit in the first line.  
 
 # Code Review
-**How does it work?** All developers in the team will have to review other team members' pull requests. Sometimes, code review can be an opportunity for the reviewer to learn cool programming tricks from the code written by a fellow developer. During review, the reviewer must keep in mind that he partly accountable if something goes wrong in the code in a pull request accepted by him.
+**How does it work?** All developers in the team will have to review other team members' pull requests. Sometimes, code review can be an opportunity for the reviewer to learn cool programming tricks from the code written by a fellow developer. During review, the reviewer must keep in mind that he is partly accountable if something goes wrong in the code in a pull request accepted by him.
 
 **But my code is perfect!** Nobody's code is perfect. The code review must guarantee that the code follows our code style and is well documented. A reviewer shall not give permission to merge a pull request if it does not even follow the minimal requirements of code style and documentation. Any suggestions on code refactoring and any visible bugs that escaped unit-testing must also be reported during code review.  
 
@@ -41,10 +41,10 @@ When a feature has been developed and tested in a development branch, it has to 
 
 ###  Merging Process
 **Before creating the pull request, the developer is responsible to**  
-1. Test your branch well  
+1. Test the development branch well  
 2. Checkout **master**  
 3. Pull **master**  
-4. Checkout the development branch 
+4. Checkout the development branch   
 5. Merge **master** into this branch  
 6. Resolve conflicts (if any)  
 7. Compile the code  
