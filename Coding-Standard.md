@@ -265,11 +265,15 @@ Also, as a general rule, you should avoid putting a lot of logic into constructo
 
 ### Comments 
 
-
-/** <br> * Saves data to the given file. <br> * <br> * @param fileName to save the data. <br> * @return true if data was saved to the file, false otherwise. <br> */ 
-
+```cpp
+/** 
+ * Saves data to the given file. 
+ * 
+ * @param fileName to save the data. 
+ * @return true if data was saved to the file, false otherwise. 
+ */ 
 bool saveDataToFile(const string& fileName);
-
+```
 
 ### Including C system libraries 
 
