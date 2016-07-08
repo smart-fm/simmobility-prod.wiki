@@ -249,7 +249,7 @@ You should include any needed files in the following order:
 
 |                 Right                |   
 |--------------------------------------|
-|///file: entities/roles/Stagecoach.cpp <br><br> #pragma once <br><br> #include "Stagecoach.hpp" <br><br> #include <vector> <br> #include <cmath>  <br><br> #include <boost/thread.hpp> <br> #include <boost/bind.hpp> <br><br> #include "entities/Agent.hpp" <br> #include "geospatial/Point2D.hpp" <br><br> #include "StagecoachProperties.hpp"
+|///file: entities/roles/Stagecoach.cpp <br><br> #pragma once <br><br> #include "Stagecoach.hpp" <br><br> #include \<vector\> <br> #include \<cmath\>  <br> #include \<boost/thread.hpp\> <br> #include \<boost/bind.hpp\> <br> #include "entities/Agent.hpp" <br> #include "geospatial/Point2D.hpp" <br> #include "StagecoachProperties.hpp"
 
 ### Declaring and Defining Functions 
 
