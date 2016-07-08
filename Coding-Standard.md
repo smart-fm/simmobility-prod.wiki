@@ -5,8 +5,8 @@ The C++ Style Guide explains how to structure your code in SimMobility. C++ is a
 Some of the points here were inspired by the [https://google.github.io/styleguide/cppguide.html Google C++ Style Guide].
 
 
-## The Most Important Rule 
-In general, **follow the style of existing code**. For example, if you are editing someone's code, and that person does not use const-correctness, then do not re-write every function call to be const-correct. If someone's code uses C-style elements like char* instead of std::string, there is no need to "fix" everything just because you are making a few minor changes.
+### The Most Important Rule 
+Do not go overboard and try to fix everything right away. For example, if you are editing someone's code, and that person does not use const-correctness, then do not re-write every function call to be const-correct. If someone's code uses C-style elements like char* instead of std::string, there is no need to "fix" everything just because you are making a few minor changes.
 
 That said, there is plenty of existing code that was written before these guidelines came into place which should be re-written. If you intend to do a stylistic re-write, please email the list first and explain what you intend to do.
 
