@@ -2,7 +2,7 @@ Every developer has his own preferred style of coding. The objective of this doc
 
 The C++ Style Guide explains how to structure your code in SimMobility. C++ is a very expressive language, and there are some things which should be done one way and not another. This document tries to cover all of these cases. If there is still some confusion, please add your questions to the Discussion page. 
 
-Some of the points here were inspired by the [https://google.github.io/styleguide/cppguide.html Google C++ Style Guide].
+Some of the points here were inspired by the [Google C++ Style Guide] (https://google.github.io/styleguide/cppguide.html).
 
 
 ### The Most Important Rule 
