@@ -6,17 +6,23 @@ DynaMIT supply is the reference model from which SimMobility mid-term supply was
 Each conflux controls the movement of all person agents within the conflux. Theoretically speaking, the running time of the simulation with this mechanism would be marginally worse than DynaMIT supply for small number of drivers but should gradually get better than DynaMIT supply as the number of drivers increase.
 
 ### Data-structure
-A conflux is a data structure centered on a node in the road network. All unidirectional links which flow into the node are considered to belong to the conflux of that node.  
+A conflux is a data structure centered on a node in the road network. All links which flow into the node belong to the conflux of that node.   
 
 ![Four nodes and their confluxes (assuming left side driving)](https://github.com/smart-fm/simmobility/wiki/images/Confluxes.png)
 
-Typically, there are one or more **SegmentStats** built for each road-segment of a link. For each link which belongs to a conflux, a list of SegmentStats corresponding to the segments of the link is maintained by the conflux. This list of SegmentStats is stored in increasing order of their respective distances to the conflux node (reverse of the direction of flow of the link). SegmentStats can be thought of as an overlay on a road segment. The SegmentStats data structure stores a reference to the road segment that it represents through which it accesses the properties (like length, number of lanes, etc.) of that segment.  
-For each lane of the segment, the SegmentStats structure maintains what is known as the **LaneStats**. At any point of time in the simulation, the LaneStats structure maintains the Person entities which are moving in that lane. Each LaneStats also tracks the number of moving and queuing agents in that lane.  
-Each SegmentStats structure, in addition to the LaneStats corresponding to the lanes of the parent road segment,  has another LaneStats called **lane infinity**. Lane infinity does not represent any real lane on the road network. This augmented LaneStats is used as a loading queue to temporarily hold drivers who are starting their trips in the simulation.  
-The conflux maintains for each of its links a container representing **virtual queue** of that link. The virtual queue contains the persons who want to enter the corresponding link from an upstream link. The number of persons that can be contained in the virtual queue is bounded by the number of persons that can be accepted by the first segment of that link in that tick.  
+There are four confluxes c1-4 shown in the diagram above as an example. Each conflux is shaded in a different colour. There are a few sub-structures built into each conflux to help with the storage of agents. Each of them is described in the text below. The following paragraphs are written with the assumption that the reader is familiar with the [road network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-and-Loader) elements of SimMobility.   
+
+For each road segment of a link, there is one or more **SegmentStats** built. For each link which belongs to a conflux, a list of SegmentStats corresponding to the segments of the link is maintained by the conflux. This list of SegmentStats is stored in increasing order of their respective distances to the conflux node (reverse of the direction of flow of the link). SegmentStats can be thought of as an overlay on a road segment. The SegmentStats data structure stores a reference to the road segment that it represents through which it accesses the properties (like length, number of lanes, etc.) of that segment.  
+
+For each lane of a segment, the SegmentStats structure maintains what is known as the **LaneStats**. At any point of time in the simulation, the LaneStats structure maintains the Person entities which are driving in that lane. Each LaneStats also tracks the count of the moving and queuing entities in that lane.  
+
+Each SegmentStats structure, in addition to the LaneStats corresponding to the lanes of the parent road segment,  has an additional LaneStats called **lane infinity**. Lane infinity does not represent any real lane on the road network. This _augmented_ LaneStats is used as a loading queue to temporarily hold drivers who are starting their trips in the simulation.   
+
+The conflux maintains for each of its links a container representing **virtual queue** of that link. The virtual queue contains the persons who want to enter the corresponding link from an upstream link. When a person agent moves out of a link and intends to enter a downstream link, and if the downstream link is not yet processed for the current time step of the simulation, the downstream link's virtual queue is used to temporarily hold this agent. Eventually when all links of the network has been processed, all agents in all virtual queues are allowed to move into the corresponding links of the queue. The number of persons that can be contained in the virtual queue is bounded by the number of persons that can be accepted by the first segment of that link in that tick. Virtual queues are essential to ensure the correctness of supply simulations.   
+
 Each conflux has additional lists to hold activity performers and pedestrians who are performing activities or walking in that conflux.  
 
-=== The Agent
+### Conflux Agent
 
 Confluxes are the updating agents in the current mid-term supply simulator. Each conflux updates once in every time-step of the simulation. During its update, the conflux simultaneously scans all its upstream links from the intersection (end of the links) outward to the start of the links and updates all persons who are currently in the conflux. 
 
