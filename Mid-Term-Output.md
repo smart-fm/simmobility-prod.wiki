@@ -28,7 +28,7 @@ The MongoDB database collections to which these details are to be imported are m
 The outputs of within day are as follows:  
    
 ####Out.txt     
-Actual movement trajectories that are to be simulated. This file is used to visualize the simulation.       
+Gives density, speeds and flows for each road segment for each update interval (configurable - usually 1 minute). This file is used to visualize traffic densities over the simulation time period.       
    
 ####journeytime.csv   
    
