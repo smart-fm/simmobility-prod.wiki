@@ -7,7 +7,7 @@ Mid term database consist of 4 schemas
 
 Stored procedures are defined under Public schema
 
-<a href="images/SimMobility_DB_Design.jpg"><img src="images/SimMobility_DB_Design.jpg"  height="200" width="300" ></a>
+<img src="images/SimMobility_DB_Design.jpg"  height="200" width="300" >
 
 
 
