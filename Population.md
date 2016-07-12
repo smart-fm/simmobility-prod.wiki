@@ -1,14 +1,6 @@
-This is the population data that is achieved from SimMobilityLT. This data is present in the database and its source is specified in _population_ in the _simrun_MidTerm.xml_ file. The format is as follows.  
-    
-`<population source = "pgsql" database= <database_id> credential= <credential_id> />`   
-   
-The database can be either postgres or MongoDB. If the DB is postgres, the source is specified as "pgsql" as shown above. If that is the case, the database and credential information are supplied from the same tag. If the DB is MongoDB, the source is specified as "mongodb". In this case, the mongo db collection that holds the population is specified in _mongo_collections_ as follows.   
-   
+The population data from SimMobility LT is an input for MT preday models. This data is kept within the long-term database.  
+The source of population data is specified in the _population_ element in _simrun_MidTerm.xml_.   
+```xml
+<population source = "pgsql" database= "database_id" credential= "credential_id" />
 ```
-<mongo_collections db_name="preday">   
-     <mongo_collection name="population" collection=<population_data> /> 
-     .
-     .
-</mongo_collections>  
-```   
-   
+The database connection information and credentials are supplied by specifying the _database_id_ - the id of the  database element in simulation.xml pointing to the correct LT database holding population data, and _credential_id_ - the id of the credentials element in simulation.xml holding the correct login credentials for the same LT database.
