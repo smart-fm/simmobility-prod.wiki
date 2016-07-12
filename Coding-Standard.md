@@ -2,11 +2,11 @@ Every developer has his own preferred style of coding. The objective of this doc
 
 The C++ Style Guide explains how to structure your code in SimMobility. C++ is a very expressive language, and there are some things which should be done one way and not another. This document tries to cover all of these cases. If there is still some confusion, please add your questions to the Discussion page. 
 
-Some of the points here were inspired by the [https://google.github.io/styleguide/cppguide.html Google C++ Style Guide].
+Some of the points here were inspired by the [Google C++ Style Guide] (https://google.github.io/styleguide/cppguide.html).
 
 
-## The Most Important Rule 
-In general, **follow the style of existing code**. For example, if you are editing someone's code, and that person does not use const-correctness, then do not re-write every function call to be const-correct. If someone's code uses C-style elements like char* instead of std::string, there is no need to "fix" everything just because you are making a few minor changes.
+### The Most Important Rule 
+Do not go overboard and try to fix everything right away. For example, if you are editing someone's code, and that person does not use const-correctness, then do not re-write every function call to be const-correct. If someone's code uses C-style elements like char* instead of std::string, there is no need to "fix" everything just because you are making a few minor changes.
 
 That said, there is plenty of existing code that was written before these guidelines came into place which should be re-written. If you intend to do a stylistic re-write, please email the list first and explain what you intend to do.
 
@@ -249,7 +249,7 @@ You should include any needed files in the following order:
 
 |                 Right                |   
 |--------------------------------------|
-|///file: entities/roles/Stagecoach.cpp <br><br> #pragma once <br><br> #include "Stagecoach.hpp" <br><br> #include <vector> <br> #include <cmath>  <br><br> #include <boost/thread.hpp> <br> #include <boost/bind.hpp> <br><br> #include "entities/Agent.hpp" <br> #include "geospatial/Point2D.hpp" <br><br> #include "StagecoachProperties.hpp"
+|///file: entities/roles/Stagecoach.cpp <br><br> #pragma once <br><br> #include "Stagecoach.hpp" <br><br> #include \<vector\> <br> #include \<cmath\>  <br> #include \<boost/thread.hpp\> <br> #include \<boost/bind.hpp\> <br> #include "entities/Agent.hpp" <br> #include "geospatial/Point2D.hpp" <br> #include "StagecoachProperties.hpp"
 
 ### Declaring and Defining Functions 
 
@@ -265,11 +265,15 @@ Also, as a general rule, you should avoid putting a lot of logic into constructo
 
 ### Comments 
 
-
-/** <br> * Saves data to the given file. <br> * <br> * @param fileName to save the data. <br> * @return true if data was saved to the file, false otherwise. <br> */ 
-
+```cpp
+/** 
+ * Saves data to the given file. 
+ * 
+ * @param fileName to save the data. 
+ * @return true if data was saved to the file, false otherwise. 
+ */ 
 bool saveDataToFile(const string& fileName);
-
+```
 
 ### Including C system libraries 
 
@@ -277,7 +281,7 @@ When including C system libraries, prefer the syntax **#include &lt;cmath&gt;** 
 
 ## Repository Conventions 
 ### Using Distributed Version Control 
-Git distinguishes between the **local** repository on your computer, and the **shared** repository on the server. Make sure you understand the difference, or the following guidelines will not make much sense.
+Every developer in the team must be familiar with [Git and our code review process] (https://github.com/smart-fm/simmobility/wiki/Git-and-Code-Review). Git distinguishes between the **local** repository on your computer, and the **shared** repository on the server. Make sure you understand the difference, or the following guidelines will not make much sense.
 
 ### Single-Purpose Commits; Stable Pushes 
 Each commit to your local repository should attempt to accomplish one single task **or less**. Do not lump all your changes into a single commit. Finally, once you are sure that your changes do not break existing code, push all your commits to the repository.
