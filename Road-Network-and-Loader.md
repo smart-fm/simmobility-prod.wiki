@@ -10,7 +10,7 @@ The building blocks of SimMobility road network are described below.
 * **Turning conflicts** are points at which two turning paths overlap each other 
 * **Poly-line** is a sequence of points defining the shape of road network constructs such as segments, lanes, links and turning paths
 
-<img src="images/road_network_diagram.png"  height="200" width="300" >
+<img src="images/road_network_diagram.png"  height="200" width="300" ></img>
 
 The SimMobility road network is structured in a hierarchical manner. This hierarchy is described [here](https://drive.google.com/open?id=1wTrVowOPKkk7392Ds9O6OrCRd8tZ1wVusZW5d5_XAoQ).  
 
