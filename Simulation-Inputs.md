@@ -8,9 +8,7 @@
                
 * [Driver Characteristics] (https://github.com/smart-fm/simmobility/wiki/Driver-Characteristics)  
 
-* [public Transit]
-** [Bus Controller]
-** [Train Controller]
+* [public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit)
  
 ## Mid-term
                
