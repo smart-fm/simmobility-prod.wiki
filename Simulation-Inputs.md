@@ -26,12 +26,14 @@
                     
 * [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice-(MidTerm))    
                     
-* [Day Activity Schedule] (https://github.com/smart-fm/simmobility/wiki/Day-Activity-Schedule)   
+* [Day Activity Schedule] (https://github.com/smart-fm/simmobility/wiki/Day-Activity-Schedule)  
+
+* [public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit) 
                
 ### Supply     
                     
 * [Road Network] (https://drive.google.com/open?id=1u7zCu0ExZj97oPdfvoXif7iUwpJCp-0RLdSWlPprIXE)   
 
- ## Long-term
+## Long-term
 
 Please refer to SimMobility Long-term wiki page (https://github.com/smart-fm/lt-data/wiki)
