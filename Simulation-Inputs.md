@@ -8,7 +8,7 @@
                
 * [Driver Characteristics] (https://github.com/smart-fm/simmobility/wiki/Driver-Characteristics)  
 
-* [public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit)
+* [public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transits)
  
 ## Mid-term
                
@@ -28,7 +28,7 @@
                     
 * [Day Activity Schedule] (https://github.com/smart-fm/simmobility/wiki/Day-Activity-Schedule)  
 
-* [public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit) 
+* [public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transits) 
                
 ### Supply     
                     
