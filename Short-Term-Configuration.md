@@ -1,5 +1,8 @@
-**Simulation.xml:**  
-***
+The configuration settings for the Short-term simulator are are provided using 2 XML files:   
+* **simulation.xml** This file contains the configuration settings that are common across the the Mid-term and the Short-term simulators  
+* **simrun_ShortTerm.xml** This file contains the configuration settings that are specific to the Short-term simulator  
+
+## **simulation.xml:**  
 The simulation.xml file determines the  
       
 - Database connection information required for loading network and agent data        
@@ -82,8 +85,7 @@ The final section specifies the files of interest for the simulation.
            
 The driver_behaviour_file parameter specifies the location of the file which holds the driver behaviour parameter information. This file is explained in detail in the [Parameter] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters) section. 
 
-**Simrun_ShortTerm.xml**
-***
+## **simrun_ShortTerm.xml**
 The simrun_ShortTerm.xml determines the
 
 - Database or file from which the network is to be loaded.
