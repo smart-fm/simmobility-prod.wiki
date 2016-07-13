@@ -1,4 +1,4 @@
-Preday model uses the following socio demographic data for generating activity schedules.  
+Preday model uses the following socio-demographic data for generating activity schedules.  
 1. Traffic Analysis Zones (TAZ)  
 2. AM, PM and off-peak (OP) skim matrices  
 3. departure and arrival time dependent TAZ-TAZ travel times for public transit and private vehicles interpreted from the skim matrices  
