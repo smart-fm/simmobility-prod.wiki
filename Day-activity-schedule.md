@@ -1,4 +1,4 @@
-The preday component of SimMobility MT outputs the day activity schedule to the within-day and supply simulator. The day activity schedule is basically a list of activities made by each person in a day along with additional information for each activity to infer the trip made for that activity. This document explains the structure of the day_activity_schedule table that is output from preday and provides some additional notes for better understanding of how the DAS is used. 
+The preday component of SimMobility MT outputs the Day Activity Schedule (DAS) to the within-day and supply simulator. The day activity schedule is basically a list of activities made by each person in a day along with additional information for each activity to infer the trip made for that activity. This document explains the structure of the day_activity_schedule table that is output from preday and provides some additional notes for better understanding of how the DAS is used. 
 
 |column|datatype|explanation|
 |:-----|:--------|:-----------|
