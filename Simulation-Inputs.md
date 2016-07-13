@@ -1,9 +1,9 @@
 ## Short-term  
 * Demand
-  - [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Demand---Trip-Chains)  
+  - [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Specifying-the-Short-Term-demand)  
   - [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice-(ShortTerm))   
 * Supply      
-  -  [Road Network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-(ShortTerm))         
+  - [Road Network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-(ShortTerm))         
   - [Driver Characteristics] (https://github.com/smart-fm/simmobility/wiki/Driver-Characteristics)  
   - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transits)
  
