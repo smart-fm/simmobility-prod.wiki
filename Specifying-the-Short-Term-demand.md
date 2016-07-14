@@ -3,7 +3,7 @@ SimMobilityST requires _trip chains_ as input in order to simulate the agents at
 1. Database  
 2. XML file  
    
-## How to supply trip chains through database:  
+## How to supply trip chains through the database:  
 1. Open the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml)
 2. Set `<load_agents order = “database”>`  
 3. Go to the definition of the `proc_map` that you wish to use and set the `procedure` field of the mapping 
