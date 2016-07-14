@@ -5,7 +5,7 @@ Further, there is a distinction between paths generated for public transit modes
 Evidently, we use different graphs for generating PT paths and private paths. Therefore, we usually run PT and private pathset generation as separate jobs. Below are the steps involved in the generation of pathsets for ODs in the demand data involving both public and private modes.   
 ## Pathset generation steps  
 ### 1. Create OD tables (if required)
-When we run simmobility mid-term in pathset generation mode, we need to provide as input a list of ODs in a table in the simmobility database. There are separate tables to hold the ODs for public transit and private traffic pathset generation. Below are the sql scripts to create the OD tables, in case the OD tables do not already exist in the database.  
+When we run simmobility mid-term in pathset generation mode, we need to provide as input a list of ODs in a table in the simmobility database. There are separate tables to hold the ODs for public transit and private traffic pathset generation. Below are the sql scripts to create the OD tables, in case the OD tables do not already exist in the database.   
 ```sql
 create table routechoice.pvt_od 
 (
@@ -24,7 +24,7 @@ create table routechoice.pt_od
 alter table routechoice.pt_od owner to postgres; 
 ```  
 ### 2. Fetch ODs  
-The following queries extract distinct OD pairs from the day activity schedule (DAS) for which paths are to be generated. The extracted ODs are also copied into corresponding OD tables. 
+The following queries extract distinct OD pairs from the day activity schedule (DAS) for which paths are to be generated. The extracted ODs are also copied into corresponding OD tables.   
 **PT**  
 We take all ODs for which there are trips with a public transit mode (bus travel or train).
 ```sql 
@@ -35,7 +35,7 @@ insert into routechoice.pt_od
     from demand.<das_table_name> 
    where stop_mode in ('BusTravel', 'MRT') 
 );
-```
+```  
 **private**  
 We take all ODs for which there are trips without a public transit mode. Note that we will get ODs even for modes like walk, car sharing etc., for which we don't need pathsets. However, there is no harm in generating paths for some additional ODs which may be useful later when re-routing is fully implemented into withinday. If you want ODs just for those trips which involve a private vehicle (car, motorcycle, taxi etc.), you must enumerate those modes in the _where_ clause accordingly. 
 ```sql 
@@ -46,6 +46,7 @@ insert into routechoice.pt_od
     from demand.<das_table_name> 
    where stop_mode not in ('BusTravel', 'MRT') 
 );
+```
 Here we only explains how to extract ODs from the day activity schedule data. The procedure is similar to extract ODs from the trip-chain data for short-term.  
 ### 3. Filter out ODs for which paths exist in the pathset tables
 We need to generate pathsets whenever there is a new demand generated from preday. Note that many ODs in the new demand may have also been part of any old demand for which pathset were previously generated. After extracting the ODs for pathset generation, we need to eliminate from the list of ODs any OD pair for which paths already exist in the respective pathset tables. This step eliminates redundant ODs and saves execution time, and also helps in the easy accumulation of pathsets into the same table.  
