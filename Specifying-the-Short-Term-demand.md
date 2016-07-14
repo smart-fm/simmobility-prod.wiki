@@ -4,15 +4,21 @@ SimMobilityST requires _trip chains_ as input in order to simulate the agents at
 2. XML file  
    
 ## How to supply trip chains through the database:  
-1. Open the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml)
-2. Set `<load_agents order = “database”>`  
-3. Go to the definition of the `proc_map` that you wish to use and set the `procedure` field of the mapping 
+1. Open the [common settings configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simulationxml)
+2. Ensure that the `databases` and `credentials` sections contain the necessary information to connect to the database containing the road network components. 
+   
+   >Note: Information on the `databases` and `credentials` section can be found [here](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simulationxml)
+
+3. Open the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml)
+4. Set `<load_agents order = “database”>`  
+5. Go to the definition of the `proc_map` that you wish to use and set the `procedure` field of the mapping 
 `<mapping name = "trip_chains" procedure = ""/>` with the name of the stored procedure that returns the trip chains  
 
    >Note: If the mapping name does not exist, add it with in the `proc_map` tag
    
 ## How to supply trip chains through XML files:   
-1. Open the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml)
+1. Open the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml)   
+
 2. Set `<load_agents order = “drivers”>`  
 3. Define the trip chains in a separate XML file in the following format.  
 
