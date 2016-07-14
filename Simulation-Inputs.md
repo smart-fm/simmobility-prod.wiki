@@ -25,7 +25,6 @@
 * [route-choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice-(MidTerm))    
                
 #### supply     
-* [Road Network] (https://drive.google.com/open?id=1u7zCu0ExZj97oPdfvoXif7iUwpJCp-0RLdSWlPprIXE) 
 * [road network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-(MidTerm))    
 
 ## Long-term
