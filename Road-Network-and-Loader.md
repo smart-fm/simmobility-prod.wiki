@@ -1,6 +1,6 @@
 # Road Network
 
-<a href="images/road_network_diagram.png"><img src="images/road_network_diagram.png"  height="200" width="300" ></a>
+<a href="images/road_network_diagram.png"><img src="images/road_network_diagram.png" height="300" width="800"></a>
  
 The building blocks of SimMobility road network are described below. 
 * **Links** are contiguous stretches of uni-directional roads.
