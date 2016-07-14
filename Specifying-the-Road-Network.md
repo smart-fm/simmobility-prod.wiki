@@ -35,58 +35,46 @@ SimMobilityST requires a detailed representation of the road network. The detail
    | Segment Poly-lines | `<mapping name="segment_polylines" procedure="<procedure_name_for_segment_polylines>"/>` |
    | Lanes | `<mapping name="lanes" procedure="<procedure_name_for_lanes>"/>` |
    | Lane Poly-lines | `<mapping name="lane_polylines" procedure="<procedure_name_for_lane_polylines>"/>` |
-   | Lane Connectors | `<mapping name="lane_connectors" procedure="<procedure_name_for_lane_coonectors>"/>` |
+   | Lane Connectors | `<mapping name="lane_connectors" procedure="<procedure_name_for_lane_connectors>"/>` |
 
-6. If you are executing SimMobilityST with [Private traffic route choice](https://github.com/smart-fm/simmobility/wiki/Enabling-Private-Traffic-Route-Choice) enabled, you need to add the following additional mappings
+6. If you are executing SimMobilityST with [private traffic route choice enabled](https://github.com/smart-fm/simmobility/wiki/Enabling-Private-Traffic-Route-Choice), you need to add the following additional mappings
 
-7. In the `network` tag, set `<network_source value = "database"/>` and provide the values of the `database`, `credentials` and `proc_map` defined in steps 2 and 4
+   | Network Component | Mapping |
+   | :--- | :--- |
+   | ERP Gantry Zone | `<mapping name= "erp_gantry_zone" procedure="<procedure_name_for_gantry_zones>"/>` |
+   | ERP Section | `<mapping name= "erp_section" procedure="<procedure_name_for_erp_section>"/>` |
+   | ERP Surcharge | `<mapping name= "erp_surcharge" procedure="<procedure_name_for_erp_surcharge>"/>` |
+   | Path-set | `<mapping name= "pvt_pathset" procedure="<procedure_name_for_pvt-pathset>"/>` |
+
+7. If you are executing SimMobilityST with [public transit enabled](https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobilityST), you need to add the following additional mappings
+
+   | Network Component | Mapping |
+   | :--- | :--- |
+   | Bus Stops | `<mapping name= "bus_stops" procedure="<procedure_name_for_bus_stops>"/>` |
+   | Bus Dispatch Frequency | `<mapping name= "pt_bus_dispatch_freq" procedure="<procedure_name_for_bus_freq>"/>` |
+   | Bus Routes | `<mapping name= "pt_bus_routes" procedure="<procedure_name_for_bus_routes>"/>` |
+   | PT Bus Stops | `<mapping name= "pt_bus_stops" procedure="<procedure_name_for_pt_bus_stops>"/>` |
+
+8. In the `network` tag, set `<network_source value = "database"/>` and provide the values of the `database`, `credentials` and `proc_map` defined in steps 2 and 4
 
    ```xml
    <network>   
       <network_source value = "database" />   
       <network_database database = "<database_id>" credentials = "<credential_id>" proc_map = "<map_name>"/>         
    </network>   
-   ```     
-      
-This is used to establish connection with the database that is holding the network data. The database and credential information can be configured in the simulation.xml file (details mentioned in the configuration section). _proc_map_ specifies the group of stored procedures that are to be executed in order to load the various components of the network into the simulation. This is specified in the _db_proc_groups_ section in the same file simrun_ShortTerm.xml. Sample of the section is as follows.   
-
-```        
-<db_proc_groups>          
-     <proc_map id="simmobilitycity" format="aimsun" >   
-       <mapping name="nodes" procedure="get_nodes()" />    
-       <mapping name="links" procedure="get_links()" />          
-       <mapping name="turning_groups" procedure="get_turning_groups()" />              
-       <mapping name="turning_paths" procedure="get_turning_paths()" />            
-       <mapping name="turning_polylines" procedure="get_turning_polylines()" />            
-       <mapping name="turning_conflicts" procedure="get_turning_conflicts()" />            
-       <mapping name="road_segments" procedure="get_road_segments()" />          
-       <mapping name="segment_polylines" procedure="get_segment_polylines()" />        
-       <mapping name="lanes" procedure="get_lanes()" />       
-       <mapping name="lane_polylines" procedure="get_lane_polylines()" />        
-       <mapping name="lane_connectors" procedure="get_lane_connectors()" />          
-       <mapping name="bus_stops" procedure="get_bus_stops()" />      
-       <mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_dispatch_freq()" />      
-       <mapping name="pt_bus_routes" procedure="get_pt_bus_routes()" />      
-       <mapping name="pt_bus_stops" procedure="get_pt_bus_stops()" />         
-       <mapping name="erp_gantry_zone" procedure="get_erp_gantry_zone()" />          
-       <mapping name="erp_section" procedure="get_erp_section()" />            
-       <mapping name="erp_surcharge" procedure="get_erp_surcharge()" />       
-       <mapping name="trip_chains" procedure="get_trip_chains()" />  
-     </proc_map>         
-     .        
-     .        
-     .             
-</db_proc_groups>    
-```      
-If the network pertaining to this proc_map is to be loaded, then the _proc_map_ in the _network_database_ should be specified as "simmobilitycity". This is how network is supplied to a simulation through database.   
+   ```
     
-#####How to supply network through xml files (To be implemented):    
-The other case is to supply the network through files. If so, the _network_source_value_ should be specified as "xml" and the paths for the input and output file should be given in _network_xml_file_input_ and _network_xml_file_output_ respectively in the following format.   
+## How to supply the network through XML files:
+>Note: This feature is yet to be implemented  
 
-```       
+1. Open the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml)
+
+2. Update the `network` tag as shown below
+
+```xml 
 <network>    
-     < network_source value= "xml" />   
-     < network_xml_file_input value= <file_path> />    
-     < network_xml_file_output value= <file_path> />         
+     <network_source value = "xml" />   
+     <network_xml_file_input value = "<input_file_path>"/>    
+     <network_xml_file_output value = "<output_file_path>"/>         
 </network>   
 ```     
