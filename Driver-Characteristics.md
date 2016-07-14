@@ -4,7 +4,7 @@ The driver behaviour paramters are defined in the file named _driver_param.xml_.
 <generic_props>        
    <property key="driver_behaviour_file" value=<file-path> />     
    .     
-   </generic_props>  
+</generic_props>  
 ```    
      
 The _driver_param.xml_ is explained in detail in the [parameters] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters) section.   
