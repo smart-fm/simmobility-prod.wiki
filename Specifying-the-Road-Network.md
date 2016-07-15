@@ -37,16 +37,7 @@ SimMobilityST requires a detailed representation of the road network. The detail
    | Lane Poly-lines | `<mapping name="lane_polylines" procedure="<procedure_name_for_lane_polylines>"/>` |
    | Lane Connectors | `<mapping name="lane_connectors" procedure="<procedure_name_for_lane_connectors>"/>` |
 
-6. If you are executing SimMobilityST with [private traffic route choice enabled](https://github.com/smart-fm/simmobility/wiki/Enabling-Private-Traffic-Route-Choice), you need to add the following additional mappings
-
-   | Network Component | Mapping |
-   | :--- | :--- |
-   | ERP Gantry Zone | `<mapping name= "erp_gantry_zone" procedure="<procedure_name_for_gantry_zones>"/>` |
-   | ERP Section | `<mapping name= "erp_section" procedure="<procedure_name_for_erp_section>"/>` |
-   | ERP Surcharge | `<mapping name= "erp_surcharge" procedure="<procedure_name_for_erp_surcharge>"/>` |
-   | Path-set | `<mapping name= "pvt_pathset" procedure="<procedure_name_for_pvt-pathset>"/>` |
-
-7. If you are executing SimMobilityST with [public transit enabled](https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobilityST), you need to add the following additional mappings
+6. If you are executing SimMobilityST with [public transit enabled](https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobilityST), you need to add the following additional mappings
 
    | Network Component | Mapping |
    | :--- | :--- |
@@ -55,7 +46,7 @@ SimMobilityST requires a detailed representation of the road network. The detail
    | Bus Routes | `<mapping name= "pt_bus_routes" procedure="<procedure_name_for_bus_routes>"/>` |
    | PT Bus Stops | `<mapping name= "pt_bus_stops" procedure="<procedure_name_for_pt_bus_stops>"/>` |
 
-8. In the `network` tag, set `<network_source value = "database"/>` and provide the values of the `database`, `credentials` and `proc_map` defined in steps 2 and 4
+7. In the `network` tag, set `<network_source value = "database"/>` and provide the values of the `database`, `credentials` and `proc_map` defined in steps 2 and 4
 
    ```xml
    <network>   
