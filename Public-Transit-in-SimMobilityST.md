@@ -65,7 +65,7 @@ When to run train simulation, the rail network need to be provided to the supply
 |station_name|string|the station name, one station may include multiple platforms|
 |type|string|the type of platform, indicate whether this platform is terminal or not|
 
-The blow table will define the blocks for train movement, the structure of the block table as following:
+The below table will define the blocks for train movement, the structure of the block table as following:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
@@ -74,6 +74,16 @@ The blow table will define the blocks for train movement, the structure of the b
 |accelerate_rate|double|define the maximum acceleration|
 |decelerate_rate|double|define the minimum deceleration|
 |length|double|this block's length|
+
+The below table will define the poly-lines for train movement, the structure of the block poly-line table as following:
+
+|column|data type|explanation|
+|:-----|:--------|:-----------|
+|polyline_id|integer|the object id in the graph|
+|x|double|x coordinate|
+|y|double|y coordinate|
+|z|double|z coordinate|
+|sequence_no|integer|the index for this point in the list of poly-line|
 
 The predefined train routes are supplied to the simulation through pt_platform, pt_block, pt_mrt_route, pt_block_polyline, pt_mrt_platform, pt_mrt_dispatch_freq elements under proc_maps in the simrun_MidTerm.xml file, the example as following:
 
