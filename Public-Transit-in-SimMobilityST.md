@@ -5,7 +5,6 @@ When user enable the bus controller, the SimMobility will simulate the buses’ 
 How to define buses’ routes when bus controller is enabled.
 
 When to run the simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which the bus need stop to take passengers:
-
 |column|data type|explanation|
 |:-----|:--------|:-----------|
 |route_id|string|Identify bus line|
