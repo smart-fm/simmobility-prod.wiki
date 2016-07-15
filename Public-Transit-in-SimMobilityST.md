@@ -56,12 +56,12 @@ If ‘enabled’ value is ‘true’, the train controller will get active and k
 The predefined bus routes are supplied to the simulation through pt_mrt_route, pt_mrt_platform, pt_mrt_dispatch_freq elements under proc_maps in the simrun_MidTerm.xml file, the example as following:
 
 ```xml
-       <mapping name="pt_platform" procedure="get_pt_platforms()"/>
-       <mapping name="pt_mrt_dispatch_freq" procedure="get_pt_mrt_dispatch_freq()"/>
-       <mapping name="pt_block" procedure="get_pt_blocks()"/>
-       <mapping name="pt_mrt_route" procedure="get_pt_mrt_route()"/>
-       <mapping name="pt_mrt_platform" procedure="get_pt_mrt_platform()"/>
-       <mapping name="pt_block_polyline" procedure="get_pt_block_polylines()"/>
+<mapping name="pt_platform" procedure="get_pt_platforms()"/>
+<mapping name="pt_mrt_dispatch_freq" procedure="get_pt_mrt_dispatch_freq()"/>
+<mapping name="pt_block" procedure="get_pt_blocks()"/>
+<mapping name="pt_mrt_route" procedure="get_pt_mrt_route()"/>
+<mapping name="pt_mrt_platform" procedure="get_pt_mrt_platform()"/>
+<mapping name="pt_block_polyline" procedure="get_pt_block_polylines()"/>
 ```
 
 Here, you can find the corresponding stored procedures that are used to access the train routes table, train platform tables, and train dispatching frequency. 
