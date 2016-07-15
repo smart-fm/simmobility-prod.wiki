@@ -43,6 +43,4 @@ The predefined bus routes are supplied to the simulation through pt_bus_dispatch
 ```
 Here, you can find the corresponding stored procedures that are used to access the above three tables in the database. 
 
-##Train Controller
-###How to enable the train controller.
-When user enable the train controller, the SimMobility will 
+
