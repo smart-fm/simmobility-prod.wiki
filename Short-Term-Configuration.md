@@ -1,89 +1,123 @@
-The configuration settings for the Short-term simulator are are provided using 2 XML files:   
-* **simulation.xml** This file contains the configuration settings that are common across the the Mid-term and the Short-term simulators  
-* **simrun_ShortTerm.xml** This file contains the configuration settings that are specific to the Short-term simulator  
+To run SimMobility Short-Term, the user should pass the following configuration files.
+* **simulation.xml:** This file contains the settings for database and simulation runtime
+* **simrun_ShortTerm.xml:** This file contains the settings for road network, simulation outputs and system configuration
 
 ## **simulation.xml:**  
-The simulation.xml file determines the  
+The user should supply the following settings in this file:
       
-- Database connection information required for loading network and agent data        
-- Login credential information to be used for the database connections       
-- Simulation start time, end time and step size         
-- Strategy for adding new agents to workers      
-- Method to enforce mutual exclusion       
+- Database connection information from where the network and agent data is loaded
+- Login credentials for the database
+- Simulation start time, end time and granularity
+- Percentage of drivers using in-simulation travel time
+- Strategy to add  new agents to workers
+- Mutual exclusion (multi threading) method
+- Driver behaviour file
           
-Sections from a sample simulation.xml file are shown below.      
-      
-The first section consists of the various database connection information in the following format.     
-     
+The file is grouped into three tags:
+
+### constructs:#
+The database connection and login credential settings are grouped under 'constructs' tag.
+``` xml
+<constructs>
+    <databases>
+        ...
+        ...
+    </databases>
+    <credentials>
+        ...
+        ...
+    </credentials>
+</constructs>
 ```
+
+#### Database connections:#
+     
+``` xml
 <databases>      
-     <database id = <user_defined_id> dbtype=<type_of_database> />    
-     <host value = <ip_address_value> />     
-     <port value = <port_id> />    
-     <dbname value = <name_of_the_database> />    
+     <database id="<user_defined_id>" dbtype="<type_of_database>"/>    
+         <host value="<ip_address_value>"/>     
+         <port value="<port_number>"/>    
+         <dbname value="<name_of_the_database>"/>    
      </database>    
 .       
 .            
 </databases>    
 ```   
-      
-This section is followed by the log in credential information that are required to establish connections to the above mentioned databases. The credential information can either be plain-text or file-based or possibly even signed. The plain-text credential format is as follows.    
-      
-```
+The user can configure multiple database connections in this section.
+   
+#### Database login credentials:#
+The credentials can either be passed in plain-text or file-based formats.
+
+##### plain-text:#
+``` xml
 <credentials>      
-     <plaintext-credential id = <user_defined_id> >    
-     <username value = <user_name> />   
-     <password value = <password> /> 	 
-     </plaintext-credential id>      
+     <plaintext-credential id="<user_defined_id>">    
+         <username value="<user_name>"/>   
+         <password value="<password>"/> 	 
+     </plaintext-credential>      
 .
 .
 .
 </credentials> 
 ```        
-   
-If the credentials are mentioned as file-based, the following format is used.            
-     
-```
+##### file-based:#
+``` xml
 <credentials>   
-     <file-based-credential id = <user_defined_id> >    
-     <file path = <path_of _the_file> />        
-     </file-based-credential id>        
+     <file-based-credential id="<user_defined_id>">    
+          <file path="<path_of_the_file>"/>        
+     </file-based-credential>        
 </credentials>     
 ```       
       
-These credentials are loaded from a JSON file with its own special format. It is possible to list more than one file and in that case, the parser will consider the first matching credential information.     
+The file-based credentials are loaded from a JSON file. It is possible to specify more than one file in a single configuration, in this case the simulator will use the first matching file.
+
 The credential file format is as follows.  
-```      
-{   
-	“username” : <user_defined_name>,   
-	“password” : <password>,     
-	“algorithm” : <algorithm>       
-}       
+``` JSON
+{ 
+    "username" : "<user_defined_name>",   
+    "password" : "<password>",     
+    "algorithm" : "<algorithm>"       
+}  
 ```   
-        
-The next section contains the information that are related to simulation settings. The start_time and total_runtime determines the overall interval for which traffic is being simulated. The base granularity dictates the smallest unit of time by which the simulation proceeds. The workgroup_assignment specifies the strategy in which the new agents are added are to the workers. If it is specified as “roundrobin”, the agents are assigned to the worker in order. If it is specified as “smallest”, the agent is assigned to the worker with the smallest agent count. The parameters mutex_enforcement and auto_start_id are optional. They specify how we enforce mutual exclusion and at what value we start counting for automatically generated agent ids respectively. Sample format of this section is as follows.      
-        
-```
+### simulation: #
+
+This section contains the settings for simulation start time, run time, warm up time, granularity (step size), strategy for assigning agents to workers and mutual exclusion method.
+
+``` xml
 <simulation>   
-     <base granularity value = “100” units = “ms”/>       
-     <total_runtime value = “20” units = “minutes”/>      
-     <total_warmup value = “10” units = “seconds”/>        
-     <start_time value = “10:00:00”/>     
+     <base_granularity value="100" units="ms"/>       
+     <total_runtime value="20" units="minutes"/>      
+     <total_warmup value="10" units="seconds"/>        
+     <start_time value="10:00:00"/>     
      <workgroup_assignment value="roundrobin"/>       
      <mutex_enforcement strategy="buffered"/>           
      <auto_id_start value="0"/>        
 </simulation> 
-```            
+```
+* base_granularity: The step size in which the total runtime is divided and processed. The granularity is filled in the 'value' tag and unit is specified in 'units' tag. The minimum step size is 100 ms (milli-seconds)
+* total_runtime: Total runtime of the simulation. The runtime is filled in the 'value' tag and unit is specified in the 'units' tag
+* total_warmup: The total time at the start of the simulation where the statistics are not collected. Currently this feature is not available. The time is filled in the 'value' tag and unit is specified in the 'units' tag
+* start_time: Start time of the simulation. It is given in "HH:MM:SS" format. The start time is specified in the 'value' tag
+* in_simulation_travel_time_usage: Specify the percentage of drivers that use the in-simulation travel time rather than the historical travel time. The drivers will be picked based on uniform distribution. The percentage is specified in the 'value' tag
+* workgroup_assignment: The mode in which the agents are assigned to different workers (threads). Currently SimMobility supports two modes.  
+  1. roundrobin: Assigns the agents to workers in order 
+  2. smallest: Assigns the agents to a worker which manages least number of agent at the given time. At the moment this mode doesn't offer better performance than 'roundrobin' method  
+  The option is filled in 'value' tag
+* mutex_enforcement: The method in which the mutual exclusion is handled to synchronise different workers (threads) at each time step. Currently SimMobility supports two modes.
+  1. buffered: Variable values are changed locally (at agent level) and synchronized at the end of each time step  
+  2. locked: Variables are guarded with a lock when making a change
+ 'buffered' gives better performance and it is the default option. The option in filled in 'strategy' tag
+* auto_id_start: Internally each agents created are given a id. The starting value of the id's should be filled in the 'value' tag
          
-The final section specifies the files of interest for the simulation. 
-   
-```           
+### generic_props:#
+   This section contain the configuration to locate the driver behaviour file. Also, this section can be used by developers to quickly add configuration for testing new features
+``` xml      
 <generic_props>   
      <property key="driver_behaviour_file" value="data/driver_behavior_model/driver_param.xml"/>             
 </generic_props>       
 ```   
            
-The driver_behaviour_file parameter specifies the location of the file which holds the driver behaviour parameter information. This file is explained in detail in the [Parameter] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters) section. 
+The driver_behaviour_file parameter specifies the location of the file which holds the driver behaviour parameter settings. This file is explained in detail in the [Parameter] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters) section. 
 
 ## **simrun_ShortTerm.xml**
 The simrun_ShortTerm.xml determines the
