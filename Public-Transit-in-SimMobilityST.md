@@ -32,9 +32,11 @@ The structure of bus dispatching table as following, this table will define the 
 |headway_sec|integer|Define how long time to dispatch next bus. The unit is scecond|
 
 The predefined bus routes are supplied to the simulation through pt_bus_dispatch_freq, pt_bus_routes, pt_bus_stops elements under proc_maps in the simrun_MidTerm.xml or simrun_ShortTerm.xml  file, the example as following:
-`<mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_frequency()"/>`
-`<mapping name="pt_bus_routes" procedure="get_pt_bus_routes()"/>`
-`<mapping name="pt_bus_stops" procedure="get_pt_bus_stops()"/>`
+```xml
+<mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_frequency()"/>
+<mapping name="pt_bus_routes" procedure="get_pt_bus_routes()"/>
+<mapping name="pt_bus_stops" procedure="get_pt_bus_stops()"/>
+```
 Here, you can find the corresponding stored procedures that are used to access the above three tables in the database. 
 
 ##Train Controller
