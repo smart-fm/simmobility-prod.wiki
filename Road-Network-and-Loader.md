@@ -3,9 +3,10 @@
 <a href="images/road_network_diagram.png"><img src="images/road_network_diagram.png" height="300" width="800"></a>
  
 The building blocks of SimMobility road network are described below. 
-* **Links** are contiguous stretches of uni-directional roads.
+* **Links** are contiguous stretches of single directional roads. 
 * **Nodes** are the end points of links. 
-	It included different types of node: sink/source node (*source node-only has outgoing road sections connected to it ; Sink node - only has incoming road sections connected to it*), intersection node, merging/diverging node. 
+	It included different types of nodes: sink/source node (*source node-only has outgoing road sections connected to it ; Sink node - only has incoming road sections connected to it*), intersection node, merging/diverging node.
+<a href="images/node_type.png"><img src="images/node_type.png" height="300" width="800"></a> 
 * **Segments** are sub-divisions of a link. These are typically based on changes in the link geometry, such as change in the number of lanes.
 * **Lanes** are a part of segments that are designated for use by a single line of vehicles.
 * **Connectors** connect lanes of two consecutive segments within the same link.
@@ -17,6 +18,5 @@ The building blocks of SimMobility road network are described below.
 In [Database Design's supply schema] (https://github.com/smart-fm/simmobility/wiki/Database-Design), showed that the table structures of road network. 
 The definition of every attributes had described at [here] (https://docs.google.com/spreadsheets/d/15DkLGNyq31sgK4N_v6FrcHjbj8kOsyKBFTtfZnoYakI/edit#gid=0).
 
-[google doc: Road Network] (https://drive.google.com/open?id=1u7zCu0ExZj97oPdfvoXif7iUwpJCp-0RLdSWlPprIXE)
 
 # Loader
