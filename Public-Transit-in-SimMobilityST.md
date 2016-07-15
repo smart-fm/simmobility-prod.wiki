@@ -1,1 +1,62 @@
-Created new page
+     SimMobility take public transportation as input, currently the two kinds of public transit can be simulated in the SimMobility, Buses and Trains. User can activate the buses or trains simulation from input data. 
+Bus Controller
+How to enable the bus controller.
+      When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network, bus controller as a central control, can dispatch buses as scheduled time along different bus lines, so that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at buses’ stops based on the decision of public route-choice of each individual person. Activate bus controller use following element in the configuration file of simrun_MidTerm.xml or simrun_ShortTerm.xml : <busController enabled="true" />, if ‘enabled’ value is ‘true’, the bus controller will get active and keep dispatching the buses in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any buses is simulated on the road network. 
+How to define buses’ routes when bus controller is enabled.
+        When to run the simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which the bus need stop to take passengers:
+Column
+Data Type
+Explanation
+route_id
+string
+Identify bus line
+stop_code
+string
+Identify bus stop
+sequence_no
+integer
+The index in the list
+
+        The structure of bus routes table as following, this table will define the list of bus routes along which bus will travel:
+Column
+Data Type
+Explanation
+route_id
+string
+Identify bus line
+section_id
+integer
+Identify road segment on the map
+sequence_no
+integer
+The index in the list
+
+        The structure of bus dispatching table as following, this table will define the frequency about  bus dispatching on that time bus will start journey at the starting stop:
+Column
+Data Type
+Explanation
+frequency_id
+string
+Identify bus line
+route_id
+string
+Identify bus line
+start_time
+string
+Define starting time, format like: HH:MM:SS
+end_time
+string
+Define ending time, format like: HH:MM:SS
+headway_sec
+integer
+Define how long time to dispatch next bus. The unit is scecond
+
+       The predefined bus routes are supplied to the simulation through pt_bus_dispatch_freq, pt_bus_routes, pt_bus_stops elements under proc_maps in the simrun_MidTerm.xml or simrun_ShortTerm.xml  file, the example as following:
+            <mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_frequency()"/>
+            <mapping name="pt_bus_routes" procedure="get_pt_bus_routes()"/>
+            <mapping name="pt_bus_stops" procedure="get_pt_bus_stops()"/>
+Here, you can find the corresponding stored procedures that are used to access the Bus routes table, bus stops tables, and bus dispatching frequency. 
+
+Train Controller
+How to enable the bus controller.
+When user enable the train controller, the SimMobility will 
