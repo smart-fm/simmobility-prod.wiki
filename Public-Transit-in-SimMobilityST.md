@@ -36,6 +36,6 @@ The predefined bus routes are supplied to the simulation through pt_bus_dispatch
             <mapping name="pt_bus_stops" procedure="get_pt_bus_stops()"/>
 Here, you can find the corresponding stored procedures that are used to access the Bus routes table, bus stops tables, and bus dispatching frequency. 
 
-Train Controller
-How to enable the bus controller.
+##Train Controller
+###How to enable the bus controller.
 When user enable the train controller, the SimMobility will 
