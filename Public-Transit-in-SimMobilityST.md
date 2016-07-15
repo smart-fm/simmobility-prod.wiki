@@ -51,7 +51,20 @@ When user enable the train controller, the SimMobility will simulate trains’ m
 <TrainController enabled="true" />. 
 ```
 
-If ‘enabled’ value is ‘true’, the train controller will get active and keep dispatching the trains in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any train is simulated on the map. 
+If ‘enabled’ value is ‘true’, the train controller will get active and keep dispatching the trains in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any train is simulated on the rail network. 
+
+When to run train simulation, the rail network need to be provided to the supply, there are three tables to define rail network including platforms, blocks and block poly-lines. The structure of platform table will define the geographical location on the map, on which the waiting people will do the boarding and alighting when train arrive:
+
+|column|data type|explanation|
+|:-----|:--------|:-----------|
+|shape_id|integer|the object id in the graph|
+|x|double|x coordinate|
+|y|double|y coordinate|
+|z|double|z coordinate|
+|platform_name|string| the name of platform|
+|station_name|string|the station name, one station may include multiple platforms|
+|type|string|the type of platform, indicate whether this platform is terminal or not|
+
 
 The predefined train routes are supplied to the simulation through pt_platform, pt_block, pt_mrt_route, pt_block_polyline, pt_mrt_platform, pt_mrt_dispatch_freq elements under proc_maps in the simrun_MidTerm.xml file, the example as following:
 
