@@ -53,7 +53,7 @@ When user enable the train controller, the SimMobility will simulate trains’ m
 
 If ‘enabled’ value is ‘true’, the train controller will get active and keep dispatching the trains in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any train is simulated on the map. 
 
-The predefined bus routes are supplied to the simulation through pt_mrt_route, pt_mrt_platform, pt_mrt_dispatch_freq elements under proc_maps in the simrun_MidTerm.xml file, the example as following:
+The predefined bus routes are supplied to the simulation through pt_platform, pt_block, pt_mrt_route, pt_block_polyline, pt_mrt_platform, pt_mrt_dispatch_freq elements under proc_maps in the simrun_MidTerm.xml file, the example as following:
 
 ```xml
 <mapping name="pt_platform" procedure="get_pt_platforms()"/>
