@@ -44,7 +44,7 @@ The predefined bus routes are supplied to the simulation through pt_bus_dispatch
 Here, you can find the corresponding stored procedures that are used to access the above three tables in the database. 
 
 ##Train Controller
-###How to enable the bus controller.
+###How to enable the train controller.
 When user enable the train controller, the SimMobility will simulate trains’ movement on the network, User can define different train lines which will move along the predefined tracks and stop at the platforms. Activate bus controller use following element in the configuration file of `simrun_MidTerm.xml` : 
 
 ```xml
