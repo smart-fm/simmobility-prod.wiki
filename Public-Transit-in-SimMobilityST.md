@@ -1,7 +1,7 @@
 SimMobility take public transportation as input, currently the two kinds of public transit can be simulated in the SimMobility, Buses and Trains. User can activate the buses or trains simulation from input data. 
 ##Bus Controller
 ###How to enable the bus controller.
-When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network, bus controller as a central control, can dispatch buses as scheduled time along different bus lines, so that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at buses’ stops based on the decision of public route-choice of each individual person. Activate bus controller use following element in the configuration file of simrun_MidTerm.xml or simrun_ShortTerm.xml : 
+When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network, bus controller as a central control, can dispatch buses as scheduled time along different bus lines, so that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at buses’ stops based on the decision of public route-choice of each individual person. Activate bus controller use following element in the configuration file of `simrun_MidTerm.xml` or `simrun_ShortTerm.xml` : 
 
 ```xml
 <busController enabled="true" />
@@ -35,7 +35,7 @@ The structure of bus dispatching table as following, this table will define the 
 |end_time|string|Define ending time, format like: HH:MM:SS|
 |headway_sec|integer|Define how long time to dispatch next bus. The unit is scecond|
 
-The predefined bus routes are supplied to the simulation through pt_bus_dispatch_freq, pt_bus_routes, pt_bus_stops elements under proc_maps in the simrun_MidTerm.xml or simrun_ShortTerm.xml  file, the example as following:
+The predefined bus routes are supplied to the simulation through pt_bus_dispatch_freq, pt_bus_routes, pt_bus_stops elements under proc_maps in the `simrun_MidTerm.xml` or `simrun_ShortTerm.xml`  file, the example as following:
 ```xml
 <mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_frequency()"/>
 <mapping name="pt_bus_routes" procedure="get_pt_bus_routes()"/>
