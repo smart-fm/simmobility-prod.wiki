@@ -3,7 +3,9 @@ SimMobility take public transportation as input, currently the two kinds of publ
 ###How to enable the bus controller.
 When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network, bus controller as a central control, can dispatch buses as scheduled time along different bus lines, so that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at buses’ stops based on the decision of public route-choice of each individual person. Activate bus controller use following element in the configuration file of simrun_MidTerm.xml or simrun_ShortTerm.xml : 
 
-```xml<busController enabled="true" />```
+```xml
+<busController enabled="true" />
+```
 
 if ‘enabled’ value is ‘true’, the bus controller will get active and keep dispatching the buses in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any buses are simulated on the road network. 
 
