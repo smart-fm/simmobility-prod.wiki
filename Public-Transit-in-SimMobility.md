@@ -1,7 +1,7 @@
-SimMobility take public transportation as input, currently the two kinds of public transit can be simulated in the SimMobility, Buses and Trains. User can activate the buses or trains simulation from input data. 
+SimMobility take public transportation as input, currently the two kinds of public transit can be simulated in the SimMobility, buses and trains. User can activate the buses or trains simulation from input data. 
 ##Bus Controller
 ###How to enable the bus controller.
-When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network, bus controller as a central control, can dispatch buses as scheduled time along different bus lines, so that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at buses’ stops based on the decision of public route-choice of each individual person. Activate bus controller use following element in the configuration file of `simrun_MidTerm.xml` or `simrun_ShortTerm.xml` : 
+When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network, bus controller as a central control, can dispatch buses as scheduled time along different bus lines, so that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at buses’ stops . Activate bus controller use following element in the configuration file of `simrun_MidTerm.xml` or `simrun_ShortTerm.xml` : 
 
 ```xml
 <busController enabled="true" />
@@ -17,7 +17,7 @@ When to run the buses simulation, the bus routes need to be provided to the supp
 |stop_code|string|Identify bus stop|
 |sequence_no|integer|The index in the list|
 
-The structure of bus routes table as following, this table will define the list of bus routes along which bus will travel:
+The structure of bus routes table as following, this table will define the list of bus routes along which bus will move forward:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
@@ -25,7 +25,7 @@ The structure of bus routes table as following, this table will define the list 
 |section_id|integer|Identify road segment on the map|
 |sequence_no|integer|The index in the list|
 
-The structure of bus dispatching table as following, this table will define the frequency about bus dispatching on that time bus will start journey at the starting stop:
+The structure of bus dispatching table as following, this table will define the frequency about bus dispatching on that time buses will start journey at the starting stops:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
