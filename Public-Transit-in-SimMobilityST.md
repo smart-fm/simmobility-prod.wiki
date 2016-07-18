@@ -104,7 +104,7 @@ When to run the trains simulation, the train routes need to be provided to the s
 |platform_no|string|Identify train platform|
 |sequence_no|integer|The index of this item in the whole list|
 
-The structure of train routes table as following, this table will define the list of rail blocks along which train will move forward one by one:
+The structure of train routes table as following, this table will define the list of rail blocks along which train will move forward long the predefined list of blocks one by one:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
