@@ -71,9 +71,9 @@ The below table will define the blocks for train movement, the structure of the 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
 |block_id|integer|the object id in the graph|
-|default_speed_limit|double|the default speed limit, the trains speed must be less than this value|
+|default_speed_limit|double|the default speed limit, the train speed must be less than this value|
 |accelerate_rate|double|define the maximum acceleration|
-|decelerate_rate|double|define the minimum deceleration|
+|decelerate_rate|double|define the maximum deceleration|
 |length|double|this block's length|
 
 The below table will define the poly-lines for train movement, the structure of the block poly-line table as following:
