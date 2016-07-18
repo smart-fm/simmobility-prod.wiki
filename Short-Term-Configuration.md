@@ -228,23 +228,20 @@ The `network` specifies the location from where the road network is loaded.
 * `network_source`: Specify whether the road network is loaded from `database` or `xml` in `value` tag
 * `network_xml_file_input`: If the network is loaded from `xml`, specify the path of road network input file in the `value` tag
 * `network_xml_file_output`: If the network is loaded from `xml`, specify the file path where the network output is written in the `value` tag
-* `network_database`: If the network is loaded from `database`, specify the [database connection id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-connections), [login credential id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-connections) and procedure mappings id in `database`, `credentials` and `proc_map` tags respectively
-
-
-      
-This is used to establish connection with the database that is holding the network data. The database and credential information can be configured in the simulation.xml file. _proc_map_ specifies the group of stored procedures (from _db_proc_groups_ as shown above) that are to be executed in order to load the various components of the network into the simulation.   
-   
-If the network is to be supplied through files, the _network_source_value_ should be specified as "xml" and the paths for the input and output file should be given in _network_xml_file_input_ and _network_xml_file_output_ respectively in the following format.   
-
-```       
-<network>    
-     < network_source value= "xml" />   
-     < network_xml_file_input value= <file_path> />    
-     < network_xml_file_output value= <file_path> />         
-</network>   
-```     
+* `network_database`: If the network is loaded from `database`, specify the [database connection id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-connections), [login credential id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-login-credentials) and procedure mappings id in `database`, `credentials` and `proc_map` tags respectively
   
-The _generic_props_ section includes some of the generic properties that are related to short-term. 
+#### generic_props:
+
+This section is defined to quickly add configuration for small features. 
+
+``` xml
+  <generic_props>
+        <property key="<key_name>" value="<value>"/>
+        ...
+        ...
+  </generic_props>
+```
+
 The key _buses_per_stop_ is used to specify the number of buses a bus stop can accommodate. Since we don't have this data currently, we are using it as a generic property.
 The key _intersection_driving_model_ specifies the short-term driving model at intersections that do not have signals. The valid models are "slot-based", "conflict-based" among which "conflict-based" is default. It is important to specify the stored procedures for turnings and conflicts in both the models. If these are not specified, the vehicles tend to collide with each other at the intersections.   
 
