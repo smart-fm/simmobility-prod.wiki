@@ -2,7 +2,7 @@ To run SimMobility Short-Term, the user should pass the following configuration 
 * **simulation.xml:** This file contains the settings for database and simulation runtime
 * **simrun_ShortTerm.xml:** This file contains the settings for road network, simulation outputs and system configuration
 
-## **simulation.xml:**  
+## simulation.xml:
 The user should supply the following settings in this file:
       
 - Database connection information from where the network and agent data is loaded
@@ -15,8 +15,8 @@ The user should supply the following settings in this file:
           
 The file is grouped into three tags:
 
-### constructs:#
-The database connection and login credential settings are grouped under 'constructs' tag.
+### constructs:
+The database connection and login credential settings are grouped under `constructs` tag.
 ``` xml
 <constructs>
     <databases>
@@ -30,7 +30,7 @@ The database connection and login credential settings are grouped under 'constru
 </constructs>
 ```
 
-#### Database connections:#
+#### Database connections:
      
 ``` xml
 <databases>      
@@ -45,10 +45,10 @@ The database connection and login credential settings are grouped under 'constru
 ```   
 The user can configure multiple database connections in this section.
    
-#### Database login credentials:#
+#### Database login credentials:
 The credentials can either be passed in plain-text or file-based formats.
 
-##### plain-text:#
+##### plain-text:
 ``` xml
 <credentials>      
      <plaintext-credential id="<user_defined_id>">    
@@ -60,7 +60,7 @@ The credentials can either be passed in plain-text or file-based formats.
 .
 </credentials> 
 ```        
-##### file-based:#
+##### file-based:
 ``` xml
 <credentials>   
      <file-based-credential id="<user_defined_id>">    
@@ -79,7 +79,7 @@ The credential file format is as follows.
     "algorithm" : "<algorithm>"       
 }  
 ```   
-### simulation: #
+### simulation:
 
 This section contains the settings for simulation start time, run time, warm up time, granularity (step size), strategy for assigning agents to workers and mutual exclusion method.
 
@@ -94,22 +94,22 @@ This section contains the settings for simulation start time, run time, warm up 
      <auto_id_start value="0"/>        
 </simulation> 
 ```
-* base_granularity: The step size in which the total runtime is divided and processed. The granularity is filled in the 'value' tag and unit is specified in 'units' tag. The minimum step size is 100 ms (milli-seconds)
-* total_runtime: Total runtime of the simulation. The runtime is filled in the 'value' tag and unit is specified in the 'units' tag
-* total_warmup: The total time at the start of the simulation where the statistics are not collected. Currently this feature is not available. The time is filled in the 'value' tag and unit is specified in the 'units' tag
-* start_time: Start time of the simulation. It is given in "HH:MM:SS" format. The start time is specified in the 'value' tag
-* in_simulation_travel_time_usage: Specify the percentage of drivers that use the in-simulation travel time rather than the historical travel time. The drivers will be picked based on uniform distribution. The percentage is specified in the 'value' tag
-* workgroup_assignment: The mode in which the agents are assigned to different workers (threads). Currently SimMobility supports two modes.  
-  1. roundrobin: Assigns the agents to workers in order 
-  2. smallest: Assigns the agents to a worker which manages least number of agent at the given time. At the moment this mode doesn't offer better performance than 'roundrobin' method  
-  The option is filled in 'value' tag
-* mutex_enforcement: The method in which the mutual exclusion is handled to synchronise different workers (threads) at each time step. Currently SimMobility supports two modes.
-  1. buffered: Variable values are changed locally (at agent level) and synchronized at the end of each time step  
-  2. locked: Variables are guarded with a lock when making a change
- 'buffered' gives better performance and it is the default option. The option in filled in 'strategy' tag
-* auto_id_start: Internally each agents created are given a id. The starting value of the id's should be filled in the 'value' tag
+* `base_granularity`: The step size in which the total runtime is divided and processed. The granularity is filled in the `value` tag and unit is specified in `units` tag. The minimum step size is 100 ms (milli-seconds)
+* `total_runtime`: Total runtime of the simulation. The runtime is filled in the 'value' tag and unit is specified in the `units` tag
+* `total_warmup`: The total time at the start of the simulation where the statistics are not collected. Currently this feature is not available. The time is filled in the `value` tag and unit is specified in the `units` tag
+* `start_time`: Start time of the simulation. It is given in **`HH:MM:SS`** format. The start time is specified in the `value` tag
+* `in_simulation_travel_time_usage`: Specify the percentage of drivers that use the in-simulation travel time rather than the historical travel time. The drivers will be picked based on uniform distribution. The percentage is specified in the `value` tag
+* `workgroup_assignment`: The mode in which the agents are assigned to different workers (threads). Currently SimMobility supports two modes.  
+  1. `roundrobin`: Assigns the agents to workers in order 
+  2. `smallest`: Assigns the agents to a worker which manages least number of agent at the given time. At the moment this mode doesn't offer better performance than `roundrobin` method  
+  The option is filled in `value` tag
+* `mutex_enforcement`: The method in which the mutual exclusion is handled to synchronise different workers (threads) at each time step. Currently SimMobility supports two modes.
+  1. `buffered`: Variable values are changed locally (at agent level) and synchronized at the end of each time step  
+  2. `locked`: Variables are guarded with a lock when making a change
+ `buffered` gives better performance and it is the default option. The option in filled in `strategy` tag
+* `auto_id_start`: Internally each agents created are given a id. The starting value of the id's should be filled in the `value` tag
          
-### generic_props:#
+### generic_props:
    This section contain the configuration to locate the driver behaviour file. Also, this section can be used by developers to quickly add configuration for testing new features
 ``` xml      
 <generic_props>   
@@ -117,24 +117,25 @@ This section contains the settings for simulation start time, run time, warm up 
 </generic_props>       
 ```   
            
-The driver_behaviour_file parameter specifies the location of the file which holds the driver behaviour parameter settings. This file is explained in detail in the [Parameter] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters) section. 
+The `driver_behaviour_file` parameter specifies the location of the file which holds the driver behaviour parameter settings. This file is explained in detail in the [Parameter] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters) section. 
 
-## **simrun_ShortTerm.xml**
-The simrun_ShortTerm.xml determines the
-
-- Database or file from which the network is to be loaded.
-- The storedProcedures through which the various components of the network is to be loaded.
-- The order in which the agents are to be loaded into the simulation.
+## simrun_ShortTerm.xml:
+The user should supply the following settings in this file:
+- Database/File from which the network/tripchain(agent) is loaded
+- The road network configuration
+- The order in which the agents are loaded from each sources (database/file/...)
 - Communication settings information
-- Path of road network schema files
-- Configuration parameters specific to buses
-- List of all worker types and their properties
-- Database or file from which the tripchain are to be loaded
-- Vehicle and person characteristics settings
-- Information on output files to be generated
+- Path for the road network schema files
+- Configuration parameters specific to different controllers (bus/amod/fmod)
+- List of workgroups (thread types) and their properties
+- List of vehicle types and their properties
+- Settings for different sensors (loop detectors/segment travel time) and its outputs
 
-The first section of the file contains the groupings of the stored procedures that are used to load various components of the network into the simulation.   
-   
+This file consists of multiple sections:
+
+### db_proc_groups:
+
+This section contains the configuration for loading the road network and trip chains (agent data) from the database. The user can define multiple road network/trip chain configurations
 ```
 <db_proc_groups>          
      <proc_map id="simmobilitycity" format="aimsun" >   
@@ -164,27 +165,39 @@ The first section of the file contains the groupings of the stored procedures th
 </db_proc_groups>    
 ```      
    
-Following is the system section where all the system properties are configured.    
-   
-The _aura_manager_impl_ specifies the method in which the aura manager is implemented. Aura manager in SimMobilityST is a spatial tree which keeps track of the positions of various agents across ticks. The method in which this spatial tree is implemented is mentioned in _aura_manager_impl_. The values it can take include packing-tree, rstar, rdu, the default value being rstar. However, the recommended value is _packing-tree_ as it provides a much faster implementation of the spatial tree.    
-_**Note: packing-tree requires a BOOST version of 1.56 or higher**_
-          
-`<aura_manager_impl value="packing-tree"/>`     
-   
-The _load_agents_ is used to specify the order in which the agents are to be loaded into the simulation. If the value is set to “database” as `<load_agents order = “database”>`, the agents will be loaded from the database based on the stored procedure specified in the proc_map _trip_chains_ pertaining to the network. If the value is set to “drivers” as the following format, 
-`<load_agents order = “drivers”>`, the agents will be loaded from the files that are specified in _tripFiles_. The trip-chain files can be specified in the following format.  
-   
-```    
-<tripFiles>     
-     <tripFile name = “CarTrips” fileName = <file-path> />         
-     <tripFile name = “TruckTrips” fileName = <file-path> />         
-</tripFiles>  
-```         
+### system:
+
+This section contains configuration for different system properties.
+
+#### aura_manager_impl:
+
+The `aura_manager_impl` is used to specify the data structure used for aura manager. **`AuraManager`** is a SimMobility Short-Term component (spatial tree) which keeps track of the positions of agents during each frame tick.  
+``` xml 
+<aura_manager_impl value="packing-tree"/>
+```
+
+SimMobility currently supports the following options:
+ 1. rstar ([R* Tree](https://en.wikipedia.org/wiki/R*_tree))
+ 2. rdu (Used for benchmarking/research purposes)
+ 3. simtree ([SimTree](http://ares.lids.mit.edu/fm/documents/sim_tree.pdf))
+ 4. packing-tree ([R* Tree](http://www.boost.org/doc/libs/1_61_0/libs/geometry/doc/html/geometry/spatial_indexes/introduction.html) implementation from boost library which gives better performance) 
+
+The default value is `rstar`. If the boost version installed is > 1.56, `packing-tree` option should be used to get better performance
+
+#### load_agents:
+The `load_agents` is used to specify the order in which the agents are loaded. 
+ ``` xml
+  <load_agents order="database,drivers"/>
+ ```
+Following are options which can be specified in a comma separated list.  
+ 1. `database`: Load the agents from database through `trip_chain` stored procedure specified in `proc_map` section
+ 2. `drivers`: Load the agents from files specified in `tripFiles` section
+
+#### commsim:
 
 The _commsim_ section defines the communication settings. If _commsim_ is disabled, the Broker is never added; Hence, no communication activities take place. (*Explanation*)
 
 The _partitioning_solution_id_ is a property for SimMobility-MPI.  
-   
 The network section helps in determining whether the network is supplied to the simulation through database or files. In order to supply the network through database, the _network_source_value_ should be specified as "database". In this case, it is mandatory to give information on the source and log in credentials for the database in the _network_database_ where _database_ specifies the database id and _credentials_ specifies the credential id. Sample of this section is as follows.   
 
 ``` 
