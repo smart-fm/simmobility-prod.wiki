@@ -7,9 +7,9 @@ When user enable the bus controller, the SimMobility will simulate the buses’ 
 <busController enabled="true" />
 ```
 
-if ‘enabled’ value is ‘true’, the bus controller will get active and keep dispatching the buses in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any buses are simulated on the road network. 
+If ‘enabled’ value is ‘true’, the bus controller will get active and keep dispatching the buses in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any buses are simulated on the road network. 
 
-When to run the simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which the bus need stop to take passengers:
+When to run the buses simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which the bus need stop to take passengers:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
@@ -25,7 +25,7 @@ The structure of bus routes table as following, this table will define the list 
 |section_id|integer|Identify road segment on the map|
 |sequence_no|integer|The index in the list|
 
-The structure of bus dispatching table as following, this table will define the frequency about  bus dispatching on that time bus will start journey at the starting stop:
+The structure of bus dispatching table as following, this table will define the frequency about bus dispatching on that time bus will start journey at the starting stop:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
@@ -36,6 +36,7 @@ The structure of bus dispatching table as following, this table will define the 
 |headway_sec|integer|Define how long time to dispatch next bus. The unit is scecond|
 
 The predefined bus routes are supplied to the simulation through pt_bus_dispatch_freq, pt_bus_routes, pt_bus_stops elements under proc_maps in the `simrun_MidTerm.xml` or `simrun_ShortTerm.xml`  file, the example as following:
+
 ```xml
 <mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_frequency()"/>
 <mapping name="pt_bus_routes" procedure="get_pt_bus_routes()"/>
@@ -94,6 +95,32 @@ The predefined rail network are supplied to the simulation through pt_platform, 
 ```
 
 Here, you can find the corresponding stored procedures that are used to access the above three tables in the database for the rail network. 
+
+When to run the trains simulation, the train routes need to be provided to the supply. Three tables respectively define train routes, train stops and train dispatching frequency. The  structure of train platforms table as following, this table will define the list of train platforms at which the train need stop to take passengers:
+
+|column|data type|explanation|
+|:-----|:--------|:-----------|
+|line_id|string|Identify train line|
+|platform_no|string|Identify train platform|
+|sequence_no|integer|The index of this item in the whole list|
+
+The structure of train routes table as following, this table will define the list of rail blocks along which train will move forward one by one:
+
+|column|data type|explanation|
+|:-----|:--------|:-----------|
+|line_id|string|Identify train line|
+|block_id|integer|Identify block on the rail network|
+|sequence_no|integer|The index of this item in the whole list|
+
+The structure of train dispatching table as following, this table will define the frequency about train dispatching. Following this predefined frequency each train will start journey at the starting platform:
+
+|column|data type|explanation|
+|:-----|:--------|:-----------|
+|frequency_id|string|Identify frequency id|
+|line_id|string|Identify train line|
+|start_time|string|Define starting time, format like: HH:MM:SS|
+|end_time|string|Define ending time, format like: HH:MM:SS|
+|headway_sec|integer|Define how long time to dispatch next train. The unit is scecond|
 
 The predefined train routes are supplied to the simulation through pt_mrt_route, pt_mrt_platform, pt_mrt_dispatch_freq elements under proc_maps in the `simrun_MidTerm.xml` file, the example as following:
 
