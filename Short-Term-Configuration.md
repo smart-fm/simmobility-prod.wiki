@@ -209,7 +209,7 @@ CommSim is an interface between a network simulator set-up and SimMobility Short
 * `min_clients`: Minimum number of clients (android emulators) required to be connected before the simulation begins
 * `io_threads`: Number of threads (parallel processes) for reading from android emulators
 * `hold_tick`: The offset tick where the minimum number of client is checked
-* `use_ns3`: Option to use ns-3 for communication between android emulators and SimMobility. If the option selected is `false` the messages will be transferred instantly between emulators and SimMobility, otherwise there will be a latency involved (which is more realistic)
+* `use_ns3`: Option to enable/disable ns-3 for communication between android emulators and SimMobility. If the option is `false` the messages will be transferred instantly between emulators and SimMobility, otherwise there will be a latency involved (which is more realistic)
 
 The _partitioning_solution_id_ is a property for SimMobility-MPI.  
 The network section helps in determining whether the network is supplied to the simulation through database or files. In order to supply the network through database, the _network_source_value_ should be specified as "database". In this case, it is mandatory to give information on the source and log in credentials for the database in the _network_database_ where _database_ specifies the database id and _credentials_ specifies the credential id. Sample of this section is as follows.   
