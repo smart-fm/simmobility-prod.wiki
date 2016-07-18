@@ -1,7 +1,7 @@
 SimMobility take public transportation as input, currently the two kinds of public transit can be simulated in the SimMobility, buses and trains. User can activate the buses or trains simulation from input data. 
 ##Bus Controller
 ###How to enable the bus controller.
-When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network, bus controller as a central control, can dispatch buses as scheduled time along different bus lines, so that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at buses’ stops . Activate bus controller use following element in the configuration file of `simrun_MidTerm.xml` or `simrun_ShortTerm.xml` : 
+When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network. Bus controller as a central control, can dispatch buses as scheduled time along different bus lines. So that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at bus stops . Activate bus controller use following element in the configuration file of `simrun_MidTerm.xml` or `simrun_ShortTerm.xml` : 
 
 ```xml
 <busController enabled="true" />
@@ -9,7 +9,7 @@ When user enable the bus controller, the SimMobility will simulate the buses’ 
 
 If ‘enabled’ value is ‘true’, the bus controller will get active and keep dispatching the buses in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any buses are simulated on the road network. 
 
-When to run the buses simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which the bus need stop to take passengers:
+In order to run the buses simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which the bus need stop to take passengers:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
@@ -54,7 +54,7 @@ When user enable the train controller, the SimMobility will simulate trains’ m
 
 If ‘enabled’ value is ‘true’, the train controller will get active and keep dispatching the trains in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any train is simulated on the rail network. 
 
-When to run train simulation, the rail network need to be provided to the supply, there are three tables to define rail network including platforms, blocks and block poly-lines. The structure of platform table will define the geographical location on the map, on which the waiting people will do the boarding and alighting when train arrive:
+In order to run train simulation, the rail network need to be provided to the supply, there are three tables to define rail network including platforms, blocks and block poly-lines. The structure of platform table will define the geographical location on the map, on which the waiting people will do the boarding and alighting when train arrive:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
