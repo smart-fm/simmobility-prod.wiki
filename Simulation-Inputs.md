@@ -21,11 +21,11 @@
 ### Within-Day     
 #### demand 
 * [day activity schedule] (https://github.com/smart-fm/simmobility/wiki/Day-Activity-Schedule)
-* [public transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobility) 
 * [route-choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice-(MidTerm))    
                
 #### supply     
 * [road network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-(MidTerm))    
+* [public transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobility) 
 
 ## Long-term
 
