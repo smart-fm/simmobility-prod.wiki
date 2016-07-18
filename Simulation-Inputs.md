@@ -5,7 +5,7 @@
 * Supply      
   - [Road Network] (https://github.com/smart-fm/simmobility/wiki/Specifying-the-Road-Network)         
   - [Driver Characteristics] (https://github.com/smart-fm/simmobility/wiki/Driver-Characteristics)  
-  - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobilityST)
+  - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobility)
  
 ## Mid-term
 ### Pre-Day   
@@ -21,7 +21,7 @@
 ### Within-Day     
 #### demand 
 * [day activity schedule] (https://github.com/smart-fm/simmobility/wiki/Day-Activity-Schedule)
-* [public transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transits) 
+* [public transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobility) 
 * [route-choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice-(MidTerm))    
                
 #### supply     
