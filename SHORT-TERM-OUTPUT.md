@@ -1,6 +1,16 @@
 The following are the outputs of short-term:   
-- out.txt - Actual movement trajectories to be simulated. This file is used to visualize the simulation.    
+- out.txt - Actual movement trajectories to be simulated. This file is used to visualize the simulation. The informations in out.txt as the following:
+  * Role. *Roles: Car, Bus Driver.*
+  * Frame_no. *The number of frame interval.* 
+  * agent_id.
+  * X_pos, Y_pos. *The location of vehicles.* 
+  * angle. *The angle of the vehicle, units in degree.*
+  * vehicle's length. 
+  * vehicle's width.
+  * Current waypoints. For private vehicles and taxi, it included information of vehicle name, speed (meters/seconds) acceleration (meters/seconds). For buses, current waypoint information includes no. of passengers, bus line id. 
+  * debug information.
 
+<br>
 The following are the configurable outputs:    
 ####VehicleCounts.csv
 ***   
