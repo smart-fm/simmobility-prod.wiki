@@ -1,7 +1,7 @@
 ###PRE-DAY:    
 The outputs of pre-day are as follows:    
 ####Output Activity Schedule   
-It is an initial overall daily activity schedule of the agent, particularly its activity sequence (including tours and sub-tours), with preferred modes, departure times by half hour slots, and destinations. The pre-day simulation mode produces the activity schedules in csv format.   
+This is the initial overall daily activity schedule of the agent, particularly agent's activity sequence (including tours and sub-tours), with preferred modes, departure times by half hour slots, and destinations. The pre-day simulation mode produces the activity schedules in csv format.   
 
 `<output_activity_schedule enabled="true"/>`
      
