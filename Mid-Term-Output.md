@@ -44,7 +44,24 @@ The MongoDB database collections to which these details are to be imported are m
 The outputs of within day are as follows:  
    
 ####Out.txt     
-Gives density, speeds and flows for each road segment for each update interval (configurable - usually 1 minute). This file is used to visualize traffic densities over the simulation time period.       
+Gives density, speeds and flows for each road segment for each update interval (configurable - usually 1 minute). This file is used to visualize traffic densities over the simulation time period.
+
+The out.txt contains the informations as the following:
+* Update interval of supply simulation.
+* Road Segment id.
+* Stats number in the segment. *In SimMobility's Mid term, segments which have bus stops are divided into few stats (parts).*
+* Vehicle speed in the segment. *It was generated based on segment's density. Higher the density, slower the vehicle's speed. With units meters/seconds.*
+* Segment Flow. *No. of vehicles moving out from segment.*
+* Total Density. *Density of segment.*
+* No. of agents in lane. 
+* Total Vehicle length. *The total vehicle's length in the segment, and used for segment's density calculation.*
+* Number of vehicles in segment's moving part. *A segment has queering part (vehicles queer for entering downstream segments or links) and moving part. The total number of vehicles in moving parts.*
+* The total length of lanes in moving part of segment. *Units in meters.*
+* Number of vehicles in segment's queering part. *Number of A segment has queering part (vehicles queer for entering downstream segments or links) and moving part. The total number of vehicles in moving parts.*
+* The total length of lanes in queering part of segment. *Units in meters.*
+* No. of lanes in the segment. 
+* Segment's length
+       
    
 ####journeytime.csv   
    
