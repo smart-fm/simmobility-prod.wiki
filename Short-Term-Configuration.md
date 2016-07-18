@@ -212,14 +212,25 @@ CommSim is an interface between a network simulator set-up and SimMobility Short
 * `use_ns3`: Option to enable/disable ns-3 for communication between android emulators and SimMobility. If the option is `false` the messages will be transferred instantly between emulators and SimMobility, otherwise there will be a latency involved (which is more realistic)
 
 The _partitioning_solution_id_ is a property for SimMobility-MPI.  
-The network section helps in determining whether the network is supplied to the simulation through database or files. In order to supply the network through database, the _network_source_value_ should be specified as "database". In this case, it is mandatory to give information on the source and log in credentials for the database in the _network_database_ where _database_ specifies the database id and _credentials_ specifies the credential id. Sample of this section is as follows.   
 
-``` 
-<network>   
-   < network_source value= "database" />   
-   < network_database database= <database_id> credentials= <credential_id> proc_map=simmobilitycity />         
-</network>   
-```     
+#### network:
+
+The `network` specifies the location from where the road network is loaded.
+
+``` xml
+  <network>
+       <network_source value="database"/>
+       <network_xml_file_input value=""/>
+       <network_xml_file_output value=""/>
+       <network_database database="<db_id_from_databases_section>" credentials="<cred_id_from_credentials_section>" proc_map="<proc_map_id_from_db_proc_groups_section>"/>
+  </network>
+```
+* `network_source`: Specify whether the road network is loaded from `database` or `xml` in `value` tag
+* `network_xml_file_input`: If the network is loaded from `xml`, specify the path of road network input file in the `value` tag
+* `network_xml_file_output`: If the network is loaded from `xml`, specify the file path where the network output is written in the `value` tag
+* `network_database`: If the network is loaded from `database`, specify the database connection id, login credential id and procedure mappings id in `database`, `credentials` and `proc_map` tags respectively
+
+
       
 This is used to establish connection with the database that is holding the network data. The database and credential information can be configured in the simulation.xml file. _proc_map_ specifies the group of stored procedures (from _db_proc_groups_ as shown above) that are to be executed in order to load the various components of the network into the simulation.   
    
