@@ -195,7 +195,21 @@ Following are options which can be specified in a comma separated list.
 
 #### commsim:
 
-The _commsim_ section defines the communication settings. If _commsim_ is disabled, the Broker is never added; Hence, no communication activities take place. (*Explanation*)
+CommSim is an interface between a network simulator set-up and SimMobility Short-Term. The network simulator is built with [ns-3](https://www.nsnam.org/) and android emulators.
+
+``` xml
+ <commsim enabled="false">
+      <min_clients value="1"/>
+      <io_threads value="2"/>
+      <hold_tick value="500"/>
+      <use_ns3 value="true"/>
+ </commsim>
+```
+* `commsim`: The settings related to the CommSim is enclosed with in this tag. To enable/disable CommSim specify true/false in the `enabled` tag
+* `min_clients`: Minimum number of clients (android emulators) required to be connected before the simulation begins
+* `io_threads`: Number of threads (parallel processes) for reading from android emulators
+* `hold_tick`: The offset tick where the minimum number of client is checked
+* `use_ns3`: Option to use ns-3 for communication between android emulators and SimMobility. If the option selected is `false` the messages will be transferred instantly between emulators and SimMobility, otherwise there will be a latency involved (which is more realistic)
 
 The _partitioning_solution_id_ is a property for SimMobility-MPI.  
 The network section helps in determining whether the network is supplied to the simulation through database or files. In order to supply the network through database, the _network_source_value_ should be specified as "database". In this case, it is mandatory to give information on the source and log in credentials for the database in the _network_database_ where _database_ specifies the database id and _credentials_ specifies the credential id. Sample of this section is as follows.   
