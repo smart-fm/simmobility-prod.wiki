@@ -241,12 +241,25 @@ This section is defined to quickly add configuration for small features.
         ...
   </generic_props>
 ```
+Following are the settings added in this section
 
-The key _buses_per_stop_ is used to specify the number of buses a bus stop can accommodate. Since we don't have this data currently, we are using it as a generic property.
-The key _intersection_driving_model_ specifies the short-term driving model at intersections that do not have signals. The valid models are "slot-based", "conflict-based" among which "conflict-based" is default. It is important to specify the stored procedures for turnings and conflicts in both the models. If these are not specified, the vehicles tend to collide with each other at the intersections.   
+* `buses_per_stop`: Number of buses that can be accommodated in a bus stop
+* `intersection_driving_model`: Specify the driving-model used in non-signalized intersection. Currently SimMobility supports two models, `slot-based` and `conflict-based`  
+   
+   >NOTE: Both, `slot-based` and `conflict-based` require the stored procedures for turnings and conflicts. If these are not specified, there is no intersection driving behaviour i.e. vehicles collide with each other in the intersection
 
-The _workers_ section holds the properties of the worker threads. Sample of this section is as follows.  
+### workers:
+
+This section contains the properties of different workgroups created in SimMobility. The settings are defined in the following format.
+
+``` xml
+   <<workgroup_name> count="<number_of_workers>" granularity="<step_size_of_workgroup>"/>
 ```
+
+* `count`: Specify the number of workers (threads) in this tag
+* `granularity`: Step size at which the workgroup is processed. This should be multiple of `base_granularity` defined in [simulation.xml](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simulation)
+
+``` xml
 <workers>
      <person count="2" granularity="100 ms"/>
      <signal count="1" granularity="1 second"/>
@@ -254,29 +267,68 @@ The _workers_ section holds the properties of the worker threads. Sample of this
      <communication count="0" granularity="100 ms"/>
 </workers>
 ```
-_person_ is for the person agents with roles, _signal_ is for traffic signals, _intersection_manager_ is for intersection managers and _communication_ is for the communication simulator. The granularity of each component must be a multiple of the "base" granularity that is mentioned in _base_granularity_ in simulation.xml file.    
-            
-The _vehicleTypes_ section has information on length, width and capacity properties for various types of vehicles. Sample of this section is as follows.      
-```
+* `person`: Workgroup for processing person agents with roles (e.g. driver) and activities (e.g. wait)
+* `signal`: Workgroup for processing traffic signals
+* `intersection_manager`: Workgroup for processing intersection managers
+* `communication`: Workgroup for processing communication simulator       
+
+### vehicleTypes:
+This user can define the types of vehicles to be used in the simulation. Following format should be used while defining the vehicles.
+``` xml
 <vehicleTypes>
-     <vehicleType name="Car" length="4.0" width="2.0" capacity="4"/>
-     <vehicleType name="Truck" length="6.0" width="2.0" capacity="8"/>        
+     <vehicleType name="<vehicle_type_name>" length="<length_in_meters>" width="<width_in_meters>" capacity="<num_capacity>"/>
+     ...
+     ...
 </vehicleTypes>
 ```
  
-The _person_characteristics_ section has information on characteristics of people. Sample of this section is as follows.    
+### tripFiles:
+
+SimMobility users can input the trip chains through xml files; these input files should be specified in this section.
+
+``` xml
+<tripFiles>
+    <tripFile name="<tripchains_name>" filename="<file_location>"/>
+    ...
+</tripFiles>
 ```
+The trip chain files should be formatted as below:
+
+```xml
+<trips>  
+    <trip>  
+         <subTrip mode="<vehicle_type_name>" originNode="<origin_node_location>" destNode="<desitination_node_location>" time="<time_offset_in_ms_from_start_of_simulation>"/>
+    </trip>
+</trips>
+```
+### person_characteristics:
+
+This section contains the bus boarding/alighting characteristics of persons in different age group.
+
+``` xml
 <person_characteristics>
-     <person lowerAge="20" upperAge="30" lowerSecs="3" upperSecs="7"/>
-     <person lowerAge="30" upperAge="40" lowerSecs="4" upperSecs="8"/>
-     <person lowerAge="40" upperAge="50" lowerSecs="5" upperSecs="9"/>
-     <person lowerAge="50" upperAge="60" lowerSecs="6" upperSecs="10"/>
+     <person lowerAge="<from_age>" upperAge="<to_age>" lowerSecs="<min_time_taken>" upperSecs="<max_time_taken>"/>
+     ...
 </person_characteristics>
 ```
+ The simulator takes a uniform distribution between `lowerSecs` and `upperSecs`, then assigns it as boarding/alighting time for the agents in `lowerAge` to `upperAge` age group.
 
-In order to enable buses in the simulation, the _busController_ should be enabled. Also it is important to make sure that the stored procedures pertaining to bus dispatch frequency, bus routes, bus stops are provided. The _busline_control_type_ is a control strategy for buses. This is used to control or avoid bus bunching where a group of two or more buses, which were scheduled to be evenly spaced running along the same route, instead running in the same location at the same time. The format is as follows.      
-`<property key="busline_control_type" value="headway_based" />`       
-It can take values such as "headway_based", "evenheadway_based", "hybrid_based", or (default) "no_control". The value "headway_based" is commonly used as the consecutive buses of the same line maintain a specific headway, hence avoiding bus bunching.   
+### busController:
+
+Settings related to bus controller are defined in this section.
+
+``` xml
+  <busController enabled="true" busline_control_type="headway_based"/>
+```
+
+* `enabled`: Enable/Disable the bus controller. If disabled buses will not be operated in simulation. If enabled, stored procedures `pt_bus_dispatch_freq`, `pt_bus_routes` and `pt_bus_stops` should be defined in the `proc_map` section
+* `busline_control_type`: It is the control strategy for buses. This is used to control or avoid bus bunching where multiple buses were scheduled in same route around same time. Following are the options currently supported by SimMobility:  
+   1. `headway_based`
+   2. `evenheadway_based` 
+   3. `hybrid_based`  
+   4. `no_control`
+  
+  The value `headway_based` is commonly used as the consecutive buses of the same line maintain a specific headway, hence avoiding bus bunching.   
    
 The generated pathsets which are an input are passed to SimMobilityST through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_ShortTerm.xml as follows.     
 `<path-set-config-file value=<file-path> />`       
