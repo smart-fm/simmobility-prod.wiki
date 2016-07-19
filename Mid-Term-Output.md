@@ -43,26 +43,47 @@ The MongoDB database collections to which these details are to be imported are m
 ###WITHIN-DAY:    
 The outputs of within day are as follows:  
    
-####Out.txt     
-Gives density, speeds and flows for each road segment for each update interval (configurable - usually 1 minute). This file is used to visualize traffic densities over the simulation time period.
-
-The out.txt contains the informations as the following:
-* Update interval of supply simulation.
-* Road Segment id.
-* Stats number in the segment. *In SimMobility's Mid term, segments which have bus stops are divided into few stats (parts).*
-* Vehicle speed in the segment. *It was generated based on segment's density. Higher the density, slower the vehicle's speed. With units meters/seconds.*
-* Segment Flow. *No. of vehicles moving out from segment.*
-* Total Density. *Density of segment.*
-* No. of agents in lane. 
-* Total Vehicle length. *The total vehicle's length in the segment, and used for segment's density calculation.*
-* Number of vehicles in segment's moving part. *A segment has queering part (vehicles queer for entering downstream segments or links) and moving part. The total number of vehicles in moving parts.*
-* The total length of lanes in moving part of segment. *Units in meters.*
-* Number of vehicles in segment's queering part. *Number of A segment has queering part (vehicles queer for entering downstream segments or links) and moving part. The total number of vehicles in moving parts.*
-* The total length of lanes in queering part of segment. *Units in meters.*
-* No. of lanes in the segment. 
-* Segment's length
-       
+####out.txt     
+Gives segment level and link level statistics for each update interval of the simulation. The file contains two different types of comma-separated values for segment level and link level outputs in the same file.    
+#####segment level output:
+* String "seg" to indicate segment level output
+* Update interval of supply simulation for which current line of output was written.
+* Road segment id.
+* Stats number in the segment. In SimMobility Mid-term, every road segment has at least one [SegmentStats] (https://github.com/smart-fm/simmobility/wiki/Conflux#data-structure). Segments which have bus stops are split at the stop location into multiple SegmentStats. This field gives the index of the stats within the original segment.
+* Speed of the segmentstats that is computed based on density at the end of the update interval. Unit: meter/second
+* Segment flow -number of vehicles moving out from segment.
+* Density of segmentstats. Unit: passenger-car-units / km of segmentstats
+* Number of agents in the segmentstats (on-road). 
+* Total vehicle length. The total length of all vehicles in the segmentstats, and used for segment's density calculation.
+* Number of vehicles in segment's moving part. Each segmentstats has a queuing part (where vehicles queue for entering downstream segments or links) and a moving part. This field gives the total number of vehicles in the moving part.
+* The total length of vehicles in moving part of segmentstats. Unit: meter.
+* Number of vehicles in queuing part of segmentstats. 
+* The total length of vehicles in queuing part of segmentstats. Unit: meter.
+* Number of lanes in the segment. 
+* Segmentstats length
    
+#####link level output:
+* String "lnk" to indicate link level output
+* Update interval of supply simulation for which current line of output was written.
+* Link id
+* Link length. Unit: kilometer
+* Link density at the end of the update interval. Unit: Unit: passenger-car-units / km of link
+* Number of vehicles which entered the link in this interval
+* Number of vehicles which exited the link in this interval
+* Number of cars which exited the link in this interval
+* Number of taxis which exited the link in this interval
+* Number of motorbikes which exited the link in this interval
+* Number of buses which exited the link in this interval
+* Number of other types of vehicle which exited the link in this interval
+
+Linux shell commands to extract link level outputs is below. 
+```shell
+grep lnk out.txt > link_stats_file.csv
+sort --field-separator="," --key=3 --key=2 --numeric-sort link_stats_file.csv > tmp
+mv tmp link_stats_file.csv
+```
+All vehicles are counted only when they enter and exit the link. Count by vehicle type is taken only at the link exit. All trips done by SimMobility agents are from one node to another in our road network graph. If a vehicle enters a link, it goes through the entire length of the link before it exits. In the link level output, we can get the number of vehicles which exited a link in the entire day by summing up the exit counts for each link across all update intervals. All these vehicles have gone through the entire link. Statistics like total distance driven per day on each link can be computed as (L<sub>i</sub> * N<sub>i</sub>), where L<sub>i</sub> is the length of the link _i_ and N<sub>i</sub> is the number of vehicle which went through link _i_ in the simulated day. 
+
 ####journeytime.csv   
    
 Gives information on the arrival times, waiting times and occupancy of all the buses that arrive at any given bus stop. The name of this file is configurable and is mentioned in _output_pt_statistics_ section of the _simrun_MidTerm.xml_ file as follows.  
