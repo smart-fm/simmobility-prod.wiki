@@ -60,7 +60,7 @@ Gives segment level and link level statistics for each update interval of the si
 * Number of vehicles in queuing part of segmentstats. 
 * The total length of vehicles in queuing part of segmentstats. Unit: meter.
 * Number of lanes in the segment. 
-* Segmentstats length
+* Segmentstats length. Unit: meter
    
 #####link level output:
 * String "lnk" to indicate link level output
