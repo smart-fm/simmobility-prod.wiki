@@ -329,14 +329,19 @@ Settings related to bus controller are defined in this section.
    4. `no_control`
   
   The value `headway_based` is commonly used as the consecutive buses of the same line maintain a specific headway, hence avoiding bus bunching.   
-   
-The generated pathsets which are an input are passed to SimMobilityST through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_ShortTerm.xml as follows.     
-`<path-set-config-file value=<file-path> />`       
-This file is explained in detail in (**) section.   
-   
-The _travel_time_update_ specifies the time interval for which the output file link_travel_time will be updated.  
-`<travel_time_update interval= "300" alpha= "0.5" />`     
-   
+
+### path-set-config-file:
+
+The configurations related to path choice/path set are defined in a separate configuration file. The path of this file is defined in this section    
+``` xml 
+ <path-set-config-file value=<file-path> />
+```
+### travel_time_update:
+The settings for travel time update interval is specified in this section.
+``` xml 
+<travel_time_update interval= "300" alpha= "0.5" />
+```
+### loop-detector_counts:
 The _loop-detector_counts_, if enabled, outputs the vehicles counted by every loop detector, accumulated over the given period of time (in milliseconds) into VehicleCounts.csv file.  
 `<loop-detector_counts frequency= <user_defined_value> outputEnabled= "false" file-name= <file-path> />`   
   
