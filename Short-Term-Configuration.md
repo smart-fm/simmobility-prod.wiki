@@ -217,7 +217,7 @@ The `network` specifies the location from where the road network is loaded.
 * `network_source`: Specify whether the road network is loaded from `database` or `xml` in `value` tag
 * `network_xml_file_input`: If the network is loaded from `xml`, specify the path of road network input file in the `value` tag
 * `network_xml_file_output`: If the network is loaded from `xml`, specify the file path where the network output is written in the `value` tag
-* `network_database`: If the network is loaded from `database`, specify the [database connection id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-connections), [login credential id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-login-credentials) and procedure mappings id in `database`, `credentials` and `proc_map` tags respectively
+* `network_database`: If the network is loaded from `database`, specify the [database connection id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-connections), [login credential id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-login-credentials) and [procedure mappings](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#db_proc_groups) id in `database`, `credentials` and `proc_map` tags respectively
   
 #### generic_props:
 
