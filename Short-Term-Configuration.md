@@ -337,13 +337,28 @@ The configurations related to path choice/path set are defined in a separate con
  <path-set-config-file value=<file-path> />
 ```
 ### travel_time_update:
-The settings for travel time update interval is specified in this section.
+
+SimMobility uses historical travel time (link travel time) to compute the route choice during simulation. The average of time taken by vehicles crossing a link during the given interval is computed and stored in a file.
+
 ``` xml 
 <travel_time_update interval= "300" alpha= "0.5" />
 ```
+* `interval`: Travel time update interval. The unit is seconds
+* `alpha`: Bias given to current simulation travel time vs the data already stored in database. The scale is from 0 to 1.
+
 ### loop-detector_counts:
-The _loop-detector_counts_, if enabled, outputs the vehicles counted by every loop detector, accumulated over the given period of time (in milliseconds) into VehicleCounts.csv file.  
-`<loop-detector_counts frequency= <user_defined_value> outputEnabled= "false" file-name= <file-path> />`   
-  
-The _short-term_density-map_, if enabled. outputs the density of vehicles at every road segment at the end of update interval (in milliseconds).   
-`<short-term_density-map updateInterval= <user_defined_value> outputEnabled="true" file-name=<file-path> />`           
+
+Loop detectors are the sensors that are placed in every signalized intersection to count the vehicles crossing an intersection. Settings related to these sensors are defined in this section
+``` xml
+<loop-detector_counts frequency="900000" outputEnabled="true" file-name="VehicleCounts.csv"/>
+```
+* `frequency`: Interval at which the counter is reset. The unit is milli-seconds
+* `outputEnabled`: If set `true`, the SimMobility will produce the vehicle counts in signalized intersections
+* `file-name`: File path where the output should be produced
+
+### short-term_denisty-map:
+
+This section contains the settings for measuring the road segment density (veh/km/lane)   
+``` xml 
+<short-term_density-map updateInterval="<user_defined_value>" outputEnabled="<true/false>" file-name="<file-path>"/>
+```
