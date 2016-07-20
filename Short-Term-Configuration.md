@@ -373,3 +373,34 @@ Settings to enable/disable AMOD (Autonomous Mobility On Demand) module while run
 ``` xml
  <amodcontroller enabled="<true/false>"/>
 ```
+### assignmentMatrix:
+
+Settings related to assignment matrix generation is defined in this section
+
+``` xml
+<assignment_matrix enabled="<true/false>" file-name="<file_path>"/>
+```
+* `enabled`: Set `true` to generate assignment matrix, otherwise set `false`
+* `file-name`: File path where the assignment matrix output to be generated
+
+### od_travel_time:
+
+SimMobility produces average travel time taken for a Origin-Destination pair. Settings related to this feature is defined in this section. The travel times are grouped based on the start time of the trip
+
+``` xml
+<od_travel_time enabled="<true/false>" file-name="<file_path>" interval="<time_interval_in_ms>"/>
+```
+* `enabled`: Set `true` to generate OD travel time, otherwise set `false`
+* `file-name`: File path where the OD travel time output to be generated
+* `interval`: Interval at which the average time is calculated. The unit is milli-seconds
+
+### segment_travel_time
+
+SimMobility produces average travel time taken for a vehicle to cross a road segment. Settings related to this feature is defined in this section
+
+``` xml
+<segment_travel_time enabled="<true/false>" file-name="<file_path>" interval="<time_interval_in_ms>"/>
+```
+* `enabled`: Set `true` to generate segment travel time, otherwise set `false`
+* `file-name`: File path where the segment travel time output to be generated
+* `interval`: Interval at which the average time is calculated. The unit is milli-seconds
