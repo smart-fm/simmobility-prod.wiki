@@ -353,7 +353,7 @@ Loop detectors are the sensors that are placed in every signalized intersection 
 <loop-detector_counts frequency="900000" outputEnabled="true" file-name="VehicleCounts.csv"/>
 ```
 * `frequency`: Interval at which the counter is reset. The unit is milli-seconds
-* `outputEnabled`: If set `true`, the SimMobility will produce the vehicle counts in signalized intersections
+* `outputEnabled`: If set `true`, the SimMobility will produce vehicle counts output for the signalized intersections
 * `file-name`: File path where the output should be produced
 
 ### short-term_denisty-map:
@@ -362,3 +362,6 @@ This section contains the settings for measuring the road segment density (veh/k
 ``` xml 
 <short-term_density-map updateInterval="<user_defined_value>" outputEnabled="<true/false>" file-name="<file-path>"/>
 ```
+* `updateInterval`: Interval at which the measurement is reset. The unit is milli-seconds
+* `outputEnabled`: If set `true`, the SimMobility will produce the segment density outputs
+* `file-name`: File path where the output should be produced
