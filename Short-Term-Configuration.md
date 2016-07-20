@@ -365,3 +365,11 @@ This section contains the settings for measuring the road segment density (veh/k
 * `updateInterval`: Interval at which the measurement is reset. The unit is milli-seconds
 * `outputEnabled`: If set `true`, the SimMobility will produce the segment density outputs
 * `file-name`: File path where the output should be produced
+
+### amodcontroller:
+
+Settings to enable/disable AMOD (Autonomous Mobility On Demand) module while running the simulation
+
+``` xml
+ <amodcontroller enabled="<true/false>"/>
+```
