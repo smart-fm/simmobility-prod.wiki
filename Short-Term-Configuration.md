@@ -135,35 +135,24 @@ This file consists of multiple sections:
 
 ### db_proc_groups:
 
-This section contains the configuration for loading the road network and trip chains (agent data) from the database. The user can define multiple road network/trip chain configurations
-```
+This section contains the configuration for loading the road network and trip chains (agent data) from the database. The user can define multiple road network/trip chain configurations. Each configuration is grouped in a `proc_map` tag  and given an ID.
+
+``` xml
 <db_proc_groups>          
-     <proc_map id="simmobilitycity" format="aimsun" >   
-       <mapping name="nodes" procedure="get_nodes()" />    
-       <mapping name="links" procedure="get_links()" />          
-       <mapping name="turning_groups" procedure="get_turning_groups()" />              
-       <mapping name="turning_paths" procedure="get_turning_paths()" />            
-       <mapping name="turning_polylines" procedure="get_turning_polylines()" />            
-       <mapping name="turning_conflicts" procedure="get_turning_conflicts()" />            
-       <mapping name="road_segments" procedure="get_road_segments()" />          
-       <mapping name="segment_polylines" procedure="get_segment_polylines()" />        
-       <mapping name="lanes" procedure="get_lanes()" />       
-       <mapping name="lane_polylines" procedure="get_lane_polylines()" />        
-       <mapping name="lane_connectors" procedure="get_lane_connectors()" />          
-       <mapping name="bus_stops" procedure="get_bus_stops()" />      
-       <mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_dispatch_freq()" />      
-       <mapping name="pt_bus_routes" procedure="get_pt_bus_routes()" />      
-       <mapping name="pt_bus_stops" procedure="get_pt_bus_stops()" />         
-       <mapping name="erp_gantry_zone" procedure="get_erp_gantry_zone()" />          
-       <mapping name="erp_section" procedure="get_erp_section()" />            
-       <mapping name="erp_surcharge" procedure="get_erp_surcharge()" />       
-       <mapping name="trip_chains" procedure="get_trip_chains()" />  
+     <proc_map id="<proc_map_id>" format="<network_format>" >   
+       <mapping name="<mapping_name>" procedure="<stored_procedure_name>" />      
      </proc_map>         
-     .        
-     .        
-     .             
+     ...      
+     ...
 </db_proc_groups>    
 ```      
+
+Under the `proc_map` tag, mappings related to the road network and agent data is defined. The agent data will be loaded from stored procedure with mapping name 'trip_chains'.
+
+``` xml
+ <mapping name="trip_chains" procedure="get_trip_chains"/>
+```
+The stored procedure mappings for road network is explained [here](https://github.com/smart-fm/simmobility/wiki/Specifying-the-Road-Network#how-to-supply-the-network-through-the-database)
    
 ### system:
 
