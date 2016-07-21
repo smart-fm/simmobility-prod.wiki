@@ -27,8 +27,10 @@ The trains are identified by their trainId and trainLine since the trainIds are 
 
 10.**get_nextPlatform**(int trainId,string lineId)-This Api returns the next platform of a given train.The term next platform means the nearest platform at which the train is approaching or the platform where the train is currently waiting.
 
-11.**get_ActiveTrainsSize**(string lineId)-This Api gets all the active trains running at a particular line or waiting at platforms at that line.
+11.**get_ActiveTrainsSize**(string lineId)-This Api gets the number of active trains running at a particular line or waiting at platforms at that line.
 
-12.
+12.**get_ActiveTrainByIndex**(int index,string lineId)-This Api gets the trainId of a given train by the index of the train in the list.This is basically used to get all active trains' ids in a particular line.To use this Api first get the size of active trains for a given line and then iterate till the size of the list of active trains and invoke this Api to get the trainIds from the list by the index.
+
+13.**perform_Disruption**(string startStation,string endStation,string time)-This performs disruption at a particular time.The parameters **startstation** and **endstation** indicate the first and last platforms of disrupted region.The call to this simulates the disruption scenario automatically where the trains move to closest next platform,force alights the passengers and wait there.If the trains are stuck between platforms(that is the train ahead is already at the next platform) then it ignores and safe distance and safe headway and gets very close to the train ahead, likewise the subsequent trains behind it get close the same way,force alights the passengers and waits there.If the train is at the train at the platform before the first platform of disrupted region then it force alights all the passengers and takes the Uturn to opposite platform on the opposite line.   
 
   
