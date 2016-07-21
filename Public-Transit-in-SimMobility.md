@@ -3,3 +3,6 @@ SimMobility take public transportation as input, currently the two kinds of publ
 [Bus Controller](https://github.com/smart-fm/simmobility/wiki/Bus-Controller)
 
 [Train Controller](https://github.com/smart-fm/simmobility/wiki/Train-Controller)
+
+[Service Controller](https://github.com/smart-fm/simmobility/wiki/Service-Controller)
+
