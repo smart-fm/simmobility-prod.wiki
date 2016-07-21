@@ -22,7 +22,8 @@ Mid-term preday has two modes of execution - logsum and simulation. All necessar
 ### Within-Day     
 #### demand 
 * [day activity schedule] (https://github.com/smart-fm/simmobility/wiki/Day-Activity-Schedule)
-* [route-choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice-(MidTerm))    
+* [route-choice] (https://github.com/smart-fm/simmobility/wiki/Route-choice:-public-transit-and-private)  
+* Withinday feedback tables  
                
 #### supply     
 * [road network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-(MidTerm))    
