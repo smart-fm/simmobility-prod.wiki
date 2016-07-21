@@ -123,6 +123,6 @@ The choice set for this includes the set of all feasible paths for the public tr
 In vehicle travel times, indicator for walking leg, waiting time, number of transfers, cost for travel and path size logit are part of the utility equation. Please refer to ptrc.lua for more details. 
 
 **Private route choice (pvtrc.lua)**
-The choice set for private vehicle include the set of all feasible paths for private individual cars. A multinomial logit model is used in the lua functions existing in the file pvtrc.lua. 
+The choice set for private vehicle include the set of all feasible paths for private individual cars. A multinomial logit model is used in the lua functions existing in the file pvtrc.lua.
 
 ***
