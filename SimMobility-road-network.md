@@ -17,6 +17,3 @@ The building blocks of SimMobility road network are described below.
 
 In [Database Design's supply schema] (https://github.com/smart-fm/simmobility/wiki/Database-Design), showed that the table structures of road network. 
 The definition of every attributes had described at [here] (https://docs.google.com/spreadsheets/d/15DkLGNyq31sgK4N_v6FrcHjbj8kOsyKBFTtfZnoYakI/edit#gid=0).
-
-
-# Loader
