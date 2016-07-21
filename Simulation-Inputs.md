@@ -9,6 +9,7 @@
  
 ## Mid-term
 ### Pre-Day   
+Mid-term preday has two modes of execution - logsum and simulation. All necessary logsums from preday choice models are pre-computed in the logsum mode. The simulation mode uses these pre-computed logsums as it iterates through the system of choice models to build an [activity schedule] (https://github.com/smart-fm/simmobility/wiki/Day-activity-schedule) for each individual in the population. The procedure to switch between these two modes is explained [here] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration#preday). The inputs required for each of the two modes are listed below. 
 #### logsum mode        
 * [population] (https://github.com/smart-fm/simmobility/wiki/Population)  
 * [socio-demographics] (https://github.com/smart-fm/simmobility/wiki/Socio-Demographics)        
