@@ -94,7 +94,7 @@ The speed-density function produce the speed value used for individual vehicle o
 ``` 
 Each link has a property which indicate the category of the speed-density relationship, the each segment follow the parent link's category to calculate the vehicle's speed using the above configurable parameters in this section.
 
-**Dwell time model for bus**
+**Dwell-time model for public bus**
 When passengers do the boarding and alighting at the bus stop in mid-term simulation, dwell-time model produce the stopping time at the bus stop during that time passengers will do the boarding or alighting. Currently in the mid-term simulation, the dwell-time model is that dwell-time is equal to uniform_distribution(minimal_fixed_time, maximal_fixed_time) + max(number of boarding people. number of alighting people) * uniform_distribution(minimal individual time, maximal individual time), in the above formula, the minimal_fixed_time, maximal_fixed_time, minimal individual time,   maximal individual time can be configurable in the file `simrun_MidTerm.xml` as following elements:
 
 ```xml
@@ -103,11 +103,18 @@ When passengers do the boarding and alighting at the bus stop in mid-term simula
         </dwell_time_parameters>
 ``` 
 
+**Capacity setting for public bus**
+The public buses have capacity, when person want to board onto the arriving bus, the occupation must be check first. If the arriving bus is full, the waiting person can not board. The capacity setting can be found in the configuration file `simrun_MidTerm.xml` in the following element, currently the default value of bus's capacity is 100, user can change this value as you want:
+
+```xml
+        <bus_default_capacity value="100"/>
+```
+
 **Pedestrian model**
 Currently pedestrian walk at fixed speed from original node to destination node. The walking speed can be configurable in the file `simrun_MidTerm.xml` as the same element as the following, currently the default value of pedestrian walking speed is 5.0 km/h, user can change this configurable value:
 
 ```xml
-<pedestrian_walk_speed value="5.0"/>
+      <pedestrian_walk_speed value="5.0"/>
 ```
 
 **Public route choice model (ptrc.lua)**
