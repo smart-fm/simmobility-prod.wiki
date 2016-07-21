@@ -42,4 +42,10 @@ Note-Disruption can also be done by lua scripting invoking various Apis based on
 
 17.**insert_UnscheduledTrainTrip**(string lineId,string startTime,string startStation)-This Api inserts a train at the time specified which is not listed in the schedule of regular dispatch .The unscheduled trains are pushed into different queue than scheduled trains and they are given higher priority than scheduled trains.The trains can start their trip at any platform on the route not necessary at the first platform of the route.Before sending the train to platform the safe distance of trains ahead of it and behind it are checked and if they are maintained only then the train is send to platform. 
 
+18.**set_DisruptedPlatforms**(string startStation,string endStation,string lineID)-This Api sets the disruption at the platforms at a particular line at particular stretch of platforms from platform of start station to platform of end station. 
+
+19.**get_DisruptedPlatforms**(string lineID,int index)-This Api gets the disrupted platform by index from the list of disrupted platforms of a particular line.This is used while iterating over the list of disrupted platforms.Get the number of disrupted platforms and then iterate till the number invoking the the Api to get each disrupted platform. 
+
+20.**get_DisruptedPlatformsSize**(string lineId)-This Api gets the number of disrupted platforms at a particular line.
+
   
