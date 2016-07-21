@@ -93,7 +93,16 @@ The speed-density function produce the speed value used for individual vehicle o
         </speed_density_params>
 ``` 
 Each link has a property which indicate the category of the speed-density relationship, the each segment follow the parent link's category to calculate the vehicle's speed using the above configurable parameters in this section.
- 
+
+**Dwell time model for bus**
+When passengers do the boarding and alighting at the bus stop in mid-term simulation, dwell-time model produce the stopping time at the bus stop during that time passengers will do the boarding or alighting. Currently in the mid-term simulation, the dwell-time model is that dwell-time is equal to uniform_distribution(minimal_fixed_time, maximal_fixed_time) + max(number of boarding people. number of alighting people) * uniform_distribution(minimal individual time, maximal individual time), in the above formula, the minimal_fixed_time, maximal_fixed_time, minimal individual time,   maximal individual time can be configurable in the file `simrun_MidTerm.xml` as following elements:
+
+```xml
+        <dwell_time_parameters>
+        <parameters value="0.0, 0.0, 2.0, 3.0"/>
+        </dwell_time_parameters>
+``` 
+
 **Pedestrian model**
 Currently pedestrian walk at fixed speed from original node to destination node. The walking speed can be configurable in the file `simrun_MidTerm.xml` as the same element as the following, currently the default value of pedestrian walking speed is 5.0 km/h, user can change this configurable value:
 
