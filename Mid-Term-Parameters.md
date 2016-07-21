@@ -78,10 +78,17 @@ Variables included in the specification can be categorized into two, the first r
 ### Within-Day Models
 The within-day module of the mid-term simulator is designed to simulate travelers’ various decision making process before and during their trips. The pre-trip behavior model converts the day activity schedule into more detail travel itinerary which is traveler trip chain through a series of choice models. Then the traveler trip chain is feed into a multi-modal supply simulator where the actual movement trajectories are simulated. The within-day module is an event driven system where all the behavior models are triggered by assorted events. From traveler’s perspective, the simulation flow is driven by a cycle called within-day simulation cycle which is divided into two distinct states: performing activity and undertaking a trip. When a traveler is performing activity, incoming events are handled by corresponding pre-trip behavior models; while when a traveler is undertaking a trip, events are handled by en-route behavior models.
 
-**Public route choice model (pvtrc.lua)**
+**Pedestrian model**
+Currently pedestrian walk at fixed speed from original node to destination node. The walking speed can be configurable in the `simrun_MidTerm.xml` as the same element as the following, currently the default value of pedestrian walking speed is 5.0 km/h, user can change this configurable value:
+
+```xml
+<pedestrian_walk_speed value="5.0"/>
+```
+
+**Public route choice model (ptrc.lua)**
 The choice set for this includes the set of all feasible paths for the public transportation system and varies from individual to individual. A multinomial logit model is used.
 
-In vehicle travel times, indicator for walking leg, waiting time, number of transfers, cost for travel and path size logit are part of the utility equation. Please refer to pvtrc.lua for more details. 
+In vehicle travel times, indicator for walking leg, waiting time, number of transfers, cost for travel and path size logit are part of the utility equation. Please refer to ptrc.lua for more details. 
 
 
 
