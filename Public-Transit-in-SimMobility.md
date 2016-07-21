@@ -1,3 +1,5 @@
 SimMobility take public transportation as input, currently the two kinds of public transit can be simulated in the SimMobility, buses and trains. User can activate the buses or trains simulation from input data. 
 
+[Bus Controller](https://github.com/smart-fm/simmobility/wiki/Bus-Controller)
 
+[Train Controller](https://github.com/smart-fm/simmobility/wiki/Train-Controller)
