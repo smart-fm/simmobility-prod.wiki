@@ -23,4 +23,8 @@ The trains are identified by their trainId and trainLine since the trainIds are 
 
 8.**get_Opposite_LineId**(string lineId)-This Api is specific to train controller.This Api gets the opposite line of a particular train line.eg if the train line is NE_1 then it returns NE_2 and vice versa.If train line is Ew_1 then it returns EW_2 and vice versa 
 
+9.**get_distancetoNextPlatform**(string lineId,int trainId)-This gets the distance of a train to next platform.If the combination of trainId and lineId inputed is invalid then it returns -1.
+
+10.
+
   
