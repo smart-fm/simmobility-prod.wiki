@@ -3,6 +3,10 @@ A person who wants to travel from one location to another decides the route to b
 
 ##Pathsets
 As it is fairly common for multiple agents to have the same origin and destination, the path-set for such agents will be the same. In order to avoid computing the same path-set for multiple agents, the path-set for all the trips in the simulation is pre-computed and stored in the database. For smaller sized networks, it may even be possible to pre-compute and store the path-set for all possible OD pairs. Path-set generation is explained [here](https://github.com/smart-fm/simmobility/wiki/Pathset-generation) 
+
+##Is Enabling Route Choice Mandatory?
+No!  
+SimMobilityST has the capability to compute shortest paths (distance based) on the fly. When the route choice is left disabled, all agents compute the shortest paths from their respective origins to their destinations. To ensure that the route choice is disabled, confirm that _enabled_ fields mentioned in step 4 of the next section are set to _false_
     
 ## Enabling Private Traffic Route Choice
 1. In the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml), provide the location of the path-set configuration file  
