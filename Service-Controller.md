@@ -6,6 +6,7 @@ Service Controller is a sub component of Train Controller which will be exposed 
 The trains are identified by their trainId and trainLine since the trainIds are unique in a train line at a given point of time.Every Api whose function is to get or set any property of a specific train, its default parameters would be the trainId and the trainLine.
 
 ### Here are the Apis implemented
+
 1. **reset_SafeHeadway_Sec**(double sec,int trainId,std::string lineId)-This resets the safe headway seconds of a given train in a given train line.Headway is the time required for the train to reach the train ahead 
 
 2.**reset_SafeOperation_Distance**(double distance,int trainId,std::string lineId)-This resets the safe of a given train from the train ahead in a given train line.
