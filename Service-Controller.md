@@ -3,4 +3,13 @@
 Service Controller is a sub component of Train Controller which will be exposed to the modeler by which modelers can modify the normal operation of the Train Controller and the trains.We provide a Lua interface to override the default behaviour of the Train Controller or define the logic for specific operation for all the train.Here we have various Apis exposed to perform specific operation in train system.If certain property of a train has to be changed for example to reset the safe distance there will be an Api called  **resetSafeDistance**(parameters).
 
 ### Identification Of Trains In System
-The trains are identified by their trainId and trainLine since the trainIds are unique in a train line at a given point of time.Every Api whose function is to get or set any property of train its default parameters would be the trainId and the trainLine  
+The trains are identified by their trainId and trainLine since the trainIds are unique in a train line at a given point of time.Every Api whose function is to get or set any property of a specific train, its default parameters would be the trainId and the trainLine.
+
+### Here are the Apis implemented
+1. **reset_SafeHeadway_Sec**(double sec,int trainId,std::string lineId)-This resets the safe headway seconds of a given train in a given train line.Headway is the time required for the train to reach the train ahead 
+
+2.**reset_SafeOperation_Distance**(double distance,int trainId,std::string lineId)-This resets the safe of a given train from the train ahead in a given train line.
+
+3.**force_Release_Passenegers**(int trainID,std::string lineId,bool action)-This sets or unsets the force release passengers flag(signal) for a train.When the flag is set to true the train force alights the passengers at the next platform.By default the flag is set to false and after force alighting the passengers the flag is set to false automatically.The modeller can also explicitly set the flag to false.  
+
+  
