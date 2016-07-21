@@ -17,6 +17,10 @@ The trains are identified by their trainId and trainLine since the trainIds are 
 
 5.**reset_HoldingTime_AtStation**(string platformName,double duration,int trainId,string lineId)- This resets the default dwell holding time of a train at station ,it ignores the dwell time if the holding duration is greater than the dwell time calculated.
 
-6.**terminateTrainService**(std::string lineId)-This Api is not specific to a particular train.This terminates the service of all the trains running at a particular time.The trains running at the given line are moved forward to the next platform ,where passengers are force alighted and the train is sent back to depot.Invoking this Api also prevents the dispatch of future trains in the system ,the ones already dispatched and queued for running are also sent back to depot.
+6.**terminateTrainService**(string lineId)-This Api is not specific to a particular train.This terminates the service of all the trains running at a particular time.The trains running at the given line are moved forward to the next platform ,where passengers are force alighted and the train is sent back to depot.Invoking this Api also prevents the dispatch of future trains in the system ,the ones already dispatched and queued for running are also sent back to depot.
+
+7.**get_DwellTime**(int trainId,string lineId,string stationId)-This Api returns the waiting time remaining of a train at a given line at a given station.If the train is not at that station then this Api return -1.
+
+8.
 
   
