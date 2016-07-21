@@ -25,6 +25,10 @@ The trains are identified by their trainId and trainLine since the trainIds are 
 
 9.**get_distancetoNextPlatform**(string lineId,int trainId)-This gets the distance of a train to next platform.If the combination of trainId and lineId inputed is invalid then it returns -1.
 
-10.
+10.**get_nextPlatform**(int trainId,string lineId)-This Api returns the next platform of a given train.The term next platform means the nearest platform at which the train is approaching or the platform where the train is currently waiting.
+
+11.**get_ActiveTrainsSize**(string lineId)-This Api gets all the active trains running at a particular line or waiting at platforms at that line.
+
+12.
 
   
