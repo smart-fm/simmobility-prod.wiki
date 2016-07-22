@@ -64,7 +64,7 @@ The output is generated from supply in the following CSV format.
 *  Dwell time: The dwell time of vehicle at that stop.
 
 ####waitingcount.csv   
-This output lists the number of passengers waiting at each PT stop in every update interval. The name of this file is configurable and is mentioned in _output_pt_statistics_ section of the _simrun_MidTerm.xml_ file as follows.   
+This output lists the number of passengers waiting at each PT stop in every update interval. The name of this file is configurable and is mentioned in _output_statistics_ section of the _simrun_MidTerm.xml_ file as follows.   
 `<waiting_count file="waitingcount.csv"/>`      
    
 The CSV file that is generated has following format.
