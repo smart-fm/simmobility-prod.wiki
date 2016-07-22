@@ -79,6 +79,10 @@ These states are returned as integers when the Api is invoked.
 
 30.**get_DisruptedState**(int trainId,string lineId)-This Api returns true if the train is waiting at the platform in disrupted region or before the platform(if there is a train ahead on the next platform or before it waiting for disruption to end) for the disruption to end.
 
+31.**set_SubsequentNextRequested**(int trainId,std::string lineId,int nextReq)-This Api stores the future next requested of a train.It updates subsequent_nextRequested variable which stores the future next requested.The train driver sets the next request from this variable if it is set to anything other than NO_REQUESTED.
+
+32.**setUnset_ForceAlightStatus**(int trainId,std::string lineId,bool status)-This Api sets or unsets the force Alight status.The force alight status is set when the train has force alighted all its passengers.Till the force alight status is unset **force_Release_Passenegers** cannot be invoked.Based on some criteria you can unset the force alight status.   
+
     
 
   
