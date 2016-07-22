@@ -1,4 +1,4 @@
-SimMobilityST requires a detailed representation of the road network. The details about the various components of the road network can be found [here](https://github.com/smart-fm/simmobility/wiki/Road-Network-and-Loader#road-network). The network components can be supplied in one of the following two ways:
+SimMobilityST requires a detailed representation of the road network. The details about the various components of the road network can be found [here](https://github.com/smart-fm/simmobility/wiki/SimMobility-road-network). The network components can be supplied in one of the following two ways:
 * Database
 * XML file  
 
