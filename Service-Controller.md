@@ -73,6 +73,12 @@ These states are returned as integers when the Api is invoked.
 27.**get_ForceAlightStatus**(int trainId,string lineId)-This Api gets the force alighted state.When **force_Release_Passenegers** is invoked it sets a boolean variable **forceAlighted** to true.This is set to prevent the consecutive force alight,so while the forceAlighted variable is set ,you cannot  set force alight signal by invoking **force_Release_Passenegers** Api.The forceAlight status has to be unset before invoking 
 **force_Release_Passenegers**.
 
+28.**clear_Disruption**(string lineId)-This Api sets the disrupted platforms on a particular line to normal state.
+
+29.**isStranded_DuringDisruption**(int trainId,string lineId)-This Api returns true if the train has stopped between the platforms during the disruption,that is if the specified train is not able to make it up to the platform as there is already a train ahead of it stopped at platform or before it waiting for disruption to end.
+
+30.**get_DisruptedState**(int trainId,string lineId)-This Api returns true if the train is waiting at the platform in disrupted region or before the platform(if there is a train ahead on the next platform or before it waiting for disruption to end) for the disruption to end.
+
     
 
   
