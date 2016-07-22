@@ -46,6 +46,10 @@ Note-Disruption can also be done by lua scripting invoking various Apis based on
 
 19.**get_DisruptedPlatforms**(string lineID,int index)-This Api gets the disrupted platform by index from the list of disrupted platforms of a particular line.This is used while iterating over the list of disrupted platforms.Get the number of disrupted platforms and then iterate till the number invoking the the Api to get each disrupted platform. 
 
-20.**get_DisruptedPlatformsSize**(string lineId)-This Api gets the number of disrupted platforms at a particular line.
+20.**get_DisruptedPlatformsSize**(string lineId)-This Api returns the number of disrupted platforms at a particular line.
+
+21.**get_Platform_By_Offset**(int trainId,string lineId,int offset)-This Api returns the platform by the offset,that is the platform after the offset number specified from the platform the train is currently approaching or from the platform the train is currently waiting.
+
+22.**SetUnsetUturnFlag**(int trainId,std::string lineId,bool takeUturn)-This Api sets or unsets Uturn signal to a particular train.When the Uturn signal is set the train takes a U turn to opposite platform on the opposite line after its dwell time has elapsed on the platform its currently approaching or waiting at.  
 
   
