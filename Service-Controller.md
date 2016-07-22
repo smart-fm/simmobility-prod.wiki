@@ -81,7 +81,7 @@ These states are returned as integers when the Api is invoked.
 
 31.**set_SubsequentNextRequested**(int trainId,std::string lineId,int nextReq)-This Api stores the future next requested of a train.It updates subsequent_nextRequested variable which stores the future next requested.The train driver sets the next request from this variable if it is set to anything other than NO_REQUESTED.
 
-32.**setUnset_ForceAlightStatus**(int trainId,std::string lineId,bool status)-This Api sets or unsets the force Alight status.The force alight status is set when the train has force alighted all its passengers.Till the force alight status is unset **force_Release_Passenegers** cannot be invoked.Based on some criteria you can unset the force alight status.   
+32.**setUnset_ForceAlightStatus**(int trainId,std::string lineId,bool status)-This Api sets or unsets the force Alight status.The force alight status is set when the train has force alighted all its passengers.Till the force alight status is unset **force_Release_Passenegers** cannot be invoked.Based on some criteria you can unset the force alight status.This is basically to prevent the action of consecutive invoking of force alight status,that is while the train is force alighting or already force alighted the passengers ,invoking it again tampers the dwell time of the train at the station.  
 
     
 
