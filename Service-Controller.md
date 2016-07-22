@@ -58,7 +58,7 @@ Note-Disruption can also be done by lua scripting invoking various Apis based on
 
 25.**set_IgnoreSafeDistance**(int trainId,string lineId,bool ignore)-This Api sets a signal to ignore or consider the safe distance of the train ahead to calculate the effective speed ,acceleration and moving distance.It just sets the signal to make the safe distance criteria insignificant or take into consideration rather than changing the actual value of safe distance.
 
-26.set_IgnoreSafeHeadway(int trainId,string lineId,bool ignore)-This Api sets a signal to ignore or consider the safe headway of the train ahead to calculate the effective speed ,acceleration and moving distance.It just sets the signal to make the safe headway criteria insignificant or take into consideration rather than changing the actual value of safe headway. 
+26.**set_IgnoreSafeHeadway**(int trainId,string lineId,bool ignore)-This Api sets a signal to ignore or consider the safe headway of the train ahead to calculate the effective speed ,acceleration and moving distance.It just sets the signal to make the safe headway criteria insignificant or take into consideration rather than changing the actual value of safe headway. 
 
     
 
