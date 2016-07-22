@@ -33,7 +33,7 @@ select * from upsert_realtime('/full/path/to/output/file','supply.link_travel_ti
 For subsequent simulations, this updated link_travel_time table provides guidance for private and public transit route choice by allowing agents to estimate travel times of the paths in their pathset. 
 
 ###pt_stop_stats
-The pt_stop_stats table collects, for every five minute interval of the day, every bus line and train line and for every bus stop and train station the dwell time and number of arrivals of the PT line and waiting time and number of persons boarding at the PT stop.  
+For every five minute interval of the day, for every bus/train line and for every bus stop/train station, the pt_stop_stats table tracks average dwell time and number of arrivals of the bus/train line. It also tracks the average waiting time and number of persons boarding at each stop for each bus/train line for every interval.  
 
 The structure of the table is described below.   
 
