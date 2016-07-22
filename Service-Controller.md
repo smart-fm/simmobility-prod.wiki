@@ -70,6 +70,9 @@ These states are returned as integers when the Api is invoked.
 
 26.**set_IgnoreSafeHeadway**(int trainId,string lineId,bool ignore)-This Api sets a signal to ignore or consider the safe headway of the train ahead to calculate the effective speed ,acceleration and moving distance.It just sets the signal to make the safe headway criteria insignificant or take into consideration rather than changing the actual value of safe headway. 
 
+27.**get_ForceAlightStatus**(int trainId,string lineId)-This Api gets the force alighted state.When **force_Release_Passenegers** is invoked it sets a boolean variable **forceAlighted** to true.This is set to prevent the consecutive force alight,so while the forceAlighted variable is set ,you cannot  set force alight signal by invoking **force_Release_Passenegers** Api.The forceAlight status has to be unset before invoking 
+**force_Release_Passenegers**.
+
     
 
   
