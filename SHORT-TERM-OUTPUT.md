@@ -18,10 +18,10 @@ The number of vehicles counted by every loop detector, accumulated over the spec
 `<loop-detector_counts frequency= <user_defined_value> outputEnabled= "false" file-name= <file-path> />`   
 If _outputEnabled_ is set to false, the file will not be generated. If it is set to true, loop detector counts will be output to the file that is mentioned in the _file-name_ path. The generated output file format is given below:
 
-| TimeStep | IntersectionId | SegmentId | LaneId | VehicleCount | 
-|---|---|---|---|---|    
 *  TimeStep: *Loop detector count freqeuncy, units in millisecond.*
 *  IntersectionId: *Traffic signal id.*
+*  SegmentId.
+*  LaneId.
 *  VehicleCount: *The count of vehicles per lane.*
 
         
@@ -31,10 +31,9 @@ The density of vehicles at every road segment is updated in the file at the end 
 `<short-term_density-map updateInterval= <user_defined_value> outputEnabled="true" file-name=<file-path> />`           
 If _outputEnabled_ is set to false, the file will not be generated. If it is set to true, vehicle density will be output to the file that is mentioned in the _file-name_ path. The generated output file format is given below:
 
-| CurrentTick | SegmentId | Density |   
-|---|---|---|      
-*  CurrentTick: *Interval of recordings road density, no units.* 
-*  Density: *No. of vechiles per lane per kilometer.*
+*  CurrentTick: *Interval of recordings road density, no units.*
+*  SegmentId.
+*  Density: *No. of vechiles per lane per kilometer*
 
    
 ####Link_Travel_Time.csv 
@@ -42,7 +41,9 @@ If _outputEnabled_ is set to false, the file will not be generated. If it is set
 The amount of time a vehicle takes to travel a specific link at a certain point of time is updated in this file. The time step for which this file should be updated is mentioned in _travel_time_update_ in the _simrun_ShortTerm.xml_ file as follows.  
 `<travel_time_update interval= "300" alpha= "0.5" />`  
 The file that is generated is later used to update the link_travel_time table in supply schema of the database. These simulated travel time information is fed back into the network as an input. The generated output file format is given below:
-
-| LinkId | DownstreamLinkId | StartTime | EndTime | TravelTime | 
-|---|---|---|---|---|        
-*  TravelTime: *The travel time of the link in seconds.*
+    
+*  LinkId.
+*  DownstreamLinkId.
+*  StartTime
+*  EndTime.
+*  TravelTime: *The travel time of the link, (units: seconds).*
