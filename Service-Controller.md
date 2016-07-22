@@ -52,8 +52,17 @@ Note-Disruption can also be done by lua scripting invoking various Apis based on
 
 22.**setUnset_Uturn**(int trainId,string lineId,bool takeUturn)-This Api sets or unsets Uturn signal to a particular train.When the Uturn signal is set the train takes a U turn to opposite platform on the opposite line after its dwell time has elapsed on the platform its currently approaching or waiting at.
 
-23.**get_NextRequested**(int trainId,string lineId)-This Api returns the next requested for a particular train.Next Requested is the action the train is supposed to take in the next frame tick.The next requested can be NO_REQUESTED,REQUESTED_AT_PLATFORM,REQUESTED_WAITING_LEAVING,REQUESTED_LEAVING_PLATFORM,REQUESTED_TAKE_UTURN,
-REQUESTED_TO_PLATFROM,REQUESTED_TO_DEPOT.These states are returned as integers when the Api is invoked.
+23.**get_NextRequested**(int trainId,string lineId)-This Api returns the next requested for a particular train.Next Requested is the action the train is supposed to take in the next frame tick.
+
+The next requested can be
+NO_REQUESTED
+REQUESTED_AT_PLATFORM
+REQUESTED_WAITING_LEAVING
+REQUESTED_LEAVING_PLATFORM
+REQUESTED_TAKE_UTURN
+REQUESTED_TO_PLATFROM
+REQUESTED_TO_DEPOT.
+These states are returned as integers when the Api is invoked.
 
 24.**get_TrainId_TrainAhead**(int trainId,string lineId)-This Api returns the trainId of the train ahead of the train specified on the same line.If there is no train ahead of it then it returns -1.
 
