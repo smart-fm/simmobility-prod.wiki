@@ -1,4 +1,4 @@
-The user should supply the following settings in this file:
+**simrun_ShortTerm.xml** is a configuration file specific to short-term. Users should supply the following settings in this file:
 - Database/File from which the network/tripchain(agent) is loaded
 - The road network configuration
 - The order in which the agents are loaded from each sources (database/file/...)
