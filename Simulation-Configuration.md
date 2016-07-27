@@ -1,4 +1,4 @@
-The simulation.xml file is a common configuration file for short-term and mid-term. The user can configure the following settings in this file:
+The **simulation.xml** file is a common configuration file for short-term and mid-term. The user can configure the following settings in this file:
 - Database connection information from where the network and demand is loaded
 - Login credentials for the database
 - Simulation start time, end time and granularity
