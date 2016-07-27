@@ -1,8 +1,3 @@
-To run SimMobility Short-Term, the user should pass the following configuration files.
-* **simulation.xml:** This file contains the settings for database and simulation runtime
-* **simrun_ShortTerm.xml:** This file contains the settings for road network, simulation outputs and system configuration
-
-## simrun_ShortTerm.xml:
 The user should supply the following settings in this file:
 - Database/File from which the network/tripchain(agent) is loaded
 - The road network configuration
