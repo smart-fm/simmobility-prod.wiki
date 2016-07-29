@@ -1,4 +1,4 @@
-# Instructions to install and execute SimMobility
+### Instructions to install and execute SimMobility
 > NOTE: The following instructions works for Ubuntu version 14.04 or higher  
 
 1. Download the SimMobility [executable] (https://drive.google.com/file/d/0B3DGIMFTIkyOOEJMZVltTDc1R1k/view?usp=sharing). **NOTE**: Only the mid-term executable is provided for now.  
