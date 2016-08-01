@@ -126,12 +126,7 @@ _subtrip_travel_metrics_output_ and _screen-line-count_, when enabled produce th
 <subtrip_travel_metrics_output enabled="true" file="subtrip_level_travel_metrics.csv" />
 <screen-line-count interval="900" file-name="screenLineCount.txt" enabled="true" />
 ```   
-  
-The following section determines the run mode of SimMobilityMT.   
-```
-<mid_term_run_mode value="preday"/> 
-```  
-The values _mid_term_run_mode_ can take are "preday", "withinday" and "supply". As the name implies, _mid_term_run_mode_ is set to whatever model of SimMobilityMt one wants to run. For example, in order to run pre-day, _mid_term_run_mode_ should be set to preday. Although the values, "withinday" and "supply" run the same code, two different values are allowed for convenience.   
+   
    
 ### Supply:
 The `supply` holds the configuration settings that are specific to supply simulator.   
