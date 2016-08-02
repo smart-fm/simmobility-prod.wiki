@@ -121,14 +121,6 @@ This element is used, for testing purposes, to completely prevent any agent from
 <public_transit enabled="true"/>
 ```
 
-_subtrip_travel_metrics_output_ and _screen-line-count_, when enabled produce the corresponding output files.   
-   
-```
-<subtrip_travel_metrics_output enabled="true" file="subtrip_level_travel_metrics.csv" />
-<screen-line-count interval="900" file-name="screenLineCount.txt" enabled="true" />
-```   
-   
-   
 ### Supply:
 The `supply` holds the configuration settings that are specific to supply simulator.   
   
