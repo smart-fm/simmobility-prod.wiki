@@ -86,6 +86,7 @@ The _workers_ section is for specifying the workgroup types and pertinent proper
 <workers>
     <person count="7" granularity="5 seconds"/>
 </workers>
+```
 
 The only workgroup type that is used in mid-term at the moment is the person workgroup. This work group manages all person agents in the simulation and takes care of their processing. The `count` attribute is used to specify the number of threads to be created within this work group. The `granularity` attribute is used to specify the wall-clock time interval which this work group is to be processed in every time step of the simulation. The granularity must be a multiple of the base granularity specified in simulation.xml. 
 
