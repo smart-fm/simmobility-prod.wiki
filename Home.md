@@ -16,4 +16,4 @@
 * Extensions
 
 
-[New Menu](https://github.com/smart-fm/simmobility/wiki/Old menu)
+[New Menu](https://github.com/smart-fm/simmobility/wiki/New-Menu)
