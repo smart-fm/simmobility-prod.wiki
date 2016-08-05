@@ -11,5 +11,5 @@
 * Pre-day
 * Within-day
    - [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice)
-* [Supply] (images/MRT Design Document.pdf)
+* [Supply] (images/MRT_Design_Document.pdf)
 * Mid-term calibration
