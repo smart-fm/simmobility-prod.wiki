@@ -1,6 +1,10 @@
 
 <p align="center">
-  <img src="images/MT_framework.jpg" alt="framework image" />
+
+<a href="images/MT_framework.jpg"><img src="images/MT_framework.jpg"  height="200" width="300" ></a>
+
+
+ 
 </p>
 
 * [Overall Mid-term framework] (https://drive.google.com/open?id=0B7nY3SIrOWlSNUtfR0FWWEhuT2s)
