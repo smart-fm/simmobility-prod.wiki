@@ -1,1 +1,1 @@
-* [Train Movement] (images/MRT_Design_Document.pdf)
+* [Train Movement](images/MRT_Design_Document.pdf)
