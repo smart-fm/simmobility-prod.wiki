@@ -1,7 +1,7 @@
 
 <p align="center">
 
-<a href="images/MT_framework.jpg"><img src="images/MT_framework.jpg"  height="300" width="300" ></a>
+<a href="images/MT_framework.jpg"><img src="images/MT_framework.jpg"  height="300" width="250" ></a>
 
 
  
