@@ -19,4 +19,7 @@ The Message Bus in SimMobility also provide register or trigger any kinds of eve
 This kind of event can be triggered to other agents as soon as possible without any delay. An instantaneous event is a event which is meant to be received by other subscribers instantaneously (without any delay). This is of course possible only when the publisher and the subscriber are within the same thread apartment. When instantaneous events are triggered, the publishers and subscribers must be in the same thread context. This event message don't be put into message queue for subsequent distribution and processing.
 
 ### Global Event.
-This kind of event can be triggered to other agents which exists among different thread apartments. An global event is used to trigger events 
+This kind of event can be triggered to other agents which exists among different thread apartments. An global event is used to trigger events between active agents no matter with different thread contexts. Normally when an event message is triggered, this event message is first put into message queue for subsequent distribution and secondly delivered to the target subscribers in different thread context.
+
+### Time-based Event.
+This kind of event can be triggered to other in the future. A time-based event includes a temporal time-window which will expire at a given target time. This event message will be delayed to trigger only when the time-window inside time-based event already expires. 
