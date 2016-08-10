@@ -11,3 +11,12 @@ This kind of message can be sent to others as soon as possible without any delay
 
 ###Message with one frame-tick delay
 This kind od message can be post to global messages queue which will be delivered to the target agent in the next frame, for example, if the frame tick is 5 seconds, the message will arrive at the target agent after 5 seconds delay. This is when the sender and receiver are without the same thread apartment. 
+
+##Communication via Events
+The Message Bus in SimMobility also provide register or trigger any kinds of event between different active agents. An agent can scribe a given event and will get notified when this given event is triggered by the publisher.
+
+###Instantaneous Event (Local Event)
+This kind of event can be triggered to other agents as soon as possible without any delay. An instantaneous event is a event which is meant to be received by other subscribers instantaneously (without any delay). This is of course possible only when the publisher and the subscriber are within the same thread apartment. When instantaneous events are triggered, the publishers and subscribers must be in the same thread context. This event message don't be put into message queue for subsequent distribution and processing.
+
+### Global Event.
+This kind of event can be triggered to other agents which exists among different thread apartments. An global event is used to trigger events 
