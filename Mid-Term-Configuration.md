@@ -192,10 +192,6 @@ The `supply` section is followed by the `preday` section. This section holds the
         <!-- prints person ids and tour details in console for each person if enabled -->
         <console_output enabled="true"/>
 
-        <!-- Data source for population and logsums. Valid ids from the list constructs list in simulation.xml have to be specified -->
-        <population database="fm_remote_lt" credential="lt_cred"/>
-        <simmob_mt database="fm_remote" credential="fm_remote"/>
-
         <!-- table containing logsums for each individual in the population. 
              NOTE: This table is populated in logsum computation mode and used as input in simulation mode -->
         <logsum_table name="demand.preday_logsum"/>
