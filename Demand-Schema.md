@@ -1,17 +1,18 @@
 **das_ltpopulation - Daily activity schedule produced from pre-day (each record contains one activity and one trip)**					
 
-| person_id                 | Person id                                                                                                                                                                     |
-|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| tour_no                   | index of tour no in the day                                                                                                                                                   |
-| tour_type                 | Education, Other, Work or Shop                                                                                                                                                |
-| stop_no                   | index of the stop (activity location) number within the tour                                                                                                                  |
-| stop_type                 | Education, Home, Othert, Work or Shop                                                                                                                                         |
-| stop_location             | Destination node for the trip (activity location)                                                                                                                             |
-| stop_zone                 | Destination Zone for the trip                                                                                                                                                 |
+|column name                | Description                             |
+|------------------|--------------------------------------------------|
+| person_id                 | Person id                               |                                                   
+| tour_no                   | index of tour no in the day             |                                                                                                                                               |
+| tour_type                 | Education, Other, Work or Shop          |                                                                                                                                                |
+| stop_no                   | index of the stop (activity location) number within the tour |                                                                                                               |
+| stop_type                 | Education, Home, Othert, Work or Shop |                                                                                                                                     |
+| stop_location             | Destination node for the trip (activity location) |                                                                                                                           |
+| stop_zone                 | Destination Zone for the trip |                                                                                                                                                |
 | stop_mode                 | Mode by which the people reach at the destination (available modes are "Walk", "Motorcycle", "Taxi", "Car, "PrivateBus", "BusTravel, "Car Sharing 2", "MRT", "Car Sharing 3") |
-| primary_stop              | whether it is a primary stop                                                                                                                                                  |
-| arrival_time              | Planned arrival time at the stop location(in half hour time interval)                                                                                                         |
-| departure_time            | Planned departure time from stop location in half an hour time window                                                                                                         |
+| primary_stop              | whether it is a primary stop  |                                                                                                                                                |
+| arrival_time              | Planned arrival time at the stop location(in half hour time interval) |                                                                                                       |
+| departure_time            | Planned departure time from stop location in half an hour time window  |                                                                                                       |
 | prev_stop_location        | Origin node for the trip                                                                                                                                                      |
 | prev_stop_zone            | Origin zone for the trip                                                                                                                                                      |
 | prev_stop_departure_time  | planned departure time from the previous stop                                                                                                                                 |
@@ -19,8 +20,9 @@
 
 **amcosts - morning peak period travel cost from one traffic analysis zone to another**	
 
-| origin_zone      | Origin zone                                      |
+| Column name      | Description                                      |
 |------------------|--------------------------------------------------|
+| origin_zone      | Origin zone                                      |
 | destination_zone | destination zone                                 |
 | distance         | distant between the zones                        |
 | car_cost_erp     | Electronice road pricing cost between the zones  |
@@ -34,8 +36,9 @@
 
 **pmcosts - evening peak period travel cost from one traffic analysis zone to another**	
 
-| origin_zone      | Origin zone                                      |
+| Column name      | Description                                      |
 |------------------|--------------------------------------------------|
+| origin_zone      | Origin zone                                      |
 | destination_zone | destination zone                                 |
 | distance         | distant between the zones                        |
 | car_cost_erp     | Electronice road pricing cost between the zones  |
@@ -49,8 +52,9 @@
 
 **opcosts - off peak period travel cost from one traffic analysis zone to another**
 
-| origin_zone      | Origin zone                                      |
+| Column name      | Description                                      |
 |------------------|--------------------------------------------------|
+| origin_zone      | Origin zone                                      |
 | destination_zone | destination zone                                 |
 | distance         | distant between the zones                        |
 | car_cost_erp     | Electronice road pricing cost between the zones  |
@@ -64,8 +68,9 @@
 
 **taz - Traffic analysis zone defined by Land Transport Authority**
 
-| zone_id            | Zone id                                          |
+| Column name        | Description                                      |
 |--------------------|--------------------------------------------------|
+| zone_id            | Zone id                                          |
 | zone_code          | Zone code assigned by LTA                        |
 | area               | Area of the TAZ                                  |
 | population         | Population in the TAZ                            |
@@ -81,8 +86,9 @@
 
 **preday_logsum**
 
-| person_id  |   |
+| Column name  | Description |
 |------------|---|
+| person_id  |   |
 | work       |   |
 | education  |   |
 | shop       |   |
@@ -92,8 +98,9 @@
 
 **node_taz_mapping**	
 
-| node_id            | node id                                                                              |
+| Column name        | Description                                                                          |
 |--------------------|--------------------------------------------------------------------------------------|
+| node_id            | node id                                                                              |
 | node_type          | 0 is default node, 1 is SINK or SOURCE node, 2 is INTERSECTION NODE, 3 is MERGE NODE |
 | has_traffic_light  | whether traffic light is there                                                       |
 | source_node        | * Source node - only has outgoing road sections connected to it                      |
