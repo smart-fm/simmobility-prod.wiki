@@ -264,15 +264,44 @@ As a general rule, your header files should contain only **declarations**. There
 Also, as a general rule, you should avoid putting a lot of logic into constructors, unless you fully understand how C++ manages constructor chaining. 
 
 ### Comments 
-
+#### Copyright info
+Every file in the code base must include a copyright info comment in the following format as the first lines in the file. 
+```cpp
+//Copyright (c) <YEAR> Singapore-MIT Alliance for Research and Technology
+//Licensed under the terms of the MIT License, as described in the file:
+//   license.txt   (http://opensource.org/licenses/MIT)
+```
+`<YEAR>` must be replaced with the year in which this file was developed.
+#### Class comments
+Every non-trivial user defined type (class, struct etc.) must include documentation comments in the following sample format.
+```cpp
+/**
+ * Reasonably detailed explanation of what this class is for
+ * 
+ * \author <Name Of Developer>
+ */
+class SomeClass 
+{
+    //class code
+};
+```
+#### Function comments
 ```cpp
 /** 
  * Saves data to the given file. 
  * 
- * @param fileName to save the data. 
- * @return true if data was saved to the file, false otherwise. 
+ * @param fileName name of file to save the data. 
+ * @return true if data was saved to the file; false otherwise. 
  */ 
 bool saveDataToFile(const string& fileName);
+```
+#### Data members of class
+It is not mandatory to add documentation comments to every data member of classes. However it is recommended to add documentation comments for non-trivial members. Programmer discretion is advised. An example is shown below.
+```cpp
+/**
+ * zone code --> zone id map
+ */
+const std::unordered_map<int, int>& zoneIdLookup;
 ```
 
 ### Including C system libraries 
