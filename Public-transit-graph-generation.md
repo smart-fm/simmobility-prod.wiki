@@ -10,7 +10,7 @@ In our SimMobility PT graph, the **vertex set** consists of
 
 The **edge set** which connects pairs of these vertices can be categorized into 3 edge types
 * **bus edge:** If a bus-line serves bus-stop _a_ and then eventually bus-stop _b_, there is an edge (a,b) in the edge set representing this bus-line service
-* **train edge:** If a train-line serves station _c_ and then eventually station _c_, there is an edge (c,d) in the edge set representing this train-line
+* **rail edge:** If a train-line serves station _c_ and then eventually station _c_, there is an edge (c,d) in the edge set representing this train-line
 * **walk edge:** There is a walk edge connecting each node vertex to each bus-stop or train-stop vertex (and vice-versa) if the distance between the node and the PT stop is "walkable". These walk edges would represent the access and egress trips of PT paths. Similarly, there is a walk edge between every pair of PT (bus or train) stops that are at a "walkable" distance from one-another. These walk edges would represent the walk-transfers between those stops.   
 
 The full details of how the graph is constructed is explained [here] (https://github.com/smart-fm/simmobility/wiki/Public-Route-Choice-modeling). We have a [program] (https://drive.google.com/folderview?id=0B3DGIMFTIkyOYTkzMlA3U0NNRlk&usp=sharing), written in [R] (https://www.r-project.org/), to build this PT graph. This page explains the inputs and outputs of the program and the steps to run this program. 
@@ -38,5 +38,42 @@ This file lists the station codes, station names and gps co-ordinates of all tra
 Similar to the stop sequence file for bus lines, this file lists the train line id, trip id, station sequence numbers, station codes and arrival times at the stops for each railway station for each train line. 
 
 ## outputs
+Among other (non-useful) output files, the R script produces two files - the vertices and edges of the public transit graph.
+### vertices
+**File name:** All_PT_stops_<ddmmmyy>.csv  
+This file is essentially a union of the input files for nodes, bus stops and train stations. 
+### edges
+**File name:** All_PT_links_<ddmmmyy>.csv  
+This file lists every edge of the PT graph. Each record of this output contains the stop pair for the edge, a unique edge id, edge type (walk, bus or rail) and the public transit (bus or train) line which this edge represents. Each record also contains default travel time information for this edge extracted from the stop arrival times in the input files. These times are used as initial default values for route choice when no historical information is available.  
 
 ## steps to build PT graph
+This section gives the steps to execute the R program.   
+
+1. Install R (if not already done)  
+
+2. Install the following library dependencies for the program  
+  * stringr  
+  * oce  
+  * data  
+
+3. Download the R program and sample inputs from this [link] (https://drive.google.com/folderview?id=0B3DGIMFTIkyOYTkzMlA3U0NNRlk&usp=sharing). The _R files_ directory contains the source code for the program. A few sample input directories are also provided for reference.  
+
+4. Create a new directory with name as today's date in _ddmmmyy_ format. The input directory must be in the same level as the _R files_ directory. The name of the folder can actually be anything. However, we recommend the date format so that we can keep track of when the graph was generated.   
+
+5. Prepare input files in the correct format and put them under this input directory. All input files need to be  suffixed with the same date in _ddmmmyy_ format.  
+
+6. Open _R files/MainFile_SimM_Network.R_ and set `vs` to the input directory name (which should also be the suffixes of the input files) in the first few lines of code.  
+  ```R
+  #==================INPUT FILES===========================
+  #  1) #----------update version number here for different back of data
+    #create a folder named after version
+    vs<-"ddmmmyy"
+  ```
+
+7. Run the program from the R command prompt
+  ```R
+  > setwd("/path/to/parent/directory/where/inputs/and/R files/are/kept")
+  > source("R files/MainFile_SimM_Network.R")
+  ```
+
+8. After the program finishes execution, you can find the vertices and edges of the public transit graph produced in the input directory among other outputs.
