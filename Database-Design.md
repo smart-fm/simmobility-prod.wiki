@@ -12,6 +12,6 @@ Stored procedures are defined under Public schema
 
 
 
-### [Demand Schema] (https://docs.google.com/spreadsheets/d/15DkLGNyq31sgK4N_v6FrcHjbj8kOsyKBFTtfZnoYakI/edit#gid=1615551569)
+### [Demand Schema] (https://github.com/smart-fm/simmobility/wiki/Demand-Schema)
 ### Route choice schema
-### [Supply schema] (https://drive.google.com/open?id=15DkLGNyq31sgK4N_v6FrcHjbj8kOsyKBFTtfZnoYakI)
+### [Supply schema] (https://github.com/smart-fm/simmobility/wiki/Supply-Schema)

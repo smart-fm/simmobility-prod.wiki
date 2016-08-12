@@ -1,0 +1,25 @@
+**Short Term**
+
+|   | Scenario                       | Configuration                                                                                                                                                                             |
+|---|--------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1 | With AMOD                      | In the amodcontroller section in the short-term specific configuration file, set enabled="true"                                                                                           |
+| 2 | Without AMOD                   | In the amodcontroller section in the short-term specific configuration file, set enabled="false"                                                                                          |
+| 3 | With FMOD                      | In the fmodcontroller section in the short-term specific configuration file, set enabled="true". Also specify the path of map file and requests files in the respective value attributes. |
+| 4 | Without FMOD                   | In the fmodcontroller section in the short-term specific configuration file, set enabled="false"                                                                                          |
+| 5 | With Public Transport (Bus)    | In the busController section in the short-term specific configuration file, set enabled="true"                                                                                            |
+| 6 | Without Public Transport (Bus) | In the busController section in the short-term specific configuration file, set enabled="false" |
+
+
+
+**Mid Term**
+
+|    | Scenario                          | Configuration                                                                                 |
+|----|-----------------------------------|-----------------------------------------------------------------------------------------------|
+| 1  | With Public Transport (Bus)       | In the busController section in the mid-term specific configuration file, set enabled="true"  |
+| 2  | Without Public Transport (Bus)    | In the busController section in the mid-term specific configuration file, set enabled="false" |
+| 3  | With incidents(MRT disruption)    | In the incidents section in the mid-term specific configuration file, set enabled=”true”      |
+| 4  | Without incidents(MRT disruption) | In the incidents section in the mid-term specific configuration file, set enabled=”false”     |
+| 5 | PreDay Logsum                     | Set **run_modevalue="logsum"** in preday section of Simrun_MidTerm.xml                           |
+| 6  | Pathset generation                | https://github.com/smart-fm/simmobility/wiki/Pathset-generation                               |
+| 7  | Preday                            | **mid_term_run_mode value="preday"** in simrun_MidTerm.xml                                     |
+| 8  | Withinday + supply                | **mid_term_run_mode value="withinday"** in simrun_MidTerm.xml                                  |

@@ -1,38 +1,33 @@
-## Short-term <br>
-               
-* [Road Network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-(ShortTerm))   
-              
-* [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Demand---Trip-Chains)  
-              
-* [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice-(ShortTerm))   
-               
-* [Driver Characteristics] (https://github.com/smart-fm/simmobility/wiki/Driver-Characteristics)  
-
-* [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transits)
+## Short-term  
+* Demand
+  - [Trip Chains] (https://github.com/smart-fm/simmobility/wiki/Specifying-the-Short-Term-demand)  
+  - [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Enabling-Private-Traffic-Route-Choice)   
+* Supply      
+  - [Road Network] (https://github.com/smart-fm/simmobility/wiki/Specifying-the-Road-Network)         
+  - [Driver Characteristics] (https://github.com/smart-fm/simmobility/wiki/Driver-Characteristics)  
+  - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobility)
  
 ## Mid-term
-               
 ### Pre-Day   
-                   
-* [Population] (https://github.com/smart-fm/simmobility/wiki/Population)  
-           
-* [Socio-Demographics] (https://github.com/smart-fm/simmobility/wiki/Socio-Demographics)        
-                    
-* [Logsum Computations] (https://github.com/smart-fm/simmobility/wiki/Logsums)     
-               
-### Within-Day     
-                    
-* [Road Network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-(MidTerm))    
-                    
-* [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice-(MidTerm))    
-                    
-* [Day Activity Schedule] (https://github.com/smart-fm/simmobility/wiki/Day-Activity-Schedule)  
+Mid-term preday has two modes of execution - logsum and simulation. All necessary logsums from preday choice models are pre-computed in the logsum mode. The simulation mode uses these pre-computed logsums as it iterates through the system of choice models to build an [activity schedule] (https://github.com/smart-fm/simmobility/wiki/Day-activity-schedule) for each individual in the population. The procedure to switch between these two modes is explained [here] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration#preday). The inputs required for each of the two modes are listed below. 
+#### logsum mode        
+* [population] (https://github.com/smart-fm/simmobility/wiki/Population)  
+* [zone level inputs] (https://github.com/smart-fm/simmobility/wiki/Zonal-data)        
 
-* [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transits) 
+#### simulation mode
+* [population] (https://github.com/smart-fm/simmobility/wiki/Population)  
+* [zone level inputs] (https://github.com/smart-fm/simmobility/wiki/Zonal-data)        
+* [logsums] (https://github.com/smart-fm/simmobility/wiki/Logsums)  
+   
+### Within-Day     
+#### demand 
+* [day activity schedule] (https://github.com/smart-fm/simmobility/wiki/Day-Activity-Schedule)
+* [route-choice related inputs] (https://github.com/smart-fm/simmobility/wiki/Route-choice:-public-transit-and-private)    
+* [supply-withinday feedback tables]  (https://github.com/smart-fm/simmobility/wiki/Withinday-feedback-tables)
                
-### Supply     
-                    
-* [Road Network] (https://drive.google.com/open?id=1u7zCu0ExZj97oPdfvoXif7iUwpJCp-0RLdSWlPprIXE)   
+#### supply     
+* [road network] (https://github.com/smart-fm/simmobility/wiki/SimMobility-road-network) 
+* [public transit related inputs] (https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobility) 
 
 ## Long-term
 

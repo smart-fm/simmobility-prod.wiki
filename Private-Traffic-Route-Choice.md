@@ -11,7 +11,7 @@ The path generation algorithm involves three steps:
       
 The **shortest path computation** step generates the shortest paths connecting each link in the network to all defined destination nodes.    
      
-A **link elimination** step augments the paths from the shortest path set with alternative paths. This step involves the elimination of each link in the network and the subsequent re-computation of the shortest path, and ensures that an incident on any link will still leave alternative paths open for every OD pair.    
+A **link elimination** step augments the paths from the shortest path set with alternative paths. This step involves the elimination of each link in the shortest path and the subsequent re-computation of the shortest path, and ensures that an incident on any link will still leave alternative paths open for every OD pair.    
       
 A **random perturbation** step is performed in order to obtain a richer path set. The impedance of the links are perturbed randomly to simulate varying travel times. Another set of shortest paths are now computed, and appended to the existing set. The number of random perturbations performed can be controlled by the user. The algorithm also screens the final path set for uniqueness, and eliminates unreasonably long paths.   
       

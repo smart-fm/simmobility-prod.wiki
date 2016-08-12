@@ -78,11 +78,51 @@ Variables included in the specification can be categorized into two, the first r
 ### Within-Day Models
 The within-day module of the mid-term simulator is designed to simulate travelers’ various decision making process before and during their trips. The pre-trip behavior model converts the day activity schedule into more detail travel itinerary which is traveler trip chain through a series of choice models. Then the traveler trip chain is feed into a multi-modal supply simulator where the actual movement trajectories are simulated. The within-day module is an event driven system where all the behavior models are triggered by assorted events. From traveler’s perspective, the simulation flow is driven by a cycle called within-day simulation cycle which is divided into two distinct states: performing activity and undertaking a trip. When a traveler is performing activity, incoming events are handled by corresponding pre-trip behavior models; while when a traveler is undertaking a trip, events are handled by en-route behavior models.
 
-**Public route choice model (pvtrc.lua)**
+**Speed-density model**
+The speed-density function produce the speed value used for individual vehicle on the same segment. This function use the current density on the road to calculate the speed, use can change parameters used in the speed-density formula in the configuration file `simrun_MidTerm.xml` in the following section:
+
+```xml
+        <speed_density_params>
+            <param category="1" alpha="3.0" beta="1.5"/>
+            <param category="2" alpha="3.0" beta="1.5"/>
+            <param category="3" alpha="3.0" beta="1.5"/>
+            <param category="4" alpha="3.0" beta="1.5"/>
+            <param category="5" alpha="3.0" beta="1.5"/>
+            <param category="6" alpha="3.0" beta="1.5"/>
+            <param category="7" alpha="3.0" beta="1.5"/>
+        </speed_density_params>
+``` 
+Each link has a property which indicate the category of the speed-density relationship, the each segment follow the parent link's category to calculate the vehicle's speed using the above configurable parameters in this section.
+
+**Dwell-time model for public bus**
+When passengers do the boarding and alighting at the bus stop in mid-term simulation, dwell-time model produce the stopping time at the bus stop during that time passengers will do the boarding or alighting. Currently in the mid-term simulation, the dwell-time model is that dwell-time is equal to uniform_distribution(minimal_fixed_time, maximal_fixed_time) + max(number of boarding people. number of alighting people) * uniform_distribution(minimal individual time, maximal individual time), in the above formula, the minimal_fixed_time, maximal_fixed_time, minimal individual time,   maximal individual time can be configurable in the file `simrun_MidTerm.xml` as following elements:
+
+```xml
+        <dwell_time_parameters>
+        <parameters value="0.0, 0.0, 2.0, 3.0"/>
+        </dwell_time_parameters>
+``` 
+
+**Capacity setting for public bus**
+The public buses have capacity, when person want to board onto the arriving bus, the occupation must be check first. If the arriving bus is full, the waiting person can not board. The capacity setting can be found in the configuration file `simrun_MidTerm.xml` in the following element, currently the default value of bus's capacity is 100, user can change this value as you want:
+
+```xml
+        <bus_default_capacity value="100"/>
+```
+
+**Pedestrian model**
+Currently pedestrian walk at fixed speed from original node to destination node. The walking speed can be configurable in the file `simrun_MidTerm.xml` as the same element as the following, currently the default value of pedestrian walking speed is 5.0 km/h, user can change this configurable value:
+
+```xml
+      <pedestrian_walk_speed value="5.0"/>
+```
+
+**Public route choice model (ptrc.lua)**
 The choice set for this includes the set of all feasible paths for the public transportation system and varies from individual to individual. A multinomial logit model is used.
 
-In vehicle travel times, indicator for walking leg, waiting time, number of transfers, cost for travel and path size logit are part of the utility equation. Please refer to pvtrc.lua for more details. 
+In vehicle travel times, indicator for walking leg, waiting time, number of transfers, cost for travel and path size logit are part of the utility equation. Please refer to ptrc.lua for more details. 
 
-
+**Private route choice (pvtrc.lua)**
+The choice set for private vehicle include the set of all feasible paths for private individual cars. A multinomial logit model is used in the lua functions existing in the file pvtrc.lua.
 
 ***

@@ -1,181 +1,132 @@
-**Simulation.xml:**  
-***
-The simulation.xml file determines the  
-      
-- Database connection information required for loading network and agent data        
-- Login credential information to be used for the database connections       
-- Simulation start time, end time and step size         
-- Strategy for adding new agents to workers      
-- Method to enforce mutual exclusion       
-          
-Sections from a sample simulation.xml file are shown below.      
-      
-The first section consists of the various database connection information in the following format.     
-     
-```
-<databases>      
-     <database id = <user_defined_id> dbtype=<type_of_database> />    
-     <host value = <ip_address_value> />     
-     <port value = <port_id> />    
-     <dbname value = <name_of_the_database> />    
-     </database>    
-.       
-.            
-</databases>    
-```   
-      
-This section is followed by the log in credential information that are required to establish connections to the above mentioned databases. The credential information can either be plain-text or file-based or possibly even signed. The plain-text credential format is as follows.    
-      
-```
-<credentials>      
-     <plaintext-credential id = <user_defined_id> >    
-     <username value = <user_name> />   
-     <password value = <password> /> 	 
-     </plaintext-credential id>      
-.
-.
-.
-</credentials> 
-```        
-   
-If the credentials are mentioned as file-based, the following format is used.            
-     
-```
-<credentials>   
-     <file-based-credential id = <user_defined_id> >    
-     <file path = <path_of _the_file> />        
-     </file-based-credential id>        
-</credentials>     
-```       
-      
-These credentials are loaded from a JSON file with its own special format. It is possible to list more than one file and in that case, the parser will consider the first matching credential information.     
-The credential file format is as follows.  
-```      
-{   
-	“username” : <user_defined_name>,   
-	“password” : <password>,     
-	“algorithm” : <algorithm>       
-}       
-```   
-        
-The next section contains the information that are related to simulation settings. The start_time and total_runtime determines the overall interval for which traffic is being simulated. The base granularity dictates the smallest unit of time by which the simulation proceeds. The workgroup_assignment specifies the strategy in which the new agents are added are to the workers. If it is specified as “roundrobin”, the agents are assigned to the worker in order. If it is specified as “smallest”, the agent is assigned to the worker with the smallest agent count. The parameters mutex_enforcement and auto_start_id are optional. They specify how we enforce mutual exclusion and at what value we start counting for automatically generated agent ids respectively. Sample format of this section is as follows.      
-        
-```
-<simulation>   
-     <base granularity value = “100” units = “ms”/>       
-     <total_runtime value = “20” units = “minutes”/>      
-     <total_warmup value = “10” units = “seconds”/>        
-     <start_time value = “10:00:00”/>     
-     <workgroup_assignment value="roundrobin"/>       
-     <mutex_enforcement strategy="buffered"/>           
-     <auto_id_start value="0"/>        
-</simulation> 
-```            
-         
-The final section specifies the files of interest for the simulation. 
-   
-```           
-<generic_props>   
-     <property key="driver_behaviour_file" value="data/driver_behavior_model/driver_param.xml"/>             
-</generic_props>       
-```   
-           
-The driver_behaviour_file parameter specifies the location of the file which holds the driver behaviour parameter information. This file is explained in detail in the [Parameter] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Parameters) section. 
-
-**Simrun_ShortTerm.xml**
-***
-The simrun_ShortTerm.xml determines the
-
-- Database or file from which the network is to be loaded.
-- The storedProcedures through which the various components of the network is to be loaded.
-- The order in which the agents are to be loaded into the simulation.
+**simrun_ShortTerm.xml** is a configuration file specific to short-term. Users should supply the following settings in this file:
+- Database/File from which the network/tripchain(agent) is loaded
+- The road network configuration
+- The order in which the agents are loaded from each sources (database/file/...)
 - Communication settings information
-- Path of road network schema files
-- Configuration parameters specific to buses
-- List of all worker types and their properties
-- Database or file from which the tripchain are to be loaded
-- Vehicle and person characteristics settings
-- Information on output files to be generated
+- Path for the road network schema files
+- Configuration parameters specific to different controllers (bus/amod/fmod)
+- List of workgroups (thread types) and their properties
+- List of vehicle types and their properties
+- Settings for different sensors (loop detectors/segment travel time) and its outputs
 
-The first section of the file contains the groupings of the stored procedures that are used to load various components of the network into the simulation.   
-   
-```
+This file consists of multiple sections:
+
+### db_proc_groups:
+
+This section contains the configuration for loading the road network and trip chains (agent data) from the database. The user can define multiple road network/trip chain configurations. Each configuration is grouped in a `proc_map` tag  and given an ID.
+
+``` xml
 <db_proc_groups>          
-     <proc_map id="simmobilitycity" format="aimsun" >   
-       <mapping name="nodes" procedure="get_nodes()" />    
-       <mapping name="links" procedure="get_links()" />          
-       <mapping name="turning_groups" procedure="get_turning_groups()" />              
-       <mapping name="turning_paths" procedure="get_turning_paths()" />            
-       <mapping name="turning_polylines" procedure="get_turning_polylines()" />            
-       <mapping name="turning_conflicts" procedure="get_turning_conflicts()" />            
-       <mapping name="road_segments" procedure="get_road_segments()" />          
-       <mapping name="segment_polylines" procedure="get_segment_polylines()" />        
-       <mapping name="lanes" procedure="get_lanes()" />       
-       <mapping name="lane_polylines" procedure="get_lane_polylines()" />        
-       <mapping name="lane_connectors" procedure="get_lane_connectors()" />          
-       <mapping name="bus_stops" procedure="get_bus_stops()" />      
-       <mapping name="pt_bus_dispatch_freq" procedure="get_pt_bus_dispatch_freq()" />      
-       <mapping name="pt_bus_routes" procedure="get_pt_bus_routes()" />      
-       <mapping name="pt_bus_stops" procedure="get_pt_bus_stops()" />         
-       <mapping name="erp_gantry_zone" procedure="get_erp_gantry_zone()" />          
-       <mapping name="erp_section" procedure="get_erp_section()" />            
-       <mapping name="erp_surcharge" procedure="get_erp_surcharge()" />       
-       <mapping name="trip_chains" procedure="get_trip_chains()" />  
+     <proc_map id="<proc_map_id>" format="<network_format>" >   
+       <mapping name="<mapping_name>" procedure="<stored_procedure_name>" />      
      </proc_map>         
-     .        
-     .        
-     .             
+     ...      
+     ...
 </db_proc_groups>    
 ```      
-   
-Following is the system section where all the system properties are configured.    
-   
-The _aura_manager_impl_ specifies the method in which the aura manager is implemented. Aura manager in SimMobilityST is a spatial tree which keeps track of the positions of various agents across ticks. The method in which this spatial tree is implemented is mentioned in _aura_manager_impl_. The values it can take include packing-tree, rstar, rdu, the default value being rstar. However, the recommended value is _packing-tree_ as it provides a much faster implementation of the spatial tree.    
-_**Note: packing-tree requires a BOOST version of 1.56 or higher**_
-          
-`<aura_manager_impl value="packing-tree"/>`     
-   
-The _load_agents_ is used to specify the order in which the agents are to be loaded into the simulation. If the value is set to “database” as `<load_agents order = “database”>`, the agents will be loaded from the database based on the stored procedure specified in the proc_map _trip_chains_ pertaining to the network. If the value is set to “drivers” as the following format, 
-`<load_agents order = “drivers”>`, the agents will be loaded from the files that are specified in _tripFiles_. The trip-chain files can be specified in the following format.  
-   
-```    
-<tripFiles>     
-     <tripFile name = “CarTrips” fileName = <file-path> />         
-     <tripFile name = “TruckTrips” fileName = <file-path> />         
-</tripFiles>  
-```         
 
-The _commsim_ section defines the communication settings. If _commsim_ is disabled, the Broker is never added; Hence, no communication activities take place. (*Explanation*)
+Under the `proc_map` tag, mappings related to the road network and agent data is defined. The agent data will be loaded from stored procedure with mapping name 'trip_chains'.
+
+``` xml
+ <mapping name="trip_chains" procedure="get_trip_chains"/>
+```
+The stored procedure mappings for road network is explained [here](https://github.com/smart-fm/simmobility/wiki/Specifying-the-Road-Network#how-to-supply-the-network-through-the-database)
+   
+### system:
+
+This section contains configuration for different system properties.
+
+#### aura_manager_impl:
+
+The `aura_manager_impl` is used to specify the data structure used for aura manager. **`AuraManager`** is a SimMobility Short-Term component (spatial tree) which keeps track of the positions of agents during each frame tick.  
+``` xml 
+<aura_manager_impl value="packing-tree"/>
+```
+
+SimMobility currently supports the following options:
+ 1. rstar ([R* Tree](https://en.wikipedia.org/wiki/R*_tree))
+ 2. rdu (Used for benchmarking/research purposes)
+ 3. simtree ([SimTree](http://ares.lids.mit.edu/fm/documents/sim_tree.pdf))
+ 4. packing-tree ([R* Tree](http://www.boost.org/doc/libs/1_61_0/libs/geometry/doc/html/geometry/spatial_indexes/introduction.html) implementation from boost library which gives better performance) 
+
+The default value is `rstar`. If the boost version installed is > 1.56, `packing-tree` option should be used to get better performance
+
+#### load_agents:
+The `load_agents` is used to specify the order in which the agents are loaded. 
+ ``` xml
+  <load_agents order="database,drivers"/>
+ ```
+Following are options which can be specified in a comma separated list.  
+ 1. `database`: Load the agents from database through `trip_chain` stored procedure specified in `proc_map` section
+ 2. `drivers`: Load the agents from files specified in `tripFiles` section
+
+#### commsim:
+
+CommSim is an interface between a network simulator set-up and SimMobility Short-Term. The network simulator is built with [ns-3](https://www.nsnam.org/) and android emulators.
+
+``` xml
+ <commsim enabled="false">
+      <min_clients value="1"/>
+      <io_threads value="2"/>
+      <hold_tick value="500"/>
+      <use_ns3 value="true"/>
+ </commsim>
+```
+* `commsim`: The settings related to the CommSim is enclosed with in this tag. To enable/disable CommSim specify true/false in the `enabled` tag
+* `min_clients`: Minimum number of clients (android emulators) required to be connected before the simulation begins
+* `io_threads`: Number of threads (parallel processes) for reading from android emulators
+* `hold_tick`: The offset tick where the minimum number of client is checked
+* `use_ns3`: Option to enable/disable ns-3 for communication between android emulators and SimMobility. If the option is `false` the messages will be transferred instantly between emulators and SimMobility, otherwise there will be a latency involved (which is more realistic)
 
 The _partitioning_solution_id_ is a property for SimMobility-MPI.  
-   
-The network section helps in determining whether the network is supplied to the simulation through database or files. In order to supply the network through database, the _network_source_value_ should be specified as "database". In this case, it is mandatory to give information on the source and log in credentials for the database in the _network_database_ where _database_ specifies the database id and _credentials_ specifies the credential id. Sample of this section is as follows.   
 
-``` 
-<network>   
-   < network_source value= "database" />   
-   < network_database database= <database_id> credentials= <credential_id> proc_map=simmobilitycity />         
-</network>   
-```     
-      
-This is used to establish connection with the database that is holding the network data. The database and credential information can be configured in the simulation.xml file. _proc_map_ specifies the group of stored procedures (from _db_proc_groups_ as shown above) that are to be executed in order to load the various components of the network into the simulation.   
-   
-If the network is to be supplied through files, the _network_source_value_ should be specified as "xml" and the paths for the input and output file should be given in _network_xml_file_input_ and _network_xml_file_output_ respectively in the following format.   
+#### network:
 
-```       
-<network>    
-     < network_source value= "xml" />   
-     < network_xml_file_input value= <file_path> />    
-     < network_xml_file_output value= <file_path> />         
-</network>   
-```     
-  
-The _generic_props_ section includes some of the generic properties that are related to short-term. 
-The key _buses_per_stop_ is used to specify the number of buses a bus stop can accommodate. Since we don't have this data currently, we are using it as a generic property.
-The key _intersection_driving_model_ specifies the short-term driving model at intersections that do not have signals. The valid models are "slot-based", "conflict-based" among which "conflict-based" is default. It is important to specify the stored procedures for turnings and conflicts in both the models. If these are not specified, the vehicles tend to collide with each other at the intersections.   
+The `network` specifies the location from where the road network is loaded.
 
-The _workers_ section holds the properties of the worker threads. Sample of this section is as follows.  
+``` xml
+  <network>
+       <network_source value="database"/>
+       <network_xml_file_input value=""/>
+       <network_xml_file_output value=""/>
+       <network_database database="<db_id_from_databases_section>" credentials="<cred_id_from_credentials_section>" proc_map="<proc_map_id_from_db_proc_groups_section>"/>
+  </network>
 ```
+* `network_source`: Specify whether the road network is loaded from `database` or `xml` in `value` tag
+* `network_xml_file_input`: If the network is loaded from `xml`, specify the path of road network input file in the `value` tag
+* `network_xml_file_output`: If the network is loaded from `xml`, specify the file path where the network output is written in the `value` tag
+* `network_database`: If the network is loaded from `database`, specify the [database connection id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-connections), [login credential id](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#database-login-credentials) and [procedure mappings](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#db_proc_groups) id in `database`, `credentials` and `proc_map` tags respectively
+  
+#### generic_props:
+
+This section is defined to quickly add configuration for small features. 
+
+``` xml
+  <generic_props>
+        <property key="<key_name>" value="<value>"/>
+        ...
+        ...
+  </generic_props>
+```
+Following are the settings added in this section
+
+* `buses_per_stop`: Number of buses that can be accommodated in a bus stop
+* `intersection_driving_model`: Specify the driving-model used in non-signalized intersection. Currently SimMobility supports two models, `slot-based` and `conflict-based`  
+   
+   >NOTE: Both, `slot-based` and `conflict-based` require the stored procedures for turnings and conflicts. If these are not specified, there is no intersection driving behaviour i.e. vehicles collide with each other in the intersection
+
+### workers:
+
+This section contains the properties of different workgroups created in SimMobility. The settings are defined in the following format.
+
+``` xml
+   <<workgroup_name> count="<number_of_workers>" granularity="<step_size_of_workgroup>"/>
+```
+
+* `count`: Specify the number of workers (threads) in this tag
+* `granularity`: Step size at which the workgroup is processed. This should be multiple of `base_granularity` defined in [simulation.xml](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simulation)
+
+``` xml
 <workers>
      <person count="2" granularity="100 ms"/>
      <signal count="1" granularity="1 second"/>
@@ -183,39 +134,140 @@ The _workers_ section holds the properties of the worker threads. Sample of this
      <communication count="0" granularity="100 ms"/>
 </workers>
 ```
-_person_ is for the person agents with roles, _signal_ is for traffic signals, _intersection_manager_ is for intersection managers and _communication_ is for the communication simulator. The granularity of each component must be a multiple of the "base" granularity that is mentioned in _base_granularity_ in simulation.xml file.    
-            
-The _vehicleTypes_ section has information on length, width and capacity properties for various types of vehicles. Sample of this section is as follows.      
-```
+* `person`: Workgroup for processing person agents with roles (e.g. driver) and activities (e.g. wait)
+* `signal`: Workgroup for processing traffic signals
+* `intersection_manager`: Workgroup for processing intersection managers
+* `communication`: Workgroup for processing communication simulator       
+
+### vehicleTypes:
+This user can define the types of vehicles to be used in the simulation. Following format should be used while defining the vehicles.
+``` xml
 <vehicleTypes>
-     <vehicleType name="Car" length="4.0" width="2.0" capacity="4"/>
-     <vehicleType name="Truck" length="6.0" width="2.0" capacity="8"/>        
+     <vehicleType name="<vehicle_type_name>" length="<length_in_meters>" width="<width_in_meters>" capacity="<num_capacity>"/>
+     ...
+     ...
 </vehicleTypes>
 ```
  
-The _person_characteristics_ section has information on characteristics of people. Sample of this section is as follows.    
+### tripFiles:
+
+SimMobility users can input the trip chains through xml files; these input files should be specified in this section.
+
+``` xml
+<tripFiles>
+    <tripFile name="<tripchains_name>" filename="<file_location>"/>
+    ...
+</tripFiles>
 ```
+The trip chain files should be formatted as below:
+
+```xml
+<trips>  
+    <trip>  
+         <subTrip mode="<vehicle_type_name>" originNode="<origin_node_location>" destNode="<desitination_node_location>" time="<time_offset_in_ms_from_start_of_simulation>"/>
+    </trip>
+</trips>
+```
+### person_characteristics:
+
+This section contains the bus boarding/alighting characteristics of persons in different age group.
+
+``` xml
 <person_characteristics>
-     <person lowerAge="20" upperAge="30" lowerSecs="3" upperSecs="7"/>
-     <person lowerAge="30" upperAge="40" lowerSecs="4" upperSecs="8"/>
-     <person lowerAge="40" upperAge="50" lowerSecs="5" upperSecs="9"/>
-     <person lowerAge="50" upperAge="60" lowerSecs="6" upperSecs="10"/>
+     <person lowerAge="<from_age>" upperAge="<to_age>" lowerSecs="<min_time_taken>" upperSecs="<max_time_taken>"/>
+     ...
 </person_characteristics>
 ```
+ The simulator takes a uniform distribution between `lowerSecs` and `upperSecs`, then assigns it as boarding/alighting time for the agents in `lowerAge` to `upperAge` age group.
 
-In order to enable buses in the simulation, the _busController_ should be enabled. Also it is important to make sure that the stored procedures pertaining to bus dispatch frequency, bus routes, bus stops are provided. The _busline_control_type_ is a control strategy for buses. This is used to control or avoid bus bunching where a group of two or more buses, which were scheduled to be evenly spaced running along the same route, instead running in the same location at the same time. The format is as follows.      
-`<property key="busline_control_type" value="headway_based" />`       
-It can take values such as "headway_based", "evenheadway_based", "hybrid_based", or (default) "no_control". The value "headway_based" is commonly used as the consecutive buses of the same line maintain a specific headway, hence avoiding bus bunching.   
-   
-The generated pathsets which are an input are passed to SimMobilityST through pathset_config.xml file. The path of this file is specified in _path-set-config-file_ in simrun_ShortTerm.xml as follows.     
-`<path-set-config-file value=<file-path> />`       
-This file is explained in detail in (**) section.   
-   
-The _travel_time_update_ specifies the time interval for which the output file link_travel_time will be updated.  
-`<travel_time_update interval= "300" alpha= "0.5" />`     
-   
-The _loop-detector_counts_, if enabled, outputs the vehicles counted by every loop detector, accumulated over the given period of time (in milliseconds) into VehicleCounts.csv file.  
-`<loop-detector_counts frequency= <user_defined_value> outputEnabled= "false" file-name= <file-path> />`   
+### busController:
+
+Settings related to bus controller are defined in this section.
+
+``` xml
+  <busController enabled="true" busline_control_type="headway_based"/>
+```
+
+* `enabled`: Enable/Disable the bus controller. If disabled buses will not be operated in simulation. If enabled, stored procedures `pt_bus_dispatch_freq`, `pt_bus_routes` and `pt_bus_stops` should be defined in the `proc_map` section
+* `busline_control_type`: It is the control strategy for buses. This is used to control or avoid bus bunching where multiple buses were scheduled in same route around same time. Following are the options currently supported by SimMobility:  
+   1. `headway_based`
+   2. `evenheadway_based` 
+   3. `hybrid_based`  
+   4. `no_control`
   
-The _short-term_density-map_, if enabled. outputs the density of vehicles at every road segment at the end of update interval (in milliseconds).   
-`<short-term_density-map updateInterval= <user_defined_value> outputEnabled="true" file-name=<file-path> />`           
+  The value `headway_based` is commonly used as the consecutive buses of the same line maintain a specific headway, hence avoiding bus bunching.   
+
+### path-set-config-file:
+
+The configurations related to path choice/path set are defined in a separate configuration file. The path of this file is defined in this section    
+``` xml 
+ <path-set-config-file value=<file-path> />
+```
+### travel_time_update:
+
+SimMobility uses historical travel time (link travel time) to compute the route choice during simulation. The average of time taken by vehicles crossing a link during the given interval is computed and stored in a file.
+
+``` xml 
+<travel_time_update interval= "300" alpha= "0.5" />
+```
+* `interval`: Travel time update interval. The unit is seconds
+* `alpha`: Bias given to current simulation travel time vs the data already stored in database. The scale is from 0 to 1.
+
+### loop-detector_counts:
+
+Loop detectors are the sensors that are placed in every signalized intersection to count the vehicles crossing an intersection. Settings related to these sensors are defined in this section
+``` xml
+<loop-detector_counts frequency="900000" outputEnabled="true" file-name="VehicleCounts.csv"/>
+```
+* `frequency`: Interval at which the counter is reset. The unit is milli-seconds
+* `outputEnabled`: If set `true`, the SimMobility will produce vehicle counts output for the signalized intersections
+* `file-name`: File path where the output should be produced
+
+### short-term_denisty-map:
+
+This section contains the settings for measuring the road segment density (veh/km/lane)   
+``` xml 
+<short-term_density-map updateInterval="<user_defined_value>" outputEnabled="<true/false>" file-name="<file-path>"/>
+```
+* `updateInterval`: Interval at which the measurement is reset. The unit is milli-seconds
+* `outputEnabled`: If set `true`, the SimMobility will produce the segment density outputs
+* `file-name`: File path where the output should be produced
+
+### amodcontroller:
+
+Settings to enable/disable AMOD (Autonomous Mobility On Demand) module while running the simulation
+
+``` xml
+ <amodcontroller enabled="<true/false>"/>
+```
+### assignmentMatrix:
+
+Settings related to assignment matrix generation is defined in this section
+
+``` xml
+<assignment_matrix enabled="<true/false>" file-name="<file_path>"/>
+```
+* `enabled`: Set `true` to generate assignment matrix, otherwise set `false`
+* `file-name`: File path where the assignment matrix output to be generated
+
+### od_travel_time:
+
+SimMobility produces average travel time taken for a Origin-Destination pair. Settings related to this feature is defined in this section. The travel times are grouped based on the start time of the trip
+
+``` xml
+<od_travel_time enabled="<true/false>" file-name="<file_path>" interval="<time_interval_in_ms>"/>
+```
+* `enabled`: Set `true` to generate OD travel time, otherwise set `false`
+* `file-name`: File path where the OD travel time output to be generated
+* `interval`: Interval at which the average time is calculated. The unit is milli-seconds
+
+### segment_travel_time
+
+SimMobility produces average travel time taken for a vehicle to cross a road segment. Settings related to this feature is defined in this section
+
+``` xml
+<segment_travel_time enabled="<true/false>" file-name="<file_path>" interval="<time_interval_in_ms>"/>
+```
+* `enabled`: Set `true` to generate segment travel time, otherwise set `false`
+* `file-name`: File path where the segment travel time output to be generated
+* `interval`: Interval at which the average time is calculated. The unit is milli-seconds
