@@ -6,4 +6,4 @@ SimMobility provide a clean interface called stored procedure between the code b
 
 Here is the overview of the stored procedure interface
 
-<a href="images/Database.png"><img src="images/Database.png"  height="230" width="300" ></a>
+<a href="images/Database.png"><img src="images/Database.png"  height="200" width="330" ></a>
