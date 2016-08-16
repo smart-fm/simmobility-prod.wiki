@@ -5,3 +5,5 @@ SimMobility provide a clean interface called stored procedure between the code b
 * A table can content full set of data and the stored procedure can be configured to filter the required data for any application (e.g. case study)
 
 Here is the overview of the 
+
+<a href="images/Database.png"><img src="images/Database.png"  height="200" width="300" ></a>
