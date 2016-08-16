@@ -4,6 +4,8 @@ SimMobility provide a clean interface called stored procedure between the code b
 
 * A table can content full set of data and the stored procedure can be configured to filter the required data for any application (e.g. case study)
 
-Here is the overview of the stored procedure interface
+Here is the overview of the stored procedure interface. All the stored procedures are located in 'Public' schema and the tables are in different schemas.
 
 <a href="images/Database.png"><img src="images/Database.png"  height="200" width="330" ></a>
+
+User can pass the input parameter to the stored procedure which is indicated as 'IN' and the parameters can be used within the stored procedure for filtering data. Output results are generated and they are indicated as 'OUT' parameter.
