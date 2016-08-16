@@ -2,4 +2,4 @@
 
 * Part 2 - Modeling Pre-day component in SimMobility Mid-term
 
-* Part 3 - Modeling Route-choice in SimMobility Mid-term
+* [Part 3 - Modeling Route-choice in SimMobility Mid-term] ( https://www.dropbox.com/sh/6aqb1ezy49vapbd/AACUFn3XAnJblbf8jp-IIBeRa?dl=0)
