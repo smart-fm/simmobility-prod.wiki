@@ -111,4 +111,11 @@
 
 **postcode_node_mapping**				
 
+| Column name            | Description                            |
+|------------------------|----------------------------------------|
+| postcode               | postcode                               |
+| postcode_zone          | zone id of the postcode                |
+| node_id                | node id                                |
+| node_zone              | zone id of the postcode                |
+| node_postcode_distance | distnace between zone centroid to node |
 				
