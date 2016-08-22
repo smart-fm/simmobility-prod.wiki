@@ -34,7 +34,7 @@ In **simrun_MidTerm.xml**,
   * provide the name of the logsum table (along with schema name) in `logsum_table` element.
   * set the path to the lua scripts and the names of the scripts to use in `model_scripts` under the `preday` section
 
-After setting the above configurations, the binary can be executed to compute logsums. The logsums are written to the logsum table specified in the configuration. Note that the table is truncated by the binary before any logsums are written to it. After the execution finishes, there will be a record with all logsum values in the logsum table for each agent in population.  
+After setting the above configurations, the mid-term binary can be executed to compute logsums. The logsums are written to the logsum table specified in the configuration. Note that the table is truncated by the binary before any logsums are written to it. After the execution finishes, there will be a record with all logsum values in the logsum table for each agent in population.  
 
 ### 2. Preday simulation
 Preday simulation mode takes the population, socio-demographics, zonal data, skim matrices and pre-computed logsums as input and generates the day activity schedule. The configuration settings for running preday simulation is listed below.  
@@ -54,7 +54,7 @@ In **simrun_MidTerm.xml**,
 After setting the above configurations, the binary can be executed to generate the activity schedule for each individual in the population. The activity schedules are written to _activity_schedule_ csv file. This file is in the same format as the database [table](https://github.com/smart-fm/simmobility/wiki/Day-activity-schedule).
 
 #### load_das()
-After obtaining the activity schedules in the csv file, we need to upload this into the simmobility database so that withinday and supply can use it to simulate the trips and activities of the agents. Also, there are a couple of modes namely "Car Sharing 2" (driver plus one passenger) and "Car Sharing 3" (driver plus two or more passengers) predicted by preday as travel modes for some trips of agents. However, we do not know which agent would be the driver and who would be the passengers sharing the car. Withinday and supply is coded to create cars only for those trips with "Car" as the mode. In order to get the number of cars on the network correct, we switch the travel mode of random one-half of trips with "Car sharing 2" mode and random one-third of "Car Sharing 3" mode to "Car" in the activity schedule. The remaining "
+After obtaining the activity schedules in the csv file, we need to upload this into the simmobility database so that withinday and supply can use it to simulate the trips and activities of the agents. Also, there are a couple of modes namely "Car Sharing 2" (driver plus one passenger) and "Car Sharing 3" (driver plus two or more passengers) predicted by preday as travel modes for some trips of agents. However, we do not know which agent would be the driver and who would be the passengers sharing the car. Withinday and supply is coded to create cars only for those trips with "Car" as the mode. In order to get the number of cars on the network (approximately) correct, we switch the travel mode of random one-half of trips with "Car sharing 2" mode and random one-third of "Car Sharing 3" mode to "Car" in the activity schedule. The remaining "Car Sharing *" rides are teleported from the corresponding origin to the destination with a delay equivalent to the travel time along the shortest path. 
 
 We have a postgresql function named `load_das` which helps us to do this. This function,
 * creates the day activity schedule table with the supplied name
@@ -68,11 +68,11 @@ This function accepts two arguments.
 2. das_tablename - the name of the activity schedule table to create.   
 
 **NOTE**  
-  1. The activity schedule CSV file needs to be in the same computer where the database is hosted. If preday was run by connecting to a remote database server, we need to copy the csv to the database server and provide the path on the server as the first argument.  
-  2. A table is created in the _demand_ schema with the name provided as the second argument. If there is a table with the same name it will be dropped. Double check the name before running this function. 
+  1. The activity schedule CSV file needs to be in the same computer where the database is hosted. If preday was run by connecting to a remote database server, we need to copy the csv to the database server and provide the file path on that server as the first argument.  
+  2. A table is created in the _demand_ schema with the name provided as the second argument. If there is a table with the same name it will be dropped before creating a new table with the same name. Double check the name before running this function. 
 
 **Example**  
-The function can be executed as follows.
+The function can be executed as follows from the psql prompt or pgAdmin.
 ```sql
 select * from load_das('/full/path/to/file/filename', 'das_example');
 ```
@@ -81,7 +81,7 @@ select * from load_das('/full/path/to/file/filename', 'das_example');
 When new activity schedules are in place, before running withinday and supply, we need to make sure that we have pathsets for all public transit and private traffic OD pairs in the activity schedule. If we have ODs for which pathsets are not available, we need to perform pathset generation for those ODs. The steps for generating pathsets are explained in detail [here](https://github.com/smart-fm/simmobility/wiki/Pathset-generation). 
 
 ### 4. Withinday & Supply
-As mentioned earlier, withinday and supply are always executed together. The supply is responsible for tracking the state of the simulated network throughout the simulation and withinday is responsible for allowing agents to take decisions like route-choice, mode choice, departure time choice etc., during the course of the simulation. The following configuration settings need to be taken care of before running withinday simulations.
+As mentioned earlier, withinday and supply are always executed together. The supply is responsible for tracking the state of the simulated network throughout the simulation and withinday is responsible for allowing agents to take decisions like route-choice, mode choice, departure time choice etc. The following configuration settings need to be taken care of before running withinday simulations.
 
 In **simulation.xml**,  
   * make sure the database information and credentials for the population database and simmobility database is available and note the corresponding ids.
@@ -107,7 +107,7 @@ In **simrun_MidTerm.xml**,
 The mid-term binary can be executed after the above configurations are set. A few output files are produced from supply. They are explained in detail [here](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Output#within-day). 
 
 #### withinday feedback
-There are a couple of internal supply to withinday feedback after every 24 hour run of withinday and supply. The  travel times of links and statistics pertinent to PT modes are fed back into respective tables to guide the route choices in subsequent withinday simulations. More detailed explanation on this is available [here](https://github.com/smart-fm/simmobility/wiki/Withinday-feedback-tables)
+There are a couple of internal supply to withinday feedbacks after every 24 hour run of withinday and supply. The  travel times of links and statistics pertinent to PT modes are fed back into respective database tables to guide route choices in subsequent withinday simulations. More detailed explanation on this is available [here](https://github.com/smart-fm/simmobility/wiki/Withinday-feedback-tables)
 
 ### 5. Preday feedback (day-to-day learning)
 After running the withinday and supply, its travel time outputs are aggregated into zonal level and are used to update travel times and costs in the skim matrices. These updated skim matrices are then used by preday to generate the activity schedules for another day. 
