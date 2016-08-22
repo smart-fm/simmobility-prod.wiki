@@ -7,5 +7,5 @@
 * [Agent's Reaction time] (https://drive.google.com/open?id=0B7nY3SIrOWlSTXVZWl9kNmpITTg)
 * [Communication Simulator] (https://github.com/smart-fm/simmobility/wiki/Communication-Simulator)
 * Short-term calibration
-   - Calibration framework for large-scale microscopic traffic simulator
-   - Calibration of SimMobility Short-term
+   - Calibration framework 
+   - Calibration result
