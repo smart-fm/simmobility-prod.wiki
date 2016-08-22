@@ -18,6 +18,9 @@ Modelling logic of SimMobility Short-term
 * [Lane-changing Model]
 * [Intersection Behavior]
 * [Route-choice Behavior]
-* [Calibration] (https://github.com/smart-fm/simmobility/wiki/Short-term-calibration)
+
+Calibration of SimMobility Short-term
+* [Calibration Framework] (https://github.com/smart-fm/simmobility/wiki/Short-term-calibration)
+* [Calibration Result]
 
 
