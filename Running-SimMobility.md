@@ -12,6 +12,7 @@
 
 
 **Mid Term**
+Sequence of execution and steps to run various components of mid-term are explained in detail the the [running mid-term](https://github.com/smart-fm/simmobility/wiki/Running-Mid-Term) page.
 
 |    | Scenario                          | Configuration                                                                                 |
 |----|-----------------------------------|-----------------------------------------------------------------------------------------------|
