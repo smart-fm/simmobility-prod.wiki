@@ -28,10 +28,22 @@ The logsum values computed from the preday models are also part of the feedback 
 
 ### Configuration
 ```xml
-        <simmob_mt source="pgsql" database="fm_remote" credential="fm_remote"/>
-
-        <!-- table containing logsums for each individual in the population -->
-        <logsum_table name="demand.preday_logsum"/>
+<system>
+    <network_database database="fm_remote" credentials="fm_remote" proc_map="simmobcity"/>
+    <population_database  database="fm_remote_lt" credentials="lt_cred" proc_map=""/>
+    ...
+    ...
+</system>
+...
+...
+<preday>
+    ...
+    ...
+    <!-- table containing logsums for each individual in the population -->
+    <logsum_table name="demand.preday_logsum"/>
+    ...
+    ...
+</preday>
 ```   
-The data source of the logsum table is specified in the above elements of simrun_MidTerm.xml file. The database connection and credential information of the database that contains the logsum table is specified in the _simmob_mt_ element. _logsum_table_ element is used to specify the table for holding logsum values. Logsums are written to this table in logsum mode and are fetched from this table in simulation mode.
+The data source of the logsum table is specified in the above elements of simrun_MidTerm.xml file. The database connection and credential information of the database that contains the logsum table is specified in the _network_database_ element. Note that this must be the same database where other preday inputs like skim matrices and zonal data are kept. _population_database_ element specifies the data source for loading population data. _logsum_table_ element is used to specify the table for holding logsum values. Logsums are written to this table in logsum mode and are fetched from this table in simulation mode.
            
