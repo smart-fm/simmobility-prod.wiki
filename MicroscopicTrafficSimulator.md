@@ -1,1 +1,2 @@
-To be added
+The structure of the Microscopic Traffic Simulator is detailed in figure below. The virtual world is populated during the initialization phase, after which the simulation receives the control information/action plan at every time-step. Two kinds of behaviors are simulated: high level (travel) decisions, such as route choices, are taken at some decision point (e.g., a bus stop). Lower level or movement decisions, such as car following and lane-changing, occur while the agent is in movement. While the agent's position is updated at every time-step, the movement-related decisions only takes place when specific events occur.
+
