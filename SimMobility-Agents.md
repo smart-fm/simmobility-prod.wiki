@@ -18,7 +18,7 @@ We have distinct agent base classes for long-term and short & mid-term. The Agen
 Below are short descriptions about few of the important agents with links to more detailed pages.  
 **Person** is a type of agent representing an individual person in the simulation. The person class encapsulates the characteristics of a person which influences the travel behavior and decisions taken by him in the course of the simulation. There are separate person classes specific to short-term and mid-term derived from the base person class. These classes contain level specific properties and functions of the corresponding level.  
 **Signal** class represents a traffic signal in the road network. This class is functional only in the short-term.   
-**Conflux** is a data-structure and an agent managing traffic on links immediately upstream to a single node in the network. Confluxes are used only in the mid-term.   
+[Conflux](https://github.com/smart-fm/simmobility/wiki/Conflux) is a data-structure and an agent managing traffic on links immediately upstream to a single node in the network. Confluxes are used only in the mid-term.   
 **BusController** is a singleton class responsible for dispatching PT buses across the road network as per the schedule defined as part of input data.   
 
 
