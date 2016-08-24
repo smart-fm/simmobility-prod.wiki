@@ -2,7 +2,7 @@ In spite of differences, the three levels of SimMobility share a common underlyi
 * [Agents] (https://github.com/smart-fm/simmobility/wiki/SimMobility-Agents)
 * Road network loader
 * [Event Framework] (https://github.com/smart-fm/simmobility/wiki/Event-Framework)
-* Worker   
+* [Parallel Framework] (https://github.com/smart-fm/simmobility/wiki/Parallel-Framework)   
 * [Parallel and Distributed SimMobility framework] (https://github.com/smart-fm/simmobility/wiki/Parallel-&-Distributed-SimMobility-Framework)   
 * Logging framework     
 
