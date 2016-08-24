@@ -72,3 +72,8 @@ LaneStats within each SegmentStats data structure maintains the statistics neede
 * Ordering of agents within the lane
 * Number of queuing and moving agents in the lane
 * Output Flow Rate of the lane
+
+#### Loader confluxes
+There is a second type of conflux used in the simulator - the loader conflux. The sole purpose of a loader conflux is to perform necessary initializations for a newly starting person agent and dispatch him to the correct conflux where he must enter into the simulation. The first role of the person as per his trip chain is initialized. The loader conflux determines the starting conflux for the person based on the origin and path of his first sub-trip. The person is then dispatched to the starting conflux through the message bus. On receiving the message, the starting conflux stores the person in its internal lists and allows him to update in every time step. The person is handed over to the next confluxes if he moves out of the current conflux. 
+
+There is exactly one loading conflux per worker thread. A loader conflux is identified by an `isLoader` boolean flag that is set to true. The loader confluxes help in parallelizing the task of loading person agents into the simulation. New persons are dispatched to a loader conflux of a worker in round robin fashion. The `update()` of the loader confluxes are called along with all regular confluxes. During its update, the loader conflux initializes and dispatches the new person agents it had received to their respective starting confluxes. These updates of the loader confluxes take place in parallel along with regular conflux updates in each worker thread. 
