@@ -25,9 +25,17 @@ For example, if the person walks to a bus stop from an origin node as per his fi
 
 A role change happens whenever the person changes from one subtrip to the next or from a subtrip to an activity and vice versa. When the person has to do an activity, he is switched to an activity performer role. When the person is on a sub-trip, the travel mode of the sub-trip dictates the role that the person must assume. 
 
-The diagram below shows the possible role changes that can happen during the course of the simulation. The train driver and the bus driver roles do not have any role changes. This is because the person driving PT vehicles are not represented in the population data and these persons are created in the simulation just for the purpose of driving the PT vehicle. 
+The diagram below shows the possible role changes that can happen during the course of the simulation. 
 
 ![allowed role changes](images/possible_role_changes.png)
 
+Each ellipse in this diagram represents a role. Given a role, the possible roles that the person can switch to from that role is given by the outgoing arrows from the respective ellipse. The train driver and the bus driver roles do not have any role changes. This is because the person driving PT vehicles are not represented in the population data and these persons are created in the simulation just for the purpose of driving the PT vehicle. 
 
+### Mid-term person life cycle
+In mid-term a `Person` is instantiated for every complete activity schedule that is loaded from the database. A  trip chain is constructed out of each activity schedule and passed to the person object. The person agent takes ownership of the constructed trip chain and all actions that the agent does during the course of the simulation is aligned to the sequence of trips and activities defined in the trip chain. 
 
+When the person agent has been instantiated and given a trip chain, he is dispatched to a loading conflux. The sole purpose of a loader conflux is to initialize the first role of the person as per the trip chain and deliver the person to his appropriate starting conflux for the person to enter the simulation. The starting conflux is determined based on where the person is starting his first sub-trip. 
+
+After this, the confluxes take full control of storing and managing the person agents until either their trip chain is completed or the simulation ends. In every time step, the conflux that manages the person takes a snapshot of the person's current position and pertinent details, allows the person to update for that time step, captures a similar snapshot of the person's position and other details and does housekeeping based on the differences between the two snapshots. 
+
+If the person has moved out of the links of the current conflux, he is handed over to the next conflux. If the person finishes his current trip chain item (sub-trip or activity) he is allowed to switch to the next one and perform corresponding role changes. When the person has finished his entire trip chain for the day, the conflux that manages the person at that point kills the person agent. 
