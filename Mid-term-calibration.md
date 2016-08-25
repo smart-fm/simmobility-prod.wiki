@@ -1,5 +1,7 @@
 MT Model Calibration 
+
 1.	Calibration Framework
+
 For predicting close to reality, MT models are calibrated further with network performance data (i.e. Screen line traffic counts and travel times). The framework follows an approach in which Within-day and Supply loop is run few times before a Pre-day component is made part of the loop. However, Preday component is ran externally with manual changes in the parameters to match the mode share and time-of-day choices mainly in terms of closely looking at simulated screen line counts and observed screen line counts based on overall aggregation and aggregating w.r.t. time of day. This is done because the whole MT loop that involves running preday, within-day and supply is not automated and also there is no exhaustive Pathsets (all-node to all-node) available for entire Singapore. In current settings Preday runs separately, and every run of Preday requires generation of path set for new OD’s, generated due to random allocation of nodes, as a result of having destination choice  model especially for shopping and other activities within the Preday. The path set table currently stored paths between several O-Ds, however, the generation process only requires paths for new O-Ds. There was some memory issue experienced to store this huge amount of data, however, recently this has been enhanced and hopefully the Pathset  generation can now be run for all-node to all-node. Once this task is finished with automation of whole MT model, the calibration framework can integrate all components of MT running in one loop. So gradient computation (based on plus and minus perturbation) may involve Preday parameters as well, which is not the case in current setup.   
 
 
@@ -24,7 +26,9 @@ Two types of data is used for calibration in current framework.
 a.	Screen-line counts (these are classified counts for every half-hour)
 b.	Travel times (these are zones to zones travel time for every half-hour)
 The input data provided to run calibration script is stored in vishnu’s and shahita’s hpc account where Calibration script can be triggered. 
+
 3.	Calibration Algorithm
+
 SPSA algorithm is being currently used in the calibration script with OLS based objective function for both screen line count and travel time comparison. However, different weights are provided to each parameter for each part of the objective function. Parameters related to route choice are given more weight for screen line counts function and parameters related to capacity and speed density function are given more weightage for travel times. More details of it can be observed by looking at the python calibration script.
 4.	Calibration Parameters
 Parameters for the Calibration are as follows:
