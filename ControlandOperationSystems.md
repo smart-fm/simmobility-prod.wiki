@@ -11,10 +11,10 @@ Bus Controller is responsible for the scheduling and dispatching of buses, for k
 To provide reliable service the bus controller may implement different strategies and holding strategy is one of them. Different holding strategies have already been implemented and tested in SimMobility ST.  
 
 #### Smart Mobility Controller
-SimMobility ST also provides mechanisms for simulating emerging technologies that are yet to be widely available, for example, mobility-on-demand services. Such feature was achieved with the development of uniform interfaces between the Smart Mobility Controllers and the different models in SimMobility ST. The Smart Mobility Controller relies on thrid-party code that can run separately from SimMobility ST and mimics the operation of fleet, from regular taxi to Uber-like systems. This code interacts with agents and entities in SimMobility in runtime, and a few features have been accessible to it. At its current stage, the Smart Mobility Controller accommodates the following thrid-party modeuls: 
-1. Initializer
-2. Management
-3. Service optimization
-4. Dispatch module
+SimMobility ST also provides mechanisms for simulating emerging technologies that are yet to be widely available, for example, mobility-on-demand services. Such feature was achieved with the development of uniform interfaces between the Smart Mobility Controllers and the different models in SimMobility ST. The Smart Mobility Controller relies on thrid-party code that can run separately from SimMobility ST and mimics the operation of fleet, from regular taxi to Uber-like systems. This code interacts with agents and entities in SimMobility in runtime, and a few features have been accessible to it. At its current stage, the Smart Mobility Controller accommodates the following thrid-party modules:  
+1. Initializer  
+2. Management  
+3. Service optimization  
+4. Dispatch module  
 The _Initializer_ sets the configuration of the service such as fleet size, driver's number or car park location. _Management_ determines the nature of the service to be provided to targeted users (e.g., if shared or vehicle type specific services are available). _Service optimization_ sets and operates the logics to tailor Smart Mobility to traveler's needs and the operator's objective function. _Dispatch module_ sends service information (e.g., vehicle dispatching) in runtime and constantly traces its service vehicles moving in SimMobility ST.  
 Two examples can be found already in the literature: Autonomous Mobility on Demand (AMOD) service, which provides one-way car-sharing with self-driving electric vehicles and has emerged as a promising solution for autonomous urban transportation; and Flexible Mobility on Demand (FMOD) which provides personalized and optimized services to travelers in real-time with flexibilities both on the operator and traveler side. These technologies are designed to deal with the recent trends that emphasize more flexibility through the use of shared-ride services and integration of multimodal mobility options. 
