@@ -22,6 +22,7 @@ For predicting close to reality, MT models are calibrated further with network p
 
 
 2.	Data Used for Calibration
+
 Two types of data is used for calibration in current framework.
 a.	Screen-line counts (these are classified counts for every half-hour)
 b.	Travel times (these are zones to zones travel time for every half-hour)
@@ -30,15 +31,20 @@ The input data provided to run calibration script is stored in vishnu’s and sh
 3.	Calibration Algorithm
 
 SPSA algorithm is being currently used in the calibration script with OLS based objective function for both screen line count and travel time comparison. However, different weights are provided to each parameter for each part of the objective function. Parameters related to route choice are given more weight for screen line counts function and parameters related to capacity and speed density function are given more weightage for travel times. More details of it can be observed by looking at the python calibration script.
+
 4.	Calibration Parameters
+
 Parameters for the Calibration are as follows:
 Within-day and supply parameters: These are speed-density function parameters based on 7-link category types. Capacity of the segments based on seven-link category and capacity of all segments that are approaching intersections. Route choice parameters for private route choice and public transport.
  Preday Parameters: These are not directly part of the calibration framework, however, based on the aggregate results of screen line counts and travel times, we have made runs of Preday several times especially changing the mode choice model parameters and time-of-day choice model parameters. In earlier simulations, huge congestion was noticed and therefore day pattern level parameters are changed to generate reasonable number of activities.  
+
 5.	Current Results
+
 The current calibration results are stored in Vishnu’s PC and can be found in vishnu’s and Shahita’s HPC account. However, brief summary of the results can be seen in attached posters. Remember, the objective function is OLS based, however, results are reported by computing Root Mean Square Normalized error (RMSN). The las reported RMSN for Calibration is around 0.52, giving a weightage of 0.8 to screen line measurements and 0.2 to travel time measurements. The same weights are used in OLS based objective function.
 
 6.	Calibration Framework Enhancement
-It can be enhanced in many ways:
+
+We are working on enhancing the framework in many ways:
 1.	All MT models in one loop requires automation and all-node to all-node pathsets
 2.	Taxi roaming model need to be implemented
 3.	Use of Ez-link data for calibrating number of boarding in PT
