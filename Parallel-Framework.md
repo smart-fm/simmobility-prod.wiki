@@ -1,6 +1,6 @@
 SimMobility features a robust, relatively novel approach to massive scalability that is designed to take advantage of the processing power of modern hardware. The majority of computations performed by SimMobility are done by Agents in their `update()` functions. Agents with a similar update frequency are grouped into the same **WorkGroup**, wherein they are distributed among a number of **Workers**. This structure enables a number of optimizations in parallel processing, discussed later.
 
-The diagram below aims to demonstrate the idea of WorkGroups, Workers and agents within the workers.
+The diagram below depicts the idea of WorkGroups, Workers and agents within the workers.
 
 ![work groups](images/workgroups.png)
 
@@ -9,7 +9,7 @@ Agents can generally remain ignorant of the Worker they are assigned to. They ca
 ### Parallelism
 As mentioned previously, SimMobility achieves parallelism by packing Agents into Worker threads and then running through each Worker's list of agents in parallel. An agent is added to a Worker automatically based on its `startTime`, and is removed and deleted if it returns `UpdateStatus::RS_DONE` at the end of its update tick. Agents can also move between Workers in the same WorkGroup using mechanisms which are relatively straightforward. 
 
-Simulation time steps are enforced into the parallel thread executions through barrier synchronizations. Each worker, after processing all its agents for the given time step, waits for all other threads to complete at the barrier. No worker can proceed to the next time step before all workers have finished for the current time step. 
+Time synchronization is enforced into the parallel thread executions through barriers. Each worker, after processing all its agents for the given time step, waits for all other threads to complete at the barrier. No worker can proceed to the next time step before all workers have finished for the current time step. 
 
 ### Communication
 Given this design, the main concern with Workers is communication. Specifically: how do Agents on different Workers communicate with each other in an error-free, repeatable and performant way?
@@ -37,4 +37,19 @@ The messaging system, known as the Message Bus, works closely with the worker th
 
 When an agent sends a message to another agent, the message is dropped in the output queue of the sender's worker right away. At the end of the time step, before proceeding to the next time step, the message bus kicks in to collect all messages from the output queue of every worker and dispatches  the message to the input queue of the receiver's worker. Later in the subsequent time step, every worker does a thread-local dispatch of the message to the receiver agent. It is guaranteed that if a message was sent in the current time step, the recipient agent will receive the message before it updates for the next time step. 
 
+#### Barriers
+The diagram below shows the workers and barriers that work together in each time step of the simulation. 
+![workers and barriers](images/workers_and_barriers.png)
 
+**NOTE**  
+* Boxes in orange color execute in parallel
+* Boxes in purple color execute serially
+* Barriers operate across work groups. Workers from all work groups wait at each barrier until all other workers have finished executing till that point. 
+
+There are four barriers in each time step to force the workers to synchronize.  
+* **Frame tick barrier**: Majority of computations take place before the this barrier. Every worker goes through its own list of agents and allows them to update for that time step. 
+* **Flip buffers barrier**: The buffered variables are flipped in this barrier. Staging of new agents for simulation and un-staging of finished agents from the simulation also takes place in this barrier. 
+* **Distribute messages barrier**: All asynchronous messages are collected from the output queues of each worker and distributed to appropriate input queue of the target workers managing the message recipients. This barrier is also used for any post-processing that needs to take place in the main thread after all agents have been processed. Examples of such post-processing tasks are updation of spatial index tracking agent locations in each time step in short-term and virtual queue processing in mid-term supply. 
+* **Macro tick barrier**: It is possible to set-up work groups to operate at a larger time resolution. The macro-tick barrier helps to synchronize the frequency of the macro-ticks. 
+
+After the last barrier for the current time step, the simulation repeats the same sequence of execution through the barriers for the subsequent time step. The workers go through this cycle indefinitely as long as the simulation is active. The main thread serves as the timekeeper and keeps the simulation active for precisely the duration of the configured simulation run-time.  
