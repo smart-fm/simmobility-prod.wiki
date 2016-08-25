@@ -1,0 +1,1 @@
+The road network is a fundamental input to SimMobility. It is required by both, the mid-term and the short-term simulators and as a result, the _NetworkLoader_ alongwith the _RoadNetwork_ is a shared component.
