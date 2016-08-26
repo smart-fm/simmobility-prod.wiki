@@ -20,10 +20,18 @@ The R program takes 5 CSV files as inputs.
 ### 1. SimMobility nodes 
 **File name:** P_nodes_<ddmmmyy>.csv   
 This file gives the node ids and gps co-ordinates of all nodes in the the road network. Sometimes, it so happens that the node-ids and the PT-stop codes have the same value. To avoid confusion, we prefix node ids with the string "N_". Vertex type (stopType) value of 0 is assigned to all nodes in this file. 
+<br>SQL Query:
+```
+select concat('N_', id) as stop_id, concat('N_', id) as stop_code, concat('N_', id) as stop_name, x as stop_lat, y as stop_lon, concat('N_', id) as "EZLink_Name", 0 as "stopType" from supply.node_wgs84;
+```
 
 ### 2. Bus stops
 **File name:** SimM_bus_stops_<ddmmmyy>.csv   
-This file lists the stop codes, stop names and gps co-ordinates of all bus stops in the network being simulated. Vertex type  alue of 1 is assigned to all stops in this file. 
+This file lists the stop codes, stop names and gps co-ordinates of all bus stops in the network being simulated. Vertex type  value of 1 is assigned to all stops in this file. 
+<br> SQL Query:
+```
+select code as stop_id, code as stop_code, name as stop_name, x as stop_lat, y as stop_lon, code as "EZLink_Name", 1 as "Type", 1 as "stopType" from supply.bus_stop_wgs84 where status = 'OP';
+```
 
 ### 3. Stop sequences for bus lines
 **File name:** bus_journeytime_<ddmmmyy>.csv   
@@ -31,7 +39,11 @@ For every bus line that is simulated, this file specifies the bus line id, trip 
 
 ### 4. Train stations
 **File name:** SimM_RTS_stops_<ddmmmyy>.csv  
-This file lists the station codes, station names and gps co-ordinates of all train stops in the rail network being simulated. In case of interchanges, the code for each platform for train lines that meet at this interchange is specified (with a "/" separator). For example, The stop code for Dhoby Ghaut station in Singapore, where CC, NE and NS train lines meet, is specified as "CC1/NE6/NS24". Vertex type value of 2 is assigned to all stops in this file. 
+This file lists the station codes, station names and gps co-ordinates of all train stops in the rail network being simulated. In case of interchanges, the code for each platform for train lines that meet at this interchange is specified (with a "/" separator). For example, The stop code for Dhoby Ghaut station in Singapore, where CC, NE and NS train lines meet, is specified as "CC1/NE6/NS24". Vertex type value of 2 is assigned to all stops in this file.
+<br> SQL Query:
+```
+select platform_name as stop_id, platform_name as stop_code, station_name as stop_name, x as stop_lat, y as stop_lon, concat('STN ', station_name) as "EZLink_Name", 2 as "Type", 2 as "stopType" from supply.mrt_stop_wgs84;
+```
 
 ### 5. Stop sequences for train lines
 **File name:** weekday_train_seq_<ddmmmyy>.csv  
