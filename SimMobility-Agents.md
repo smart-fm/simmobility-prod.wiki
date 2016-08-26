@@ -15,7 +15,7 @@ The base for all agents is the **Entity** class. It encapsulates fundamental dat
 
 We have distinct agent base classes for long-term and short & mid-term. The Agent and Agent_LT classes are derived from the Entity class. **Agent** class forms the base for all software agents in the short and mid-term. Both short-term and mid-term has a supply simulator to simulate the road network traffic and there is considerable overlapping in the functionality of agents to necessitate a common base class. On the other hand, **Agent_LT** class is the base for all agents in the long-term. Agent_LT is very different in functionality from the short and mid-term agents and therefore is kept separate.  
 
-Below are short descriptions about few of the important agents with links to more detailed pages.  
+Below are short descriptions about a few important agents with links to more detailed pages.  
 
 [Person](https://github.com/smart-fm/simmobility/wiki/Person) is a type of agent representing an individual person in the simulation. The person class encapsulates the characteristics of a person which influences the travel behavior and decisions taken by him in the course of the simulation. There are separate person classes specific to short-term and mid-term derived from the base person class. These classes contain level specific properties and functions of the corresponding level.  
 
