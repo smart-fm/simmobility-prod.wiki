@@ -32,8 +32,8 @@ The following roles are supported in SimMobility.
 * train passenger
 * bus driver
 * train driver
-* wait bus activity (role to await for buses at stops)
-* wait train activity (role to await for trains at station platforms)
+* wait bus activity (role to await buses at stops)
+* wait train activity (role to await trains at station platforms)
 * activity performer (role to perform any activity like work, shopping etc. at one location)
 * pedestrian 
 
