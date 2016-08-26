@@ -47,7 +47,7 @@ The diagram below shows the possible role changes that can happen during the cou
 
 ![allowed role changes](images/possible_role_changes.png)
 
-Each ellipse in this diagram represents a role. Given a role, the possible roles that the person can switch to from that role is given by the outgoing arrows from the respective ellipse. The train driver and the bus driver roles do not have any role changes. This is because the person driving PT vehicles are not represented in the population data and these persons are created in the simulation just for the purpose of driving the PT vehicle. 
+Each ellipse in this diagram represents a role. The possible roles that the person can switch to from that role is given by the outgoing arrows from the respective ellipse. Persons with train driver and bus driver roles do not change roles. This is because a person agent driving a PT vehicle are not represented in the population data and these persons are created in the simulation just for the purpose of driving the PT vehicle. 
 
 ### Mid-term person life cycle
 In mid-term a `Person` is instantiated for every complete activity schedule that is loaded from the database. A  trip chain is constructed out of each activity schedule and passed to the person object. The person agent takes ownership of the constructed trip chain and all actions that the agent does during the course of the simulation is aligned to the sequence of trips and activities defined in the trip chain. 
