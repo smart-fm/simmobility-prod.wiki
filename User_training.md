@@ -4,6 +4,6 @@
 
 * [Part 3 - Modeling Route-choice in SimMobility Mid-term] (https://www.dropbox.com/s/v7mh92npxxpnrl8/Part%203%20-%20Route%20choice%20in%20SimMobility.mp4?dl=0)
 
-*[Preparing Road Network data] (https://www.dropbox.com/s/5iyb0upvkmhprzo/Part%204%20-%20Preparing%20road%20network%20data.mp4?dl=0)
+* [Preparing Road Network data] (https://www.dropbox.com/s/5iyb0upvkmhprzo/Part%204%20-%20Preparing%20road%20network%20data.mp4?dl=0)
 
-*[Running SimMobility] (https://www.dropbox.com/s/vs231ggakajsv5l/Part%205%20%20-%20Running%20SimMobility.mp4?dl=0)
+* [Running SimMobility] (https://www.dropbox.com/s/vs231ggakajsv5l/Part%205%20%20-%20Running%20SimMobility.mp4?dl=0)
