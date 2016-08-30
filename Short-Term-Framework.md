@@ -20,7 +20,7 @@
 * [Route-choice Behavior]
 
 **Calibration of SimMobility Short-term**
-* [Calibration Framework] (https://github.com/smart-fm/simmobility/wiki/Short-term-calibration)
+* [Calibration Framework] (https://github.com/smart-fm/simmobility/wiki/CalibrationFramework)
 * [Calibration Result]
 
 **Smart Mobility in SimMobility**
