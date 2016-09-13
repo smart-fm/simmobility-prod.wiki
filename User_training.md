@@ -7,3 +7,5 @@
 * [Part 4 - Preparing Road Network data] (https://www.dropbox.com/s/5iyb0upvkmhprzo/Part%204%20-%20Preparing%20road%20network%20data.mp4?dl=0)
 
 * [Part 5 - Running SimMobility] (https://www.dropbox.com/s/vs231ggakajsv5l/Part%205%20%20-%20Running%20SimMobility.mp4?dl=0)
+
+* [Part 6 - Software Architecture and Mid-term code base] (https://www.dropbox.com/s/nczcl0nxloh0bt1/Part%206%20Software%20Architecture%20and%20Mid-term%20code%20base-20160826%200109-1.mp4?dl=0)
