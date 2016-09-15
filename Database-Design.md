@@ -5,7 +5,11 @@ Mid term database consist of 4 schemas
 * Supply Schema contains table related to supply side data e.g. road network
 * Output schema contains tables generated from simulation
 
+[Scripts to create database schema](https://www.dropbox.com/s/5dzhca9rudqag2h/simmobility_db_creation_script?dl=0)
+
 Stored procedures are defined under Public schema
+
+[Scripts to create stored procedure](https://www.dropbox.com/s/25abdrv95cj8g3w/SimMobility_StoreProcedures_Script.csv?dl=0)
 
 <a href="images/SimMobility_DB_Design.jpg"><img src="images/SimMobility_DB_Design.jpg"  height="200" width="300" ></a>
 
