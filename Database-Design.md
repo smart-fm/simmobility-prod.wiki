@@ -9,9 +9,9 @@ To create empty schema download the scripts from the below link and run in the S
 [Scripts to create database schema](https://www.dropbox.com/s/5dzhca9rudqag2h/simmobility_db_creation_script?dl=0)
 
 To create stored procedure download the scripts from the below link and run in the SQL prompt
-Stored procedures are defined under Public schema
 
 [Scripts to create stored procedure](https://www.dropbox.com/s/25abdrv95cj8g3w/SimMobility_StoreProcedures_Script.csv?dl=0)
+Stored procedures are defined under Public schema
 
 <a href="images/SimMobility_DB_Design.jpg"><img src="images/SimMobility_DB_Design.jpg"  height="200" width="300" ></a>
 
