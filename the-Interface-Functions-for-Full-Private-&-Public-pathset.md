@@ -13,4 +13,4 @@ The above function can be used to query private pathset for any O-D pairs existe
                  get_pt_pathset_full
                  ```
 
-This function will work in the same way as the private pathset query function, the two-steps access to database is introduced too. This function will first query the result in the cache table 'pt_path', if the result is not found, this function will continue to check the original public tables. 
+This function will work in the same way as the private pathset query function, the two-steps access to database is introduced too. This function will first query the result in the cache table 'pt_path', if the result is not found, this function will continue to check the original public pathset tables. 
