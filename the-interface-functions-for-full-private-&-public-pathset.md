@@ -5,22 +5,5 @@
                  ```
                  get_pvt_pathset_full
                  ```
+    The above function can be used to query private pathset for any O-D pairs existed in entire road network of Singapore. This function will try to find the result from the cache table named like 'pvt_path', if no found, this function will continue query data from original private pathset tables. From above mechanism, we can understand the cache table's size will directly affect the total running-time for simulation because most data will be retrieved from the cache table. The two-steps accession to database for private pathset greatly improve the query speed. The experiment show that 24 hours simulation need about 4 hours to complete. but if the cache table do not exist and the pathset are retrieved from original private pathset table every time, the total running-time need 21 hours to complete 24 hours simulation. 
 
-
-
-> NOTE: The following instructions works for Ubuntu version 14.04 or higher  
-
-1. Download the SimMobility [executable] (https://drive.google.com/open?id=0B3DGIMFTIkyObVVnaHRpSS0zMzA).        **NOTE**: Only the mid-term executable is provided for now. Rail transit implementation is not included in this executable since it is still under development. 
-2. In a terminal, run the following command:  
-   ```
-   sudo apt-get install libtinyxml-dev libpq-dev xsdcxx liblua5.2-dev g++ cmake libcppunit-dev libjsoncpp-dev
-   ```
-3. Obtain permission to run the binary. In the *simmobility* directory, run the following command in a terminal:     
-   ```
-   chmod +x ./Release/SimMobility_Medium
-   ```
-4. Run SimMobility from the *simmobility* directory:  
-   ```
-   ./Release/SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
-   ```
-5. File any issues on [issue tracker] (https://github.com/smart-fm/simmobility/issues) on GitHub.  
