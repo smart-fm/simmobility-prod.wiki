@@ -11,7 +11,7 @@ Mid term database consist of 4 schemas
 ### [Route choice schema] (https://github.com/smart-fm/simmobility/wiki/Route-choice-schema)
 ### [Supply schema] (https://github.com/smart-fm/simmobility/wiki/Supply-Schema)
 
-## Create Database Schema
+## Create Database Schema (without data)
 
 
 Steps to create Database Schema using pgAdmin:<br><br>
@@ -22,6 +22,8 @@ Steps to create Database Schema using pgAdmin:<br><br>
 4. Select the database and go to the SQL pane in pgAdmin <br>
 5. Copy and paste the content of the script file mentioned above<br>
 6. Press pgscript to execute the script<br>
+
+Once the schema is created data can be pushed in the tables.
 
 ## Create Stored Procedures
 
