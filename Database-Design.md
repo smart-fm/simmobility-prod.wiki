@@ -7,12 +7,12 @@ Mid term database consist of 4 schemas
 
 ## Create Database Schema
 To create empty schema download the scripts from the below link and run in the SQL prompt
-[Scripts to create database schema](https://www.dropbox.com/s/5dzhca9rudqag2h/simmobility_db_creation_script?dl=0)
+* [Download scripts to create database schema](https://www.dropbox.com/s/5dzhca9rudqag2h/simmobility_db_creation_script?dl=0)
 
-Steps to create Database Schema using the script:<br>
-1. Create a database in PGAdmin<br>
-2. Include the database in pg_hba_conf file and restart the postgres<br>
-3. Select the database and go to the SQL pane in PGAdmin<br>
+Steps to create Database Schema using pgAdmin:<br><br>
+1. Create a database in pgAdmin <br>
+2. Include the database in pg_hba_conf file and restart postgres<br>
+3. Select the database and go to the SQL pane in pgAdmin <br>
 4. Copy and paste the content of the script file mentioned above<br>
 5. Press pgscript to execute the script<br>
 
