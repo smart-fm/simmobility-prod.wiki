@@ -30,7 +30,7 @@ Once the schema is created data can be pushed in the tables.
 Steps to create Stored Procedure using pgAdmin:<br><br>
 1. To create stored procedure download the scripts from the below link 
 
-* [Scripts to create stored procedure](https://www.dropbox.com/s/25abdrv95cj8g3w/SimMobility_StoreProcedures_Script.csv?dl=0)
+* [Scripts to create stored procedure](https://www.dropbox.com/s/nw85txn1kwfmunj/SimMobility_StoreProcedures_Script.txt?dl=0)
 
 2. Go to pgAdmin and select Public schema<br>
 3. Go to SQL pane and copy paste the script<br>
