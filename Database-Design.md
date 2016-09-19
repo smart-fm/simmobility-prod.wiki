@@ -5,8 +5,16 @@ Mid term database consist of 4 schemas
 * Supply Schema contains table related to supply side data e.g. road network
 * Output schema contains tables generated from simulation
 
+## Create Database Schema
 To create empty schema download the scripts from the below link and run in the SQL prompt
 [Scripts to create database schema](https://www.dropbox.com/s/5dzhca9rudqag2h/simmobility_db_creation_script?dl=0)
+
+Steps to create Database Schema using the script:
+1. Create a database in PGAdmin
+2. Include the database in pg_hba_conf file and restart the postgres
+3. Select the database and go to the SQL pane in PGAdmin
+4. Copy and paste the content of the script file mentioned above
+5. Press pgscript to execute the script
 
 To create stored procedure download the scripts from the below link and run in the SQL prompt
 
