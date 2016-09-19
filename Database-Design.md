@@ -5,6 +5,12 @@ Mid term database consist of 4 schemas
 * Supply Schema contains table related to supply side data e.g. road network
 * Output schema contains tables generated from simulation
 
+<a href="images/SimMobility_DB_Design.jpg"><img src="images/SimMobility_DB_Design.jpg"  height="200" width="300" ></a>
+
+### [Demand Schema] (https://github.com/smart-fm/simmobility/wiki/Demand-Schema)
+### [Route choice schema] (https://github.com/smart-fm/simmobility/wiki/Route-choice-schema)
+### [Supply schema] (https://github.com/smart-fm/simmobility/wiki/Supply-Schema)
+
 ## Create Database Schema
 
 
@@ -27,12 +33,3 @@ Steps to create Stored Procedure using pgAdmin:<br><br>
 2. Go to pgAdmin and select Public schema<br>
 3. Go to SQL pane and copy paste the script<br>
 4. Execute the script
-
-<a href="images/SimMobility_DB_Design.jpg"><img src="images/SimMobility_DB_Design.jpg"  height="200" width="300" ></a>
-
-
-
-
-### [Demand Schema] (https://github.com/smart-fm/simmobility/wiki/Demand-Schema)
-### [Route choice schema] (https://github.com/smart-fm/simmobility/wiki/Route-choice-schema)
-### [Supply schema] (https://github.com/smart-fm/simmobility/wiki/Supply-Schema)
