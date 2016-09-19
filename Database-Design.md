@@ -6,20 +6,27 @@ Mid term database consist of 4 schemas
 * Output schema contains tables generated from simulation
 
 ## Create Database Schema
-To create empty schema download the scripts from the below link and run in the SQL prompt
-* [Download scripts to create database schema](https://www.dropbox.com/s/5dzhca9rudqag2h/simmobility_db_creation_script?dl=0)
+
 
 Steps to create Database Schema using pgAdmin:<br><br>
-1. Create a database in pgAdmin <br>
-2. Include the database in pg_hba_conf file and restart postgres<br>
-3. Select the database and go to the SQL pane in pgAdmin <br>
-4. Copy and paste the content of the script file mentioned above<br>
-5. Press pgscript to execute the script<br>
+1. To create empty schema download the scripts from the below link
+* [Download scripts to create database schema](https://www.dropbox.com/s/5dzhca9rudqag2h/simmobility_db_creation_script?dl=0)
+2. Create a database in pgAdmin <br>
+3. Include the database in pg_hba_conf file and restart postgres<br>
+4. Select the database and go to the SQL pane in pgAdmin <br>
+5. Copy and paste the content of the script file mentioned above<br>
+6. Press pgscript to execute the script<br>
 
-To create stored procedure download the scripts from the below link and run in the SQL prompt
+## Create Stored Procedures
 
-[Scripts to create stored procedure](https://www.dropbox.com/s/25abdrv95cj8g3w/SimMobility_StoreProcedures_Script.csv?dl=0)
-Stored procedures are defined under Public schema
+Steps to create Stored Procedure using pgAdmin:<br><br>
+1. To create stored procedure download the scripts from the below link 
+
+* [Scripts to create stored procedure](https://www.dropbox.com/s/25abdrv95cj8g3w/SimMobility_StoreProcedures_Script.csv?dl=0)
+
+2. Go to pgAdmin and select Public schema<br>
+3. Go to SQL pane and copy paste the script<br>
+4. Execute the script
 
 <a href="images/SimMobility_DB_Design.jpg"><img src="images/SimMobility_DB_Design.jpg"  height="200" width="300" ></a>
 
