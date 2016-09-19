@@ -6,7 +6,7 @@
                  get_pvt_pathset_full
                  ```
    
-The above function can be used to query private pathset for any O-D pairs existed in entire road network of Singapore. This function will first try to find the result from the cache table named like 'pvt_path', if the result is not found, this function will continue to query data from original private pathset tables. because most data will be retrieved from the cache table which size is much smaller compared with original full pathset tables, the two-steps access to database for private pathset will greatly improve the query speed. The experiment show that 24 hours simulation need only about 4 hours to complete. but if the cache table do not exist and the pathset are retrieved from original full pathset tables every time, the total running-time need 21 hours to complete 24 hours simulation. 
+The above function can be used to query private pathset for any O-D pairs existed in entire road network of Singapore. This function will first try to find the result from the cache table named like 'pvt_path', if the result is not found, this function will continue to query data from original private pathset tables. because most data will be retrieved from the cache table which size is much smaller compared with original full pathset tables, the two-steps access to database for private pathset will greatly improve the query speed. The experiment show that 24 hours simulation need only about 4 hours to complete. 
 
 ### The query function for full public pathset. The function name is as following in the public schema of database:
                  ```
