@@ -9,3 +9,5 @@
 * [Part 5 - Running SimMobility] (https://www.dropbox.com/s/vs231ggakajsv5l/Part%205%20%20-%20Running%20SimMobility.mp4?dl=0)
 
 * [Part 6 - Software Architecture and Mid-term code base] (https://www.dropbox.com/s/nczcl0nxloh0bt1/Part%206%20Software%20Architecture%20and%20Mid-term%20code%20base-20160826%200109-1.mp4?dl=0)
+
+* [Part 7 - Supply Simulator] (https://www.dropbox.com/s/0z2slud3qnv2r5w/Part%207%20-SimMobility%20Mid-term%20supply%20training.mp4?dl=0)
