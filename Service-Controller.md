@@ -89,6 +89,8 @@ These states are returned as integers when the Api is invoked.
 
 35.**reset_acceleration_limit**(double speedLimit,std::string startStation,std::string endStation,std::string lineId,std::string startTime,std::string endTime)-This Api resets the acceleration limit of the blocks on the route between the specified stations in the time range specified
 
+36.**is_stranded_during_disruption**(int trainId,std::string lineId)-This Api gets the status of the train if it is  stranded between the platforms during disruption,that is if it is in disrupted region and there is train already at platform so it cannot reach the platform.
+
     
 
   
