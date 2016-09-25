@@ -81,7 +81,13 @@ These states are returned as integers when the Api is invoked.
 
 31.**set_SubsequentNextRequested**(int trainId,std::string lineId,int nextReq)-This Api stores the future next requested of a train.It updates subsequent_nextRequested variable which stores the future next requested.The train driver sets the next request from this variable if it is set to anything other than NO_REQUESTED.
 
-32.**setUnset_ForceAlightStatus**(int trainId,std::string lineId,bool status)-This Api sets or unsets the force Alight status.The force alight status is set when the train has force alighted all its passengers.Till the force alight status is unset **force_Release_Passenegers** cannot be invoked.Based on some criteria you can unset the force alight status.This is basically to prevent the action of consecutive invoking of force alight status,that is while the train is force alighting or already force alighted the passengers ,invoking it again tampers the dwell time of the train at the station.  
+32.**setUnset_ForceAlightStatus**(int trainId,std::string lineId,bool status)-This Api sets or unsets the force Alight status.The force alight status is set when the train has force alighted all its passengers.Till the force alight status is unset **force_Release_Passenegers** cannot be invoked.Based on some criteria you can unset the force alight status.This is basically to prevent the action of consecutive invoking of force alight status,that is while the train is force alighting or already force alighted the passengers ,invoking it again tampers the dwell time of the train at the station. 
+
+33.**reset_moving_case**(int trainId,std::string lineId,int caseVal)-This Api resets the moving case,that is it can change station case to normal case or normal case to station case.When changing normal case to station case,it allows only when it satisfies the station case condition ,otherwise it is not reset.
+
+34.**reset_speed_limit**(double speedLimit,std::string startStation,std::string endStation,std::string lineId,std::string startTime,std::string endTime)-This Api resets the speed limit of the blocks on the route between the specified stations in the time range specified
+
+35.**reset_acceleration_limit**(double speedLimit,std::string startStation,std::string endStation,std::string lineId,std::string startTime,std::string endTime)-This Api resets the acceleration limit of the blocks on the route between the specified stations in the time range specified
 
     
 
