@@ -38,4 +38,4 @@ The key to multi-scale integration in SimMobility is a single database model tha
 
 ### Parallel and distributed architecture
 SimMobility is entirely developed in C++, using boost threads library, for parallelization, and MPI (message passing interface) library, for distribution. It is able to do runtime load balancing by taking advantage of individual agent’s context (e.g. neighbor agents can be grouped together; agent of similar type can be grouped together). It also allows network decomposition with MPI distribution. Put together, SimMobility takes advantage of state-of-the-art computational efficiency tools to increase scalability. 
-We will now describe in more detail each of the three SimMobility levels. This paper aims to present the general framework, with emphasis on the inter-level interactions, the beneﬁts and challenges of a fully integrated approach. We will occasionally redirect the reader for available and upcoming literature for further details.
+
