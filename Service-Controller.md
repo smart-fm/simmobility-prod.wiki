@@ -38,21 +38,21 @@ Note-Disruption can also be done by lua scripting invoking various Apis based on
 
 15.**update_platform_list**(int trainId,LuaRef platformsToBeIgnored,string lineId)-This Api updates the platform list of a particular train.By default the train stops at all the platforms we can override this by specifying the platforms to be ignored ,the trains simply do not stop at these platforms.If all subsequent platforms till the last last platform is to be ignored then the train is sent back to depot.
 
-16.**terminate_SingleTrainService**(int trainId,string lineId)-This Api terminates the service for a single train ,brings the train to nearest next platform,force alights all the passengers and return to the depot.
+16.**terminate_single_train_service**(int trainId,string lineId)-This Api terminates the service for a single train ,brings the train to nearest next platform,force alights all the passengers and return to the depot.
 
-17.**insert_UnscheduledTrainTrip**(string lineId,string startTime,string startStation)-This Api inserts a train at the time specified which is not listed in the schedule of regular dispatch .The unscheduled trains are pushed into different queue than scheduled trains and they are given higher priority than scheduled trains.The trains can start their trip at any platform on the route not necessary at the first platform of the route.Before sending the train to platform the safe distance of trains ahead of it and behind it are checked and if they are maintained only then the train is send to platform. 
+17.**insert_unscheduled_train_trip**(string lineId,string startTime,string startStation)-This Api inserts a train at the time specified which is not listed in the schedule of regular dispatch .The unscheduled trains are pushed into different queue than scheduled trains and they are given higher priority than scheduled trains.The trains can start their trip at any platform on the route not necessary at the first platform of the route.Before sending the train to platform the safe distance of trains ahead of it and behind it are checked and if they are maintained only then the train is send to platform. 
 
-18.**set_DisruptedPlatforms**(string startStation,string endStation,string lineID)-This Api sets the disruption at the platforms at a particular line at particular stretch of platforms from platform of start station to platform of end station. 
+18.**set_disrupted_platforms**(string startStation,string endStation,string lineID)-This Api sets the disruption at the platforms at a particular line at particular stretch of platforms from platform of start station to platform of end station. 
 
-19.**get_DisruptedPlatforms**(string lineID,int index)-This Api gets the disrupted platform by index from the list of disrupted platforms of a particular line.This is used while iterating over the list of disrupted platforms.Get the number of disrupted platforms and then iterate till the number invoking the the Api to get each disrupted platform. 
+19.**get_disrupted_platforms**(string lineID,int index)-This Api gets the disrupted platform by index from the list of disrupted platforms of a particular line.This is used while iterating over the list of disrupted platforms.Get the number of disrupted platforms and then iterate till the number invoking the the Api to get each disrupted platform. 
 
-20.**get_DisruptedPlatformsSize**(string lineId)-This Api returns the number of disrupted platforms at a particular line.
+20.**get_disrupted_platforms_size**(string lineId)-This Api returns the number of disrupted platforms at a particular line.
 
-21.**get_Platform_By_Offset**(int trainId,string lineId,int offset)-This Api returns the platform by the offset,that is the platform after the offset number specified from the platform the train is currently approaching or from the platform the train is currently waiting.
+21.**get_platform_by_offset**(int trainId,string lineId,int offset)-This Api returns the platform by the offset,that is the platform after the offset number specified from the platform the train is currently approaching or from the platform the train is currently waiting.
 
-22.**setUnset_Uturn**(int trainId,string lineId,bool takeUturn)-This Api sets or unsets Uturn signal to a particular train.When the Uturn signal is set the train takes a U turn to opposite platform on the opposite line after its dwell time has elapsed on the platform its currently approaching or waiting at.
+22.**set_uturn**(int trainId,string lineId,bool takeUturn)-This Api sets or unsets Uturn signal to a particular train.When the Uturn signal is set the train takes a U turn to opposite platform on the opposite line after its dwell time has elapsed on the platform its currently approaching or waiting at.
 
-23.**get_NextRequested**(int trainId,string lineId)-This Api returns the next requested for a particular train.Next Requested is the action the train is supposed to take in the next frame tick. 
+23.**get_next_requested**(int trainId,string lineId)-This Api returns the next requested for a particular train.Next Requested is the action the train is supposed to take in the next frame tick. 
 
 The next requested can be  
 1.**NO_REQUESTED**  
@@ -64,30 +64,30 @@ The next requested can be
 7.**REQUESTED_TO_DEPOT**  
 These states are returned as integers when the Api is invoked.
 
-24.**get_TrainId_TrainAhead**(int trainId,string lineId)-This Api returns the trainId of the train ahead of the train specified on the same line.If there is no train ahead of it then it returns -1.
+24.**get_trainid_train_ahead**(int trainId,string lineId)-This Api returns the trainId of the train ahead of the train specified on the same line.If there is no train ahead of it then it returns -1.
 
-25.**set_IgnoreSafeDistance**(int trainId,string lineId,bool ignore)-This Api sets a signal to ignore or consider the safe distance of the train ahead to calculate the effective speed ,acceleration and moving distance.It just sets the signal to make the safe distance criteria insignificant or take into consideration rather than changing the actual value of safe distance.
+25.**set_ignore_safe_distance**(int trainId,string lineId,bool ignore)-This Api sets a signal to ignore or consider the safe distance of the train ahead to calculate the effective speed ,acceleration and moving distance.It just sets the signal to make the safe distance criteria insignificant or take into consideration rather than changing the actual value of safe distance.
 
-26.**set_IgnoreSafeHeadway**(int trainId,string lineId,bool ignore)-This Api sets a signal to ignore or consider the safe headway of the train ahead to calculate the effective speed ,acceleration and moving distance.It just sets the signal to make the safe headway criteria insignificant or take into consideration rather than changing the actual value of safe headway. 
+26.**set_ignore_safe_headway**(int trainId,string lineId,bool ignore)-This Api sets a signal to ignore or consider the safe headway of the train ahead to calculate the effective speed ,acceleration and moving distance.It just sets the signal to make the safe headway criteria insignificant or take into consideration rather than changing the actual value of safe headway. 
 
-27.**get_ForceAlightStatus**(int trainId,string lineId)-This Api gets the force alighted state.When **force_Release_Passenegers** is invoked it sets a boolean variable **forceAlighted** to true.This is set to prevent the consecutive force alight,so while the forceAlighted variable is set ,you cannot  set force alight signal by invoking **force_Release_Passenegers** Api.The forceAlight status has to be unset before invoking 
+27.**get_force_alight_status**(int trainId,string lineId)-This Api gets the force alighted state.When **force_Release_Passenegers** is invoked it sets a boolean variable **forceAlighted** to true.This is set to prevent the consecutive force alight,so while the forceAlighted variable is set ,you cannot  set force alight signal by invoking **force_Release_Passenegers** Api.The forceAlight status has to be unset before invoking 
 **force_Release_Passenegers**.
 
-28.**clear_Disruption**(string lineId)-This Api sets the disrupted platforms on a particular line to normal state.
+28.**clear_disruption**(string lineId)-This Api sets the disrupted platforms on a particular line to normal state.
 
-29.**isStranded_DuringDisruption**(int trainId,string lineId)-This Api returns true if the train has stopped between the platforms during the disruption,that is if the specified train is not able to make it up to the platform as there is already a train ahead of it stopped at platform or before it waiting for disruption to end.
+29.**is_stranded_during_disruption**(int trainId,string lineId)-This Api returns true if the train has stopped between the platforms during the disruption,that is if the specified train is not able to make it up to the platform as there is already a train ahead of it stopped at platform or before it waiting for disruption to end.
 
-30.**get_DisruptedState**(int trainId,string lineId)-This Api returns true if the train is waiting at the platform in disrupted region or before the platform(if there is a train ahead on the next platform or before it waiting for disruption to end) for the disruption to end.
+30.**get_disrupted_state**(int trainId,string lineId)-This Api returns true if the train is waiting at the platform in disrupted region or before the platform(if there is a train ahead on the next platform or before it waiting for disruption to end) for the disruption to end.
 
-31.**set_SubsequentNextRequested**(int trainId,std::string lineId,int nextReq)-This Api stores the future next requested of a train.It updates subsequent_nextRequested variable which stores the future next requested.The train driver sets the next request from this variable if it is set to anything other than NO_REQUESTED.
+31.**set_subsequent_next_requested**(int trainId,std::string lineId,int nextReq)-This Api stores the future next requested of a train.It updates subsequent_nextRequested variable which stores the future next requested.The train driver sets the next request from this variable if it is set to anything other than NO_REQUESTED.
 
-32.**setUnset_ForceAlightStatus**(int trainId,std::string lineId,bool status)-This Api sets or unsets the force Alight status.The force alight status is set when the train has force alighted all its passengers.Till the force alight status is unset **force_Release_Passenegers** cannot be invoked.Based on some criteria you can unset the force alight status.This is basically to prevent the action of consecutive invoking of force alight status,that is while the train is force alighting or already force alighted the passengers ,invoking it again tampers the dwell time of the train at the station. 
+32.**set_force_alight_status**(int trainId,std::string lineId,bool status)-This Api sets or unsets the force Alight status.The force alight status is set when the train has force alighted all its passengers.Till the force alight status is unset **force_Release_Passenegers** cannot be invoked.Based on some criteria you can unset the force alight status.This is basically to prevent the action of consecutive invoking of force alight status,that is while the train is force alighting or already force alighted the passengers ,invoking it again tampers the dwell time of the train at the station. 
 
 33.**reset_moving_case**(int trainId,std::string lineId,int caseVal)-This Api resets the moving case,that is it can change station case to normal case or normal case to station case.When changing normal case to station case,it allows only when it satisfies the station case condition ,otherwise it is not reset.
 
 34.**reset_speed_limit**(double speedLimit,std::string startStation,std::string endStation,std::string lineId,std::string startTime,std::string endTime)-This Api resets the speed limit of the blocks on the route between the specified stations in the time range specified
 
-35.**reset_acceleration_limit**(double speedLimit,std::string startStation,std::string endStation,std::string lineId,std::string startTime,std::string endTime)-This Api resets the acceleration limit of the blocks on the route between the specified stations in the time range specified
+35.**reset_acceleration**(double speedLimit,std::string startStation,std::string endStation,std::string lineId,std::string startTime,std::string endTime)-This Api resets the acceleration limit of the blocks on the route between the specified stations in the time range specified
 
 36.**is_stranded_during_disruption**(int trainId,std::string lineId)-This Api gets the status of the train if it is  stranded between the platforms during disruption,that is if it is in disrupted region and there is train already at platform so it cannot reach the platform.
 
