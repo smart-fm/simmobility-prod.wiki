@@ -91,6 +91,22 @@ These states are returned as integers when the Api is invoked.
 
 36.**is_stranded_during_disruption**(int trainId,std::string lineId)-This Api gets the status of the train if it is  stranded between the platforms during disruption,that is if it is in disrupted region and there is train already at platform so it cannot reach the platform.
 
+37.**get_uturn_platforms_size**(std::string lineID)-This Api gets the total number of platforms on a line where U turn is possible.
+
+38.**get_uturn_platform_by_index**(std::string lineId,int index)-This Api gets a particular Uturn platform by its index in the list along a particular line.It is basically to iterate over  the Uturn platforms one after the other.
+
+39.**should_stop_due_to_disruption**(int trainId,std::string lineId)-If disruption occurs at a particular line so the trains even before the disrupted region of the line get affected since Uturn is possible only at specific platforms ,if the train is before Uturn platform and even if the it is after U turn platform it determines if the train can go ahead to the platform after is current or coming platform by checking the number of platforms available ahead and number of trains ahead before disrupted region and considering if the train can get stranded between platforms.
+
+40.**is_disrupted_platform**(std::string platformName)-This Api checks if a platform is in disrupted region or not.
+
+41.**set_disrupted_state**(int trainId,std::string lineId)-This Api set the disrupted state of the train if it cannot move ahead of its current platform or coming platform due to disruption.
+
+42.**is_uturn_platform_on_the_way**(int trainId,std::string lineId)-This Api checks if the Uturn platform is on the way further along the route before the disrupted region.
+
+43.**is_uturn_platform**(std::string platformName,std::string lineId)-This Api checks if the given platform on the line is the Uturn platform,that is if the Uturn is possible on that platform to the opposite platform on the opposite line.
+
+44.**add_platform**(int trainId,LuaRef platformsToBeAdded,std::string lineId)-This Api adds the platform on the train route if it was ignored by the update_platform_list initially so that the train does not skip that platform.
+
     
 
   
