@@ -30,7 +30,7 @@ Note: To build the unit tests you need cppunit lib.
 
 On Ubuntu, most of these can simply be installed via apt-get. Open a console, and type:
 
-```bash
+```
 sudo apt-get install libboost-all-dev libtinyxml-dev libpq-dev libxerces-c-dev libjsoncpp-dev xsdcxx liblua5.2-dev mongodb g++ git qgit cmake libcppunit-dev
 ```
 
