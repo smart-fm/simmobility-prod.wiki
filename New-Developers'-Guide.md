@@ -414,88 +414,13 @@ sudo apt-get install libqt4-dev qtcreator
 
 Start Qt Creator and then click on "File -> Open File or Project...". In the dialog box that opens, browse to the ''dynavis/visual'' directory. At this point, you have two options:
 
-#visual.pro --- This is the current project file (using qmake), and is fully-featured.
-#CMakeLists.txt --- This cmake-based project file adds support for building .deb packages.
+1.visual.pro --- This is the current project file (using qmake), and is fully-featured.
+2.CMakeLists.txt --- This cmake-based project file adds support for building .deb packages.
 
-If you choose the qmake project file, you will have to Configure the project the first time you load it. In the menu screen that opens, just click "Configure Project". This should cause the "visual" project to load in the "Projects" tab on the left. At this point, you should choose "Build -> Run qmake" from the menu. (It is sometimes necessary to run qmake before building the project.)
+If you choose the qmake project file, you will have to configure the project the first time you load it. In the menu screen that opens, just click "Configure Project". This should cause the "visual" project to load in the "Projects" tab on the left. At this point, you should choose "Build -> Run qmake" from the menu. (It is sometimes necessary to run qmake before building the project.)
 
 If you choose the cmake project file, you will be presented with the following window. The default location for project builds is the "visual-build" directory, which will be placed at the same level as "visual". There is no need to change this. Click "Next".
 
 <p align="left">
   <img src="images/300px-cmake_choose_output.png" alt="framework image" height="400" width="400"/>
 </p>
-
-At this point, you will be asked to run CMake. Click the "Run CMake" button, and ensure that the generated text looks something like the following:
-
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>-- The C compiler identification is GNU 4.7.3
-
--- The CXX compiler identification is GNU 4.7.3
-
--- Check for working C compiler: /usr/bin/cc
-
--- Check for working C compiler: /usr/bin/cc -- works
-
-### Some more libraries...
-
--- Found TinyXML: /usr/include  
-
--- XSD found.
-
--- XercesC was found
-
--- Found the SOCI library at /usr/local/lib64/libsoci_core.so
-
--- Found the SOCI headers at /usr/local/include/soci
-
--- Found the SOCI PostgreSQL library at /usr/local/lib64/libsoci_postgresql.so
-
--- Found the SOCI PostgreSQL headers at /usr/local/include/soci/postgresql
-
--- Configuring done
-
--- Generating done
-
--- Build files have been written to: /home/sethhetu/dynavis/visual-build
-</nowiki>
-|}
-
-If you see the line "Build files have been written to..." then your cmake configuration succeeded. Click "Finish". You will have to re-run cmake (from "Build -> Run CMake") after adding a new file or promoting a class to a QOBJECT.
-350px-cmake_build
-<p align="left">
-  <img src="images/350px-cmake_build.png" alt="framework image" height="400" width="400"/>
-</p>
-
-Regardless of if you are using qmake or cmake, your next step is the same. Click "Build -> Build Project visual" (or "Build -> Build Project simmob_gui" if you are using cmake), and click on "Compile Output" in the lower window. Eventually, you should see "[100%] Built target simmobility_gui". You can then run the visualizer by clicking on the green triangle button on the left of the screen, or by clicking "Build -> Run".
-
-== Building Packages on the Tilera Server  ==
-
-Sim Mobility runs fine on the Tilera servers. If you are adding new functionality, though, you may need a library that Tilera does not have. In that case, here is how you can build a compatible package:
-
-# It is easiest (and safest) to build from "RPM" format. Tilera runs Cent OS 6, which is equivalent to Red Hat Enterprise Linux 6 (RHEL6) and Scientific Linux 6.0. If you can find a "source rpm" for any of those distributions, download it to your home directory on Tilera and go to step 2. Otherwise, you'll have to try compiling from source.
-# Perform a full rebuild (rpmbuild --define "debug_package %{nil}"  --rebuild   <package_name> 2>&1 | tee build_log.txt)
-# If the rebuild completes successfully, then check through the output (saved in "build_log.txt") to see if there are any errors or warnings which might indicate that this package won't work on Tilera. For example, if you see any "alignment" warnings, there's a good chance that something is wrong. In this case, you will have to scan the relevant lines of source code and assess to what degree this will affect your own code. A reasonable rule of thumb states that if the repository distributes both 32 and 64-bit versions of the package, then it will probably work on Tilera too.
-# The binary RPMs you just build are located in "~/rpmbuild/RPMS/tile/". Contact a sysadmin to have them installed.
-# You can also try to install them locally (maybe? I'm not sure how RPMs work) and test them. One trick if you're running up against a deadline is to eliminate the "debug_package %{nil}" line from the package build step; this will cause the build to fail, but it will leave you with a local copy of /usr/lib and /usr/include (somewhere in your home directory) that you can link manually in the CMakeLists.txt file. Again, this step is really just a workaround; if you were able to build stable RPMs, just ask to have them installed.
-
-[[xuyan|xuyan@Apr 27, 2012]]
-<p align="left">
-  <img src="images/400px-SimMobility-MPI_on_Tilera.png" alt="framework image" height="400" width="400"/>
-</p>
-
-Temp comments to help others to install package in Tilera Server
-*My purpose is to install CGAL and Boost-MPI for SimMobility-MPI.
-**Firstly, I check the current version of Boost using "find / -name '*boost*'", and it returns that the current Boost version is boost-1.41.0. And the installed boost libraries are shown in the Figure "Boost Libraries in Tilera @ Apr 27, 2012"
-**Then, I checked the version of CGAL and Boost-MPI I need to install to match Boost library.
-***CGAL 3.5: depends on libboost-thread-1.40 which is the nearest.
-***Boost-MPI-1.41: Match Boost 1-41.0.
-**Then, I upload the the source rpm files on Tilera Server using scp.
-***"scp CGAL-3.5.1-2.fc13.src.rpm xuyan@172.18.127.138:/home/xuyan"
-***"scp boost-1.41.0-7.fc13.src.rpm xuyan@172.18.127.138:/home/xuyan"
-
-[[malong|malong@Mar 4, 2013]]
-
-Temp comments to help others to install package in Tilera Server
-
-I have compiled PROJ/spatialindex/GEOS on Tilera, you may find many version source rpm for different linux distribution, try enterprise linux source rpm firstly (RHEL or CentOS), then Fedora and else.  Sometimes the latest source RPM may not compiled properly, try previous version source rpm.
