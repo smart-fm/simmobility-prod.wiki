@@ -49,49 +49,11 @@ sudo apt-get install libboost-all-dev
 Note: The version of boost must be 1.54 or higher. Install the libboost-all-dev metapackage only if you have a fairly recent version of Ubuntu. Please double check before installing.
 
 ### Installing boost
-Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if you require good runtime performance for short-term. If your package tool (apt-get) lists a lower version or if you need a specific (possibly higher than listed) version of boost, folow the instructions below.
-
-### Ubuntu PPA
-If you're using Ubuntu, you can install boost by adding the relevant repository and using apt-get. Either do the following or use the "From Source" method in the following section (not both!).
-
-1. Add the PPA using the line below by replacing UBUNTUVERSION with your ubuntu version name, i.e., one of the following:
-* trusty (14.04)
-* wily (15.10)
-* xenial (16.04)
-
-```bash
-deb http://ppa.launchpad.net/boost-latest/ppa/ubuntu UBUNTUVERSION main
-```
-
-For example, for Ubuntu 14.04, the command would be:
-
-```bash
-deb http://ppa.launchpad.net/boost-latest/ppa/ubuntu trusty main
-```
-
-This line needs to be added in the sources.list file. Locate the file, take a backup of it and add this line. Once the ppa is added, you can install boost via your favorite GUI package manager (e.g., synaptic) or from the command line via apt-get:
+Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if you require good runtime performance for short-term. If your package tool (apt-get) lists a lower version or if you need a specific (possibly higher than listed) version of boost, follow the instructions below:
 
 ```bash
 sudo apt-get update
-sudo apt-get install libboost1.54-all-dev
-```
-
-Note:
-After running ```sudo apt-get update``` you may receive an error like the following:
-
-W: GPG error: http://ppa.launchpad.net trusty Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 0CFB84AE029DB5C7
-
-This is a new feature of the apt-get system that guarantees the authenticity of servers for updating Debian.
-Simply type the following commands, taking care to replace the number below with that of the key that was displayed in the error message:
-
-```bash
-gpg --keyserver pgpkeys.mit.edu --recv-key  0CFB84AE029DB5C7      
-gpg -a --export 0CFB84AE029DB5C7 | sudo apt-key add -
-```
-and continue:
-```bash
-sudo apt-get update
-sudo apt-get install libboost1.54-all-dev
+sudo apt-get install libboost1.54-all-dev```
 ```
 with proper replacements for the boost version to be installed.
 
