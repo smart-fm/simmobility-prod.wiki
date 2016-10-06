@@ -385,18 +385,6 @@ To get the library to load, edit **/etc/ld.so.conf**, and add the following line
 /usr/local/lib
 ```
 
-...then run the following command:
-```bash
-sudo ldconfig
-```
-
-We're working on a way to automate the **xsi:schemaLocation** tag, but for now this way is easiest for Sim Mobility's developers.
-
-Finally, make sure you have installed all of the libraries recommended in this (New Developer's) guide. Otherwise, Sim Mobility won't link correctly.
-
-### A note about -fPIC
-You may need to be aware of the fact that SimMobility now uses Position-Independent Code (PIC) as a default in the Debug build. This is mostly relevant on 64-bit systems, as 32-bit instruction sets had a few ways of getting around the need for PIC. What this means is that Debug builds ''may'' run slower (although I haven't noticed any difference), and Release builds are now twice as long. This shouldn't really matter; if you're building a Release build then you're probably not on a tight time constraint anyway.
-
 ## Building the (Qt) GUI
 
 The latest visualizer is written in Qt, and is stored in a separate repository. You'll need to retrieve it:
