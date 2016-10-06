@@ -52,55 +52,9 @@ Note: The version of boost must be 1.54 or higher. Install the libboost-all-dev 
 Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if you require good runtime performance for short-term. If your package tool (apt-get) lists a lower version or if you need a specific (possibly higher than listed) version of boost, follow the instructions below:
 
 ```bash
-sudo apt-get update
 sudo apt-get install libboost1.54-all-dev```
 ```
-with proper replacements for the boost version to be installed.
 
-### From Source
-To install boost do the following:
-1. Download from http://www.boost.org/users/history/
-2. Go to where you downloaded the directory and uncompress it:
-```bash
-cd download_location
-tar xjf boost_1_52_0.tar.bz2
-```
-3. Then change directory into the boost directory:
-```bash
-cd boost_1_52_0/
-```
-4. Next, you'll need to consider where you want the library installed to. By default, the header files are installed to /usr/local/include, and the libraries themselves are installed to /usr/local/lib. These locations will be more than adequate (it's not recommended to install stuff to /usr/include, /usr/include/lib or /lib). Therefore run this command:
-```bash ./bootstrap.sh ```
-But, if you do want/need to specify a different location, you'll need to run bootstrap.sh like this:
-```bash ./bootstrap.sh --libdir=/usr/lib --includedir=/usr/include ```
-5. Run the command to compile boost:
-```bash ./b2 ```
-6. Installation. Immediately after compiling, and before we install them, the header files will be in the directory boost, and the libraries in the directory stage/lib. To install them, just run:
-```bash sudo ./b2 install ```
-7. Soft link to boost library:
-```bash
-cd /usr/lib/
-sudo ln -s libboost_random.so.1.52.0 libboost_random-mt.so
-sudo ln -s libboost_regex.so.1.52.0 libboost_regex-mt.so
-sudo ln -s libboost_date_time.so.1.52.0 libboost_date_time-mt.so
-sudo ln -s libboost_serialization.so.1.52.0 libboost_serialization-mt.so
-sudo ln -s libboost_filesystem.so.1.52.0 libboost_filesystem-mt.so
-sudo ln -s libboost_thread.so.1.52.0 libboost_thread-mt.so
-sudo ln -s libboost_system.so.1.52.0 libboost_system-mt.so
-sudo ln -s libboost_program_options.so.1.52.0 libboost_program_options-mt.so
-```
-'''Note:''' boost 1.55 and newer no longer uses the '-mt' suffix in the library names. If your compiler requests you some some libraries with the -mt suffix, just do a soft link for those as well.
-```bash
-cd /usr/local/lib/
-sudo ln -s libboost_regex.so.1.55.0 libboost_regex-mt.so
-sudo ln -s libboost_date_time.so.1.55.0 libboost_date_time-mt.so
-sudo ln -s libboost_serialization.so.1.55.0 libboost_serialization-mt.so
-sudo ln -s libboost_filesystem.so.1.55.0 libboost_filesystem-mt.so
-sudo ln -s libboost_thread.so.1.55.0 libboost_thread-mt.so
-sudo ln -s libboost_system.so.1.55.0 libboost_system-mt.so
-sudo ln -s libboost_program_options.so.1.55.0 libboost_program_options-mt.so
-sudo ln -s libboost_system.so.1.55.0 libboost_system-mt.so
-```
 ### Installing SOCI
 Unfortunately, SOCI will be slightly more complicated. SOCI is no longer bundled with Ubuntu for some reason. Previously, we've been pulling packages from natty and lucid, but both of those options are now infeasible. Moreover, there does not appear to be a viable PPA for SOCI. We recommend building and installing SOCI from source, as you will get all the latest updates and will avoid a nasty bug in older versions of the software. 
 
