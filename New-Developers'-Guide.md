@@ -282,18 +282,6 @@ To connect to the database, make sure the following properties are set according
 
 Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell SimMobility to load from the master database. Note that you will have to put the credentials file into the **private** directory. Just ask for it from one of the developers in the team.
 
-### Running SimMobility using XML Data File
-**NOTE: This functionality is broken at the moment. We do not have an XML file for the latest version of the network.**
-
-If you need to run the simulator without an internet connection (or if you just want faster loading times), you can use the XML road network. First, change your config file:
-
-```xml
-<network_source value="xml"/>
-<network_xml_file value="private/SimMobilityInput.xml"/>
-```
-
-This tells the simulation to load the road network from XML, and from the file **private/SimMobilityInput.xml**. Since this file is in the **private/** folder, we cannot add it to the repository. 
-
 ### Copying and then connecting to a local database
 For performance and reliability purposes, it is often desirable to mirror the remote database on your machine and then connect to this. First, change your config file:
 ```xml
@@ -339,7 +327,7 @@ This will take some time to complete. Then:
 ```
 It will ask for the password twice. At this point, enter **YOUR OWN** password (the one you put in the **<constructs>** section. **WARNING:** do NOT use the remote password here, since you will then have to add it to the constructs file in plain text.
 
-At this point, you can run Sim Mobility and it should connect to the local database without issue.
+At this point, you can run SimMobility and it should connect to the local database without issue.
 
 ## Loading the Project in Eclipse
 For now, all building takes place in Eclipse --specifically the Eclipse CDT. Once you have that installed (along with gcc, g++ and the java sdk), open Eclipse and click on "File" then "Import...", then choose "Existing Projects into Workspace" from the "General" tab. 
