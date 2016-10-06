@@ -352,119 +352,6 @@ At this point, the simulation should run to completion. You will see much of the
 
 Have a look in the **data** folder inside the Basic project; it contains a lot of other configuration files you can try out. 
 
-## Distributed Version: SimMobility-MPI
-**NOTE: The SimMobility MPI code does not work at the moment.**
-
-* Assumptions: 
-    - You are familiar with the process to download, install, compile, run and visualize SimMobility. 
-    - You are familiar with Ubuntu, SSH, Eclipse. 
-    - You have basic knowledge about MPI and OpenMPI. 
-* Notes: 
-    - SimMobility-MPI has been merged into SimMobility, so SimMobility-MPI is just the same code with SimMobility, but with different configurations. 
-    - SimMobility-MPI can be run on one PC. 
-    - SimMobility-MPI can be run by command: mpiexec -n 2 ./Debug/Basic data/test_road_network data/output mpi 
-    - SimMobility-MPI also can be run by command: ./Debug/Basic data/test_road_network.xml output.txt 
-    - SimMobility-MPI can not run on more than 2 computers. (sorry, and will be solved soon)
-
-### Step 1: Additional Package
-You need some additional packages to compile and run SimMobility-MPI. 
-
-* libboost-mpi-dev
-* openmpi-bin
-* ssh (If you want to test SimMobility-MPI in one PC, no need to install ssh )
-
-### Step 2: MPI configuration
-By default, MPI is disabled. In order to enable MPI, you need to set the falg SIMMOB_DISABLE_MPI to be OFF; 
-
-* Step 1: Run CMake to generate the makefile. Assume we are using CMake_Debug, you will find the make file as Debug/CMakeCache.txt. 
-* Step 2: Find the line with "SIMMOB_DISABLE_MPI:BOOL=ON" 
-* Step 3: Change the flag to be "SIMMOB_DISABLE_MPI:BOOL=OFF" 
-* Step 4: Run CMake again. (for example CMake_Debug in my case) 
-* Step 5: Compile and Build Project SimMobility-MPI. 
-* Step 6: Run SimMobility-MPI. (explain later)
-
-### Step 3: Run SimMobility-MPI
-In this section, we introduce how to:
-* test SimMobility-MPI on only 1 PC. (for testing)
-* run SimMobility-MPI on more than 1 PC.
-* run SimMobility-MPI on a Cluster.
-* run SimMobility-MPI on Tilera Servers.
-
-### Step 3 (1): Run SimMobility-MPI on 1 PC
-
-<p align="left">
-  <img src="images/400px-SimMobility-MPI_Eclipse_Setting_One.png" alt="framework image" height="400" width="400"/>
-</p>
-<p align="left">
-  <img src="images/400px-SimMobility-MPI_Eclipse_Setting_Two.png" alt="framework image" height="400" width="400"/>
-</p>
-
-* You can run SimMobility-MPI just like SimMobility. (MPI will not be started) 
-````
-./Debug/Basic data/test_road_network.xml output.txt 
-./Debug/Basic -&gt; executable program 
-data/test_road_network.xml -&gt; input configuration file, include database information 
-output.txt -&gt; output file, (If not set, the output will be displayed on screen) 
-```
-* You can also run SimMobility-MPI with MPI on 1 PC. 
-mpiexec -n 2 ./Debug/Basic data/test_road_network data/output mpi 
-mpiexec -&gt; Start MPI -n 2 -&gt; define 2 processors are started. (currently, &gt; 2 is not supported, to be solved soon) 
-./Debug/Basic -&gt; executable program. 
-data/test_road_network -&gt; input configuration file, different input files for different processors. (should be the same in future) 
-- Notes&nbsp;: data/output -&gt; output file, different output files for different processors 
-- Notes&nbsp;: mpi -&gt; one flag to tell program to start MPI. (in order to support non-MPI program)
-
-* If you want to use Eclipse GUI to run SimMobility-MPI, you need to do 3 steps.
-    1. New A Run Configuration
-    2. Set start application. as shown in Figure 3-1-1: SimMobility-MPI Eclipse Setting One
-    3. Set the parameters. as shown in Figure 3-1-2: SimMobility-MPI Eclipse Setting Two
-    4. Now, you can run SimMobility-MPI using Eclipse
-
-### Step 3 (2): Run SimMobility-MPI on more PCs
-In order to explain the PC configurations, we take 2 PCs as one example.
-
-Image to run SimMobility-MPI on 2 PCs. (Note: you should have root access to the PCs)
-* PC 1: IP(192.168.0.1) name(smart_user_01)
-* PC 2: IP(192.168.0.2) name(smart_user_02)
-
-There are 4 steps to run SimMobility-MPI on 2 different PCs. 
-
-* Firstly, update /etc/hosts of PC 1 and PC 2, add 2 records as below. So that PCs can know each other.
-    - 192.168.0.1 smart_user_01
-    - 192.168.0.2 smart_user_02
-    - restart setting using command: sudo /etc/init.d/networking restart
-
-* Secondly, you need to perform SSH login without password
-    - Create public and private keys using ssh-key-gen
-    - Copy the public key to remote-host using ssh-copy-id
-    - Test login to remote-host without entering the password
-    - (More information available in http://www.thegeekstuff.com/2008/11/3-steps-to-perform-ssh-login-without-password-using-ssh-keygen-ssh-copy-id/)
-
-* Thirdly, create a file "ipserver" in project, which shows the PCs you want to run SimMobility-MPI on. In this example. the file looks like:
-    - File name: ipserver
-    - Line 1: 192.168.0.1 
-    - Line 2: 192.168.0.2
-
-* Finally, you can run SimMobility-MPI using command:
-    - mpiexec -hostfile ipserver -n 2 ./Debug/Basic data/test_road_network data/output mpi
-
-### Step 3 (3): Run SimMobility-MPI on Cluster
-To be continue ...
-
-### Step 3 (4): Run SimMobility-MPI on Tilera Server
-To be continue ...
-
-### Step 4: Output Display
-[[Image:SimMobility-MPI Results.png|thumb|400px|Figure 4: UI to display SimMobility-MPI on 2 PCs]]
-
-If you succeed to run SimMobility-MPI, you will get N output files (N: number of processors) 
-* data/output1.txt 
-* data/output2.txt 
-* data/...... 
-* data/outputN.txt
-
-Then, you need to start many UI to display them. One example is shown in Figure 4;
-
 ## Installing the Sim Mobility XML Library
 **NOTE: This functionality is broken at the moment**
 
@@ -503,49 +390,6 @@ To get the library to load, edit **/etc/ld.so.conf**, and add the following line
 sudo ldconfig
 ```
 
-Now, you can use the Sim Mobility library:
-<nowiki>
-#include "simmobility/geospatial/xmlLoader/geo10.hpp"
-#include "simmobility/geospatial/RoadNetwork.hpp"
-
-using namespace sim_mob;
-using namespace sim_mob::xml;
-
-RoadNetwork res;
-
-InitAndLoadXML("SimMobilityInput.xml", res);
-</nowiki> 
-
-**NOTE:** You might have to #include <simmobility/**shared**/geospatial/whatever> for now, just due to how we structured our library code. This will change in the future.
-
-Of course, there are a few complications. First, you can get the SimMobilityInput.xml file from **dev/Basic/data** in the main simmobility git repository. Open the file in a text editor, and check the top lines:
-
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
-<?xml version="1.0" encoding="utf-8" ?>
-<geo:SimMobility 
-	xmlns:geo="http://www.smart.mit.edu/geo" 
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-	xsi:schemaLocation="http://www.smart.mit.edu/geo   ../shared/geospatial/xmlLoader/geo10.xsd">
-...
-</nowiki>
-|}
-
-You should copy **geo10.xsd** from **dev/Basic/shared/geospatial/xmlLoader** and put it in the same directory as SimMobilityInput.xml. Then, change the first few lines of SimMobilityInput.xml to:
-
-{|style="border-style: solid; border-width: 10px 20px 100px 0"
-|
-<nowiki>
-<?xml version="1.0" encoding="utf-8" ?>
-<geo:SimMobility 
-	xmlns:geo="http://www.smart.mit.edu/geo" 
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-	xsi:schemaLocation="http://www.smart.mit.edu/geo   geo10.xsd">
-...
-</nowiki>
-|}
-
 We're working on a way to automate the **xsi:schemaLocation** tag, but for now this way is easiest for Sim Mobility's developers.
 
 Finally, make sure you have installed all of the libraries recommended in this (New Developer's) guide. Otherwise, Sim Mobility won't link correctly.
@@ -557,12 +401,14 @@ You may need to be aware of the fact that SimMobility now uses Position-Independ
 
 The latest visualizer is written in Qt, and is stored in a separate repository. You'll need to retrieve it:
 
-<nowiki>git clone ssh://USER@172.25.184.11/home/git/repositories/dynavis2</nowiki>
+```
+git clone https://github.com/smart-fm/dynavis.git
+```
 
 Following that, you'll need to install a few more dependencies:
-
-<nowiki>sudo apt-get install libqt4-dev qtcreator</nowiki>
-
+```
+sudo apt-get install libqt4-dev qtcreator
+```
 
 ### Building the Project in Qt Creator
 
