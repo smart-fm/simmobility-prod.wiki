@@ -45,6 +45,7 @@ SimMobilityST requires a detailed representation of the road network. The detail
    | Bus Dispatch Frequency | `<mapping name= "pt_bus_dispatch_freq" procedure="<procedure_name_for_bus_freq>"/>` |
    | Bus Routes | `<mapping name= "pt_bus_routes" procedure="<procedure_name_for_bus_routes>"/>` |
    | PT Bus Stops | `<mapping name= "pt_bus_stops" procedure="<procedure_name_for_pt_bus_stops>"/>` |
+   | Train Station Segments | `<mapping name= "mrt_road_segments" procedure="<procedure_name_for_mrt_segments>"/>` |
 
 7. In the `network` tag, set `<network_source value = "database"/>` and provide the values of the `database`, `credentials` and `proc_map` defined in steps 2 and 4
 
