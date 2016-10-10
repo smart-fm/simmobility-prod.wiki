@@ -7,6 +7,7 @@ As it is fairly common for multiple agents to have the same origin and destinati
 ##Is Enabling Route Choice Mandatory?
 No!  
 SimMobilityST has the capability to compute shortest paths (distance based) on the fly. When the route choice is left disabled, all agents compute the shortest paths from their respective origins to their destinations. To ensure that the route choice is disabled, confirm that _enabled_ fields mentioned in step 4 of the next section are set to _false_
+>Note: However, if public transit is enabled, enabling the route choice for public transit is mandatory
     
 ## Enabling Private Traffic Route Choice
 1. In the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml), provide the location of the path-set configuration file  
@@ -32,3 +33,30 @@ SimMobilityST has the capability to compute shortest paths (distance based) on t
 4. In the path-set configuration file specified in step 1, set the enabled field in the `pathset` and `private_pathset` field to _true_. Also ensure that the mode in `private_pathset` is set to _normal_ as shown below.    
    `<pathset enabled = "true">`  
    `<private_pathset enabled = "true" mode = "normal">`  
+
+##Enabling Public Transit Route Choice
+1. In the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml), ensure that public transit is enabled as shown below  
+   `<public_transit enabled="true"/>`
+
+2. Ensure that the location of the path-set configuration file is set correctly.  
+   `<path-set-config-file value = "private/pathset_config.xml"/>`
+
+3. Add the following additional mappings in the `proc_map` being used. 
+
+   | Network Component | Mapping |
+   | :--- | :--- |
+   | PT Edges | `<mapping name= "pt_edges" procedure="<procedure_name_for_pt_edges>"/>` |
+   | PT Vertices | `<mapping name= "pt_vertices" procedure="<procedure_name_for_pt_vertices>"/>` |
+   | Rail Transit Edges | `<mapping name= "rail_transit_edges" procedure="<procedure_name_for_rail_edges>"/>` |
+   | PT Path-set | `<mapping name= "pt_pathset" procedure="<procedure_name_for_pt-pathset>"/>` |
+
+4. In the `model_scripts` tag, ensure that the `path` attribute points to the folder containing the lua models and that the format is set to _lua_. Also ensure the `script` tag specifies the file names for the _logit_ and _ptrc_ models. A sample configuration is shown below
+   ```xml
+   <model_scripts path="scripts/lua/mid/behavior-models/" format="lua">
+      <script name="logit" file="logit.lua"/> <!--The main logit code for multinomial and nested logit models-->
+      <script name="ptrc" file="ptrc.lua"/> <!--public transit route choice-->
+   </model_scripts>
+   ```
+5. In the path-set configuration file specified in step 1, set the enabled field in the `pathset` and `public_pathset` field to _true_. Also ensure that the mode in `public_pathset` is set to _normal_ as shown below.    
+   `<pathset enabled = "true">`  
+   `<public_pathset enabled = "true" mode = "normal">`  
