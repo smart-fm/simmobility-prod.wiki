@@ -139,8 +139,18 @@ This section contains the properties of different workgroups created in SimMobil
 * `intersection_manager`: Workgroup for processing intersection managers
 * `communication`: Workgroup for processing communication simulator       
 
+### model_scripts:
+This section helps specify the location of the lua scripts. It also allows one to specify the file that defines the model required by the simulator. The format for this section is as shown below
+``` xml
+<model_scripts path="<relative_path_from_the_Basic_folder>" format="lua">
+     <script name="logit" file="<file_defining_the_logit_model>"/> <!--The main logit code for multinomial and nested logit models-->
+     <script name="pvtrc" file="<file_defining_the_route_choice_model>"/> <!--private traffic route choice-->	
+     <script name="ptrc" file="<file_defining_the_public_transit_route_choice_model>"/> <!--public transit route choice-->
+</model_scripts>
+```
+
 ### vehicleTypes:
-This user can define the types of vehicles to be used in the simulation. Following format should be used while defining the vehicles.
+Using this, the user can define the types of vehicles to be used in the simulation. Following format should be used while defining the vehicles.
 ``` xml
 <vehicleTypes>
      <vehicleType name="<vehicle_type_name>" length="<length_in_meters>" width="<width_in_meters>" capacity="<num_capacity>"/>
@@ -170,15 +180,15 @@ The trip chain files should be formatted as below:
 ```
 ### person_characteristics:
 
-This section contains the bus boarding/alighting characteristics of persons in different age group.
+This section contains the bus boarding/alighting characteristics and the walking speed of persons in different age group.
 
 ``` xml
 <person_characteristics>
-     <person lowerAge="<from_age>" upperAge="<to_age>" lowerSecs="<min_time_taken>" upperSecs="<max_time_taken>"/>
+     <person lowerAge="<from_age>" upperAge="<to_age>" lowerSecs="<min_time_taken>" upperSecs="<max_time_taken>" walkSpeed_kmph="walking_speed_in_kmph"/>
      ...
 </person_characteristics>
 ```
- The simulator takes a uniform distribution between `lowerSecs` and `upperSecs`, then assigns it as boarding/alighting time for the agents in `lowerAge` to `upperAge` age group.
+The simulator takes a uniform distribution between `lowerSecs` and `upperSecs`, then assigns it as boarding/alighting time for the agents in `lowerAge` to `upperAge` age group.
 
 ### busController:
 
@@ -197,6 +207,19 @@ Settings related to bus controller are defined in this section.
   
   The value `headway_based` is commonly used as the consecutive buses of the same line maintain a specific headway, hence avoiding bus bunching.   
 
+### bus_default_capacity:
+Defines the maximum number of passengers that a bus can contain at any given time.
+```xml
+<bus_default_capacity value="100"/>
+```
+
+### public_transit:
+Defines whether public transit is enabled. This means that a given person can complete their trip using public transportation such as bus or train. It can be enabled as shown below. 
+```xml
+<public_transit enabled="true"/>  
+```
+If enabled, stored procedures required for public transit route choice must be defined as shown [here](https://github.com/smart-fm/simmobility/wiki/Enabling-Private-Traffic-Route-Choice#enabling-public-transit-route-choice)
+
 ### path-set-config-file:
 
 The configurations related to path choice/path set are defined in a separate configuration file. The path of this file is defined in this section    
@@ -213,7 +236,48 @@ SimMobility uses historical travel time (link travel time) to compute the route 
 * `interval`: Travel time update interval. The unit is seconds
 * `alpha`: Bias given to current simulation travel time vs the data already stored in database. The scale is from 0 to 1.
 
-### loop-detector_counts:
+### amodcontroller:
+
+Settings to enable/disable AMOD (Autonomous Mobility On Demand) module while running the simulation
+
+``` xml
+ <amodcontroller enabled="<true/false>"/>
+```
+
+###output_statistics:
+This section helps toggle the collection of certain outputs. It also allows the user to specify the location at which the output file must be saved. It contains the following sections:
+
+#### journey_time
+Specifies the output file for information on the arrival times, dwell times and occupancy for every bus/train line for every stop in its route
+```xml
+<journey_time file="<file_name>"/>
+```
+
+#### waiting_time
+Specifies the output file for information on the amount of time each person agent has waited at a particular bus stop or train station. 
+```xml
+<waiting_time file="<file_name>"/>
+```
+
+#### waiting_count
+Specifies the output file for information on the number of passengers waiting at each PT stop in every update interval.
+```xml
+<waiting_count file="<file_name>"/>
+```
+
+#### travel_time
+Specifies the output file for information on the travel time for each person for each public transit trip. It also includes the waiting time for Public Transit.
+```xml
+<travel_time file="<file_name>"/>
+```
+
+#### pt_stop_stats
+Specifies the output file for information on the PT statistics collected for every 5 minute interval of the simulation. This output is meant to be fed back into the supply.pt_stop_stats table to guide the route choices of subsequent simulations.
+```xml
+<pt_stop_stats file="<file_name>"/>
+```
+
+#### loop-detector_counts:
 
 Loop detectors are the sensors that are placed in every signalized intersection to count the vehicles crossing an intersection. Settings related to these sensors are defined in this section
 ``` xml
@@ -223,24 +287,17 @@ Loop detectors are the sensors that are placed in every signalized intersection 
 * `outputEnabled`: If set `true`, the SimMobility will produce vehicle counts output for the signalized intersections
 * `file-name`: File path where the output should be produced
 
-### short-term_denisty-map:
+#### segment_density:
 
 This section contains the settings for measuring the road segment density (veh/km/lane)   
 ``` xml 
-<short-term_density-map updateInterval="<user_defined_value>" outputEnabled="<true/false>" file-name="<file-path>"/>
+<segment_density updateInterval="<user_defined_value>" outputEnabled="<true/false>" file-name="<file-path>"/>
 ```
 * `updateInterval`: Interval at which the measurement is reset. The unit is milli-seconds
 * `outputEnabled`: If set `true`, the SimMobility will produce the segment density outputs
 * `file-name`: File path where the output should be produced
 
-### amodcontroller:
-
-Settings to enable/disable AMOD (Autonomous Mobility On Demand) module while running the simulation
-
-``` xml
- <amodcontroller enabled="<true/false>"/>
-```
-### assignmentMatrix:
+#### assignmentMatrix:
 
 Settings related to assignment matrix generation is defined in this section
 
@@ -250,7 +307,7 @@ Settings related to assignment matrix generation is defined in this section
 * `enabled`: Set `true` to generate assignment matrix, otherwise set `false`
 * `file-name`: File path where the assignment matrix output to be generated
 
-### od_travel_time:
+#### od_travel_time:
 
 SimMobility produces average travel time taken for a Origin-Destination pair. Settings related to this feature is defined in this section. The travel times are grouped based on the start time of the trip
 
@@ -261,7 +318,7 @@ SimMobility produces average travel time taken for a Origin-Destination pair. Se
 * `file-name`: File path where the OD travel time output to be generated
 * `interval`: Interval at which the average time is calculated. The unit is milli-seconds
 
-### segment_travel_time
+#### segment_travel_time
 
 SimMobility produces average travel time taken for a vehicle to cross a road segment. Settings related to this feature is defined in this section
 
