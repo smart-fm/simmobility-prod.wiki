@@ -37,7 +37,7 @@ SimMobilityST requires a detailed representation of the road network. The detail
    | Lane Poly-lines | `<mapping name="lane_polylines" procedure="<procedure_name_for_lane_polylines>"/>` |
    | Lane Connectors | `<mapping name="lane_connectors" procedure="<procedure_name_for_lane_connectors>"/>` |
 
-6. If you are executing SimMobilityST with [public transit enabled](https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobilityST), you need to add the following additional mappings
+6. If you are executing SimMobilityST with [public transit enabled](https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobility), you need to add the following additional mappings
 
    | Network Component | Mapping |
    | :--- | :--- |
