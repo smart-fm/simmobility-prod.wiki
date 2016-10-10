@@ -47,3 +47,75 @@ The file that is generated is later used to update the link_travel_time table in
 *  StartTime
 *  EndTime.
 *  TravelTime: *The travel time of the link, (units: seconds).*
+
+####journeytime.csv   
+***
+Gives information on the arrival times, dwell times and occupancy for every bus/train line for every stop in its route. The name of this file is configurable in _simrun_ShortTerm.xml_.   
+`<journey_time file="journeytime.csv"/>`
+The output is generated in the following CSV format.  
+*  PT stop: Public transit stop code.
+*  PT line: Public Transit line id.
+*  Trip id: The run number of that pt line.
+*  % Occupancy: Percentage of occupancy of that vehicle at that stop.
+*  Sequence Id: Sequence id of the stop in the route of the PT line.
+*  Arrival time: Arrival time of the vehicle at that stop.
+*  Dwell time: The dwell time of vehicle at that stop.
+
+####waitingtime.csv  
+***
+Gives information on the amount of time each person agent has waited at a particular bus stop or train station. The name of this file is configurable in _simrun_ShortTerm.xml_ file as follows.  
+`<waiting_time file="waitingtime.csv"/>`      
+   
+The CSV file that is generated has the following format:
+*  Person id.
+*  PT Stop: origin bus/train stop code for person's trip
+*  Destination: destination node id
+*  End stop: Ending bus/train stop
+*  Bus line: Bus line id/ MRT line
+*  Time: time at which the person was able to board the PT line he was waiting for
+*  Waiting time: Waiting time of the person at the bus stop/MRT stop, **Unit**: seconds
+*  Denied boarding count: No. of times the person was denied boarding at that bus stop/MRT stop, for the same PT line.   
+
+####waitingcount.csv   
+***
+This output lists the number of passengers waiting at each PT stop in every update interval. The name of this file is configurable in _simrun_ShortTerm.xml_ file as follows.   
+`<waiting_count file="waitingcount.csv"/>`      
+   
+The CSV file that is generated has following format.
+*  Stop
+*  Time
+*  Number of people waiting: Number of people waiting at the stop.  
+
+####traveltime.csv
+***
+This output file name is configured in _simrun_ShortTerm.xml_ file as follows.  
+`<travel_time file="traveltime.csv"/>`   
+This file contains the travel time for each person for each public transit trip. It also includes the **waiting time** for Public Transit
+
+Currently it includes the following travel modes: ON_BUS, ON_MRT, WALK, WAIT_BUS, WAIT_MRT
+
+The format of the CSV that is generated is given below:
+*  person_id.
+*  trip_origin_id: Trip Starting node id.
+*  trip_dest_id: Trip Ending node id.
+*  subtrip_origin_id.
+*  subtrip_dest_id.
+*  subtrip_origin_type: Node/Bus stop/MRT station.
+*  subtrip_dest_type: Node/Bus stop/MRT station.
+*  travel_mode.
+*  arrival_time. 
+*  travel_time: **unit**: seconds
+
+####ptstopstats.csv
+***
+Gives PT statistics collected for every 5 minute interval of the simulation. This output is meant to be fed back into the supply.pt_stop_stats table to guide the route choices of subsequent simulations. The file name is configurable through _simrun_ShortTerm.xml_ as follows:  
+`<pt_stop_stats file="ptstopstats.csv"/>`    
+
+The format of the CSV that is generated is given below:
+*  Interval: *index of a 5 min interval in the day. 0 => 12:00 to 12:05 AM; 1 => 12:05 to 12:10 AM; ... 287 => 11:55 PM to 12:00 AM.*
+*  StopCode: *public transit stop code.*
+*  PT-Line: *public transit line id.*
+*  AverageWaitingTime: *Average time a person is expected to wait if he arrives at the corresponding _StopCode_ at the corresponding _Interval_ and wants to board the corresponding _PT-Line_ in that record.*
+*  AverageDwellTime: *Average time a PT vehicle of the corresponding _PT-Line_ dwells at the corresponding _StopCode_ if it arrives at the corresponding _Interval_ in that record.*
+*  NumPT-Arrivals: *The count of PT vehicles of the corresponding _PT-Line_ arriving at the corresponding _StopCode_ at the corresponding _Interval_ in that record*
+*  NumberofPersonsBoarding: *The count of individuals boarding the corresponding _PT-Line_ from the corresponding _StopCode_ at the corresponding _Interval_ in that record.*
