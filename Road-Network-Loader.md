@@ -5,4 +5,7 @@ The SimMobililty road network is made up of multiple components. Details about t
 
 ## NetworkLoader
 The NetworkLoader class, as the name suggests, is responsible for loading the SimMobility road network. It is a also a _singleton_. It is the only class with write access to the instance of the RoadNetwork class.  
-The public method `loadNetwork(const string, const map<string, string>)` connects to the database using the given connection string and loads the individual components of the network using the map of stored procedures defined in the configuration files.
+The public method `loadNetwork(const string, const map<string, string>)` connects to the database using the given connection string and loads the individual components of the network using the map of stored procedures defined in the configuration files.  
+The network loading process is explained in the below sequence diagram  
+
+<a href="images/SeqDiagram_ NetworkLoading.png"><img src="SeqDiagram_ NetworkLoading.png"></a>
