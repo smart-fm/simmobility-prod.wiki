@@ -17,6 +17,6 @@ SimMobility is an integrated simulation platform for evaluating future scenarios
 
 * [Case Studies] (https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
 
-* [Simulation Output Visualisation] (TBA)
+* [Simulation Output Visualisation] (https://github.com/smart-fm/simmobility/wiki/Simulation-output-visualization)
 
 * [User training] (https://github.com/smart-fm/simmobility/wiki/User_training)
