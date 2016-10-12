@@ -8,4 +8,4 @@ The NetworkLoader class, as the name suggests, is responsible for loading the Si
 The public method `loadNetwork(const string, const map<string, string>)` connects to the database using the given connection string and loads the individual components of the network using the map of stored procedures defined in the configuration files.  
 The network loading process is explained in the below sequence diagram  
 
-<a href="images/SeqDiagram_ NetworkLoading.png"><img src="SeqDiagram_ NetworkLoading.png"></a>
+<a href="images/SeqDiagram_NetworkLoading.png"><img src="SeqDiagram_NetworkLoading.png"></a>
