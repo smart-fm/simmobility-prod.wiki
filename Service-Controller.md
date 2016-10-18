@@ -50,7 +50,7 @@ Note-Disruption can also be done by lua scripting invoking various Apis based on
 
 21.**get_platform_by_offset**(int trainId,string lineId,int offset)-This Api returns the platform by the offset,that is the platform after the offset number specified from the platform the train is currently approaching or from the platform the train is currently waiting.
 
-22.**set_uturn**(int trainId,string lineId,bool takeUturn)-This Api sets or unsets Uturn signal to a particular train.When the Uturn signal is set the train takes a U turn to opposite platform on the opposite line after its dwell time has elapsed on the platform its currently approaching or waiting at.
+22.**set_uturn**(int trainId,std::string lineId,bool takeUturn,double timeForUturn)-This Api sets or unsets Uturn signal to a particular train.When the Uturn signal is set the train takes a U turn to opposite platform on the opposite line after its dwell time has elapsed on the platform its currently approaching or waiting at.
 
 23.**get_next_requested**(int trainId,string lineId)-This Api returns the next requested for a particular train.Next Requested is the action the train is supposed to take in the next frame tick. 
 
