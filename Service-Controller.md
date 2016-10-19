@@ -11,7 +11,7 @@ The trains are identified by their trainId and trainLine since the trainIds are 
 
 2.**reset_safe_operation_distance**(double distance,int trainId,std::string lineId)-This resets the safe of a given train from the train ahead in a given train line.
 
-3.**force_release_passenegers**(int trainID,std::string lineId,bool action)-This sets or unsets the force release passengers flag(signal) for a train.When the flag is set to true the train force alights the passengers at the next platform.By default the flag is set to false and after force alighting the passengers the flag is set to false automatically.The modeller can also explicitly set the flag to false.
+3.**force_release_passengers**(int trainID,std::string lineId,bool action)-This sets or unsets the force release passengers flag(signal) for a train.When the flag is set to true the train force alights the passengers at the next platform.By default the flag is set to false and after force alighting the passengers the flag is set to false automatically.The modeller can also explicitly set the flag to false.
 
 4.**restrict_passengers**(string platformName,int trainId,string lineId,int type)-This restricts certain type of movement of passengers for a given train at a given line at a particular platform.The restriction can be of boarding or alighting or both.
 
