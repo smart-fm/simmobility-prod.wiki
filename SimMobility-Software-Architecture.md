@@ -3,7 +3,7 @@
  - [Overview] (https://github.com/smart-fm/simmobility/wiki/Overview)
  - [Shared Components] (https://github.com/smart-fm/simmobility/wiki/Shared-Components) 
  - [Short-term Components] (https://github.com/smart-fm/simmobility/wiki/Short-term-Components)
- - Mid-term Components
+ - [Mid-term Components] (https://github.com/smart-fm/simmobility/wiki/Mid-term-Components)
  - [Database Design]  (https://github.com/smart-fm/simmobility/wiki/Database-Design)   
 
 ## Software developer guide
