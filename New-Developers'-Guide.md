@@ -158,13 +158,13 @@ You will need git installed to retrieve the source and push your own updates to 
 In order to retrieve the source code, you will need a Github user account. Register for one here:
 [https://github.com/](https://github.com/)
 
-After activating your account, you will need to mail one of the SimMobility maintainers to be added to the "simmobility" Github project. You may also find it helpful to have an account on the FM server, which holds most of our network data for SimMobility. Note that an FM account is not strictly required however. 
+After activating your account, you will need to mail one of the SimMobility maintainers to be added to the "simmobility" Github project. 
 
 From a terminal, perform the following: 
 ```bash
 git clone https://github.com/smart-fm/simmobility.git
 ``` 
-You will be asked to enter your username and then password. For this to work, you will need a Github account (NOT our standard FM server account) and you will need to be added to the project (email our maintainers with your git username). You will see something like the following if the git repository has been successfully cloned, but with your Github username instead of USERNAME:
+You will be asked to enter your username and then password. For this to work, you will need a Github account and you will need to be added to the project (email our maintainers with your git username). You will see something like the following if the git repository has been successfully cloned, but with your Github username instead of USERNAME:
 ```bash
 Cloning into 'simmobility'...
 Username for 'https://github.com': USERNAME
@@ -176,7 +176,7 @@ Receiving objects: 100% (52946/52946), 19.19 MiB | 2.32 MiB/s, done.
 Resolving deltas: 100% (35357/35357), done.
 Checking connectivity... done
 ```
-The repository contains several folders. Most of the code we are interested in is located in the "dev" folder, and the "Basic" sub-folder contains the main Sim Mobility project. This folder will be referred to as "the source folder" or "the main folder" for the remainder of this article. 
+The repository contains several folders. Most of the code we are interested in is located in the "dev" folder, and the "Basic" sub-folder contains the main Sim-Mobility project. This folder will be referred to as "the source folder" or "the main folder" for the remainder of this article. 
 
 ## Getting the Data
 The default data input supply for SimMobility is a database called **simmobility**. Since the database content currently do not follow the open source guidelines, the access to the database is subject to Terms and Conditions. 
