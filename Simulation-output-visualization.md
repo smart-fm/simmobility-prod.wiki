@@ -23,10 +23,10 @@ git checkout new-fileformat-mid
 <p align="center">
   <img src="images/open_prj_qt.png" alt="Open Qt creator and load project" />
 </p>
-* Right click the project and select 'Run qmake' option, then select 'Build' option
 <p align="center">
   <img src="images/pro_file_sel.png" alt="Run qmake and build" />
 </p>
+* Right click the project and select 'Run qmake' option, then select 'Build' option
 * To run the visualizer click play button in Qt creator
 <p align="center">
   <img src="images/proj_pane.png" alt="Run the visualizer" />
