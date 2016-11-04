@@ -13,5 +13,10 @@ sudo make install
 The Visualizer is developed using Qt libraries, currently it is required to install the Qt SDK. To install:
 * Download and install latest Qt from [Qt open source](https://www.qt.io/download-open-source/)
 
-Clone the visualizer code from repository [dynaVis](https://github.com/smart-fm/dynavis.git)
+Clone the visualizer code from repository [dynaVis](https://github.com/smart-fm/dynavis.git) and switch to branch new-fileformat-mid
+```bash
+git clone https://github.com/smart-fm/dynavis.git
+cd dynavis
+git checkout new-fileformat-mid
+```
 
