@@ -21,4 +21,5 @@ git checkout new-fileformat-mid
 ```
 * Open Qt creator and load the dynavis project
 * Right click the project and select 'Run qmake' option, then select 'Build' option
+* To run the visualizer click play button in Qt creator
 
