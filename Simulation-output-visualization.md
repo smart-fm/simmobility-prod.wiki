@@ -1,5 +1,17 @@
 # Installation
 SimMobility visualizer currently have a dependency on SimMobility shared library. To install SimMobility shared library:
-1. Install developer version of SimMobility
-2. Build SimMobility:
+* Install developer version of SimMobility
+* Build and install SimMobility shared library:
+```bash
+cd simmobility/dev/Basic
+mkdir Release
+cd Release
+cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=ON -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG=ON
+make
+sudo make install
+```
+The Visualizer is developed using Qt libraries, currently it is required to install the Qt SDK. To install:
+* Download and install latest Qt from [Qt open source](https://www.qt.io/download-open-source/)
+
+Clone the visualizer code from repository [dynaVis](https://github.com/smart-fm/dynavis.git)
 
