@@ -28,3 +28,6 @@ git checkout new-fileformat-mid
   <img src="images/pro_file_sel.png" alt="Run qmake and build" />
 </p>
 * To run the visualizer click play button in Qt creator
+<p align="center">
+  <img src="images/proj_pane.png" alt="Run the visualizer" />
+</p>
