@@ -20,7 +20,7 @@ _**Tour level**_
 A tour is defined by a set of trips with the origin of the first trip and the destination of the last trip being home. In other words, tours are home-based, except for tours predicted by the work-based sub-tour model, which are work-based. In the pre-day activity-based travel demand model, the tour level includes multiple discrete choice models: usual/unusual work location; travel mode choice or travel mode/destination choice; work-based sub-tour generation; tour time of day. These models provide detailed information for each predicted tour. These details include destination, travel mode, time
 of day (arrival time and departure time). For every work tour, there is a specific model at this level to determine whether a sub-tour is going to be scheduled. For the purpose of modeling the tour-level decisions for work-based sub-tours, two additional sub models for work-based sub-tours, namely sub-tour mode/destination choice and sub-tour time-of-day choice, should be specified. Sequencing of tours is accomplished before modeling individual tours by assigning each of the tours predicted at day pattern level a priority number. The priority number is determined by the purpose of tour primary activity. It should also be noted that the time of day models for tours are based on the concept of cyclical and continuous indirect utility functions (Ben-Akiva and Abou-Zeid, 2013). In summary, this level provides activity and travel information for tours.
 
-_**Intermediate stop level **_
+_**Intermediate stop level**_
 
 A basic tour contains only 2 trips: the first one from home to tour primary activity and the second one from tour primary activity to home. A more realistic tour structure should consider the existence of intermediate stops during a tour.
 The intermediate stop level will generate these stops. Trips for secondary activities are represented as intermediate stops within a tour, and the available types of secondary activities have been predicted in the day pattern model.
@@ -37,13 +37,16 @@ In formal nested modeling hierarchies, such as the one for the pre-day model, th
 This section describes the data used for the development and estimation of the components that make up the pre-day activity-based demand model. 
 
 _**Network skims**_
+
 The level of service variables used in estimating the mode choice models come from network skims. The network skims
 are provided by the Land Transport Authority (LTA) in Singapore. Those skims contain zone-to-zone travel time, travel distance, and public transit fares matrices for 3 pre-defined time periods: morning peak from 7:30 am to 9:30 am, evening peak from 17:30 pm to 19:30 pm and off-peak hours for the rest of the day. In pre-day model, the time of day model
 is designed to capture the timing of trip/activity at a resolution of 30-minute interval. To generate a more realistic
 travel time for every 30-minute interval, GPS-enabled travel time data as well as traditional survey-based travel time data, and applies data fusion techniques were used for the whole day for cars. Similar techniques are adopted to generate travel time for every 30-minute interval for public transportation by using transit data collected with smart cards (for more information see Siyu, 2015).
 
 _**Land use data**_
+
 Land use data is important for the modeling of destination choice. This data provides information used to build attraction variables (Daly, 1982) included in destination choice models. Currently, the destination choices within the pre-day model are as precise as traffic analysis zones, or so-called MTZs in Singapore. A list of land use parameters is attached to each MTZ in Singapore.
 
-_**Household travel survey data **_
+_**Household travel survey data**_
+
 For the estimation of each individual component in the pre-day model, Singapore Household Interview and Travel Survey 2008 or HITS2008. currently, the population that is fed into pre-day is a synthesized population from household interview travel survey 2012 data (HITS 2012).
