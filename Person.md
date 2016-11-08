@@ -56,4 +56,11 @@ When the person agent has been instantiated and given a trip chain, he is dispat
 
 After this, the confluxes take full control of storing and managing the person agents until either their trip chain is completed or the simulation ends. In every time step, the conflux that manages the person takes a snapshot of the person's current position and pertinent details, allows the person to update for that time step, captures a similar snapshot of the person's position and other details and does housekeeping based on the differences between the two snapshots. 
 
-If the person has moved out of the links of the current conflux, he is handed over to the next conflux. If the person finishes his current trip chain item (sub-trip or activity) he is allowed to switch to the next one and perform corresponding role changes. When the person has finished his entire trip chain for the day, the conflux that manages the person at that point kills the person agent. 
+If the person has moved out of the links of the current conflux, he is handed over to the next conflux. If the person finishes his current trip chain item (sub-trip or activity) he is allowed to switch to the next one and perform corresponding role changes. When the person has finished his entire trip chain for the day, the conflux that manages the person at that point kills the person agent.  
+
+### Short-term person life cycle
+In short-term, once the trips are loaded from the database (or an XML file), a `Person` is instantiated for every unique person id associated with the trips. Trips belonging to the same Person are linked together to form a trip-chain and it is passed to the person object. The person agent takes ownership of the constructed trip chain and all actions that the agent does during the course of the simulation is aligned to the sequence of trips and activities defined in the trip chain. 
+
+When the person agent has been instantiated and given a trip chain, it is allocated to a worker thread. Unlike the mid-term, each person in short-term manages itself. The person switches to the appropriate role based on the current mode of transport and the role governs the behaviour of the person.
+
+If the person finishes its current trip chain item (sub-trip or activity) it switches to the next one and performs the corresponding role changes. When the person has finished its entire trip chain, the person leaves the simulation.
