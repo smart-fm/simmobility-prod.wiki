@@ -1,4 +1,4 @@
-SimMobility Mid-Term simulator is an agent based, fully econometric, and activity-based demand model integrated with a dynamic traffic assignment model (1). It is capable of simulating daily travel at both the household and individual levels. The traffic dynamics are simulated using a mesoscopic simulator. Figure 1 presents the modeling framework of the MT simulator implemented in SimMobility. Detail description of each component of the MT model can be found in wiki Mid-term page. The demand comprises two groups of behavior models: pre-day and within-day. 
+SimMobility Mid-Term simulator is an agent based, fully econometric, and activity-based demand model integrated with a dynamic traffic assignment model (1, 2). It is capable of simulating daily travel at both the household and individual levels. The traffic dynamics are simulated using a mesoscopic simulator. Figure 1 presents the modeling framework of the MT simulator implemented in SimMobility. Detail description of each component of the MT model can be found in wiki Mid-term page. The demand comprises two groups of behavior models: pre-day and within-day. 
 
 <a href="images/MT_framework.jpg"><img src="images/MT_framework.jpg"  height="300" width="250" ></a>
 
@@ -13,3 +13,4 @@ The MT simulator takes input in the form of population (an output of the LT leve
 **References:**
 
 1. Lu Y., Adnan, M., Basak, K., F. Pereira, Carrion, C., Saber, VH., Loganathan, H., Ben-Akiva, M., SimMobility Mid-Term   Simulator: A State of the Art Integrated Agent Based Demand and Supply Model”. Transportation Research Board 93rd Annual Meeting. Washington DC. January 2015. 
+2. Adnan, M., F. C. Pereira, C. M. L. Azevedo, K. Basak, M. Lovric, S. Raveau, Y. Zhu, J. Ferreira, Z. Christopher, and M. E. Ben-Akiva, Simmobility: A multi-scale integrated agent-based simulation platform. In Transportation Research Board 95th Annual Meeting, 2016, 16-2691.
