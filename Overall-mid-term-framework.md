@@ -1,6 +1,8 @@
 SimMobility Mid-Term simulator is an agent based, fully econometric, and activity-based demand model integrated with a dynamic traffic assignment model (1). It is capable of simulating daily travel at both the household and individual levels. The traffic dynamics are simulated using a mesoscopic simulator. Figure 1 presents the modeling framework of the MT simulator implemented in SimMobility. Detail description of each component of the MT model can be found in wiki Mid-term page. The demand comprises two groups of behavior models: pre-day and within-day. 
 
-(<a href="images/MT_framework.jpg"><img src="images/MT_framework.jpg"  height="300" width="250" ></a>)
+<a href="images/MT_framework.jpg"><img src="images/MT_framework.jpg"  height="300" width="250" ></a>
+
+Figure 1: SimMobility Mid-Term Model
 
 The pre-day models follows an enhanced version of econometric Day Activity Schedule approach to decide an initial overall daily activity schedule of the  agent, particularly its activity sequence (including tours and sub-tours), with preferred modes, departure times by half-hour slots, and destinations. This is based on sequential application of hierarchical discrete choice models using a monte-carlo simulation approach. As the day unfolds, the agents apply the within-day models to find the routes for their trips and transform the activity schedule into effective decisions and execution plans.  Through the publish/subscribe mechanism of event management, as mentioned above, agents may get involved in a multitude of decisions, not constrained to the traditional set of destination, mode, path and departure time depending upon their state in the event simulation cycle. For example, the agent could reschedule the remainder of the day, cancel an activity (or transfer it to another household member), re-route in the middle of a trip (including alighting a bus to change route), or run an opportunistic activity, like shopping while waiting. 
 
