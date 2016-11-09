@@ -1,13 +1,13 @@
 
 <p align="center">
 
-<a href="images/MT_framework.jpg"><img src="images/MT_framework.jpg"  height="300" width="250" ></a>
 
 
  
 </p>
 
-* [Overall Mid-term framework] (https://drive.google.com/open?id=0B7nY3SIrOWlSNUtfR0FWWEhuT2s)
+* [Overall Mid-term framework] (<a href="images/MT_framework.jpg"><img src="images/MT_framework.jpg"  height="300" width="250" ></a>
+)
 * [Pre-day] (https://github.com/smart-fm/simmobility/wiki/PreDay)
 * Within-day
    - [Route Choice] (https://github.com/smart-fm/simmobility/wiki/Route-Choice)
