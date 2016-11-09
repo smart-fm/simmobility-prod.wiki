@@ -1,3 +1,0 @@
-  - [Short] (https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)        
-  - [Mid] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)    
-  - [Long] (https://github.com/smart-fm/simmobility/wiki/Long-term-Framework)   
