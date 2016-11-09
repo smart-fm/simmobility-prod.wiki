@@ -8,6 +8,4 @@ The MT simulator takes input in the form of population (an output of the LT leve
 
 **References:**
 
-1. Lu Y., Adnan, M., Basak, K., F. Pereira, Carrion, C., Saber, VH., Loganathan, H., Ben-Akiva, M., SimMobility Mid-Term   
-   Simulator: A State of the Art Integrated Agent Based Demand and Supply Model”. Transportation Research Board 93rd  
-   Annual Meeting. Washington DC. January 2015 
+1. Lu Y., Adnan, M., Basak, K., F. Pereira, Carrion, C., Saber, VH., Loganathan, H., Ben-Akiva, M., SimMobility Mid-Term   Simulator: A State of the Art Integrated Agent Based Demand and Supply Model”. Transportation Research Board 93rd Annual Meeting. Washington DC. January 2015 
