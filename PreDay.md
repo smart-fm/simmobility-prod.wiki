@@ -6,6 +6,11 @@ The pre-day model is a disaggregate travel demand system designed to model the d
 There are three different hierarchies in the system: day pattern level, tour level and intermediate stop level. Each level consists of several models. Given the complicated and multi-dimensional nature of the day activity schedule problem, curse of dimensionality will occur if every choice dimension is put into one single choice model. Therefore, choice
 dimensions are isolated, structured, and put into different choice models. The overall system can be viewed as a hierarchical (or nested) series of choice models. Figure 2 highlights the hierarchical structure of the model. The solid arrows indicate that models from lower levels are conditioned on decisions made with models from higher levels. The dashed arrows represent the accessibility measures described subsequently.
 
+
+Figure .2: Pre-day activity-based travel demand model: Components
+
+Figure 5.3: Pre-day activity-based travel demand model: Process flow
+
 _**Day pattern level**_
 
 This level distinguishes the pre-day model (an activity-based model) from tour-based models (see for example 4 and 5) because it organizes tours and manages their sequence through the concept of day activity schedule. Day activity schedule is defined through the concepts of activity pattern, and activity schedule. Activity pattern defines the participation in activities as primary, and secondary. Primary activities are the anchors (e.g., home to work trip, and work to home trip represent a tour with work as primary activity) of tours, and secondary activities are intermediate stops within a particular tour (e.g., stopping for shopping at a work-to-home half-tour). Activity schedule adds detailed information about tours to the activity pattern such as sequence, timing, travel mode, destination of primary activity, and also the stops for secondary activities within tours.
