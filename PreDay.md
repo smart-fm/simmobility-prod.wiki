@@ -9,7 +9,7 @@ dimensions are isolated, structured, and put into different choice models. The o
 
 Figure .2: Pre-day activity-based travel demand model: Components
 
-Figure 5.3: Pre-day activity-based travel demand model: Process flow
+Figure .3: Pre-day activity-based travel demand model: Process flow
 
 _**Day pattern level**_
 
