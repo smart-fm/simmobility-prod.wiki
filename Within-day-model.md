@@ -2,7 +2,7 @@
 The within-day module of the mid-term simulator is designed to simulate travelers’ various decision making process before and during their trips. The conceptual flow of the within-day module is illustrated by figure 1. The pre-trip behavior model converts the day activity schedule into more detail travel itinerary which is traveler trip chain through a series of choice models. Then the traveler trip chain is feed into a multi-modal supply simulator where the actual movement trajectories are simulated. On the other hand, Mode specific service controller is responsible for generating the trip chains of all service vehicles (bus, taxi, etc.). From supply module, the simulated traffic conditions (density, travel time, etc.) and special events (incidents, heavy congestions, etc.) are passed back to pre-trip and en-route models. The former feeds directly into the pre-trip behavior model for pre-trip decisions and the latter is sent to event manager which in turn notifies corresponding travelers for en-route decisions. 
 
 <p align="center">
-  <img src="images/within-bay1.jpg" alt="within-bay1 image" />
+  <img src="images/within-day1.jpg" alt="within-day1 image" />
 </p>
 
 Figure 1: Main components and conceptual flow of within day simulation
@@ -11,7 +11,7 @@ Figure 1: Main components and conceptual flow of within day simulation
 Pre-trip behavior models include departure and route choice model for private traffic and public  transport and pre-trip activity rescheduling; the en-route behavior model includes re-routing and en-route activity re-scheduling. The within-day module is an event driven system where all the behavior models are triggered by assorted events. From traveler’s perspective, the simulation flow is driven by a cycle called within-day simulation cycle which is divided into two distinct states: performing activity and undertaking a trip. When a traveler is performing activity, incoming events are handled by corresponding pre-trip behavior models; while when a traveler is undertaking a trip, events are handled by en-route behavior models. The concept of within day simulation cycle is presented by Figure 2.
 
 <p align="center">
-  <img src="images/within-bay2.jpg" alt="within-bay2 image" />
+  <img src="images/within-day2.jpg" alt="within-day2 image" />
 </p>
 
 Figure 2: Traveler’s within day simulation cycle
