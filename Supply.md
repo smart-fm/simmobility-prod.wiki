@@ -4,6 +4,10 @@ The mid-term supply simulator is a mescoscopic traffic movement simulator that s
 
 The road network in SimMobilityMT is represented by a hierarchical structure composed of links, segments, lane groups and lanes. Segment is the basic processing unit of the supply simulator. Each segment represents a section of homogeneous roadway which is further divided into two traffic flow regions: the moving area and queuing area (see Figure 1 (a)). Vehicles in the moving area travel at some uniform positive speed determined by the traffic flow density of the area and a pre-defined macroscopic speed-density function (Figure. 1 (b)). Vehicles in the queuing area form a horizontal queue whenever the arrival rate of the traffic flow exceeds the outgoing (sending) capacity of the segment. As a result, two important supply parameters dominating the supply model are respectively the macroscopic speed density curve and segment sending capacities.
 
+<p align="center">
+  <img src="images/supply1.jpg" alt="supply1 image" />
+</p>
+
 
 Fig. 1 Segment structure (a) and macroscopic speed density function (b)
 
