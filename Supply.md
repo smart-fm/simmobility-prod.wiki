@@ -17,6 +17,9 @@ In order to advance the position of each vehicle, two time intervals are defined
 
 Another major innovation in terms of supply is the simulation of bus movement. Because buses need to enter bus stops and interact with passengers, the simulation logic of bus is different from that of other vehicles. Two crucial aspects of bus simulation are bus stop modeling and bus movement logic. In mid-term system, the bus stop is modeled by adding a logic unit called virtual bus stop to the end of segments. Virtual bus stop is essentially a logic structure that encapsulates all the parameters of a bus stop. And in order to insert the virtual bus stop into the network at correct location, the original road segments are split into multiple new segments at the bus stop locations. The idea of virtual bus stop and re-segmentation of the network is illustrated by Figure. 2. 
 
+<p align="center">
+  <img src="images/supply2.jpg" alt="supply2 image" />
+</p>
 
 Figure 2: Illustration of different bus stop types and virtual bus stop concept, re-segmentation
 
