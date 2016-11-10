@@ -10,9 +10,13 @@ dimensions are isolated, structured, and put into different choice models. The o
   <img src="images/preday1.jpg" alt="preday1 image" />
 </p>
 
-Figure .2: Pre-day activity-based travel demand model: Components
+Figure .1: Pre-day activity-based travel demand model: Components
 
-Figure .3: Pre-day activity-based travel demand model: Process flow
+<p align="center">
+  <img src="images/preday2.jpg" alt="preday2 image" />
+</p>
+
+Figure .2: Pre-day activity-based travel demand model: Process flow
 
 _**Day pattern level**_
 
