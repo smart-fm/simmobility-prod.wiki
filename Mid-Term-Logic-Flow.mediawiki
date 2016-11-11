@@ -1,4 +1,0 @@
-
-<p align="center">
-  <img src="images/Mid_Term_Logic_Flow.jpg" alt="framework image" height="400" width="400"/>
-</p>
