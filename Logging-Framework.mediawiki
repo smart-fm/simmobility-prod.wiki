@@ -29,7 +29,7 @@ void someFunction() {
 }
 </source> 
 
-The PrintOut() function translates into the equivalent calls to Print() and "operator<<" when SIMMOB_DISABLE_OUTPUT is false, and "do {} while (false);" (i.e., nothing) when SIMMOB_DISABLE_OUTPUT is true. 
+The PrintOut() function translates into the equivalent calls to Print() and operator<< when SIMMOB_DISABLE_OUTPUT is false, and "do {} while (false);" (i.e., nothing) when SIMMOB_DISABLE_OUTPUT is true. 
 
 
 = Super Important Warning  =
