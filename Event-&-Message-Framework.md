@@ -1,5 +1,5 @@
 ##Description
-The Message Bus in SimMobility is an fundamental component that allows agents to communicate with each others. Two kinds of communication exist in Message Bus. First communication is Event: For example, one agent can register for events, When this event occurs, the subscribed agent is informed of this event. Second communication is messaging: one agent can directly send messages to others when the sender definitely know the reference of the receiver.
+The Message Bus in SimMobility is an fundamental component that allows agents to communicate with each others. Two kinds of communication exist in Message Bus. First communication is Event: For example, one agent can register for events. When this event occurs, the subscribed agent is informed of this event. Second communication is messaging: one agent can directly send messages to others when the sender definitely know the reference of the receiver.
 
 The more details of implementation about Message Bus is described in the following pages : [Message Bus](https://github.com/smart-fm/simmobility/wiki/MessageBus)
  
