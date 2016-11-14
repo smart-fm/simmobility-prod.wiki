@@ -3,7 +3,7 @@ The Message Bus in SimMobility is an fundamental component that allows agents to
 
 The current implementation of the Message Bus is a specialization of the Publisher-Subscriber design pattern. In addition, it has capabilities for time events during the simulation based on the simulation time. Publish-Subscriber is design pattern derived from the well-known Observer design pattern. Normally, it is useful when it is necessary to have software components which are capable to produce events and notify subscribers when an event is fired.
 
-the more details of implementation about Message Bus is de-scribed in the following pages:
+The more details of implementation about Message Bus is de-scribed in the following pages:
 [Message Bus](https://github.com/smart-fm/simmobility/wiki/MessageBus)
  
 ##Communication via Messages
