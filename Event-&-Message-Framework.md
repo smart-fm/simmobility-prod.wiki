@@ -1,7 +1,5 @@
 ##Description
-The Message Bus in SimMobility is an fundamental component that allows agents to communicate with each others. For example, one agent can register for events, which are well-defined occurrences such as the arrival at a node, the passage of a certain amount of time, or communication from another agent. When an event occurs, the agent is informed of this event. 
-
-The current implementation of the Message Bus is a specialization of the Publisher-Subscriber design pattern. In addition, it has capabilities for time events during the simulation based on the simulation time. Publish-Subscriber is design pattern derived from the well-known Observer design pattern. Normally, it is useful when it is necessary to have software components which are capable to produce events and notify subscribers when an event is fired.
+The Message Bus in SimMobility is an fundamental component that allows agents to communicate with each others. Two kinds of communication exist in Message Bus. First communication is Event: For example, one agent can register for events, When this event occurs, the subscribed agent is informed of this event. Second communication is messaging: one agent can directly send messages to others when the sender definitely know the reference of the receiver.
 
 The more details of implementation about Message Bus is described in the following pages : [Message Bus](https://github.com/smart-fm/simmobility/wiki/MessageBus)
  
