@@ -19,7 +19,7 @@ void someFunction() {
 }
 </source>  
 
-Output will be locked with a temporary mutex, and everything (such as the std::endl manipulator) should work as expected. If SIMMOB_DISABLE_OUTPUT is set in your CMakeCache.txt file, this line of code will create a temporary object that performs 5 empty "operator<<" function calls. For extremely time-sensitive code, you can use the following macro to ensure that the log line generates no code whatsoever:
+Output will be locked with a temporary mutex, and everything (such as the std::endl manipulator) should work as expected. If SIMMOB_DISABLE_OUTPUT is set in your CMakeCache.txt file, this line of code will create a temporary object that performs 5 empty operator<< function calls. For extremely time-sensitive code, you can use the following macro to ensure that the log line generates no code whatsoever:
 
 <source lang="cpp"> 
 #include "logging/Log.hpp"
