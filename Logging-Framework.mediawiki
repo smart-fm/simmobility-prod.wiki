@@ -63,6 +63,6 @@ Make sure you are using these correctly! In general, the following guidelines ho
 
 * '''Log''' should be used for Sim Mobility output. Agent time ticks and the "simple" format of the Road Network should go here.
 * '''Warn''' should contain anything that's either a warning or a non-critical error. In general '''you should throw an exception if an error occurs''', but sometimes we have to relax our error policies for, e.g., loading noisy network data.
-* '''Print''' is used for informing the user about the state of the simulation. Be aware that the simulation outputs one line per time tick to Print, so any critical messages will likely by buried by thousands of lines of time tick output. If you have "debug" type information, you should send it to Warn (and remember to remove it once you are done debugging).
+* '''Print''' is used for informing the user about the state of the simulation. Be aware that the simulation outputs one line per time tick to Print, so any critical messages will likely be buried by thousands of lines of time tick output. If you have "debug" type information, you should send it to Warn (and remember to remove it once you are done debugging)..
 
 Note that, if the Log classes are somehow not initialized, they will send all output to std::cout, but this output won't be synchronized properly. This is just a fail safe so that you don't lose logged information just because the logging framework wasn't initialized.
