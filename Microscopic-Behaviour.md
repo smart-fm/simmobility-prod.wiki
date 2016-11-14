@@ -1,0 +1,3 @@
+## Public Transit Implementation in SimMobility Short-term
+SimMobility mid-term provides the trip-chains containing the origin, destination and the mode of transport to SimMobility short-term. The persons marked with mode of transport as `BusTravel` or `MRT` or `PT` will use public transportation to complete their trips. The persons may choose any of the available public transportation options based on the current network situation. 
+Currently, only bus movement will is implemented in detail. Movement of trains and that of pedestrians is approximate and their intermediate positions are not recorded. The dwell time of buses is calculated based on the agent’s characteristics.
