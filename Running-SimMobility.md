@@ -6,8 +6,8 @@
 | 2 | Without AMOD                   | In the amodcontroller section in the short-term specific configuration file, set enabled="false"                                                                                          |
 | 3 | With FMOD                      | In the fmodcontroller section in the short-term specific configuration file, set enabled="true". Also specify the path of map file and requests files in the respective value attributes. |
 | 4 | Without FMOD                   | In the fmodcontroller section in the short-term specific configuration file, set enabled="false"                                                                                          |
-| 5 | With Public Transport (Bus)    | In the busController section in the short-term specific configuration file, set enabled="true"                                                                                            |
-| 6 | Without Public Transport (Bus) | In the busController section in the short-term specific configuration file, set enabled="false" |
+| 5 | With Public Transport (Bus)    | In the short-term specific configuration file, set enabled="true" under the sections labelled 'busController' and 'public_transit'.                                                      |
+| 6 | Without Public Transport (Bus) | In the short-term specific configuration file, set enabled="false" under the sections labelled 'busController' and 'public_transit'.                                                      |
 
 
 
