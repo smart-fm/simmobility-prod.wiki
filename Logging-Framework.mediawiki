@@ -1,6 +1,6 @@
 = Introduction  =
 
-There are a variety of ways to log messages in C++. You can use std::cerr, std::cout, or std::ofstream(<FILE>). All of these have their pros and cons, but a major issue facing Sim Mobility is the need to disable output at compile time (for performance tests, or other reasons) without placing a burden on our developers. In addition, there is the issue of mutual exclusion; multiple Agents writing to the same file require locking, and locking is something which is easy to accidentally lock the system with. Thus, Sim Mobility now has a small logging framework that should be fairly easy to use to achieve these goals. You can use it by including the light-weight header file Log.hpp.
+There are a lot of ways to log messages in C++. You can use std::cerr, std::cout, or std::ofstream(<FILE>). All of these have their pros and cons, but a major issue facing Sim Mobility is the need to disable output at compile time (for performance tests, or other reasons) without placing a burden on our developers. In addition, there is the issue of mutual exclusion; multiple Agents writing to the same file require locking, and locking is something which is easy to accidentally lock the system with. Thus, Sim Mobility now has a small logging framework that should be fairly easy to use to achieve these goals. You can use it by including the light-weight header file Log.hpp.
 
 <source lang="cpp"> 
 #include "logging/Log.hpp"
