@@ -4,6 +4,6 @@ In spite of differences, the three levels of SimMobility share a common underlyi
 * [Communication Framework] (https://github.com/smart-fm/simmobility/wiki/Event-&-Message-Framework)
 * [Parallel Framework] (https://github.com/smart-fm/simmobility/wiki/Parallel-Framework)   
 * [Lua Interface] (https://github.com/smart-fm/simmobility/wiki/Lua-Interface)  
-* Logging Framework (https://github.com/smart-fm/simmobility/wiki/Logging-Framework)    
+* [Logging Framework] (https://github.com/smart-fm/simmobility/wiki/Logging-Framework)    
 
  
