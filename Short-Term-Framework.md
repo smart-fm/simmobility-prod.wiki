@@ -12,7 +12,7 @@
    - [Communication Network Simulator] (https://github.com/smart-fm/simmobility/wiki/CommunicationNetworkSimulator) 
 * [System Architecture] (https://github.com/smart-fm/simmobility/wiki/SystemArchitecture) 
    - [Parallel Computing] (https://github.com/smart-fm/simmobility/wiki/ParallelComputing) 
-   - [Distributed Computing] 
+   - [Distributed Computing] (https://github.com/smart-fm/simmobility/wiki/DistributedComputing)
    - [Visualizer] 
    - [Data management] (https://github.com/smart-fm/simmobility/wiki/DataManagement) 
 
