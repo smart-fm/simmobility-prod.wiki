@@ -11,7 +11,7 @@ SimMobility ST aims at simulating the movement of agents (traffic, transit, pede
    - [Control and Operation Systems] (https://github.com/smart-fm/simmobility/wiki/ControlandOperationSystems) 
    - [Communication Network Simulator] (https://github.com/smart-fm/simmobility/wiki/CommunicationNetworkSimulator) 
 * [System Architecture] (https://github.com/smart-fm/simmobility/wiki/SystemArchitecture) 
-   - [Parallel Computing] 
+   - [Parallel Computing] (https://github.com/smart-fm/simmobility/wiki/ParallelComputing) 
    - [Distributed Computing] 
    - [Visualizer] 
    - [Data management] (https://github.com/smart-fm/simmobility/wiki/DataManagement) 
