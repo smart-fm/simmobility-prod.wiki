@@ -58,7 +58,7 @@ The `load_agents` is used to specify the order in which the agents are loaded.
  ```
 Following are options which can be specified in a comma separated list.  
  1. `database`: Load the agents from database through `trip_chain` stored procedure specified in `proc_map` section
- 2. `drivers`: Load the agents from files specified in `tripFiles` section
+ 2. `drivers`: Load the agents from XML files specified in `tripFiles` section
 
 #### commsim:
 
