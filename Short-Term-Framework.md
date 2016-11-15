@@ -13,7 +13,7 @@
 * [System Architecture] (https://github.com/smart-fm/simmobility/wiki/SystemArchitecture) 
    - [Parallel Computing] (https://github.com/smart-fm/simmobility/wiki/ParallelComputing) 
    - [Distributed Computing] (https://github.com/smart-fm/simmobility/wiki/DistributedComputing)
-   - [Visualizer] 
+   - [Visualizer] (https://github.com/smart-fm/simmobility/wiki/Visualizer) 
    - [Data management] (https://github.com/smart-fm/simmobility/wiki/DataManagement) 
 
 **Modelling logic of SimMobility Short-term**
