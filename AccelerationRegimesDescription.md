@@ -45,5 +45,20 @@ This function checks two cases:
   * If the vehicle is nosing, it follows the leader of the yielding vehicle
 It may also cancel the yielding or nosing state if  they becomes invalid. 
 
-This function is based on a set of verification considering the yielding and nosing "Flags", which, similarly to the `STATUS` variable, aim at internal use, debugging and visualization. The flags for the yielding and nosing state are assigned in the lane-changing model (see XX)
+This function is based on a set of verification considering the yielding and nosing "Flags", which, similarly to the `STATUS` variable, aim at internal use, debugging and visualization. The flags for the yielding and nosing state are assigned in the lane-changing model (see [VehicleStateRegimeVariables](https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables)) 
+
+# 5. Acceleration when waiting to exit lane
+The function `waitExitLaneRate` calculates the acceleration rate before exiting a specific lane, `aE`. If a vehicle is not in the correct lane leading to its destination close to the end of a link, it may decelerate to a stop and wait for lane-changing. 
+
+
+
+The `distanceToNormalStop` and `brakeToStop` functions are defined in XX. This function is based on a set of verifications considering the yielding and nosing "Flags" and the `STATUS` variable. These are assigned in the lane-changing model as in [VehicleStateRegimeVariables](https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables).
+
+# 6. Acceleration when waiting for next lane
+If current lane is incorrect and the distance is close to an incurrent lane of the segment, the vehicle decelerates to a stop and wait for lane-changing. This behavior is modeled with `waitAllowedLaneRate` function and represented by `aF` in the acceleration choice decision. 
+
+In the Flowchart below, _dx_ is the distance to segment end and _dstop_ is calculated by `distanceToNormalStop` (see XX). The `brakeToStop` acceleration is defined in section XX. In MITSIM the 
+
+
+
  
