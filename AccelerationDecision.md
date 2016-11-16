@@ -2,7 +2,7 @@ Considering the above framework, 10 different acceleration regimes (functions) a
 Each of these accelerations is calculated using a specific function and data and detailed in the next sub-sections. 
 
 
-Finally, after the selection of the acceleration to implement, a variable status is update with the state of the acceleration regime for debugging and visualization purposes. This variable is described in more detail in [] () and can include one of the following acceleration regimes (besides other behavioral regimes):
+Finally, after the selection of the acceleration to implement, a variable status is update with the state of the acceleration regime for debugging and visualization purposes. This variable is described in more detail in [VehicleStateRegimeVariables](https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables)) and can include one of the following acceleration regimes (besides other behavioral regimes):
  * `STATUS_REGIME_MAXACC`;
  * `STATUS_REGIME_MERGEACC`;
  * `STATUS_REGIME_EVENTACC`;
