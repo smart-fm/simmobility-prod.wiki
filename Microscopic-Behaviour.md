@@ -34,3 +34,9 @@ The agent's behaviour is governed by its role. This behaviour is carried out dur
 3. The bus driver also notifies the waiting persons of the bus arrival via the `BusStopAgent`.
 4. On receiving the attempt to board message from the waiting person, the bus driver checks for available space in the bus and responds accordingly.
 5. The bus driver also calculates the dwell time at each stop based on the number of person that are boarding and alighting. The boarding and alighting characteristics of each person is defined in the [configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#person_characteristics).
+
+####BusStopAgent
+1. This agent is not a person agent. It is created for every bus stop in order to handle the waiting persons.
+2. A waiting person at a bus stop sends a message to the BusStopAgent to indicate that it is waiting for a bus.
+3. On the arrival of a bus, this agent notifies every waiting person who then decide whether or not to board.
+4. Once a person has successfully boarded a bus, the BusStopAgent removes it from its list of waiting persons.
