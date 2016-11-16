@@ -57,7 +57,46 @@ The `distanceToNormalStop` and `brakeToStop` functions are defined in [Accelerat
 # 6. Acceleration when waiting for next lane
 If current lane is incorrect and the distance is close to an incurrent lane of the segment, the vehicle decelerates to a stop and wait for lane-changing. This behavior is modeled with `waitAllowedLaneRate` function and represented by `aF` in the acceleration choice decision. 
 
-In the Flowchart below, _dx_ is the distance to segment end and _dstop_ is calculated by `distanceToNormalStop` (see [AuxiliaryFunctions](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions)). The `brakeToStop` acceleration is defined in section [AccelerationParameterDefinition](https://github.com/smart-fm/simmobility/wiki/AccelerationParameterDefinition). In MITSIM the 
+In the Flowchart below, _dx_ is the distance to segment end and _dstop_ is calculated by `distanceToNormalStop` (see [AuxiliaryFunctions](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions)). The `brakeToStop` acceleration is defined in section [AccelerationParameterDefinition](https://github.com/smart-fm/simmobility/wiki/AccelerationParameterDefinition). In MITSIM, the equivalent acceleration ig given by `TS_Vehicle::waitAllowedLaneRate()`. This function is based on a verification considering the yielding and nosing "Flags". This flag is assigned in the lane-changing model (VehicleStateRegimeVariables](https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables)).
+
+# 7. Acceleration when there is a lane drop
+If next lane is !NULL, then stop and wait for merging into mainstream. This behavior is modeled with `calcLaneDropRate` function and represented by `aG` in the acceleration choice decision. 
+
+
+
+The `breakToStop` acceleration is defined in [AccelerationParameterDefinition](https://github.com/smart-fm/simmobility/wiki/AccelerationParameterDefinition). In MITSIM, the similar function is given by TS_Vehicle::calcLaneDropRate().
+
+# 8. Target Gap accelerations
+The target gap acceleration model captures the behavior of drivers who target a lane-change and follow a short-term plan to accomplish it. Drivers are assumed to modify their acceleration behavior to facilitate completing their short-term plan. Acceleration models for the 3 alternative target gaps (the forward, backward and adjacent gaps) are estimated. 
+
+Here the driver may be in a constrained regime, in which it is affected by the vehicle in front, or in an unconstrained regime. In the constrained regime, the driver is assumed to focus on the stimulus created by its leader and apply car-following behavior. In the unconstrained regime, rather than applying a free-flow acceleration, the driver chooses an acceleration that enables reaching the gap. 
+
+A set of three different accelerations are now specified for the target gap acceleration `aH`: 
+  * `calcForwardRate` calculates the acceleration for the forward gap. 
+  * `calcBackwardRate` calculates the acceleration for the backward gap. 
+  * `calcAdjacentRate` calculates the acceleration for the adjacent gap. 
+
+This model describes the behavior of drivers whose short-term plan is to use the forward gap to change to the target lane. 
+
+Figure 2 - Target gap acceleration
+
+The subject vehicle (vehicle A) is committed to changing to the left lane using the forward gap, the gap between vehicles B and C. The acceleration of this vehicle depends on its relations with the vehicle in front of it in the current lane (vehicle D) and the vehicles defining the forward gap in the target lane (vehicles B and C). 
+All three gap acceleration functions are based on the same logic: 
+
+
+Flowchart 9 - calcForwardRate, calcBackwardRate and calcAdjacentRate
+
+where TL is the target lane and _gap_ is either forward, backward or adjacent. Both forward and backward gap acceleration functions use the same generic: 
+
+
+
+
+
+
+
+
+
+
 
 
 
