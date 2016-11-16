@@ -1,6 +1,6 @@
 # 1. Maximum Acceleration
 The maximum acceleration is defined by function `maxAcceleration()` and represents the initial limiting acceleration value. 
-This function uses the grade, the current speed of vehicle, the vehicle type and a set of predefined parameters in the parameter XML file (see XX):
+This function uses the grade, the current speed of vehicle, the vehicle type and a set of predefined parameters in the parameter XML file (see [AccelerationParameterDefinition](https://github.com/smart-fm/simmobility/wiki/AccelerationParameterDefinition)):
 
 where the _maxTableAcc_ is a table (predefined in the parameter XML configuration file, see XX) with values depending on the current speed and the vehicle type; _g_ is the grade (in %), _beta_grade_ is the predefined (XML config file) grade factor, and _beta_acc_ is a random multiplier given by a predefined distribution (also specified in the XML config file). 
 
