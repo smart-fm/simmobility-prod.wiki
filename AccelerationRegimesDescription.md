@@ -23,9 +23,9 @@ The acceleration _accMerg1_ is given by:
 
 where _acc_lead_ and _v_lead_ is the acceleration and speed of the lead vehicle in the next lane (both vehicles in freeway type lane). 
 
-The `calcMergingRate` also uses the auxiliary function `isInMergingArea()` defined in XX, which defines if a vehicle should be tagged as a merging vehicle. `distanceToNormalStop`is the distance required to brake to a stop with the normal deceleration rate at current speed. A vehicle will not decelerate unless its distance from event is less than the distance computed in this function. `vehicleAheadInTypedLanes` and `vehicleBehindInTypedLanes` are auxiliary functions that find the lead and lag vehicles, respectively, in the lanes connected to the next lane. In MITSIM, these auxiliary functions are specified in `TS_Vehicle.cc`. `brakeToStop` and `brakeToTargetSpeed` are defined in XX. 
+The `calcMergingRate` also uses the auxiliary function `isInMergingArea()` defined in [AuxiliaryFunctions](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions), which defines if a vehicle should be tagged as a merging vehicle. `distanceToNormalStop`is the distance required to brake to a stop with the normal deceleration rate at current speed. A vehicle will not decelerate unless its distance from event is less than the distance computed in this function. `vehicleAheadInTypedLanes` and `vehicleBehindInTypedLanes` are auxiliary functions that find the lead and lag vehicles, respectively, in the lanes connected to the next lane. In MITSIM, these auxiliary functions are specified in `TS_Vehicle.cc`. `brakeToStop` and `brakeToTargetSpeed` are defined in [AuxiliaryFunctions](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions). 
 
-It is worth to note that if a vehicle is constrained by a front vehicle in the same lane, the car-following regime might be the relevant one. This checked by function `calcCarFollowingRate` (different from `carFollowingRate`, as specified in XX. 
+It is worth to note that if a vehicle is constrained by a front vehicle in the same lane, the car-following regime might be the relevant one. This checked by function `calcCarFollowingRate` (different from `carFollowingRate`, as specified in [AuxiliaryFunctions](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions). 
 
 # 3. Acceleration when approaching a traffic light
 Another component considered in the acceleration decision is the acceleration rate when the car is stopped at a traffic light, `aC` and it is defined by the function `calcSignalRate`. The logic of the calculation of this acceleration follows the rules as:
@@ -57,7 +57,7 @@ The `distanceToNormalStop` and `brakeToStop` functions are defined in XX. This f
 # 6. Acceleration when waiting for next lane
 If current lane is incorrect and the distance is close to an incurrent lane of the segment, the vehicle decelerates to a stop and wait for lane-changing. This behavior is modeled with `waitAllowedLaneRate` function and represented by `aF` in the acceleration choice decision. 
 
-In the Flowchart below, _dx_ is the distance to segment end and _dstop_ is calculated by `distanceToNormalStop` (see XX). The `brakeToStop` acceleration is defined in section XX. In MITSIM the 
+In the Flowchart below, _dx_ is the distance to segment end and _dstop_ is calculated by `distanceToNormalStop` (see [AuxiliaryFunctions](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions)). The `brakeToStop` acceleration is defined in section XX. In MITSIM the 
 
 
 
