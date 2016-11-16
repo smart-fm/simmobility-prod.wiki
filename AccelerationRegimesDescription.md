@@ -36,3 +36,14 @@ Another component considered in the acceleration decision is the acceleration ra
   * If the signal is red, the deceleration will be given by `brakeToStop`
   * If the signal is yellow, the function `brakeToStop`is also used, but only if the distance to stop divided by the maximum between the vehicles current speed and a predefined minimum speed with yellow (in the XML file) is greater than a predefined `yellowStopHeadway` distance
   * If green, the function outputs the maximum acceleration 
+
+# 4. Acceleration when Yielding
+The function `calcYieldingRate` calculates the acceleration rate when performing a courtesy yielding, `aD`. This function uses `carFollowingRate` with the vehicle on the target lane as the nearest vehicle, either on the left or the right lane. It further uses `calcCreateGapRate` when a vehicle is nosing, the rate subject to the gap from the leading vehicle.
+
+This function checks two cases: 
+  * If the vehicle is yielding to another vehicle, it follows that vehicle and subjects to normal deceleration rate
+  * If the vehicle is nosing, it follows the leader of the yielding vehicle
+It may also cancel the yielding or nosing state if  they becomes invalid. 
+
+This function is based on a set of verification considering the yielding and nosing "Flags", which, similarly to the `STATUS` variable, aim at internal use, debugging and visualization. The flags for the yielding and nosing state are assigned in the lane-changing model (see XX)
+ 
