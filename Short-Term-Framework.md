@@ -24,7 +24,7 @@
    * [Acceleration Decision] (https://github.com/smart-fm/simmobility/wiki/AccelerationDecision) 
    * [Acceleration Regimes Description] (https://github.com/smart-fm/simmobility/wiki/AccelerationRegimesDescription)
    * [Auxiliary Functions] (https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions)
-   * [Acceleration Parameter Definition] 
+   * [Acceleration Parameter Definition] (https://github.com/smart-fm/simmobility/wiki/AccelerationParameterDefinition)
 * [Lane-changing Model]
    * [Vehicle State and Regime Variables] (https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables) 
    * [Lane Choice Model]
