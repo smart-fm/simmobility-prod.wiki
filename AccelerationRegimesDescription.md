@@ -52,12 +52,12 @@ The function `waitExitLaneRate` calculates the acceleration rate before exiting 
 
 
 
-The `distanceToNormalStop` and `brakeToStop` functions are defined in XX. This function is based on a set of verifications considering the yielding and nosing "Flags" and the `STATUS` variable. These are assigned in the lane-changing model as in [VehicleStateRegimeVariables](https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables).
+The `distanceToNormalStop` and `brakeToStop` functions are defined in [AccelerationParameterDefinition](https://github.com/smart-fm/simmobility/wiki/AccelerationParameterDefinition). This function is based on a set of verifications considering the yielding and nosing "Flags" and the `STATUS` variable. These are assigned in the lane-changing model as in [VehicleStateRegimeVariables](https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables).
 
 # 6. Acceleration when waiting for next lane
 If current lane is incorrect and the distance is close to an incurrent lane of the segment, the vehicle decelerates to a stop and wait for lane-changing. This behavior is modeled with `waitAllowedLaneRate` function and represented by `aF` in the acceleration choice decision. 
 
-In the Flowchart below, _dx_ is the distance to segment end and _dstop_ is calculated by `distanceToNormalStop` (see [AuxiliaryFunctions](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions)). The `brakeToStop` acceleration is defined in section XX. In MITSIM the 
+In the Flowchart below, _dx_ is the distance to segment end and _dstop_ is calculated by `distanceToNormalStop` (see [AuxiliaryFunctions](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions)). The `brakeToStop` acceleration is defined in section [AccelerationParameterDefinition](https://github.com/smart-fm/simmobility/wiki/AccelerationParameterDefinition). In MITSIM the 
 
 
 
