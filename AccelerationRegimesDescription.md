@@ -15,7 +15,7 @@ For priority merging, a vehicle without right-of-way must check whether there is
 
 For non priority merging, a "First come, first serve" principle determines right-of-way. In other words, among all the vehicles coming from competing upstream lanes, the one closet to the downstream lane is chosen as the first vehicle to merge. Other vehicles will either following appropriate leaders or prepare to stop at the end of their current lanes. However, freeways and on ramps have different priority, and separate procedures are applied. 
 
-The acceleration in merging areas is defined by aB and given by function `calcMergingRate`.
+The acceleration in merging areas is defined by `aB` and given by function `calcMergingRate`.
 
 
 
@@ -27,3 +27,12 @@ The `calcMergingRate` also uses the auxiliary function `isInMergingArea()` defin
 
 It is worth to note that if a vehicle is constrained by a front vehicle in the same lane, the car-following regime might be the relevant one. This checked by function `calcCarFollowingRate` (different from `carFollowingRate`, as specified in XX. 
 
+# 3. Acceleration when approaching a traffic light
+Another component considered in the acceleration decision is the acceleration rate when the car is stopped at a traffic light, `aC` and it is defined by the function `calcSignalRate`. The logic of the calculation of this acceleration follows the rules as:
+
+
+
+ When a vehicle is within the visibility range computed considering the visibility of the driver and of the traffic signal itself, its acceleration will depend on the color of the signal. 
+  * If the signal is red, the deceleration will be given by `brakeToStop`
+  * If the signal is yellow, the function `brakeToStop`is also used, but only if the distance to stop divided by the maximum between the vehicles current speed and a predefined minimum speed with yellow (in the XML file) is greater than a predefined `yellowStopHeadway` distance
+  * If green, the function outputs the maximum acceleration 
