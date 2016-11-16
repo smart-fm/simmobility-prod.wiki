@@ -26,7 +26,7 @@
    * [Auxiliary Functions] 
    * [Acceleration Parameter Definition] 
 * [Lane-changing Model]
-   * [Vehicle State and Regime Variables]
+   * [Vehicle State and Regime Variables] (https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables) 
    * [Lane Choice Model]
    * [Executing the Lane Change]
    * [Auxiliary Functions]
