@@ -18,3 +18,19 @@ The agent's behaviour is governed by its role. This behaviour is carried out dur
 
 ####WaitBusActivity
 1. A person takes up this role while waiting for a bus at the bus stop.
+2. On receiving a message indicating the arrival of a bus, the person makes the boarding decision. This is based on whether the bus route contains the person's destination bus stop.
+3. If the person has decided to board the bus, it sends a message to the `BusDriver` indicating the desire to board the bus.
+4. If the waiting person receives an success message, the WaitBusActivity role ends and the person assumes the role of a Passenger.If the waiting person receives a failure message, the person continues the WaitBusActivity role.
+
+####Passenger
+1. A person assumes this role when it is inside a Bus or a Train. As a result, this role is sub-divided into 2 types: Bus Passenger and Train Passenger.
+2. The train passenger role is rudimentary. The train passenger receives a message informing it of the arrival of the destination station. This message is sent based on the expected travel time in the train. On receipt of this message, the person switches to the next role.
+3. As a bus passenger, the person decides to alight at a bus stop on the receipt of a stop arrival message from the bus driver.
+4. If the person has decided to alight, it sends a message to the bus driver indicating its desire to alight. On alighting, the person switches to the next role.
+
+####BusDriver
+1. The main task of the BusDriver is to drive along the bus route. The driving behaviour is governed by the driver behaviour models. However, with respect to the public transit implementation, the bus driver performs additional tasks.
+2. The bus driver notifies all passengers of the arrival of a stop so that the passengers can make the decision to alight.
+3. The bus driver also notifies the waiting persons of the bus arrival via the `BusStopAgent`.
+4. On receiving the attempt to board message from the waiting person, the bus driver checks for available space in the bus and responds accordingly.
+5. The bus driver also calculates the dwell time at each stop based on the number of person that are boarding and alighting. The boarding and alighting characteristics of each person is defined in the [configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#person_characteristics).
