@@ -2,4 +2,17 @@ Considering the above framework, 10 different acceleration regimes (functions) a
 Each of these accelerations is calculated using a specific function and data and detailed in the next sub-sections. 
 
 
-Finally, after the selection of the acceleration to implement, a variable status is update with the state of the acceleration regime for debugging and visualization purposes. T
+Finally, after the selection of the acceleration to implement, a variable status is update with the state of the acceleration regime for debugging and visualization purposes. This variable is described in more detail in [] () and can include one of the following acceleration regimes (besides other behavioral regimes):
+ * STATUS_REGIME_MAXACC;
+ * STATUS_REGIME_MERGEACC;
+ * STATUS_REGIME_EVENTACC;
+ * STATUS_REGIME_YIELDACC;
+ * STATUS_REGIME_ROUTEACC;
+ * STATUS_REGIME_WAITACC;
+ * STATUS_REGIME_LDROPACC;
+ * STATUS_REGIME_TGAPACC;
+ * STATUS_REGIME_INTERACC;
+ * STATUS_REGIME_FFACC;
+ * STATUS_REGIME_CFACC;
+ * STATUS_REGIME_EMRGNACC;
+The last 3 regimes are updated within auxiliary functions that are used within the main `makeAcceleratingDecision` function for the acceleration under other vehicle stimulus. 
