@@ -15,4 +15,5 @@ Finally, after the selection of the acceleration to implement, a variable status
  * `STATUS_REGIME_FFACC;`
  * `STATUS_REGIME_CFACC;`
  * `STATUS_REGIME_EMRGNACC`;
+
 The last 3 regimes are updated within auxiliary functions that are used within the main `makeAcceleratingDecision` function for the acceleration under other vehicle stimulus. 
