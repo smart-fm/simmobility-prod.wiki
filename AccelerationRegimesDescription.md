@@ -88,6 +88,15 @@ Flowchart 9 - calcForwardRate, calcBackwardRate and calcAdjacentRate
 
 where TL is the target lane and _gap_ is either forward, backward or adjacent. Both forward and backward gap acceleration functions use the same generic: 
 
+where, DeltaV_plus and DeltaV_minus are the positive negative relative target lane leader speeds, respectively. The parameters have different values for the forward and backward gaps respectively. D is the distance to the gap desired position, given by equations 8 and 9 for the forward and backward gaps respectively:
+
+
+
+
+
+
+
+
 
 
 
