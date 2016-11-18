@@ -36,6 +36,7 @@
    * [6.6 Lane Changing Parameters]
 * [7. Intersection Behavior]
 * [8. Route-choice Behavior]
+* [Public Transit implementation in Short-term] (https://github.com/smart-fm/simmobility/wiki/Microscopic-Behaviour)
 * [9. Parking supply]
    * [9.1 Parking infrastructure]
    * [9.2 Parking driving behavior]
@@ -48,5 +49,4 @@
 * [Design of Controller]
 * [AMOD] 
 * [FMOD]
-
 
