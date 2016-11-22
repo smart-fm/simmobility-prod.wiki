@@ -11,11 +11,6 @@
    - [2.1 Microscopic Traffic Simulator] (https://github.com/smart-fm/simmobility/wiki/MicroscopicTrafficSimulator) 
    - [2.2 Control and Operation Systems] (https://github.com/smart-fm/simmobility/wiki/ControlandOperationSystems) 
    - [2.3 Communication Network Simulator] (https://github.com/smart-fm/simmobility/wiki/CommunicationNetworkSimulator) 
-* [3. System Architecture] (https://github.com/smart-fm/simmobility/wiki/SystemArchitecture) 
-   - [3.1 Parallel Computing] (https://github.com/smart-fm/simmobility/wiki/ParallelComputing) 
-   - [3.2 Distributed Computing] (https://github.com/smart-fm/simmobility/wiki/DistributedComputing)
-   - [3.3 Visualizer] (https://github.com/smart-fm/simmobility/wiki/Visualizer) 
-   - [3.4 Data management] (https://github.com/smart-fm/simmobility/wiki/DataManagement) 
 
 # Modelling logic of SimMobility Short-term
 * [1. Link in Modelling Section] (https://github.com/smart-fm/simmobility/wiki/LinkModellingSection) 
