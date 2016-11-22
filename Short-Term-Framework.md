@@ -5,15 +5,10 @@
   <img src="images/STwiki_STframework.png" alt="ST framework" />
 </p>
 
-# Full framework of SimMobility Short-term
-* [1. Link in Framework Section] (https://github.com/smart-fm/simmobility/wiki/LinkFrameworkSection) 
-* [2. Main modules] (https://github.com/smart-fm/simmobility/wiki/Framework-of-Short-term)
-   - [2.1 Microscopic Traffic Simulator] (https://github.com/smart-fm/simmobility/wiki/MicroscopicTrafficSimulator) 
-   - [2.2 Control and Operation Systems] (https://github.com/smart-fm/simmobility/wiki/ControlandOperationSystems) 
-   - [2.3 Communication Network Simulator] (https://github.com/smart-fm/simmobility/wiki/CommunicationNetworkSimulator) 
-
-# Modelling logic of SimMobility Short-term
-* [1. Link in Modelling Section] (https://github.com/smart-fm/simmobility/wiki/LinkModellingSection) 
+* [1. Main modules] (https://github.com/smart-fm/simmobility/wiki/Framework-of-Short-term)
+   - [1.1 Microscopic Traffic Simulator] (https://github.com/smart-fm/simmobility/wiki/MicroscopicTrafficSimulator) 
+   - [1.2 Control and Operation Systems] (https://github.com/smart-fm/simmobility/wiki/ControlandOperationSystems) 
+   - [1.3 Communication Network Simulator] (https://github.com/smart-fm/simmobility/wiki/CommunicationNetworkSimulator) 
 * [2. Travel Demand] (https://github.com/smart-fm/simmobility/wiki/TravelDemand) 
 * [3. Agents Movement] (https://github.com/smart-fm/simmobility/wiki/AgentsMovements) 
 * [4. Reaction Time] (https://drive.google.com/open?id=0B7nY3SIrOWlSTXVZWl9kNmpITTg)
