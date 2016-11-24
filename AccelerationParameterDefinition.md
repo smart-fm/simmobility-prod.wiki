@@ -1,7 +1,7 @@
 SimMobility ST has simple structures to save most of the parameters used in the previous models, using a structured XML file to save all used parameters. 
 
 # 1. Car-following model parameters
-This section defines threshold for car-following model (CF) accelerations used in [Section 5.3](https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions).
+This section defines threshold for car-following model (CF) accelerations used in [Section 5.3](https://github.com/smart-fm/simmobility/wiki/5.3-AuxiliaryFunctions).
 
 ```
 <!-- A. ACCELERATION MODELS -->
@@ -69,7 +69,7 @@ Example: "5 10 5" is equal to [0-10,10-15,15-20,20-25,25-]-->
 ```
 
 # 4. Headway threshold
-This section defines the headway thresholds distribution (in [Section 5.2](https://github.com/smart-fm/simmobility/wiki/AccelerationRegimesDescription))
+This section defines the headway thresholds distribution (in [Section 5.2](https://github.com/smart-fm/simmobility/wiki/5.3-AuxiliaryFunctions))
 
 ```
 <!-- B. HEADWAY THRESHOLDS	-->
@@ -104,7 +104,7 @@ Driver behavior (e.g. responses to stimuli) is updated periodically during simul
 ```
 
 # 7. Desired speed parameters 
-This section defines the desired speed distribution (see [Section 5.3] (https://github.com/smart-fm/simmobility/wiki/AuxiliaryFunctions))
+This section defines the desired speed distribution (see [Section 5.3](https://github.com/smart-fm/simmobility/wiki/5.3-AuxiliaryFunctions))
 
 ```
 <!-- F. DESIRED SPEED
