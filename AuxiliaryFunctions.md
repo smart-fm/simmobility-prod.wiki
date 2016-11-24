@@ -54,7 +54,51 @@ The `isInMergingArea` function checks if a vehicle is within a merging area.
 
 `5.3_Fig3_MergingArea`
 
-"The downstream area is also characterized by the maximum number of vehicles allowed in. An upstream merging area vehicle (i.e. vehicles D or E) is tagged as a merging vehicle if it has yet to be tagged and the number of downstream merging area vehicles have not reached the maximum. All vehicles in the downstream merging area (i.e., vehicles B and C) are tagged as merging vehicles. The acceleration rates for merging vehicles is calculated by relaxing the car-following constraint (negative gap from immediate leading vehicle is allowed) and incorporating a merging constraint (no overtaking is allowed). Vehicles are untagged when they leave the merging area, and the merging constraints are then relaxed"[1].
+"The downstream area is also characterized by the maximum number of vehicles allowed in. An upstream merging area vehicle (i.e. vehicles D or E) is tagged as a merging vehicle if it has yet to be tagged and the number of downstream merging area vehicles have not reached the maximum. All vehicles in the downstream merging area (i.e., vehicles B and C) are tagged as merging vehicles. The acceleration rates for merging vehicles is calculated by relaxing the car-following constraint (negative gap from immediate leading vehicle is allowed) and incorporating a merging constraint (no overtaking is allowed). Vehicles are untagged when they leave the merging area, and the merging constraints are then relaxed".
+
+`5.3_FlowChart14_isInMergingArea`
+
+This function uses a flag variable `FLAG_MERGING` that is then unset by the function `calcCarFollowingRate` (see `Section 6)`
+
+# 6. Check for front vehicle constraint in merging areas
+If a vehicle is in a merging area, but under the constraint of the front vehicle, the driver may not be able to apply to the merging acceleration but has to implement car-following regime. This task is implemented in the `calcCarFollowingRate` function. 
+
+`5.3_FlowChart15_calcCarFollowingRate`
+
+As in MITSIMLab, in the merging area, vehicles are allowed to overlap. This is a temporary fix to overcome the limitation of discrete lane representation. 
+
+# 7. Deceleration to Stop
+The sub-function `brakeToStop` calculates the deceleration rate when a vehicle wants to stop in a specified distance. It is used by several of the already specified functions. 
+
+`5.3_FlowChart16_brakeToStop`
+
+`5.3_Eq17`
+In which, 
+`5.3_Eq18-20`
+
+_V_ is the speed of the subject vehicle, _dt_ is the simulation time step, _dis_ is the distance to stop and input of this sub-function and _dec_norm_ is a parameter defined in the XML configuration file (`see section 5.4`)
+
+# 8. Deceleration to Target Speed
+The function `breakToTargetSpeed` calculates the deceleration rate when a vehicle driving at speed _V_ wants to reach a specific speed (_v_target_) in a specific distance (_dx_target_). It is used by the `accOfEmergencyDecelerating` and `accOfMixOfCFandFF`.
+
+`5.3_FlowChart17_breakToTargetSpeed`
+
+`5.3_Eq21`
+
+`5.3_Eq22`
+
+where _dt_ is the simulation time step (elapsed time) and epsilon is a C++ small constant. 
+
+# 9. Acceleration to create gaps
+The `calcCreateGapRate` function calculates the maximum acceleration rate subject to the gap from the leading vehicle. It is called by `calcYieldingRate` when the subject vehicle is already nosing. 
+
+`5.3_FlowChart18_calcCreateGapRate`
+
+`5.3_Eq23`
+
+`5.3_Eq24`
+
+
 
 
 
