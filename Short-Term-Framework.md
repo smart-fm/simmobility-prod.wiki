@@ -19,7 +19,7 @@
    * [5.3 Auxiliary Functions] (https://github.com/smart-fm/simmobility/wiki/5.3-AuxiliaryFunctions)
    * [5.4 Acceleration Parameter Definition] (https://github.com/smart-fm/simmobility/wiki/5.4-AccelerationParameterDefinition)
 * [6. Lane-changing Model] (https://github.com/smart-fm/simmobility/wiki/6.-LaneChangingModels) 
-   * [6.1 Vehicle State and Regime Variables] (https://github.com/smart-fm/simmobility/wiki/VehicleStateRegimeVariables) 
+   * [6.1 Vehicle State and Regime Variables] (https://github.com/smart-fm/simmobility/wiki/6.1-VehicleStateRegimeVariables) 
    * [6.2 Lane Choice Model]
    * [6.3 Executing the Lane Change]
    * [6.4 Auxiliary Functions]
