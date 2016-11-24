@@ -15,7 +15,7 @@
 * [4. Reaction Time] (https://drive.google.com/open?id=0B7nY3SIrOWlSTXVZWl9kNmpITTg)
 * [5. Acceleration Model] (https://github.com/smart-fm/simmobility/wiki/AccelerationModel)
    * [5.1 Acceleration Decision] (https://github.com/smart-fm/simmobility/wiki/AccelerationDecision) 
-   * [5.2 Acceleration Regimes Description] (https://github.com/smart-fm/simmobility/wiki/AccelerationRegimesDescription)
+   * [5.2 Acceleration Regimes Description] (https://github.com/smart-fm/simmobility/wiki/5.2-AccelerationRegimesDescription)
    * [5.3 Auxiliary Functions] (https://github.com/smart-fm/simmobility/wiki/5.3-AuxiliaryFunctions)
    * [5.4 Acceleration Parameter Definition] (https://github.com/smart-fm/simmobility/wiki/5.4-AccelerationParameterDefinition)
 * [6. Lane-changing Model]
