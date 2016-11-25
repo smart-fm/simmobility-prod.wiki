@@ -25,7 +25,7 @@
    * [6.4 Auxiliary Functions] (https://github.com/smart-fm/simmobility/wiki/6.4-AuxiliaryFunctions) 
    * [6.5 Gap Model] (https://github.com/smart-fm/simmobility/wiki/6.5-GapModel) 
    * [6.6 Lane Changing Parameters] (https://github.com/smart-fm/simmobility/wiki/6.6-LaneChangingParameters) 
-* [7. Intersection Behavior]
+* [7. Intersection Behavior] (https://github.com/smart-fm/simmobility/wiki/7.-LaneChangingParameters) 
 * [8. Route-choice Behavior]
 * [9. Parking supply]
    * [9.1 Parking infrastructure]
