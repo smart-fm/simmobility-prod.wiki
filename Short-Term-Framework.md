@@ -26,7 +26,7 @@
    * [6.5 Gap Model] (https://github.com/smart-fm/simmobility/wiki/6.5-GapModel) 
    * [6.6 Lane Changing Parameters] (https://github.com/smart-fm/simmobility/wiki/6.6-LaneChangingParameters) 
 * [7. Intersection Behavior] (https://github.com/smart-fm/simmobility/wiki/7.-LaneChangingParameters) 
-* [8. Route-choice Behavior]
+* [8. Route-choice Behavior] (https://github.com/smart-fm/simmobility/wiki/8.-RouteChoiceModel) 
 * [9. Parking supply]
    * [9.1 Parking infrastructure]
    * [9.2 Parking driving behavior]
