@@ -22,7 +22,7 @@
    * [6.1 Vehicle State and Regime Variables] (https://github.com/smart-fm/simmobility/wiki/6.1-VehicleStateRegimeVariables) 
    * [6.2 Lane Choice Model] (https://github.com/smart-fm/simmobility/wiki/6.2-LaneChoiceModel) 
    * [6.3 Executing the Lane Change] (https://github.com/smart-fm/simmobility/wiki/6.3-ExecutingLaneChange) 
-   * [6.4 Auxiliary Functions] (https://github.com/smart-fm/simmobility/wiki/6.4-AuxiliaryFunctionsl) 
+   * [6.4 Auxiliary Functions] (https://github.com/smart-fm/simmobility/wiki/6.4-AuxiliaryFunctions) 
    * [6.5 Gap Model] (https://github.com/smart-fm/simmobility/wiki/6.5-GapModel) 
    * [6.6 Lane Changing Parameters] (https://github.com/smart-fm/simmobility/wiki/6.6-LaneChangingParameters) 
 * [7. Intersection Behavior]
