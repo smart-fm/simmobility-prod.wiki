@@ -29,8 +29,8 @@
 * [8. Route-choice Behavior] (https://github.com/smart-fm/simmobility/wiki/8.-RouteChoiceModel) 
 * 9. Parking supply 
    * [9.1 In/Output] (https://github.com/smart-fm/simmobility/wiki/9.1-InputAndOutputs) 
-   * [9.1 Parking infrastructure] (https://github.com/smart-fm/simmobility/wiki/9.2-ParkingInfrastructure) 
-   * [9.2 Parking driving behavior] (https://github.com/smart-fm/simmobility/wiki/9.3-ParkingDrivingBehavior) 
+   * [9.2 Parking infrastructure] (https://github.com/smart-fm/simmobility/wiki/9.2-ParkingInfrastructure) 
+   * [9.3 Parking driving behavior] (https://github.com/smart-fm/simmobility/wiki/9.3-ParkingDrivingBehavior) 
 
 # Calibration of SimMobility Short-term
 * [1. Calibration Framework] (https://github.com/smart-fm/simmobility/wiki/Calibration-framework)
