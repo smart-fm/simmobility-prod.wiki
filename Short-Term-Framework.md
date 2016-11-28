@@ -27,9 +27,10 @@
    * [6.6 Lane Changing Parameters] (https://github.com/smart-fm/simmobility/wiki/6.6-LaneChangingParameters) 
 * [7. Intersection Behavior] (https://github.com/smart-fm/simmobility/wiki/7.-IntersectionBehavior) 
 * [8. Route-choice Behavior] (https://github.com/smart-fm/simmobility/wiki/8.-RouteChoiceModel) 
-* [9. Parking supply]
-   * [9.1 Parking infrastructure]
-   * [9.2 Parking driving behavior]
+* 9. Parking supply 
+   * [9.1 In/Output] (https://github.com/smart-fm/simmobility/wiki/9.1-In/Outputs) 
+   * [9.1 Parking infrastructure] (https://github.com/smart-fm/simmobility/wiki/9.1-ParkingInfrastructure) 
+   * [9.2 Parking driving behavior] (https://github.com/smart-fm/simmobility/wiki/9.2-ParkingDrivingBehavior) 
 
 # Calibration of SimMobility Short-term
 * [1. Calibration Framework] (https://github.com/smart-fm/simmobility/wiki/Calibration-framework)
