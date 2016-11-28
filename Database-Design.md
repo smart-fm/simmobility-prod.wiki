@@ -17,9 +17,9 @@ Mid term database consist of 4 schemas
 Steps to create Database Schema using pgAdmin:<br><br>
 1. To create empty schema download the scripts from the below link
 * Download scripts to create database schema
- [demand schema](https://www.dropbox.com/s/9eebh0mqa67c9va/demand_schema.txt?dl=0)
- [supply schema](https://www.dropbox.com/s/56kltjcz5h78g06/supply_schema.txt?dl=0)
- [routechoice schema](https://www.dropbox.com/s/htgefikcfvk49w9/routechoice_schema.txt?dl=0)
+<br> [demand schema](https://www.dropbox.com/s/9eebh0mqa67c9va/demand_schema.txt?dl=0)
+<br> [supply schema](https://www.dropbox.com/s/56kltjcz5h78g06/supply_schema.txt?dl=0)
+<br> [routechoice schema](https://www.dropbox.com/s/htgefikcfvk49w9/routechoice_schema.txt?dl=0)
 2. Create a database in pgAdmin <br>
 3. Include the database in pg_hba_conf file and restart postgres<br>
 4. Select the database and go to the SQL pane in pgAdmin <br>
