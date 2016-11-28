@@ -28,7 +28,7 @@
 * [7. Intersection Behavior] (https://github.com/smart-fm/simmobility/wiki/7.-IntersectionBehavior) 
 * [8. Route-choice Behavior] (https://github.com/smart-fm/simmobility/wiki/8.-RouteChoiceModel) 
 * 9. Parking supply 
-   * [9.1 In/Output] (https://github.com/smart-fm/simmobility/wiki/9.1-In/Outputs) 
+   * [9.1 In/Output] (https://github.com/smart-fm/simmobility/wiki/9.1-InputAndOutputs) 
    * [9.1 Parking infrastructure] (https://github.com/smart-fm/simmobility/wiki/9.1-ParkingInfrastructure) 
    * [9.2 Parking driving behavior] (https://github.com/smart-fm/simmobility/wiki/9.2-ParkingDrivingBehavior) 
 
