@@ -41,4 +41,11 @@ The `Pedestrian` role and movement behaviour are implemented in the files `Pedes
 Due to the absence of a pedestrian movement model, the `PedestrianMovement` class is rudimentary. The `frame_init()` method simply computes the euclidean distance between the start and end points and the 'frame_tick()' method updates the distance covered every time step.
 
 ## Wait Bus Activity
+The specialised classes for this role are `WaitBusActivity` and `WaitBusActivityMovement`. These two classes are implemented in `WaitBusActivity.*pp` and `WaitBusActivityFacets.*pp` respectively. They are located under the `waitBusActivity` folder at `short/entities/roles/`. 
+
+This role act as a filler. As a result, it does nothing but increase the waiting time in the `frame_tick()` method. The `WaitBusActivity` class tracks the waiting time along with the number of times the person failed to board the bus. 
+
 ## Activity Performer
+This role is shared. It is implemented in the classes `ActivityPerformer` and `ActivityPerformerMovement` and the files `ActivityPerformer.hpp` and `ActivityFacets.hpp` are located in the `activityRole` folder under `shared/enitites/roles/`.  
+
+The `ActivityPerformer` class holds information about the start and end times of the activity. The `ActivityPerformerMovement` simply updates the time remaining for the activity to be completed in the `frame_tick()` method.
