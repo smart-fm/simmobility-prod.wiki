@@ -24,3 +24,22 @@ The sequence of execution and steps to run various components of mid-term are ex
 | 6  | Pathset generation                | https://github.com/smart-fm/simmobility/wiki/Pathset-generation                               |
 | 7  | Preday                            | **mid_term_run_mode value="preday"** in simrun_MidTerm.xml                                     |
 | 8  | Withinday + supply                | **mid_term_run_mode value="withinday"** in simrun_MidTerm.xml                                  |
+
+**Using HPC (Singapore)**
+
+To use SimMobility ST or MT in HPC follow the steps:
+	1. Get HPC account from Cecille Maquito (must be FM Staff).
+	2. On terminal:
+		a. Login
+			i. ssh <user>@172.25.184.156
+			ii. Input password
+		b. Clone SimMobility to HPC
+			i. -S git clone  https://github.com/smart-fm/simmobility.git <folder>
+			ii. mkdir Release
+			iii. cd Release
+			iv. cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=OFF -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF
+			v. make -j20
+		c. Run job script (download here and put it in the "Basic" folder)
+			i. Edit job script file: vi josbscript.sh
+			ii. To schedule: qsub jobscript.sh
+			iii. To check status, use: qstat (or qstat -f) jobscript.sh
