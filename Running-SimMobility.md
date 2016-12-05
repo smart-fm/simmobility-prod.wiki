@@ -26,7 +26,7 @@ The sequence of execution and steps to run various components of mid-term are ex
 | 8  | Withinday + supply                | **mid_term_run_mode value="withinday"** in simrun_MidTerm.xml                                  |
 
 **Using HPC (Singapore)**  
-To use SimMobility ST or MT in HPC follow the steps:  
+To run SimMobility ST or MT in HPC follow the steps:  
 1 Get HPC account from Cecille Maquito (must be FM Staff).  
 2 On terminal:  
 2.1 Login  
