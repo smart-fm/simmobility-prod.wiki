@@ -31,14 +31,14 @@ To use SimMobility ST or MT in HPC follow the steps:
 2 On terminal:  
 2.1 Login  
 2.1.1 ssh <user>@172.25.184.156
-2.2.1 Input password
-2.2 Clone SimMobility to HPC
-2.2.1 -S git clone  https://github.com/smart-fm/simmobility.git <folder>
-2.2.2 mkdir Release
-2.2.3 cd Release
-2.2.4 cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=OFF -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF
-2.2.5 make -j20
-2.3 Run job script (download here and put it in the "Basic" folder)
-2.3.1 Edit job script file: vi josbscript.sh
-2.3.2 To schedule: qsub jobscript.sh
-2.3.3 To check status, use: qstat (or qstat -f) jobscript.sh
+2.2.1 Input password  
+2.2 Clone SimMobility to HPC  
+2.2.1 -S git clone  https://github.com/smart-fm/simmobility.git <folder>  
+2.2.2 mkdir Release  
+2.2.3 cd Release  
+2.2.4 cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=OFF -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF  
+2.2.5 make -j20  
+2.3 Run job script (download here and put it in the "Basic" folder)  
+2.3.1 Edit job script file: vi josbscript.sh  
+2.3.2 To schedule: qsub jobscript.sh  
+2.3.3 To check status, use: qstat (or qstat -f) jobscript.sh  
