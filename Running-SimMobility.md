@@ -38,7 +38,7 @@ To run SimMobility ST or MT in HPC follow the steps:
 2.2.3 cd Release  
 2.2.4 cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=OFF -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF  
 2.2.5 make -j20  
-2.3 Run job script (download here and put it in the "Basic" folder)  
+2.3 Run job script (download [here](https://www.dropbox.com/s/1spycx76ygfy267/jobscript.sh?dl=0) and put it in the "Basic" folder)  
 2.3.1 Edit job script file: vi josbscript.sh  
 2.3.2 To schedule: qsub jobscript.sh  
 2.3.3 To check status, use: qstat (or qstat -f) jobscript.sh  
