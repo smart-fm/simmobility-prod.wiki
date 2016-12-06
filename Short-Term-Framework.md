@@ -33,10 +33,10 @@
    * [9.3 Parking driving behavior] (https://github.com/smart-fm/simmobility/wiki/9.3-ParkingDrivingBehavior) 
 
 # Calibration of SimMobility Short-term
-* [1. Calibration Framework / Implementation] (https://github.com/smart-fm/simmobility/wiki/Calibration-framework)
-* [2. Parameters to be tuned]
-* [3. Study site and Data]
-* [4. Calibration result]
+* [1. Calibration Framework and Implementation] (https://github.com/smart-fm/simmobility/wiki/1.Calibration-framework-and-implementation)
+* [2. Parameters to be tuned] (https://github.com/smart-fm/simmobility/wiki/2.Parameters-to-be-tuned)
+* [3. Study site and Data] (https://github.com/smart-fm/simmobility/wiki/3.Study-site-and-Data)
+* [4. Calibration result] (https://github.com/smart-fm/simmobility/wiki/4.Calibration-result)
 
 # Smart Mobility in SimMobility
 * [Design of Controller]
