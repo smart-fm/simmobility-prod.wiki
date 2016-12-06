@@ -33,6 +33,22 @@
    * [9.3 Parking driving behavior] (https://github.com/smart-fm/simmobility/wiki/9.3-ParkingDrivingBehavior) 
 
 # Calibration of SimMobility Short-term
+   * Recent changes / Issues on calibration
+    * Algorithm change
+      * Normalization of parameters
+      * Gradient approximation 
+    * Network correction (On-going)
+      *	Additional turning restriction in reality
+      * Discrepancy in terms of the number of lanes
+      * Additional link in reality
+      * Signal issue (Signal phase discrepancy, Signal phase issue (https://github.com/smart-fm/simmobility/issues/292#issuecomment-260515030)
+      * Intersection design
+      * U-turn inside ext. CBD
+          For more detail, see: https://github.com/smart-fm/simmobility/issues/431. 
+    * Visualizer (On-going)
+      * Condition triggering vehicle stop 
+      * Initial parameters 
+
 * [1. Calibration Framework and Implementation] (https://github.com/smart-fm/simmobility/wiki/1.Calibration-framework-and-implementation)
 * [2. Parameters to be tuned] (https://github.com/smart-fm/simmobility/wiki/2.Parameters-to-be-tuned)
 * [3. Study site and Data] (https://github.com/smart-fm/simmobility/wiki/3.Study-site-and-Data)
