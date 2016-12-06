@@ -54,8 +54,3 @@
 * [3. Study site and Data] (https://github.com/smart-fm/simmobility/wiki/3.Study-site-and-Data)
 * [4. Calibration result] (https://github.com/smart-fm/simmobility/wiki/4.Calibration-result)
 
-# Smart Mobility in SimMobility
-* [Design of Controller]
-* [AMOD] 
-* [FMOD]
-
