@@ -31,3 +31,5 @@ git checkout new-fileformat-mid
 <p align="center">
   <img src="images/proj_pane.png" alt="Run the visualizer" />
 </p>
+
+For a live demo of running and installing the visualizer, please refer to this [training video](https://www.dropbox.com/s/c7f5hegcbokd1v4/Part%208%20-%20Training%20on%20SimMobility%20GUI%20installation%20and%20running.mp4?dl=0)
