@@ -5,15 +5,16 @@ DynaMIT supply is the reference model from which SimMobility mid-term supply was
 
 Each conflux controls the movement of all person agents within the conflux. Theoretically speaking, the running time of the simulation with this mechanism would be marginally worse than DynaMIT supply for small number of drivers but should gradually get better than DynaMIT supply as the number of drivers increase.
 
-A conflux is both a data-structure which stores person agents in the simulation and an agent which manages those person agents. Its structure and functionality is explained below.  
+A conflux is both a data structure which stores person agents in the simulation and an agent which manages those person agents. Its structure and functionality is explained below.  
 
-### Data-structure
+### Data structure
 A conflux is a data structure centered on a node in the road network. All links which flow into the node belong to the conflux of that node.   
 ![Conflux example](https://github.com/smart-fm/simmobility/wiki/images/Conflux.png)  
-The diagram above shows an example of a conflux in a simple intersection. The conflux for the simmobility node shown in the diagram includes only the links highlighted in yellow. These are the links which are immediately upstream to the conflux node.  
+The diagram above shows an example of a conflux in a simple intersection. The conflux for the SimMobility node shown in the diagram includes only the links highlighted in yellow. These are the links which are immediately upstream to the conflux node.  
 
 ![Four nodes and their confluxes (assuming left side driving)](https://github.com/smart-fm/simmobility/wiki/images/Confluxes.png) 
-There are four connected confluxes c1-4 shown in the diagram above as an example. Each conflux is shaded in a different colour. The diagram shows how two links representing the two directions of the same road belong to different adjacent confluxes.  
+
+There are four connected confluxes c1-c4 shown in the diagram above as an example. Each conflux is shaded in a different colour. The diagram shows how two links representing the two directions of the same road belong to different adjacent confluxes.  
 
 There are a few sub-structures built into each conflux to help with the storage of agents. Each of them is described in the text below. The following paragraphs are written with the assumption that the reader is familiar with the [road network] (https://github.com/smart-fm/simmobility/wiki/Road-Network-and-Loader) elements of SimMobility.   
 
