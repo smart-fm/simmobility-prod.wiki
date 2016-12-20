@@ -111,16 +111,16 @@ This specifies how to compute the travel cost in private route choice model for 
 ####Specification of Travel Cost
 The travel cost C n k for agent n taking path k used for private route choice of SimMobility project
 consists three parts:   
-- ERP cost
+- ERP (Electronic Road Pricing) cost
 - Petrol Cost
 - Parking Cost    
     
 #####ERP cost   
 The ERP cost _CERP(k)_ for path k can be computed based on the current/proposed ERP gantry locations in Singapore. A pre-defined cost in Singapore dollar (S$) will be added to the ERP cost per passing by the ERP gantry. The total ERP cost for each path is the additive sum of ERP gantry cost along the path.   
     
-Before moving on to specifying detailed computation of the EPR cost, here are some pre-assumptions on the data structure:   
+Before moving on to specifying detailed computation of the ERP cost, here are some pre-assumptions on the data structure:   
     
-1) EPR information is embedded as link attribute in the network. for link l, denote its ERP cost of passing through the ERP gantry along link l as l$ERP    
+1) ERP information is embedded as link attribute in the network. for link l, denote its ERP cost of passing through the ERP gantry along link l as l$ERP    
 2) For each path, it is recorded as a sequence of links it traverses. For path k, denote its set of links as {k_1,k_2, ..., k_n_k} where n_k is the total number of links along path k.    
     
 **Computing ERP cost:**
