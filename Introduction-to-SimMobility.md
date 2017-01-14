@@ -4,7 +4,7 @@ SimMobility is being designed to be: activity-based; multi-modal; multi-scale; f
 
 ###Activity-based
 
-To simulate uncertain future it is essential to estimate travel demand correctly in response to the various changes in the supply of the urban system or changes in the urban policy. In future there can be new infrastructure (e.g. integrated transport hub) or new mode of transportation (e.g. autonomous vehicle) or new policies (e.g. satellite based road pricing) available, which doesn’t exist today. Activity based modeling help us to understand individual’s travel pattern during the day in response to these new changes.
+To simulate uncertain future it is essential to estimate travel demand correctly in response to the various changes in the supply of the urban system or changes in the urban policy. In future there can be new infrastructure (e.g. integrated transport hub) or new mode of transportation (e.g. autonomous vehicle) or new policies (e.g. satellite based road pricing) available, which doesn’t exist today. Activity based modeling helps us to understand individual’s travel pattern during the day in response to these new changes.
 
 In SimMobility, representation of individuals as agents in the model is necessary for simulating how people will react in the uncertain future. The decision process of the agents is modeled by an activity-based approach. Activity-based modeling improves on single-trip modeling by combining multiple trips and activities into the schedule that drives the demand for transportation networks. 
 
