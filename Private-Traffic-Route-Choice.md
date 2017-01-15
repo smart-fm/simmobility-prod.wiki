@@ -120,7 +120,7 @@ The ERP cost _CERP(k)_ for path k can be computed based on the current/proposed 
     
 Before moving on to specifying detailed computation of the ERP cost, here are some pre-assumptions on the data structure:   
     
-1) ERP information is embedded as link attribute in the network. for link l, denote its ERP cost of passing through the ERP gantry along link l as l$ERP    
+1) ERP information is embedded as link attribute in the network. For link l, denote its ERP cost of passing through the ERP gantry along link l as l$ERP    
 2) For each path, it is recorded as a sequence of links it traverses. For path k, denote its set of links as {k_1,k_2, ..., k_n_k} where n_k is the total number of links along path k.    
     
 **Computing ERP cost:**
@@ -133,7 +133,7 @@ The ERP cost for path k is then:
 The petrol cost C Petrol k for path k is the total petrol cost needed to travel along path k. It can be computed based on the total travel distance times the petrol consumption per km times the petrol price per unit consumption. The unit of petrol cost will be in (S$).   
     
 Before moving on to specifying detailed computation of the Petrol cost, here are some pre-assumptions on the data structure:   
-1) Link distance is embedded as link attribute in the network. for link l, denote its link
+1) Link distance is embedded as link attribute in the network. For link l, denote its link
 distance as l$dist.  
 2) For each path, it is recorded as a sequence of links it traverses. For path k, denote its set of links as {k_1,k_2, ..., k_n_k} where n_k is the total number of links along path k.   
 3) Denote the petrol consumption per km as _Petrolperkm_  
