@@ -30,9 +30,9 @@ Our socio-demographic data are (mostly) kept in the simmobility database in the 
 |destination_zone|destination taz code|
 |distance |distance between the zones in km|
 |car_cost_erp |Electronic Road Pricing cost between the zones in Singapore Dollars (SGD)|
-|car_ivt |in vehicle car travel time in hour between the zones|
-|pub_ivt |in vehicle public trasit travel time in hour between the zones|
-|pub_walkt |public transit access/egress walk time in hour between the zones|
+|car_ivt |in vehicle car travel time in hours between the zones|
+|pub_ivt |in vehicle public trasit travel time in hours between the zones|
+|pub_walkt |Public Transit (PT) access/egress walk time in hours between the zones|
 |pub_wtt |public transit waiting time in hour between the zone|
 |pub_cost |public transit cost between the zones in SGD|
 |avg_transfer |average number of PT transfers between the zones|
