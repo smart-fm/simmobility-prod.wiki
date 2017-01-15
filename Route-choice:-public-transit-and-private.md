@@ -34,7 +34,7 @@ In order to solve this problem, there is yet another graph, namely the rail-tran
 This rail-transit graph is also kept in a table in the routechoice schema of the simmobility database. At the start of each simulation run, this table is loaded into memory and the rail-network graph is constructed. 
 
 ### Configurations
-The select queries to load pathsets from the pathset tables, PT graph, rail transit graph and ERP information for cost computation are written into postgresql functions (stored procedures). The names of these postgres functions specified in the simrun_MidTerm.xml and simrun_ShortTerm.xml config files respectively for mid-term and short-term as shown in the sample below.
+The select queries to load pathsets from the pathset tables, PT graph, rail transit graph and ERP information for cost computation are written into postgresql functions (stored procedures). The names of these postgres functions are specified in the simrun_MidTerm.xml and simrun_ShortTerm.xml config files respectively for mid-term and short-term as shown in the sample below.
 ```xml
     <proc_map id="withinday" format="aimsun">
         ...
