@@ -1,14 +1,14 @@
 ##Bus Controller
 ###How to enable the bus controller.
-When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network. Bus controller as a central control, can dispatch buses as scheduled time along different bus lines. So that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at bus stops . Activate bus controller use following element in the configuration file of `simrun_MidTerm.xml` or `simrun_ShortTerm.xml` : 
+When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network. Bus controller as a central control, can dispatch buses as scheduled time along different bus lines. So that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at bus stops . To activate the bus controller, you can use following element in the configuration file of `simrun_MidTerm.xml` or `simrun_ShortTerm.xml` : 
 
 ```xml
 <busController enabled="true" />
 ```
 
-If ‘enabled’ value is ‘true’, the bus controller will get active and keep dispatching the buses in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no any buses are simulated on the road network. 
+If ‘enabled’ value is ‘true’, the bus controller will get active and keep dispatching the buses in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no buses are simulated on the road network. 
 
-In order to run the buses simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which the bus need stop to take passengers:
+In order to run the buses simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which buses need to stop to take passengers:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
@@ -24,7 +24,7 @@ The structure of bus routes table as following, this table will define the list 
 |section_id|integer|Identify road segment on the map|
 |sequence_no|integer|The index in the list|
 
-The structure of bus dispatching table as following, this table will define the frequency about bus dispatching on that time buses will start journey at the starting stops:
+The structure of bus dispatching table as following, this table will define the frequency of bus dispatching. On those times buses will start journey at the starting stops:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
@@ -41,4 +41,4 @@ The predefined bus routes are supplied to the simulation through pt_bus_dispatch
 <mapping name="pt_bus_routes" procedure="get_pt_bus_routes()"/>
 <mapping name="pt_bus_stops" procedure="get_pt_bus_stops()"/>
 ```
-Here, you can find the corresponding stored procedures that are used to access the above three tables in the database. 
+There, you can find the corresponding stored procedures that are used to access the above three tables in the database. 
