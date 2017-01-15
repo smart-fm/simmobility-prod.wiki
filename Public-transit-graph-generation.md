@@ -10,7 +10,7 @@ In our SimMobility PT graph, the **vertex set** consists of
 
 The **edge set** which connects pairs of these vertices can be categorized into 3 edge types
 * **bus edge:** If a bus-line serves bus-stop _a_ and then eventually bus-stop _b_, there is an edge (a,b) in the edge set representing this bus-line service
-* **rail edge:** If a train-line serves station _c_ and then eventually station _c_, there is an edge (c,d) in the edge set representing this train-line
+* **rail edge:** If a train-line serves station _c_ and then eventually station _d_, there is an edge (c,d) in the edge set representing this train-line
 * **walk edge:** There is a walk edge connecting each node vertex to each bus-stop or train-stop vertex (and vice-versa) if the distance between the node and the PT stop is "walkable". These walk edges would represent the access and egress trips of PT paths. Similarly, there is a walk edge between every pair of PT (bus or train) stops that are at a "walkable" distance from one-another. These walk edges would represent the walk-transfers between those stops.   
 
 The full details of how the graph is constructed is explained [here] (https://github.com/smart-fm/simmobility/wiki/Public-Route-Choice-modeling). We have a [program] (https://drive.google.com/folderview?id=0B3DGIMFTIkyOYTkzMlA3U0NNRlk&usp=sharing), written in [R] (https://www.r-project.org/), to build this PT graph. This page explains the inputs and outputs of the program and the steps to run this program. 
