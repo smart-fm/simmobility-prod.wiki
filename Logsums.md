@@ -2,7 +2,7 @@
 logsum<sub>i</sub> = log(sum(exp(v<sub>ij</sub>)))  
 where,  
 * i represents i<sup>th</sup> individual,
-* j is the index of an choice-alternative of the model; the sum in the above eqn is taken over all alternatives of the model.
+* j is the index of a choice-alternative of the model; the sum in the above equation is taken over all alternatives of the model.
 
 Preday has a chain of choice models. These choice models are executed one after the other in a sequence for every individual in the population. The choices made by each model cumulatively help to build a complete activity schedule for an individual.  
 
