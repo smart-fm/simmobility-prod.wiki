@@ -1,8 +1,8 @@
  
 **Simrun_MidTerm.xml** is a configuration file specific to mid-term. This file allows users to configure  
-- Database from which the network is to be loaded
-- Names of database functions (stored procedures) through which the various components of the network is to be loaded 
-- Pre-day, within-day and supply model specific parameters
+- Database from which the network is loaded
+- Names of database functions (stored procedures) through which the various components of the network are loaded 
+- [Pre-day, within-day and supply model] (wiki/Mid-Term-Parameters) specific parameters
    
 ### run mode
 The first configuration is to specify the run-mode for mid-term.
