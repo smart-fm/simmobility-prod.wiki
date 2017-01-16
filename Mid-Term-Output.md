@@ -10,12 +10,12 @@ The [activity schedules] (https://github.com/smart-fm/simmobility/wiki/Day-activ
 The outputs of mid-term withinday are as follows.
    
 ####out.txt     
-Gives segment level and link level statistics for each update interval of the simulation. The file contains two different types of comma-separated values for segment level and link level outputs in the same file.    
+Gives [segment](SimMobility-road-network) level and [link](SimMobility-road-network) level statistics for each [update interval](wiki/Mid-Term-Configuration#travel-time-update-interval) of the simulation. The file contains two different types of comma-separated values for segment level and link level outputs in the same file.    
 #####segment level output:
 * String "seg" to indicate segment level output
 * Update interval of supply simulation for which current line of output was written.
 * Road segment id.
-* Stats number in the segment. In SimMobility Mid-term, every road segment has at least one [SegmentStats] (https://github.com/smart-fm/simmobility/wiki/Conflux#data-structure). Segments which have bus stops are split at the stop location into multiple SegmentStats. This field gives the index of the stats within the original segment.
+* Stats number in the segment. In SimMobility Mid-term, every road segment has at least one [SegmentStats] (https://github.com/smart-fm/simmobility/wiki/Conflux#data-structure).  Wherever there is a possible queuing point on the road segment, it is split into segment stats. For example, if there is a bus-stop in the segment, the buses would queue up there to serve the stop. So we split at the bus-stop location and create multiple segments stats for the same segment. This field gives the index of the stats within the original segment.
 * Speed of the segmentstats that is computed based on density at the end of the update interval, (units: meter/second)
 * Segment flow -number of vehicles moving out from segment.
 * Density of segmentstats. (units: passenger-car-units / km of segmentstats)
@@ -95,7 +95,7 @@ The format of the CSV that is generated is given below:
 *  trip_id.
 *  subtrip_id.
 *  origin_node: Origin node id. 
-*  origin_taz: Origin TAZ code.
+*  origin_taz: Origin [TAZ](Zonal-data) code.
 *  destination_node: Destination node id.
 *  destination_taz: Destination TAZ code.
 *  mode.
@@ -103,7 +103,7 @@ The format of the CSV that is generated is given below:
 *  end_time.
 *  travel_time: Total travel time from origin to destination, the sum of cbd_travel_time and non_cbd_travel_time, **unit**: hours
 *  total_distance: Total travel distance from origin to destination, the sum of cbd_distance and non_cbd_distance, **unit**: meters.
-*  cbd_entry_node: The enterance node id to CBD area.
+*  cbd_entry_node: The entrance node id to Central Business District (CBD) area.
 *  cbd_exit_node: The exit node id from CBD area.
 *  cbd_entry_time: The time when the person entering the CBD area.
 *  cbd_exit_time: The time when the peson exiting the CBD area.
