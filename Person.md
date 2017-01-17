@@ -14,7 +14,7 @@ A trip chain consists of trips and activities.
 
 For a trip chain to make sense, the sequence of trips and activities must be connected. The destination of a trip must be the location of the subsequent activity and the origin of any subsequent trip after the activity. 
 
-The trip chain of a person in the population is built at a high level from his activity schedule predicted by preday. Some specific details of sub-trips like the boarding stop, bus or train line, alighting point etc. are determined from the pre-trip route choice. The trip chain may sometimes be modified when the person is already in the simulation due to activity rescheduling or en-route route choice. 
+The trip chain of a person in the population is built at a high level from his activity schedule predicted by [preday](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Parameters#simmobility-mid-term-module-parameters). Some specific details of sub-trips like the boarding stop, bus or train line, alighting point etc. are determined from the pre-trip route choice. The trip chain may sometimes be modified when the person is already in the simulation due to activity rescheduling or en-route route choice. 
 
 Persons driving the PT buses and trains are not represented in the population. They are created solely for the purpose of driving PT vehicles. For such persons, the respective controllers provide customized trip chains. The bus controller provides the sequence of bus trips to persons responsible for driving a PT bus line trip. Similarly, the train controller provides a sequence of train trips to persons responsible for doing train line trips. 
 
