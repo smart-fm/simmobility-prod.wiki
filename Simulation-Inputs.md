@@ -8,6 +8,7 @@
   - [Public Transit] (https://github.com/smart-fm/simmobility/wiki/Public-Transit-in-SimMobility)
  
 ## Mid-term
+The SimMobility mid-term architecture comprises three interconnecting components, namely the Pre-day, Within-day and supply simulators, whose role is explained [here](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Parameters#simmobility-mid-term-module-parameters).
 ### Pre-Day   
 Mid-term preday has two modes of execution - logsum and simulation. All necessary logsums from preday choice models are pre-computed in the logsum mode. The simulation mode uses these pre-computed logsums as it iterates through the system of choice models to build an [activity schedule] (https://github.com/smart-fm/simmobility/wiki/Day-activity-schedule) for each individual in the population. The procedure to switch between these two modes is explained [here] (https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration#preday). The inputs required for each of the two modes are listed below. 
 #### logsum mode        
