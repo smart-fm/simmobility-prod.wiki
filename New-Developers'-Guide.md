@@ -187,7 +187,7 @@ Note: If you have not signed an NDA, we cannot provide you with our private netw
 ### Constructs: Describing Potential Data Sources
 If you open the Sim Mobility config file (e.g., "data/test_road_network.xml"), you will see a section called **<constructs>**. This is used to define various XML and database configurations. Note that declaring a construct does **not** cause it to load; you will also have to select it (later).
 
-Currently, XML constructs are disabled, so you only need to be concerned with database ones. These looks something like this:
+Currently, XML constructs are disabled, so you only need to be concerned with database ones. These look something like this:
 ```xml
 <database id="fm_remote" dbtype="postgres"> 
     <host value="172.25.184.48"/>
@@ -209,7 +209,7 @@ To connect to the database, make sure the following properties are set according
 <network_database database="fm_remote" credentials="fm_remote" proc_map="bugis_small"/>
 ```
 
-Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell SimMobility to load from the master database. Note that you will have to put the credentials file into the **private** directory. Just ask for it from one of the developers in the team.
+Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell SimMobility to load from the master database. Note that you will have to put the credentials file into the **private** directory. Just ask for it to one of the developers in the team.
 
 ### Copying and then connecting to a local database
 For performance and reliability purposes, it is often desirable to mirror the remote database on your machine and then connect to this. First, change your config file:
