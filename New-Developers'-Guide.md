@@ -55,6 +55,17 @@ Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if y
 sudo apt-get install libboost1.54-all-dev```
 ```
 
+## Installing CMake 2.8.8 (or newer)
+SimMobility is built by CMake 2.8.8 or newer. Please carefully **check CMake version** before you process through next step.
+
+check CMake version:
+```bash
+cmake --version
+``` 
+
+if it is not installed or the version is not 2.8.8 or newer, you have to go to [CMake download](http://www.cmake.org/cmake/resources/software.html) to download and install CMake 2.8.8
+
+
 ### Installing SOCI
 Unfortunately, SOCI will be slightly more complicated. SOCI is no longer bundled with Ubuntu for some reason. Previously, we've been pulling packages from natty and lucid, but both of those options are now infeasible. Moreover, there does not appear to be a viable PPA for SOCI. We recommend building and installing SOCI from source, as you will get all the latest updates and will avoid a nasty bug in older versions of the software. 
 
@@ -141,16 +152,6 @@ Finally, install them:
 sudo dpkg -i libsoci*.deb
 ```
 That's it! Just remember that these are fake packages; the real SOCI source is in "/usr/local".
-
-## Installing CMake 2.8.8 (or newer)
-SimMobility is built by CMake 2.8.8 or newer. Please carefully **check CMake version** before you process through next step.
-
-check CMake version:
-```bash
-cmake --version
-``` 
-
-if it is not installed or the version is not 2.8.8 or newer, you have to go to [CMake download](http://www.cmake.org/cmake/resources/software.html) to download and install CMake 2.8.8
 
 ## Getting the Source
 You will need git installed to retrieve the source and push your own updates to it. 
@@ -280,6 +281,7 @@ If you are not familiar with Eclipse, you should take some time to read up on it
 * Eclipse uses "make", which tries to only rebuild the files that need rebuilding. Obviously, C++ is a very complicated language, and things such as macros and templates occasionally trip make up. In that case, right-click on your project in the Project Explorer and choose "Clean Project". This will remove all object files and will force a full rebuild.
 
 ## Building SimMobility
+If you are unable to perform any of the following steps, please check that Eclipse CDT features are correctly installed. Try to follow [these instructions](http://stackoverflow.com/a/17407198/2110769), if needed.
 
 ### Generate Makefiles by CMake
 SimMobility uses the "CMake" build system internally. Most of the details of this are hidden by Eclipse. Still, you should be aware of a few things. First, CMake is used to generate the Makefiles which Eclipse then uses to build the project. Any file named **CMakeLists.txt** is a CMake file. To force CMake to run, click on "Windown -&gt; Show View -&gt; Make Targets" in Eclipse. 
@@ -288,6 +290,8 @@ Then, expand the "Basic" project, right-click on **CMake [D.1] Short** for short
 <p align="left">
   <img src="images/400px-Cmake_run.png" alt="framework image" height="400" width="400"/>
 </p>
+
+If Eclipse complains, manually creating a new folder Basic/Debug may solve the problem.
 
 The first time you run this, you should see something like the following for output: 
 ```bash
