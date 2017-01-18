@@ -10,6 +10,8 @@ The supply simulator follows the DTA paradigm as used previously in DynaMIT, inc
  
 The MT simulator takes input in the form of population (an output of the Long Term (LT) level) that contains detailed characteristics of each agent in the simulation region, and processes the day activity schedule of each agent. Furthermore, it passes the accessibility measure in the form of logsum from the top-level model of the pre-day component to the LT simulator representing maximum expected utility of activity-travel pattern at given supply conditions. The MT simulator also passes trip chains to ST simulator as a demand to further simulate smaller region traffic with microscopic details. 
 
+The steps to correctly run MidTerm can be found on [this page](Running-Mid-Term).
+
 **References:**
 
 1. Lu Y., Adnan, M., Basak, K., F. Pereira, Carrion, C., Saber, VH., Loganathan, H., Ben-Akiva, M., SimMobility Mid-Term   Simulator: A State of the Art Integrated Agent Based Demand and Supply Model”. Transportation Research Board 93rd Annual Meeting. Washington DC. January 2015. 
