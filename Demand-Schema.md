@@ -25,7 +25,7 @@
 | origin_zone      | Origin zone                                      |
 | destination_zone | destination zone                                 |
 | distance         | distant between the zones                        |
-| car_cost_erp     | Electronice road pricing cost between the zones  |
+| car_cost_erp     | [Electronic road pricing](https://en.wikipedia.org/wiki/Electronic_Road_Pricing) cost between the zones  |
 | car_ivt          | In vehicle car travel time between the zones     |
 | pub_ivt          | In vehicle car travel time between the zones     |
 | pub_walkt        | Public transit access walk time between the zone |
