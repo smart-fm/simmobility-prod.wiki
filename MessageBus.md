@@ -2,7 +2,7 @@
 
 [MessageBus](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageBus.hpp) is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
 
-The basic idea is to have a simple and static API for communication using messages and events. The system differentiates the concept of a message and an event and it uses the following assumptions:
+The basic idea is to have a simple and static API for communication using messages and events. As explained also [here](Communication-Framework), the system differentiates the concept of a message and an event and it uses the following assumptions:
 
 * **Message:** one-to-one communication
 
@@ -22,7 +22,7 @@ _(**Note:** These components are injected automatically using [boost::thread_spe
 
 ![Figure 1: MessageBus architecture.](http://137.132.22.82:15012/simmob/images/7/7e/MessageBus.png)
 
-_SimMobility_ has well defined cycles/ticks where at the end of each one the system has a bunch of barriers which guarantee the synchronization among all workers/threads. When all threads are waiting on those barriers, it is possible to perform some actions in a _single thread apartment (using the main-thread)_ avoiding concurrency.
+_SimMobility_ has well defined cycles/ticks where at the end of each one the system has a bunch of [barriers](Parallel-Framework#barriers) which guarantee the synchronization among all workers/threads. When all threads are waiting on those barriers, it is possible to perform some actions in a _single thread apartment (using the main-thread)_ avoiding concurrency.
 
 Thus, _MessageBus_ is taking advantage of this particularity of the system and basically the idea is that all messages produced within a cycle/tick are pushed into the **output queue** of the current thread context. **At the end of each cycle/tick** those messages are distributed to the corresponding **input queue** using the **main thread context** when this is on a single thread apartment "mode". At the very beginning of the next cycle/tick messages within **input queue** are processed in the correspondent thread context. _The direct consequence of this is that by default the system has **one cycle/tick delay to delivery messages**._
 
