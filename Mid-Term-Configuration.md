@@ -76,8 +76,8 @@ In the `system` section, the databases holding the road network and population d
 </system>
 ```     
 The element above specifies the unique identifiers for the database connection parameters and the corresponding credentials:  
-* `network_database` should point to the database where the road network, demand, pathsets and other pertinent data are stored. The `proc_map` attribute must point to a valid proc_map id from the `db_proc_groups` section of the same configuration file.  
-* `population_database` points to the database which hosts the population data from long-term. Note that the `proc_map` attribute is left blank. This is because the queries to fetch data from the long-term database are directly programmed in the SimMobility source-code files.  
+* `network_database` should point to the database where the road network, demand, pathsets and other pertinent data are stored. The `proc_map` attribute must point to a valid proc_map id from the `db_proc_groups` section of the same configuration file.  The `database` value must correspond to the `id` of one of the `<database>` tags specified in `simulation.xml`. Similarly, the `credentials` value must correspond to the `id` of one of the `plaintext-credential` or `file-based-credentials` tags specified in `simulation.xml`.
+* `population_database` points to the database which hosts the population data from long-term. Note that the `proc_map` attribute is left blank. This is because the queries to fetch data from the long-term database are directly programmed in the SimMobility source-code files. The values you insert as `database` and `credentials` must have a correspondence with `simulation.xml`, as explained in the bullet above.
 * There is also a `generic_props` element under `system` to allow developers to quickly add and test configurations for new features.
 
 ### workers
