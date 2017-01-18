@@ -47,7 +47,7 @@ Constant names should be spelled using all uppercase letters with underscores, "
 Method and function names follow a set of simple guidelines:
 * Generally speaking, a function or method exists to perform an **action**, so its name should clearly indicate what it does. Since classes are usually nouns, treating functions as verbs will allow the source code to be read more naturally.
 * Use lowerCamelCasing. The first word in the function name must be lowercase. The first letter of each of the following words in the function name should be uppercase. Remaining letters of the following words are lowercase, except where uppercase makes sense (e.g., acronyms).
-* An underscore, "_", should be used as a separator between two words if the last letter of the first word is uppercase. Underscores should not otherwise be used in class names.
+* An underscore, "_", should be used as a separator between two words if the last letter of the first word is uppercase. Underscores should not otherwise be used in method or function names.
 * Suffixes can help to bring attention to two related functions; e.g.,
  * **Max** – highest possible value in a list
  * **Count** – count of values in a the list
