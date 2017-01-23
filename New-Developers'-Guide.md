@@ -31,18 +31,18 @@ Note: To build the unit tests you need cppunit lib.
 On Ubuntu, most of these can simply be installed via apt-get. Open a console, and type:
 
 ```
-sudo apt-get install libboost-all-dev 
-     libtinyxml-dev 
-     libpq-dev 
-     libxerces-c-dev 
-     libjsoncpp-dev 
-     xsdcxx 
-     liblua5.2-dev 
-     mongodb 
-     g++ 
-     git 
-     qgit 
-     cmake 
+sudo apt-get install libboost-all-dev \
+     libtinyxml-dev \
+     libpq-dev \
+     libxerces-c-dev \
+     libjsoncpp-dev \
+     xsdcxx \
+     liblua5.2-dev \
+     mongodb \
+     g++ \
+     git \
+     qgit \
+     cmake \
      libcppunit-dev
 ```
 
@@ -257,9 +257,41 @@ This will take some time to complete. Then:
 It will ask for the password twice. At this point, enter **YOUR OWN** password (the one you put in the **<constructs>** section. **WARNING:** do NOT use the remote password here, since you will then have to add it to the constructs file in plain text.
 
 At this point, you can run SimMobility and it should connect to the local database without issue.
+## Building SimMobility
 
-## Loading the Project in Eclipse
-For now, all building takes place in Eclipse --specifically the Eclipse CDT. Once you have that installed (along with gcc, g++ and the java sdk), open Eclipse and click on "File" then "Import...", then choose "Existing Projects into Workspace" from the "General" tab. 
+### Bulding from Linux terminal
+We need at first to create the `Makefile`, which is the sequence of commands to compile the code. We will let the application `cmake` create it for us:
+```bash
+cd <simmobility>/dev/Basic
+cmake .
+```
+If everything is properly set, you should see a message like `Build files have been written to: <simmobility>/dev/Basic`. But some libraries may not be found. In this case, you will see a message like `Could NOT find <missing_package>`, instead. It may happen, for example, with `PostgreSQL` and `GLPK`. Installing them from their respective source code should solve the problem. The PostgreSQL version we suggest is 9.4. Whenever you want to re-try to create the make file, you should run
+```bash
+rm CMakeCache.txt; rm -r CMakeFiles
+cmake .
+```
+
+If you manage to obtain the message `Build files have been written to: <simmobility>/dev/Basic`, you are done with `cmake` and you should see a `Makefile` file has been created. Then, you can simply run `make`. An error may occur at this point, like 
+```bash
+/usr/bin/ld: <erroneous_library>(<an_object_file>):
+relocation R_X86_64_32S against <some_id> can not be used when making a shared object
+```
+We will now explain how to solve this kinds of problems. Let us suppose that the erroneous library is `libjsoncpp`. Donwload the source code of `libjsoncpp` and install it as a shared library:
+```bash
+cd <source_code_folder_of_libjsoncpp>
+make SHARED=1
+sudo make install SHARED=1
+mv /usr/lib/x86_64-linux-gnu/libjsoncpp.a /usr/lib/x86_64-linux-gnu/libjsoncpp.a.bak
+```
+
+Check that the file `/usr/lib/x86_64-linux-gnu/libjsoncpp.so`, which is the shared library of `libjsoncpp` has been correctly created. The steps above serve to force our compilation to use this shared library instead of the static version `/usr/lib/x86_64-linux-gnu/libjsoncpp.a`. After doing this, repeat all the steps in this section, including the creation of the `Makefile`.
+
+
+### Compiling from Eclipse
+You can build SimMobility in Eclipse --specifically the Eclipse CDT. 
+
+#### Import the project
+Once you have that installed (along with gcc, g++ and the java sdk), open Eclipse and click on "File" then "Import...", then choose "Existing Projects into Workspace" from the "General" tab. 
 
 In this new dialog, select "Browse" from the line "Select root directory" and browse to the folder "dev" in the main source folder. You should see several projects, including "Basic", which contains the main SimMobility code. 
 
@@ -280,7 +312,6 @@ If you are not familiar with Eclipse, you should take some time to read up on it
 * Eclipse tries to constantly build your project as you are coding. You may find this restrictive; in that case click "Project" and then **un-tick** "Build automatically". Now, you will have to choose "Project-&gt;Build Project" every time you want to compile your new code. 
 * Eclipse uses "make", which tries to only rebuild the files that need rebuilding. Obviously, C++ is a very complicated language, and things such as macros and templates occasionally trip make up. In that case, right-click on your project in the Project Explorer and choose "Clean Project". This will remove all object files and will force a full rebuild.
 
-## Building SimMobility
 If you are unable to perform any of the following steps, please check that Eclipse CDT features are correctly installed. Try to follow [these instructions](http://stackoverflow.com/a/17407198/2110769), if needed.
 
 ### Generate Makefiles by CMake
