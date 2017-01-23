@@ -1,4 +1,4 @@
-Every driver has his/her own unique driving characteristics. This is modelled in SimMobilityST by using various driver behaviour parameters. These paramters are defined in the file named _driver_param.xml_. This file is given as an input to SimMobilityST by specifying the filename in the `generic_props` section of the [common settings configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simulationxml) as follows:
+Every driver has his/her own unique driving characteristics. This is modelled in SimMobility ShortTerm (ST) by using various driver behaviour parameters. These paramters are defined in the file named _driver_param.xml_. This file is given as an input to SimMobilityST by specifying the filename in the `generic_props` section of the [common settings configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simulationxml) as follows:
    
 ```xml
 <generic_props>        
