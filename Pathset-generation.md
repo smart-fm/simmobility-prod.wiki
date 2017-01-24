@@ -5,8 +5,8 @@ Further, there is a distinction between paths generated for public transit modes
 Evidently, we use different graphs for generating PT paths and private paths. Therefore, we usually run PT and private pathset generation as separate jobs. Below are the steps involved in the generation of pathsets for ODs in the demand data involving both public and private modes.  
  
 ## Pathset generation steps  
-The steps described in what follows serve to
-* Compute the flows of person agents moving from a node to another of the city, based on the activities they have to accomplish. More precisely, we generate an Origin-Destination matrix based on the Day Activity Schedule. Recall that the sequence of activities that a person decides to accomplish in the day translates into a sequence of trips from an origin node to a destination node. Each trip generate a flow between these nodes, that we add to the Origin-Destination matrix.
+In MidTerm withinday and ShortTerm, the following conceptual steps are accomplished:
+* The flows of person agents moving from a node to another of the city, based on the activities they have to accomplish, are computed. More precisely, we generate an Origin-Destination matrix based on the Day Activity Schedule. Recall that the sequence of activities that a person decides to accomplish in the day translates into a sequence of trips from an origin node to a destination node. Each trip generate a flow between these nodes, that we add to the Origin-Destination matrix.
 *  Each of trips mentioned above is realized on a path, i.e., a sequence of links that starts at the origin of the trip and terminates at the destination. Therefore, for each trip, we generate a pathset,which is the a set of paths connecting the origin to the destination of the trip. When a person agent will actually perform the trip (for example during the within-day simulation of Mid Term), he will choose one of the path in the pathset
 
 ### 1. Create OD tables (if required)
