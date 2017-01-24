@@ -32,6 +32,7 @@ alter table routechoice.pt_od owner to postgres;
 ```  
 ### 2. Fetch ODs  
 The following queries extract distinct OD pairs from the Day Activity Schedule (DAS) for which paths are to be generated. The extracted ODs are also copied into corresponding OD tables. In the code below, `<das_table>` must be a table like [this](Day-activity-schedule). 
+
 **PT**  
 We take all ODs for which there are trips with a public transit mode (bus travel or train).
 ```sql 
