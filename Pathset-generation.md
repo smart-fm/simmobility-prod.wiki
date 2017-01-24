@@ -107,12 +107,11 @@ delete from routechoice.pvt_od where exists
     </public_pathset>
 </pathset>
 ```
-Above is the structure of pathset configuration xml input file.  
+Above is the structure of pathset configuration xml input file. More details can be found [here](Pathset-config).
 1. `<thread_pool/>` controls the number of threads to spawn for pathset generation. The task of pathset generation is highly parallelizable. The data in the OD table is divided equally among each thread which in turn iterates the list and generates a set of paths for each OD.  
 2. The value of _mode_ in `<private_pathset\>` controls whether SimMobility runs in private pathset _generation_ or _normal_ mode. The value of _mode_ in `<public_pathset\>` element controls whether SimMobility runs in public transit pathset _generation_ or _normal_ mode. **NOTE:** Ideally we must not set both private_pathset and public_pathset elements to _generation_ mode for the same run. The reason is that either pathset generation is a long running process by itself. We do not want to allow for chaining of private and public transit pathsets one after the other and hence slow down the process of pathset generation. If both modes are set to generation only private pathsets are generated (just because its mode value is checked first) and then the program exits.  
 3. The name of the input table to read ODs for pathset generation is specified in the `<od_source/>` element.  
 4. The name of the output file to write the generated pathsets is specified in the `<bulk_generation_output_file/>` element. This file is created in the same directory where SimMobility is executed from.  
-For more information about the other configurations in the file please see [here] (https://github.com/smart-fm/simmobility/wiki/Pathset-config.xml).  
 After editing the config file as required, we can run SimMobility as usual. During execution, the code looks for the mode values and generates pathsets for the ODs provided and outputs the same into the specified file.   
 After the process completes, we need to import the generated pathsets into the corresponding pathset table.
 ```sql
