@@ -7,7 +7,9 @@ Evidently, we use different graphs for generating PT paths and private paths. Th
 ## Pathset generation steps  
 In MidTerm withinday and ShortTerm, the following conceptual steps are accomplished:
 * The flows of person agents moving from a node to another of the city, based on the activities they have to accomplish, are computed. More precisely, we generate an Origin-Destination matrix based on the Day Activity Schedule. Recall that the sequence of activities that a person decides to accomplish in the day translates into a sequence of trips from an origin node to a destination node. Each trip generate a flow between these nodes, that we add to the Origin-Destination matrix.
-*  Each of trips mentioned above is realized on a path, i.e., a sequence of links that starts at the origin of the trip and terminates at the destination. Therefore, for each trip, we generate a pathset,which is the a set of paths connecting the origin to the destination of the trip. When a person agent will actually perform the trip (for example during the within-day simulation of Mid Term), he will choose one of the path in the pathset
+*  Each of trips mentioned above is realized on a path, i.e., a sequence of links that starts at the origin of the trip and terminates at the destination. Therefore, for each trip, we generate a pathset,which is the a set of paths connecting the origin to the destination of the trip. When a person agent will actually perform the trip (for example during the within-day simulation of Mid Term), he will choose one of the path in the pathset.
+
+_NOTE_: The SQL operations below are not performed by SimMobility. It is up to you to do them.
 
 ### 1. Create OD tables (if required)
 When we run simmobility mid-term in pathset generation mode, we need to provide as input a list of ODs in a table in the simmobility database. There are separate tables to hold the ODs for public transit and private traffic pathset generation. Below are the sql scripts to create the OD tables, in case the OD tables do not already exist in the database.   
