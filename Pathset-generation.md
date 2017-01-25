@@ -120,3 +120,4 @@ After the process completes, we need to manually import the generated pathsets i
 ```sql
 copy routechoice.<pathset_table> from '/path/to/generated/pathset/file' csv;
 ```
+To know what is the name of your `<pathset_table>`, in case of private Pathset (it works similarly for the public transit Pathset), check the `simrun_MidTerm.xml` file, in particular the tag `<config>/<db_proc_groups>/<proc_map>/<mapping>` whose name is `pvt_pathset` and check the field `procedure`. Go into your database (you can use any databse application e.g., PgAdmin), and check the functions stored inside the `public` schema. You should find a function named as specified in the field `procedure` above. Open the declaration of the procedure and look for the `FROM`-part. There, you should find the name of the `pathset_table`.
