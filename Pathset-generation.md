@@ -115,9 +115,18 @@ Above is the structure of pathset configuration xml input file. More details can
 2. The value of _mode_ in `<private_pathset\>` controls whether SimMobility runs in private pathset _generation_ or _normal_ mode. The value of _mode_ in `<public_pathset\>` element controls whether SimMobility runs in public transit pathset _generation_ or _normal_ mode. **NOTE:** Ideally we must not set both private_pathset and public_pathset elements to _generation_ mode for the same run. The reason is that either pathset generation is a long running process by itself. We do not want to allow for chaining of private and public transit pathsets one after the other and hence slow down the process of pathset generation. If both modes are set to generation only private pathsets are generated (just because its mode value is checked first) and then the program exits.  
 3. The name of the input table to read ODs for pathset generation is specified in the `<od_source/>` element.  
 4. The name of the output file to write the generated pathsets is specified in the `<bulk_generation_output_file/>` element. This file is created in the same directory where SimMobility is executed from.  
-After editing the config file as required, we can run SimMobility as usual. During execution, the code, e.g., `sim_mob::PrivatePathsetGenerator`, looks for the mode values and generates pathsets for the ODs provided and outputs the same into the specified file.   
+After editing the config file as required, we can run SimMobility as usual. During execution, the code, e.g., `sim_mob::PrivatePathsetGenerator`, looks for the mode values and generates pathsets for the ODs provided and outputs the same into the specified file.
+
+### Writing the pathset into the database   
 After the process completes, we need to manually import the generated pathsets into the corresponding pathset table, via a separated SQL query:
 ```sql
 copy routechoice.<pathset_table> from '/path/to/generated/pathset/file' csv;
 ```
 To know what is the name of your `<pathset_table>`, in case of private Pathset (it works similarly for the public transit Pathset), check the `simrun_MidTerm.xml` file, in particular the tag `<config>/<db_proc_groups>/<proc_map>/<mapping>` whose name is `pvt_pathset` and check the field `procedure`. Go into your database (you can use any databse application e.g., PgAdmin), and check the functions stored inside the `public` schema. You should find a function named as specified in the field `procedure` above. Open the declaration of the procedure and look for the `FROM`-part. There, you should find the name of the `pathset_table`.
+
+## Implementation details
+This section explains the C++ code and structures used for the pathset generation and can be useful for user who need to change or optimize the implementation. All the other users can skip this.
+
+The Pathset is represented in C++ with the class `sim_mob::PathSet`, which contains a set called `pathChoices`. This is a set of pointers to `sim_mob::SinglePath` objects. Each `SinglePath` contains a vector of `sim_mob::WayPoint` and is described by some measures, like `travelCost`, `travelTime`, etc.
+
+Then, during the "normal" withinday simulation, the method `sim_mob::PrivateTrafficRouteChoice::getPath(..)` will select one path out of the Pathset.
