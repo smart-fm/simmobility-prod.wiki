@@ -115,8 +115,8 @@ Above is the structure of pathset configuration xml input file. More details can
 2. The value of _mode_ in `<private_pathset\>` controls whether SimMobility runs in private pathset _generation_ or _normal_ mode. The value of _mode_ in `<public_pathset\>` element controls whether SimMobility runs in public transit pathset _generation_ or _normal_ mode. **NOTE:** Ideally we must not set both private_pathset and public_pathset elements to _generation_ mode for the same run. The reason is that either pathset generation is a long running process by itself. We do not want to allow for chaining of private and public transit pathsets one after the other and hence slow down the process of pathset generation. If both modes are set to generation only private pathsets are generated (just because its mode value is checked first) and then the program exits.  
 3. The name of the input table to read ODs for pathset generation is specified in the `<od_source/>` element.  
 4. The name of the output file to write the generated pathsets is specified in the `<bulk_generation_output_file/>` element. This file is created in the same directory where SimMobility is executed from.  
-After editing the config file as required, we can run SimMobility as usual. During execution, the code looks for the mode values and generates pathsets for the ODs provided and outputs the same into the specified file.   
-After the process completes, we need to import the generated pathsets into the corresponding pathset table.
+After editing the config file as required, we can run SimMobility as usual. During execution, the code, e.g., `sim_mob::PrivatePathsetGenerator`, looks for the mode values and generates pathsets for the ODs provided and outputs the same into the specified file.   
+After the process completes, we need to manually import the generated pathsets into the corresponding pathset table, via a separated SQL query:
 ```sql
 copy routechoice.<pathset_table> from '/path/to/generated/pathset/file' csv;
 ```
