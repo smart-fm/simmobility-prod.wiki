@@ -117,7 +117,7 @@ Above is the structure of pathset configuration xml input file. More details can
 4. The name of the output file to write the generated pathsets is specified in the `<bulk_generation_output_file/>` element. This file is created in the same directory where SimMobility is executed from.  
 After editing the config file as required, we can run SimMobility as usual. During execution, the code, e.g., `sim_mob::PrivatePathsetGenerator`, looks for the mode values and generates pathsets for the ODs provided and outputs the same into the specified file.
 
-### Writing the pathset into the database   
+### 5. Writing the pathset into the database   
 After the process completes, we need to manually import the generated pathsets into the corresponding pathset table, via a separated SQL query:
 ```sql
 copy routechoice.<pathset_table> from '/path/to/generated/pathset/file' csv;
