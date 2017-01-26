@@ -1,18 +1,18 @@
-Travel demand data, namely the [Day Activity Schedule](Day-activity-schedule) (DAS) for mid-term and the trip chain data for short-term, typically contains information about origin and destination nodes, departure times and travel mode. In SimMobility mid-term withinday and short-term, an agent who wants to travel from node A to node B is required to select a route to navigate the network from A to B. In order to facilitate this selection of routes, we need to generate apriori a set of route alternatives between all Origin-Destination pairs before running withinday or short-term. The process of generating a set of paths between an origin-destination (OD) pair is what we refer to as _pathset generation_.   
+Travel demand data, namely the [Day Activity Schedule](Day-activity-schedule) (DAS) for mid-term and the trip chain data for short-term, typically contains information about origin and destination nodes, departure times and travel mode. In SimMobility mid-term withinday and short-term, an agent who wants to travel from node A to node B is required to select a route to navigate the network from A to B. In order to facilitate this selection of routes, we need to generate a priori, with the Preday module, a set of route alternatives between all Origin-Destination pairs before running withinday or short-term. The process of generating a set of paths between an origin-destination (OD) pair is what we refer to as _pathset generation_.   
 
 Further, there is a distinction between paths generated for public transit modes like public bus, metro trains etc., and private modes like car, motorcycle etc. For private modes, a path is simply a sequence of links along the road network leading from the origin node to the destination node. However for Public Transit (PT) modes, a path defines the sequence of legs involving an access trip to a PT stop, a journey by a specific PT line from that stop to another specific destination PT stop, zero or more transfers and PT trips on other PT lines, and finally an egress trip from the last PT stop to the destination node. A PT path does not specify any links or road segments in the road network. It only specifies the sequence of edges in the PT graph built solely for the purpose of PT route choice. For more details about PT routechoice, refer [here](https://github.com/smart-fm/simmobility/wiki/Public-Route-Choice-modeling).  
 
 Evidently, we use different graphs for generating PT paths and private paths. Therefore, we usually run PT and private pathset generation as separate jobs. Below are the steps involved in the generation of pathsets for ODs in the demand data involving both public and private modes.  
  
 ## Pathset generation steps  
-In MidTerm withinday and ShortTerm, the following conceptual steps are accomplished:
+The following conceptual steps are accomplished in order to produce the Pathset (performed for example in the Preday module)
 * The flows of person agents moving from a node to another of the city, based on the activities they have to accomplish, are computed. More precisely, we generate an Origin-Destination matrix based on the Day Activity Schedule. Recall that the sequence of activities that a person decides to accomplish in the day translates into a sequence of trips from an origin node to a destination node. Each trip generate a flow between these nodes, that we add to the Origin-Destination matrix.
-*  Each of trips mentioned above is realized on a path, i.e., a sequence of links that starts at the origin of the trip and terminates at the destination. Therefore, for each trip, we generate a pathset,which is the a set of paths connecting the origin to the destination of the trip. When a person agent will actually perform the trip (for example during the within-day simulation of Mid Term), he will choose one of the path in the pathset.
+*  Each of trips mentioned above is realized on a path, i.e., a sequence of links that starts at the origin of the trip and terminates at the destination. Therefore, for each trip, we generate a pathset,which is the a set of paths connecting the origin to the destination of the trip. When a person agent will actually perform the trip (for example during the next within-day simulation of Mid Term), he will choose one of the path in the pathset.
 
 _NOTE_: The SQL operations below are not performed by SimMobility. It is up to you to do them.
 
 ### 1. Create OD tables (if required)
-When we run simmobility mid-term in pathset generation mode, we need to provide as input a list of ODs in a table in the simmobility database. There are separate tables to hold the ODs for public transit and private traffic pathset generation. Below are the sql scripts to create the OD tables, in case the OD tables do not already exist in the database.   
+When we run SimMobility Mid-Term Preday in Pathset generation mode, we need to provide as input a list of ODs in a table in the simmobility database. There are separate tables to hold the ODs for public transit and private traffic pathset generation. Below are the sql scripts to create the OD tables, in case the OD tables do not already exist in the database.   
 ```sql
 create table routechoice.pvt_od 
 (
@@ -31,7 +31,7 @@ create table routechoice.pt_od
 alter table routechoice.pt_od owner to postgres; 
 ```  
 ### 2. Fetch ODs  
-The following queries extract distinct OD pairs from the Day Activity Schedule (DAS) for which paths are to be generated. The extracted ODs are also copied into corresponding OD tables. In the code below, `<das_table>` must be a table like [this](Day-activity-schedule). 
+The following queries extract distinct OD pairs from the Day Activity Schedule (DAS) table for which paths are to be generated. The extracted ODs are also copied into corresponding OD tables. In the code below, `<das_table>` must be a table like [this](Day-activity-schedule). 
 
 **PT**  
 We take all ODs for which there are trips with a public transit mode (bus travel or train).
@@ -128,5 +128,3 @@ To know what is the name of your `<pathset_table>`, in case of private Pathset (
 This section explains the C++ code and structures used for the pathset generation and can be useful for user who need to change or optimize the implementation. All the other users can skip this.
 
 The Pathset is represented in C++ with the class `sim_mob::PathSet`, which contains a set called `pathChoices`. This is a set of pointers to `sim_mob::SinglePath` objects. Each `SinglePath` contains a vector of `sim_mob::WayPoint` and is described by some measures, like `travelCost`, `travelTime`, etc.
-
-Then, during the "normal" withinday simulation, the method `sim_mob::PrivateTrafficRouteChoice::getPath(..)` will select one path out of the Pathset.
