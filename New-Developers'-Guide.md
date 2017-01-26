@@ -265,6 +265,9 @@ We need at first to create the `Makefile`, which is the sequence of commands to 
 cd <simmobility>/dev/Basic
 cmake .
 ```
+
+_NOTE_: If you want to have a "Debug" version, in case you want to use some debug tool like [gdb](https://www.sourceware.org/gdb/), run `cmake -DCMAKE_BUILD_TYPE=Debug .` instead of simply `cmake .`.
+
 If everything is properly set, you should see a message like `Build files have been written to: <simmobility>/dev/Basic`. But some libraries may not be found. In this case, you will see a message like `Could NOT find <missing_package>`, instead. It may happen, for example, with `PostgreSQL` and `GLPK`. Installing them from their respective source code should solve the problem. The PostgreSQL version we suggest is 9.4. Whenever you want to re-try to create the make file, you should run
 ```bash
 rm CMakeCache.txt; rm -r CMakeFiles
