@@ -19,8 +19,7 @@ git clone https://github.com/smart-fm/dynavis.git
 cd dynavis
 git checkout new-fileformat-mid
 ```
-* Open Qt creator and load the dynavis project
-The project is `/visual/visual.pro`
+* Open Qt creator and load the dynavis project. The project is `/visual/visual.pro`
 <p align="center">
   <img src="images/open_prj_qt.png" alt="Open Qt creator and load project" />
 </p>
