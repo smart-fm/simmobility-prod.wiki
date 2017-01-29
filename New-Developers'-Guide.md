@@ -284,10 +284,12 @@ We will now explain how to solve this kinds of problems. Let us suppose that the
 cd <source_code_folder_of_libjsoncpp>
 make SHARED=1
 sudo make install SHARED=1
-mv /usr/lib/x86_64-linux-gnu/libjsoncpp.a /usr/lib/x86_64-linux-gnu/libjsoncpp.a.bak
+mv <path_of_libjsoncpp>/libjsoncpp.a <path_of_libjsoncpp>/libjsoncpp.a.bak
 ```
+Of course, `<path_of_libjsoncpp>` changes from machine to machine, but it should look like `/usr/lib/x86_64-linux-gnu/`.
+Check that the file `<path_of_libjsoncpp>/libjsoncpp.so`, which is the shared library of `libjsoncpp` has been correctly created. The steps above serve to force our compilation to use this shared library instead of the static version `libjsoncpp.a`. Launch again `cmake`. If the library `libjsoncpp` is still not found, modify `CMakeList.txt`, adding the line `set(JSONCPP_LIBRARY "<path_of_libjsoncpp>/libjsoncpp.so")` right before `LIST(APPEND LibraryList ${JSONCPP_LIBRARY})`. After you successfully run `cmake`, repeat all the passages explained in this section.
 
-Check that the file `/usr/lib/x86_64-linux-gnu/libjsoncpp.so`, which is the shared library of `libjsoncpp` has been correctly created. The steps above serve to force our compilation to use this shared library instead of the static version `/usr/lib/x86_64-linux-gnu/libjsoncpp.a`. After doing this, repeat all the steps in this section, including the creation of the `Makefile`.
+
 
 
 ### Compiling from Eclipse
