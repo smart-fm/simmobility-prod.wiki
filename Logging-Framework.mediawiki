@@ -66,3 +66,12 @@ Make sure you are using these correctly! In general, the following guidelines ho
 * '''Print''' is used for informing the user about the state of the simulation. Be aware that the simulation outputs one line per time tick to Print, so any critical messages will likely be buried by thousands of lines of time tick output. If you have "debug" type information, you should send it to Warn (and remember to remove it once you are done debugging).
 '''
 Note that, if the Log classes are somehow not initialized, they will send all output to std::cout, but this output won't be synchronized properly. This is just a fail safe so that you don't lose logged information just because the logging framework wasn't initialized.
+
+All the log levels can be used in the same way. For instance, to use Warn:
+<source lang="cpp"> 
+#include "logging/Log.hpp"
+
+void someFunction() {
+  Warn() <<"Testing: " <<1 <<2 <<3 <<std::endl;
+}
+</source>  
