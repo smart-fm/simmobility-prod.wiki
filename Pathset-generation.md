@@ -79,7 +79,11 @@ delete from routechoice.pvt_od where exists
 **Tip:** After eliminating the redundant ODs, we can cut the data in these OD tables into multiple mutually exclusive and exhaustive subsets (based on the availability of computational resources), keep those subsets in separate OD tables and generate paths for those subsets in parallel by following the steps below.  
 
 ### 4. Configure and run SimMobility for pathset generation
-We are ready to generate the pathsets now. To do so, we must set `<mid_term_run_mode value="withinday"/>` in `data/simrun_MidTerm.xml` and we have to set `<private_pathset enabled="true" mode="generation">` in `data/pathset_config.xml` or `<public_pathset enabled="true" mode="generation">`. An example of `data/pathset_config.xml` follows.
+We are ready to generate the pathsets now. 
+
+__NOTE__: When running MidTerm, we set `<mid_term_run_mode value="withinday"/>` in `data/simrun_MidTerm.xml` to generate pathsets.
+
+We set `<private_pathset enabled="true" mode="generation">` in `data/pathset_config.xml` or `<public_pathset enabled="true" mode="generation">`. An example of `data/pathset_config.xml` follows.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
