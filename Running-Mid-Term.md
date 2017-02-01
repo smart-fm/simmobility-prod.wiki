@@ -1,13 +1,15 @@
 SimMobility mid-term has three main components:
 * preday  
 * withinday
+    * withinday pathset generation mode
+    * withinday normal simulation mode
 * supply
 
 All three components are part of the same SimMobility code base and can be executed from the same SimMobility mid-term binary file with the command below.
 ```
 ./Release/SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
 ```
-Withinday and supply are always executed together. Preday is executed separately by simply switching a configuration setting in simrun_MidTerm.xml. Steps to set-up and run simmobility are available [here] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation).
+Withinday normal simulation and supply are always executed together. Preday is executed separately by simply switching a configuration setting in simrun_MidTerm.xml. Steps to set-up and run simmobility are available [here] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation).
 
 This document takes a closer look at running mid-term and explains the sequence of executions to be done to run one full cycle of preday, withinday+supply and feedback. The diagram below shows at a high level the sequence of executions to be done when running mid-term. It also shows the data transfers that take place after executing each component. 
 The execution sequence is shown with solid arrows and the data flow is shown in dotted arrows.  
@@ -77,10 +79,10 @@ select * from load_das('/full/path/to/file/filename', 'das_example');
 ```
 
 ### 3. Pathset generation
-When new activity schedules are in place, before running withinday and supply, we need to make sure that we have pathsets for all public transit and private traffic OD pairs in the activity schedule. If we have ODs for which pathsets are not available, we need to perform pathset generation for those ODs. The steps for generating pathsets are explained in detail [here](https://github.com/smart-fm/simmobility/wiki/Pathset-generation). 
+When new activity schedules are in place, we need to make sure that we have pathsets for all public transit and private traffic OD pairs in the activity schedule. If we have ODs for which pathsets are not available, we need to perform pathset generation for those ODs, with the [withinday pathset generation]((Pathset-generation)) mode.
 
 ### 4. Withinday & Supply
-As mentioned earlier, withinday and supply are always executed together. The supply is responsible for tracking the state of the simulated network throughout the simulation and withinday is responsible for allowing agents to take decisions like route-choice, mode choice, departure time choice etc. The following configuration settings need to be taken care of before running withinday simulations.
+As mentioned earlier, withinday normal simulation and supply are always executed together. The supply is responsible for tracking the state of the simulated network throughout the simulation and withinday simulation is responsible for allowing agents to take decisions like route-choice, mode choice, departure time choice etc. The following configuration settings need to be taken care of before running withinday simulations.
 
 In **simulation.xml**,  
   * make sure the database information and credentials for the population database and simmobility database is available and note the corresponding ids.
