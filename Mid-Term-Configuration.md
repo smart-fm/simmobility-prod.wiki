@@ -96,7 +96,7 @@ In order to enable buses in the simulation, the `busControlle` should be enabled
 <busController enabled="true" busline_control_type="headway_based"/>
 ```    
 ### pathset config file    
-The relative path of pathset_config.xml file is specified in the `pathset_config_file` element. This file contains configurations for pathset generation.
+The relative path of pathset_config.xml file is specified in the `pathset_config_file` element. This file contains configurations for pathset generation. See [here](Pathset-generation) for more details.
 ```xml
 <pathset_config_file value="data/pathset_config.xml" />
 ```    
