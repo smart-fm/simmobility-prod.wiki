@@ -6,8 +6,9 @@ The [logsums] (https://github.com/smart-fm/simmobility/wiki/Logsums) generated f
 #####Activity Schedule   
 The [activity schedules] (https://github.com/smart-fm/simmobility/wiki/Day-activity-schedule) generated from preday is written to a CSV file. The CSV file is in the exact same format as the columns in the day activity schedule database table but devoid of the unique record identifier (pid column). This csv file has to be imported into the simmobility database before proceeding to pathset generation and withinday+supply simulations.  
     
-###Within-Day    
-The outputs of mid-term withinday are as follows.
+###Within-Day 
+Withinday has two modes of execution: pathset generation mode and normal simulation mode. Details about the former can be found in the [corresponding page](Pathset-generation).   
+Here, we only comment on the outputs of the latter.
    
 ####out.txt     
 Gives [segment](SimMobility-road-network) level and [link](SimMobility-road-network) level statistics for each [update interval](wiki/Mid-Term-Configuration#travel-time-update-interval) of the simulation. The file contains two different types of comma-separated values for segment level and link level outputs in the same file.    
