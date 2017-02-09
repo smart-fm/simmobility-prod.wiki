@@ -6,7 +6,7 @@ The structure of the Microscopic Traffic Simulator is detailed in figure below. 
 
 A high-level flowchart of the simulation loop within the microscopic traffic simulator is shown below.
 <p align="center">
-  <img src="images/SimulationLoop_ShortTerm.svg" alt="Simulation loop"/>
+  <img src="images/SimulationLoop_ShortTerm.png" alt="Simulation loop"/>
 </p>
 
 ### Demand input
