@@ -73,6 +73,7 @@ In detail, the function `load_das(<csv_file>,<das_table_name>)`
 _NOTE_: 
   1. The `activity_schedule` csv needs to be in the same computer where the database is hosted. If preday was run by connecting to a remote database server, we need to copy the csv to the database server and provide the file path on that server as the first argument.  
   2. If there is already a table with the same name `demand.<das_table_name>`, it will be dropped before creating a new table. Please, double check the name before running this function. 
+  3. The table created will have the structure explained [here](Day-activity-schedule).
 
 **Example**  
 The function can be executed as follows from the psql prompt or pgAdmin.
