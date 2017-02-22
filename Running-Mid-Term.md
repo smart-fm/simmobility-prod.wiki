@@ -7,8 +7,11 @@ SimMobility mid-term has three main components:
 
 All three components are part of the same SimMobility code base and can be executed from the same SimMobility mid-term binary file with the command below.
 ```
-./Release/SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
+<SimMobility_Medium_executable> data/simulation.xml data/simrun_MidTerm.xml
 ```
+where `<SimMobility_Medium_executable>` is the name of your executable, depending on the way you compiled (e.g., it can be `./Release/SimMobility_Medium`, `./Debug/SimMobility_Medium` or `./SimMobility_Medium`).
+
+
 Withinday normal simulation and supply are always executed together. Preday is executed separately by simply switching a configuration setting in simrun_MidTerm.xml. Steps to set-up and run simmobility are available [here] (https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation).
 
 This document takes a closer look at running mid-term and explains the sequence of executions to be done to run one full cycle of preday, withinday+supply and feedback. The diagram below shows at a high level the sequence of executions to be done when running mid-term. It also shows the data transfers that take place after executing each component. 
