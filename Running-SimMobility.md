@@ -1,3 +1,5 @@
+To build SimMobility, please refer to the [New Developer's Guide](New-Developers'-Guide).
+
 **Short Term**
 
 |   | Scenario                       | Configuration                                                                                                                                                                             |
