@@ -51,6 +51,9 @@ mv tmp link_stats_file.csv
 ```
 All vehicles are counted only when they enter and exit the link. Count by vehicle type is taken only at the link exit. All trips done by SimMobility agents are from one node to another in our road network graph. If a vehicle enters a link, it goes through the entire length of the link before it exits. In the link level output, we can get the number of vehicles which exited a link in the entire day by summing up the exit counts for each link across all update intervals. All these vehicles have gone through the entire link. Statistics like total distance driven per day on each link can be computed as (L<sub>i</sub> * N<sub>i</sub>), where L<sub>i</sub> is the length of the link _i_ and N<sub>i</sub> is the number of vehicle which went through link _i_ in the simulated day. 
 
+__IMPLEMENTATION NOTE:__
+These values are printed by the function `Conflux::updateAndReportSupplyStats(...)` at each time slice.
+
 ####journeytime.csv   
 Gives information on the arrival times, dwell times and occupancy for every bus/train line for every stop in its route. The name of this file is configurable in _simrun_MidTerm.xml_.   
 `<journey_time file="journeytime.csv"/>`
