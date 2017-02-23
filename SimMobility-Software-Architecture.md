@@ -5,6 +5,7 @@
  - [Short-term Components] (https://github.com/smart-fm/simmobility/wiki/Short-term-Components)
  - [Mid-term Components] (https://github.com/smart-fm/simmobility/wiki/Mid-term-Components)
  - [Database Design]  (https://github.com/smart-fm/simmobility/wiki/Database-Design)   
+ - [Parallel Framework] (Parallel-Framework)
 
 ## Software developer guide
  - [Getting started] (https://github.com/smart-fm/simmobility/wiki/New-Developers%27-Guide)
