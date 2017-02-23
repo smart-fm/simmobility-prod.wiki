@@ -55,3 +55,13 @@ There are four barriers in each time step to force the workers to synchronize.
 * **Macro tick barrier**: It is possible to set-up work groups to operate at a larger time resolution. The macro-tick barrier helps to synchronize the frequency of the macro-ticks. 
 
 After the last barrier for the current time step, the simulation repeats the same sequence of execution through the barriers for the subsequent time step. The workers go through this cycle indefinitely as long as the simulation is active. The main thread serves as the timekeeper and keeps the simulation active for precisely the duration of the configured simulation run-time.  
+
+### Eliminate Parallelism
+For debug reasons, it may be useful running SimMobility with only one core, to have all the operations accomplished in a simple order, which is simple to check.
+
+If you want to remove parallelism, put to 1 the following values:
+ * `<preday>/<threads> in `data/simrun_MidTerm.xml`
+ * `<pathset>/<thread_pool>` in `data/pathset_config.xml`
+ * `CellLoader::numThreads` in `medium/entities/MT_PersonLoader.cpp`
+
+and recompile again
