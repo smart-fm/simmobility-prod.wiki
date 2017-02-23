@@ -48,6 +48,18 @@ The file that is generated is later used to update the link_travel_time table in
 *  EndTime.
 *  TravelTime: *The travel time of the link, (units: seconds).*
 
+####segment_travel_time.csv
+***
+The amount of time a vehicle takes to travel a specific segment at a certain point of time is updated in this file. The name of this file, whether or not it is to be generated and the travel time collection interval (in milliseconds), are configurable in _simrun_ShortTerm.xml_.
+`<segment_travel_time enabled="true" file-name="segment_travel_time.csv" interval="300000"/>`
+The generated output file format is given below:
+    
+*  Interval *(units: milliseconds).*
+*  Travel mode.
+*  Segment id
+*  Travel time: *The travel time of the segment (units: seconds).*
+*  Observation count: *The number of vehicles that traveled over the segment in the time interval*
+
 ####journeytime.csv   
 ***
 Gives information on the arrival times, dwell times and occupancy for every bus/train line for every stop in its route. The name of this file is configurable in _simrun_ShortTerm.xml_.   
