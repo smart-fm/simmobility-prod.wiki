@@ -13,11 +13,11 @@ The preday component of SimMobility MT outputs the Day Activity Schedule (DAS) t
 |stop_zone|integer|zone code for TAZ chosen from Preday|
 |stop_mode|string|the mode of travel opted by the person to arrive at this activity location|
 |primary_stop|boolean|whether this stop is the primary stop of tour|
-|arrival_time|numeric| (3 to 26).(25 or 75) representing the midpoint of each half-hour window of the day starting from 3AM. E.g. 4.75 represents [4:30,4:59] AM window. |
-|departure_time|numeric|(3 to 26).(25 or 75) representing the mid-point of each half-hour window if the day starting from 3AM.|
+|arrival_time|numeric| Start time of the activity. Each of the numbers (3 to 26).(25 or 75) represent the midpoint of each half-hour window of the day starting from 3AM. E.g. 4.75 represents [4:30,4:59] AM window. |
+|departure_time|numeric| End time of the activity |
 |prev_stop_location|integer|SimMobility node id, so we know the trip origin to arrive at this activity location|
 |prev_stop_zone|integer|zone code for TAZ where the previous stop was located|
-|prev_stop_departure_time|string|(3-26).(25 or 75) representing the midpoint of each half-hour window if the day starting from 3AM.|
+|prev_stop_departure_time|numeric | End time of the last activity.|
 |pid|serial|unique id for each record of the table|
 
 ### Notes
