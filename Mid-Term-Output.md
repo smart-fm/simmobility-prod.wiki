@@ -30,18 +30,18 @@ Gives [segment](SimMobility-road-network) level and [link](SimMobility-road-netw
 15. Segmentstats length. (units: meter)
    
 #####link level output:
-* String "lnk" to indicate link level output
-* Update interval of supply simulation for which current line of output was written.
-* Link id
-* Link length. (units: kilometer)
-* Link density at the end of the update interval. (units: passenger-car-units / km of link)
-* Number of vehicles which entered the link in this interval
-* Number of vehicles which exited the link in this interval
-* Number of cars which exited the link in this interval
-* Number of taxis which exited the link in this interval
-* Number of motorbikes which exited the link in this interval
-* Number of buses which exited the link in this interval
-* Number of other types of vehicle which exited the link in this interval
+1. String "lnk" to indicate link level output
+2. Update interval of supply simulation for which current line of output was written.
+3. Link id
+4. Link length. (units: kilometer)
+5. Link density at the end of the update interval. (units: passenger-car-units / km of link)
+6. Number of vehicles which entered the link in this interval
+7. Number of vehicles which exited the link in this interval
+8. Number of cars which exited the link in this interval
+9. Number of taxis which exited the link in this interval
+10. Number of motorbikes which exited the link in this interval
+11. Number of buses which exited the link in this interval
+12. Number of other types of vehicle which exited the link in this interval
 
 Linux shell commands to extract link level outputs is below. 
 ```shell
