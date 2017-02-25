@@ -13,21 +13,21 @@ Here, we only comment on the outputs of the latter.
 ####out.txt     
 Gives [segment](SimMobility-road-network) level and [link](SimMobility-road-network) level statistics for each [update interval](wiki/Mid-Term-Configuration#travel-time-update-interval) of the simulation. The file contains two different types of comma-separated values for segment level and link level outputs in the same file.    
 #####segment level output:
-* String "seg" to indicate segment level output
-* Update interval of supply simulation for which current line of output was written.
-* Road segment id.
-* Stats number in the segment. In SimMobility Mid-term, every road segment has at least one [SegmentStats] (https://github.com/smart-fm/simmobility/wiki/Conflux#data-structure).  Wherever there is a possible queuing point on the road segment, it is split into segment stats. For example, if there is a bus-stop in the segment, the buses would queue up there to serve the stop. So we split at the bus-stop location and create multiple segments stats for the same segment. This field gives the index of the stats within the original segment.
-* Speed of the segmentstats that is computed based on density at the end of the update interval, (units: meter/second)
-* Segment flow -number of vehicles moving out from segment.
-* Density of segmentstats. (units: passenger-car-units / km of segmentstats)
-* Number of agents in the segmentstats (on-road). 
-* Total vehicle length. The total length of all vehicles in the segmentstats, and used for segment's density calculation.
-* Number of vehicles in segment's moving part. Each segmentstats has a queuing part (where vehicles queue for entering downstream segments or links) and a moving part. This field gives the total number of vehicles in the moving part.
-* The total length of vehicles in moving part of segmentstats. (units: meter).
-* Number of vehicles in queuing part of segmentstats. 
-* The total length of vehicles in queuing part of segmentstats. (units: meter).
-* Number of lanes in the segment. 
-* Segmentstats length. (units: meter)
+1. String "seg" to indicate segment level output
+2. Update interval of supply simulation for which current line of output was written.
+3. Road segment id.
+4. Stats number in the segment. In SimMobility Mid-term, every road segment has at least one [SegmentStats] (https://github.com/smart-fm/simmobility/wiki/Conflux#data-structure).  Wherever there is a possible queuing point on the road segment, it is split into segment stats. For example, if there is a bus-stop in the segment, the buses would queue up there to serve the stop. So we split at the bus-stop location and create multiple segments stats for the same segment. This field gives the index of the stats within the original segment.
+5. Speed of the segmentstats that is computed based on density at the end of the update interval, (units: meter/second)
+6. Segment flow -number of vehicles moving out from segment.
+7. Density of segmentstats. (units: passenger-car-units / km of segmentstats)
+8. Number of agents in the segmentstats (on-road). 
+9. Total vehicle length. The total length of all vehicles in the segmentstats, and used for segment's density calculation.
+10. Number of vehicles in segment's moving part. Each segmentstats has a queuing part (where vehicles queue for entering downstream segments or links) and a moving part. This field gives the total number of vehicles in the moving part.
+11. The total length of vehicles in moving part of segmentstats. (units: meter).
+12. Number of vehicles in queuing part of segmentstats. 
+13. The total length of vehicles in queuing part of segmentstats. (units: meter).
+14. Number of lanes in the segment. 
+15. Segmentstats length. (units: meter)
    
 #####link level output:
 * String "lnk" to indicate link level output
