@@ -60,7 +60,8 @@ After the last barrier for the current time step, the simulation repeats the sam
 For debug reasons, it may be useful running SimMobility with only one core, to have all the operations accomplished in a simple order, which is simple to check.
 
 If you want to remove parallelism, put to 1 the following values:
- * `<preday>/<threads> in `data/simrun_MidTerm.xml`
+ * `<preday>/<threads>` in `data/simrun_MidTerm.xml`
+ * `<workers>/<person>`, field `count` in `data/simrun_MidTerm.xml`
  * `<pathset>/<thread_pool>` in `data/pathset_config.xml`
  * `CellLoader::numThreads` in `medium/entities/MT_PersonLoader.cpp`
 
