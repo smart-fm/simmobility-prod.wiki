@@ -258,21 +258,25 @@ It will ask for the password twice. At this point, enter **YOUR OWN** password (
 
 At this point, you can run SimMobility and it should connect to the local database without issue.
 ## Building SimMobility
+You can build SimMobility from either Linux terminal or Eclipse. For completeness, we explain both procedures, but we warmly suggest to build from Linux.
 
 ### Bulding from Linux terminal
 We need at first to create the `Makefile`, which is the sequence of commands to compile the code. We will let the application `cmake` create it for us:
 ```bash
 cd <simmobility>/dev/Basic
-cmake .
+mkdir Debug
+cd Debug
+cmake ..
 ```
 
-_NOTE_: If you want to have a "Debug" version, in case you want to use some debug tool like [gdb](https://www.sourceware.org/gdb/), run `cmake -DCMAKE_BUILD_TYPE=Debug .` instead of simply `cmake .`.
+_NOTE_: If you want to have a "Debug" version, in case you want to use some debug tool like [gdb](https://www.sourceware.org/gdb/), run `cmake -DCMAKE_BUILD_TYPE=Debug ..` instead of simply `cmake ..`.
 
-If everything is properly set, you should see a message like `Build files have been written to: <simmobility>/dev/Basic`. But some libraries may not be found. In this case, you will see a message like `Could NOT find <missing_package>`, instead. It may happen, for example, with `PostgreSQL` and `GLPK`. Installing them from their respective source code should solve the problem. The PostgreSQL version we suggest is 9.4. Whenever you want to re-try to create the make file, you should run
+If everything is properly set, you should see a message like `Build files have been written to: <simmobility>/dev/Basic`. But some libraries may not be found. In this case, you will see a message like `Could NOT find <missing_package>`, instead. It may happen, for example, with `PostgreSQL` and `GLPK`. Installing them from their respective source code should solve the problem. The PostgreSQL version we suggest is 9.4. Whenever you want to re-try to create the make file, you should first run
 ```bash
-rm CMakeCache.txt; rm -r CMakeFiles
-cmake .
+cd <simmobility>/dev/Basic
+rm -r Debug
 ```
+and then repeat the `cmake` procedure written above.
 
 If you manage to obtain the message `Build files have been written to: <simmobility>/dev/Basic`, you are done with `cmake` and you should see a `Makefile` file has been created. Then, you can simply run `make`. An error may occur at this point, like 
 ```bash
