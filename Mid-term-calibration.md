@@ -35,7 +35,7 @@ Calibration Algorithm
 
 SPSA and WSPSA algorithms are being currently used in the calibration script with OLS based objective function for both screen line count and travel time comparison. However, different weights are provided to each parameter for each part of the objective function. Parameters related to route choice are given more weight for screen line counts function and parameters related to capacity and speed density function are given more weightage for travel times. More details of it can be observed by looking at the python calibration script.
 
-For more details on the methodology also watch the following video by Carlos Avezedo: https://www.youtube.com/watch?v=WAWSIJsyBME
+For more details on the SPSA/WSPSA methodology watch the following video by Carlos Avezedo: https://www.youtube.com/watch?v=WAWSIJsyBME
 
 Calibration Parameters
 
