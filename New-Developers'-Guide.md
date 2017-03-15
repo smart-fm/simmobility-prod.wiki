@@ -43,7 +43,10 @@ sudo apt-get install libboost-all-dev \
      git \
      qgit \
      cmake \
-     libcppunit-dev
+     libcppunit-dev \
+     doxygen \
+     libglpk-dev \
+     libssl-dev
 ```
 
 Note: The version of boost must be 1.54 or higher. Install the libboost-all-dev metapackage only if you have a fairly recent version of Ubuntu. Please double check before installing.
@@ -91,6 +94,9 @@ You should see the text "Build files have been written to:..." when the build is
 make
 sudo make install
 ```
+
+#### Equivs
+Try to skip this section first. If you see that you have problems, come back and execute these operations. Otherwise, simply ignore them.
 At this point, Sim Mobility will build correctly. However, **apt-get** will not know that you installed SOCI, so you may run into problems later when trying to install the GUI. To solve this, we can create a fake package using '''equivs'''. Note that you can skip this step if you intend to build the GUI from source.
 ```bash
 sudo apt-get install equivs
@@ -291,7 +297,7 @@ sudo make install SHARED=1
 mv <path_of_libjsoncpp>/libjsoncpp.a <path_of_libjsoncpp>/libjsoncpp.a.bak
 ```
 Of course, `<path_of_libjsoncpp>` changes from machine to machine, but it should look like `/usr/lib/x86_64-linux-gnu/`.
-Check that the file `<path_of_libjsoncpp>/libjsoncpp.so`, which is the shared library of `libjsoncpp` has been correctly created. The steps above serve to force our compilation to use this shared library instead of the static version `libjsoncpp.a`. Launch again `cmake`. If the library `libjsoncpp` is still not found, modify `CMakeList.txt`, adding the line `set(JSONCPP_LIBRARY "<path_of_libjsoncpp>/libjsoncpp.so")` right before `LIST(APPEND LibraryList ${JSONCPP_LIBRARY})`. After you successfully run `cmake`, repeat all the passages explained in this section.
+Check that the file `<path_of_libjsoncpp>/libjsoncpp.so`, which is the shared library of `libjsoncpp`, has been correctly created. The steps above serve to force our compilation to use this shared library instead of the static version `libjsoncpp.a`. Launch again `cmake`. If the library `libjsoncpp` is still not found, modify `CMakeList.txt`, adding the line `set(JSONCPP_LIBRARY "<path_of_libjsoncpp>/libjsoncpp.so")` right before `LIST(APPEND LibraryList ${JSONCPP_LIBRARY})`. After you successfully run `cmake`, repeat all the passages explained in this section.
 
 
 
