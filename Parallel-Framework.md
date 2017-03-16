@@ -61,7 +61,7 @@ For debug reasons, it may be useful running SimMobility with only one core, to h
 
 If you want to remove parallelism, put to 1 the following values:
  * `<preday>/<threads>` in `data/simrun_MidTerm.xml`
- * `<workers>/<person>`, field `count` in `data/simrun_MidTerm.xml`
+ * `<workers>/<person>`, field `count` and `<preday>/<threads>` in `data/simrun_MidTerm.xml`
  * `<pathset>/<thread_pool>` in `data/pathset_config.xml`
  * `CellLoader::numThreads` in `medium/entities/MT_PersonLoader.cpp`
 
