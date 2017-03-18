@@ -16,9 +16,10 @@ Given this design, the main concern with Workers is communication. Specifically:
 
 The typical intuition to use locking (mutex-based) communication has some potential pitfalls. First, it limits the repeatability of the simulation. If Agents [0..100] are reading a value that Agent 50 is updating during that time tick, then both the update order of the Agents and the inherent parallelism of the system will ensure that not every Agent sees the updated value. This can introduce a large amount of nondeterminism into the system without any practical way of dealing with it. Second, locking can lead to poor performance on many-cored systems, especially in traffic simulation with its high degree of inter-agent data dependency. As the number of discrete processing units on a system increases, this becomes more of a problem.
 
-SimMobility solves this problem in two ways:
+SimMobility solves this problem in three ways:
 * buffered variables
 * messaging system
+* events
 
 #### Buffered variables
 Instead of locking, SimMobility uses _buffering_ to handle inter-agent communication wherever feasible. A typical _shared_ variable is defined for an agent using the syntax `Shared<int> x;`. Shared variables must only be updated (using `x.set(<value>)`) by one agent in one time tick, but can be read by any number of Agents simultaneously (using `x.get()`). After each time tick, all Shared variables are set to the value that they were assigned in `.set()` of that time tick. Thus, if one of these variables is updated during a certain time step, every read operation on it will return the non-updated value. The updated value will be available only starting from the next time step, i.e., after the .set() function of the current time step has run. In other words, `Shared<>` variables are always one time tick delayed, but they introduce no additional cost in terms of synchronization. 
@@ -36,6 +37,9 @@ The messaging system, known as the [Message Bus](MessageBus), works closely with
 ![message bus](images/message_bus.png)
 
 When an agent sends a message to another agent, the message is dropped in the output queue of the sender's worker right away. At the end of the time step, before proceeding to the next time step, the message bus kicks in to collect all messages from the output queue of every worker and dispatches  the message to the input queue of the receiver's worker. Later in the subsequent time step, every worker does a thread-local dispatch of the message to the receiver agent. It is guaranteed that if a message was sent in the current time step, the recipient agent will receive the message before it updates for the next time step. 
+
+#### Events
+Please, refer to [this page](https://github.com/smart-fm/simmobility/wiki/Event).
 
 #### Barriers
 In the parallel computing terminology, a barrier is a point in the computation at which all the workers must wait. Only after all the workers have arrived to that point, they can proceed all together. In other words, a barrier is a synchronization point.
