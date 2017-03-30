@@ -107,7 +107,7 @@ These states are returned as integers when the Api is invoked.
 
 44.**add_platform**(int trainId,LuaRef platformsToBeAdded,std::string lineId)-This Api adds the platform on the train route if it was ignored by the update_platform_list initially so that the train does not skip that platform.
 
-45.**modify_passenger_number_coefficients**(std::string stationName,std::string platformName,double coefficientA,double coefficientB,double coefficientC)-This Api modify the passengers' number on the platform for scaling function.User can assign some scaling coefficients to some particular platform. The first parameter is station name. Second parameter is platform name. Remaining parameters are coefficients for scaling.  
+45.**modify_passenger_number_coefficients**(std::string stationName,std::string platformName,double coefficientA,double coefficientB,double coefficientC)-This Api modifies the number of passengers on the platform via some scaling coefficients assigned by the user. The first parameter is station name. Second parameter is platform name. The remaining parameters scale the Boarding, Alighting, and Standing parameters respectively.
     
 
   
