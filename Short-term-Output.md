@@ -1,5 +1,5 @@
 The following are the outputs of short-term:   
-- out.txt - Actual movement trajectories to be simulated. This file is used to visualize the simulation. The informations in out.txt as the following:
+- **out.txt** - Actual movement trajectories to be simulated. This file is used to visualize the simulation. The informations in out.txt as the following:
   * Role. *Roles: Car, Bus Driver.*
   * Frame_no. *The number of frame interval.* 
   * agent_id.
@@ -12,7 +12,8 @@ The following are the outputs of short-term:
 
 <br>
 The following are the configurable outputs:    
-####VehicleCounts.csv
+
+#### VehicleCounts.csv   
 ***   
 The number of vehicles counted by every loop detector, accumulated over the specified period of time (in milliseconds). This file can be generated or not by enabling or disabling _loop-detector_counts_ in the _simrun_ShortTerm.xml_ file respectively. Sample of this section is as follows.         
 `<loop-detector_counts frequency= <user_defined_value> outputEnabled= "false" file-name= <file-path> />`   
@@ -25,7 +26,7 @@ If _outputEnabled_ is set to false, the file will not be generated. If it is set
 *  VehicleCount: *The count of vehicles per lane.*
 
         
-####DensityMap.csv   
+#### DensityMap.csv   
 *** 
 The density of vehicles at every road segment is updated in the file at the end of update interval. This file can be generated or not by enabling or disabling _short-term_density-map_ in the _simrun_ShortTerm.xml_ file respectively. Sample of this section is as follows.   
 `<short-term_density-map updateInterval= <user_defined_value> outputEnabled="true" file-name=<file-path> />`           
@@ -36,7 +37,7 @@ If _outputEnabled_ is set to false, the file will not be generated. If it is set
 *  Density: *No. of vechiles per lane per kilometer*
 
    
-####Link_Travel_Time.csv 
+#### Link_Travel_Time.csv 
 ***
 The amount of time a vehicle takes to travel a specific link at a certain point of time is updated in this file. The time step for which this file should be updated is mentioned in _travel_time_update_ in the _simrun_ShortTerm.xml_ file as follows.  
 `<travel_time_update interval= "300" alpha= "0.5" />`  
@@ -48,7 +49,7 @@ The file that is generated is later used to update the link_travel_time table in
 *  EndTime.
 *  TravelTime: *The travel time of the link, (units: seconds).*
 
-####segment_travel_time.csv
+#### segment_travel_time.csv
 ***
 The amount of time a vehicle takes to travel a specific segment at a certain point of time is updated in this file. The name of this file, whether or not it is to be generated and the travel time collection interval (in milliseconds), are configurable in _simrun_ShortTerm.xml_.
 `<segment_travel_time enabled="true" file-name="segment_travel_time.csv" interval="300000"/>`
@@ -60,7 +61,7 @@ The generated output file format is given below:
 *  Travel time: *The travel time of the segment (units: seconds).*
 *  Observation count: *The number of vehicles that traveled over the segment in the time interval*
 
-####journeytime.csv   
+#### journeytime.csv   
 ***
 Gives information on the arrival times, dwell times and occupancy for every bus/train line for every stop in its route. The name of this file is configurable in _simrun_ShortTerm.xml_.   
 `<journey_time file="journeytime.csv"/>`
@@ -73,7 +74,7 @@ The output is generated in the following CSV format.
 *  Arrival time: Arrival time of the vehicle at that stop.
 *  Dwell time: The dwell time of vehicle at that stop.
 
-####waitingtime.csv  
+#### waitingtime.csv  
 ***
 Gives information on the amount of time each person agent has waited at a particular bus stop or train station. The name of this file is configurable in _simrun_ShortTerm.xml_ file as follows.  
 `<waiting_time file="waitingtime.csv"/>`      
@@ -88,7 +89,7 @@ The CSV file that is generated has the following format:
 *  Waiting time: Waiting time of the person at the bus stop/MRT stop, **Unit**: seconds
 *  Denied boarding count: No. of times the person was denied boarding at that bus stop/MRT stop, for the same PT line.   
 
-####waitingcount.csv   
+#### waitingcount.csv   
 ***
 This output lists the number of passengers waiting at each PT stop in every update interval. The name of this file is configurable in _simrun_ShortTerm.xml_ file as follows.   
 `<waiting_count file="waitingcount.csv"/>`      
@@ -98,7 +99,7 @@ The CSV file that is generated has following format.
 *  Time
 *  Number of people waiting: Number of people waiting at the stop.  
 
-####traveltime.csv
+#### traveltime.csv
 ***
 This output file name is configured in _simrun_ShortTerm.xml_ file as follows.  
 `<travel_time file="traveltime.csv"/>`   
@@ -118,7 +119,7 @@ The format of the CSV that is generated is given below:
 *  arrival_time. 
 *  travel_time: **unit**: seconds
 
-####ptstopstats.csv
+#### ptstopstats.csv
 ***
 Gives PT statistics collected for every 5 minute interval of the simulation. This output is meant to be fed back into the supply.pt_stop_stats table to guide the route choices of subsequent simulations. The file name is configurable through _simrun_ShortTerm.xml_ as follows:  
 `<pt_stop_stats file="ptstopstats.csv"/>`    
@@ -131,3 +132,15 @@ The format of the CSV that is generated is given below:
 *  AverageDwellTime: *Average time a PT vehicle of the corresponding _PT-Line_ dwells at the corresponding _StopCode_ if it arrives at the corresponding _Interval_ in that record.*
 *  NumPT-Arrivals: *The count of PT vehicles of the corresponding _PT-Line_ arriving at the corresponding _StopCode_ at the corresponding _Interval_ in that record*
 *  NumberofPersonsBoarding: *The count of individuals boarding the corresponding _PT-Line_ from the corresponding _StopCode_ at the corresponding _Interval_ in that record.*
+
+#### od_travel_time.csv
+***
+This output file name is configured in _simrun_ShortTerm.xml_ file as follows.  
+`<od_travel_time enabled="true" file-name="od_travel_time.csv" interval="900000"/>`  
+The interval is in terms of milliseconds and is the interval of aggregating the data. This file contains the OD travel time for each person for each trip completed by private transport.  
+The format of the CSV that is generated is given below:
+*  OD time interval: The aggregation interval
+*  Origin id: Trip Starting node id.
+*  Destination id: Trip Ending node id.
+*  OD Travel Time: **unit**: seconds
+*  Observation count: Number of observations for the given OD in the interval
