@@ -13,6 +13,6 @@
    - [Route choice](https://github.com/smart-fm/simmobility/wiki/Route-Choice)
 * [Supply](https://github.com/smart-fm/simmobility/wiki/Supply)
    - [Vehicles movement design](https://github.com/smart-fm/simmobility/wiki/mrt_design)
-   - [Taxi movement design]()
+
 * [Mid-term calibration](https://github.com/smart-fm/simmobility/wiki/Mid-term-calibration)  
 
