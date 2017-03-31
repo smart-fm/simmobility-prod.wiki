@@ -32,4 +32,4 @@ Mid-term preday has two modes of execution - logsum and simulation. All necessar
 
 ## Long-term
 
-Please refer to SimMobility Long-term wiki page(https://github.com/smart-fm/lt-data/wiki)
+Please refer to SimMobility [Long-term wiki page](https://github.com/smart-fm/lt-data/wiki)
