@@ -35,10 +35,22 @@ cd glpk-4.61
 make
 make install
 
+## JSON_CPP
+cd ~/software
+wget https://github.com/open-source-parsers/jsoncpp/archive/master.zip
+unzip master.zip
+cd jsoncpp-master
+sed -i 's/nullprt/NULL/g' $HOME/software/jsoncpp-master/src/lib_json/json_value.cpp
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=$HOME/software  ..
+make
+make install
+
 
 ## BUILD SIMMOBILITY
 cd $SMFOLDER
 mkdir Debug
 cd Debug
- cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=/cm/shared/engaging/boost/1.56.0 -DBOOST_INCLUDEDIR=/cm/shared/engaging/boost/1.56.0/include -DBOOST_LIBRARYDIR=/cm/shared/engaging/boost/1.56.0/lib -DSOCI_LIBRARIES=/home/itslab/software/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=/home/itslab/software/soci-3.2.3/core -DSOCIPOSTGRESQL_INCLUDE_DIRS=/home/itslab/software/include/soci -DSOCIPOSTGRESQL_LIBRARIES=/home/itslab/software/lib64 ..
+ cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=/cm/shared/engaging/boost/1.56.0 -DBOOST_INCLUDEDIR=/cm/shared/engaging/boost/1.56.0/include -DBOOST_LIBRARYDIR=/cm/shared/engaging/boost/1.56.0/lib -DSOCI_LIBRARIES=/home/itslab/software/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=/home/itslab/software/soci-3.2.3/core -DSOCIPOSTGRESQL_INCLUDE_DIRS=/home/itslab/software/include/soci -DSOCIPOSTGRESQL_LIBRARIES=/home/itslab/software/lib64 -DGLPK_INCLUDE_DIR=/home/itslab/software/include -DJSONCPP_INCLUDE_DIR=/home/itslab/software/include/json -DJSONCPP_LIBRARY=/home/itslab/software/lib64 ..
 ```
