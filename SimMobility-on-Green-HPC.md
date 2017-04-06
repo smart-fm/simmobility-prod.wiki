@@ -2,7 +2,10 @@ Some notes on running SimMobility on the Green Massachusetts HPC. We suppose tha
 
 ```
 module load engaging/boost/1.56.0
+module load engaging/lua/5.3.2
+
 mkdir -p ~/software
+export SW=/home/itslab/software
 cd ~/software
 
 ## SOCI INSTALLATION
@@ -47,10 +50,15 @@ cmake -DCMAKE_INSTALL_PREFIX=$HOME/software  ..
 make
 make install
 
+## XSD
+wget http://www.codesynthesis.com/download/xsd/4.0/linux-gnu/x86_64/xsd-4.0.0-x86_64-linux-gnu.tar.bz2
+tar xvf xsd-4.0.0-x86_64-linux-gnu.tar.bz2
+
+
 
 ## BUILD SIMMOBILITY
 cd $SMFOLDER
 mkdir Debug
 cd Debug
- cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=/cm/shared/engaging/boost/1.56.0 -DBOOST_INCLUDEDIR=/cm/shared/engaging/boost/1.56.0/include -DBOOST_LIBRARYDIR=/cm/shared/engaging/boost/1.56.0/lib -DSOCI_LIBRARIES=/home/itslab/software/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=/home/itslab/software/soci-3.2.3/core -DSOCIPOSTGRESQL_INCLUDE_DIRS=/home/itslab/software/include/soci -DSOCIPOSTGRESQL_LIBRARIES=/home/itslab/software/lib64 -DGLPK_INCLUDE_DIR=/home/itslab/software/include -DJSONCPP_INCLUDE_DIR=/home/itslab/software/include/json -DJSONCPP_LIBRARY=/home/itslab/software/lib64 ..
+cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=/cm/shared/engaging/boost/1.56.0 -DBOOST_INCLUDEDIR=/cm/shared/engaging/boost/1.56.0/include -DBOOST_LIBRARYDIR=/cm/shared/engaging/boost/1.56.0/lib -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/soci-3.2.3/core -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/json -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -D XSD_INCLUDE_DIR=$SW/xsd-4.0.0-x86_64-linux-gnu/libxsd/xsd/cxx ..
 ```
