@@ -174,7 +174,7 @@ Following is the XML tree structure of SimMobility road network:
 </geospatial>
 ```
 And, the following tree structure represents the above XML document:
-<a href="images/xml_datastructure.png"><img src="images/xml_datastructure.png" height="300" width="600"></a>
+<a href="images/network_xml_structure.png"><img src="images/network_xml_structure.png" height="300" width="600"></a>
 
 In the above diagram, there is a root element named as `<geospatial>`. Inside that, there is two elements `<road_network>` and `<pt_stops>` (public transport). 
 Inside the `<road_network>` element, there are 2 branches named `<nodes>` and `<links>`. Inside `<nodes>` element, there are two child elements which are `<turning_groups>` and `<turning_conflicts>` and one sub-child `<turning_paths>` after `<turning_groups>`. Besides, inside branch `<links>`, it included child `<segments>`, `<connector>` and sub-child `<lanes>` after `<segments>`.
