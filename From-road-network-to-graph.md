@@ -1,0 +1,1 @@
+Our road [network](SimMobility-road-network) cannot be considered a graph. Indeed, in a graph, if the _toVertex_ of an edge is the _fromVertex_ of another edge, we assume it is possible to 
