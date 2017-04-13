@@ -2,7 +2,7 @@ For an overall view of the mid term framework, please refer to [here](https://gi
 
 The following are the mid term specific software components
 
-- [Conflux] (https://github.com/smart-fm/simmobility/wiki/Conflux)
+- [Conflux](https://github.com/smart-fm/simmobility/wiki/Conflux)
 - Preday system
 - Configuration loader
 - Roles
