@@ -1,3 +1,5 @@
+Figures can be modified from this [google doc](https://docs.google.com/document/d/1m8ENXTHIDnxv5xH6-tjGKHK_TYFBSPLKgF8ClkAczQ0/edit#).
+
 # TODO in this document
 * Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us to model it properly?**)
 * Try to be as compliant as possible to the previous Taxi controller draft
