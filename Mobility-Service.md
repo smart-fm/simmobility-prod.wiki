@@ -1,5 +1,5 @@
 # TODO in this document
-* Clearly disinguish Person vs. Role (**@Ravi, can you help us to model it properly?**)
+* Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us to model it properly?**)
 * Try to be as compliant as possible to the previous Taxi controller draft
 
 # CURRENT IMPLEMENTATION STATUS
@@ -24,7 +24,7 @@ The sequence diagram below is an example of typical sequence of interactions bet
 
 Each `MobilityServiceDriver` (or, simply, `Driver`) chooses (**from where do we take this information?**) with which service she wants to work. At any moment, she can send a `joinMsg` or `leaveMsg` to the different controllers. If she is currently joining a certain service, she will receive the `schedulePropositionMsg`s from the respective controller. 
 
-`User`s send `TripRequestMsg`s to different controllers, which keep those in a pending list. Every `scheduleComputationPeriod`, a `Controller` computes
+`User`s send `TripRequestMsg`s to different controllers, which keep those in a pending list. Every `scheduleComputationPeriod`, a `Controller` computes a list of `Schedule`s, which it proposes to one of the `Drivers` joining at that moment. A `Schedule` is 
 
 
 # References
