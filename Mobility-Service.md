@@ -24,6 +24,8 @@ The sequence diagram below is an example of typical sequence of interactions bet
 
 Each `MobilityServiceDriver` (or, simply, `Driver`) chooses (**from where do we take this information?**) with which service she wants to work. At any moment, she can send a `joinMsg` or `leaveMsg` to the different controllers. If she is currently joining a certain service, she will receive the `scheduleRequestMsg`s from the respective controller.
 
+Every `scheduleComputationPeriod`
+
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
