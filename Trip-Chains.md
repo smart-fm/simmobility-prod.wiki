@@ -1,4 +1,4 @@
-**How do you create this Trip Chains? From where do they come from?**
+**TODO: How do you create this Trip Chains? From where do they come from?**
 
 <br> '''Trip chain implementation'''<br>
 
@@ -7,7 +7,7 @@
 </p>
 <center>Fig 1: Trip Chain Class Diagram</center>
 
-<br>Each ''Person'' in the simulation has a trip chain (**where? Long, Short or Mid term?**) which specifies the sequence of trips and activities for the person. The trip chain is implemented as a vector of ''TripChainItem''-s. As shown in the diagram, classes ''Trip'' and ''Activity'' are derived from the base class TripChainitem. Class ''SubTrip'' is derived from the Trip class. SubTrip is the representation of smaller elements of a Trip and a trip may be viewed as a collection of sub-trips. For example, walking from home to bus stop may be a sub-trip of the trip from home to work. Therefore, class Trip has a vector of SubTrip-s as its private member. 
+<br>Each ''Person'' in the simulation has a trip chain (**TODO: where? Long, Short or Mid term?**) which specifies the sequence of trips and activities for the person. The trip chain is implemented as a vector of ''TripChainItem''-s. As shown in the diagram, classes ''Trip'' and ''Activity'' are derived from the base class TripChainitem. Class ''SubTrip'' is derived from the Trip class. SubTrip is the representation of smaller elements of a Trip and a trip may be viewed as a collection of sub-trips. For example, walking from home to bus stop may be a sub-trip of the trip from home to work. Therefore, class Trip has a vector of SubTrip-s as its private member. 
 
 <br>Currently, the trip chains are read from the database and Person objects are created for each trip chain. The trip chains are loaded into the tripChain vector of Person objects and the first Trip or Activity is initialized as the current trip chain item (currTripChainItem) for the Person. As the simulation progresses, in each frame tick we check if the Person’s current item (trip or an activity) has come to an end. For trips, we move the agent in the network in accordance to the origin, destination, path and other parameters. We check if the agent has reached the trip destination to determine the end of the trip. For activities, the agent does nothing and ticks through the activity duration at the activity location. The end of activity is when the agent has waited for the entire activity duration. 
 
