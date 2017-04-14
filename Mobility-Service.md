@@ -40,6 +40,21 @@ In this kind of service, a `ScheduledPickUp` may concern more than one `User` at
 ## AMOD-controller
 Like the Uber-like service, except that the `Controller` decides the exact paths that the vehicle has to traverse.
 
+# Input-Output
+## Output
+At the end of the simulation we will find a `mobilityService.csv` with a row for each trip request with the following columns (**@Akshay, if some of them are not needed, please tell me. If some of them are not used now to get your result, you do not need to compute them, just write am empty field, like `, ,` at their place):
+1. request id
+2. user id
+3. origin location center
+4. origin location radius: the `Users` who issued this request was accepting to be picked up in a circle centered in the origin location center and with radius specified in this column. If the user wants to be picked up exactly at the location center, the radius will be 0.
+5. destination location center
+6. destination location radius
+7. earliest pick up time
+8. latest pick up time: the user was accepting to be picked up in the interval between the earliest and the latest pick up time
+9. 
+8. latest pick up time: the 
+3. intended start location
+4. actual start location: it is normally the same as the intended start location but it is different when
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
