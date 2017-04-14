@@ -1,3 +1,5 @@
+**How do you create this Trip Chains? From where do they come from?**
+
 <br> '''Trip chain implementation'''<br>
 
 <p align="center">
