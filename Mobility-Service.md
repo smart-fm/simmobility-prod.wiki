@@ -1,7 +1,7 @@
 Figures can be modified from this [google doc](https://docs.google.com/document/d/1m8ENXTHIDnxv5xH6-tjGKHK_TYFBSPLKgF8ClkAczQ0/edit#).
 
 # TODO in this document
-* Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us to model it properly?**)
+* Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us in this?**)
 * Try to be as compliant as possible to the previous Taxi controller draft
 
 # CURRENT IMPLEMENTATION STATUS
@@ -26,7 +26,17 @@ The sequence diagram below is an example of typical sequence of interactions bet
 
 Each `MobilityServiceDriver` (or, simply, `Driver`) chooses (**from where do we take this information?**) with which service she wants to work. At any moment, she can send a `joinMsg` or `leaveMsg` to the different controllers. If she is currently joining a certain service, she will receive the `schedulePropositionMsg`s from the respective controller. 
 
-`User`s send `TripRequestMsg`s to different controllers, which keep those in a pending list. Every `scheduleComputationPeriod`, a `Controller` computes a list of `Schedule`s, which it proposes to one of the `Drivers` joining at that moment. A schedule defines the sequence of operations the `Controller` wants the `Driver` to perform, e.g., moving from a node to another (either leaving to the `Driver` the freedom to choose the path or specifying it), stopping at a certain node to recharge energy, to have a break or to pick `User`s up or drop them off.
+`User`s send `TripRequestMsg`s to different controllers, which keep those in a pending list. Every `scheduleComputationPeriod`, a `Controller` computes a list of `Schedule`s, which it proposes to one of the `Drivers` joining at that moment. A schedule defines the sequence of operations the `Controller` wants the `Driver` to perform, e.g., moving from a node to another (either leaving to the `Driver` the freedom to choose the path or specifying it), stopping at a certain node to recharge energy, to have a break or to pick `User`s up or drop them off. The `Driver` evaluates the `Schedule` and can accept or refuse
+
+# Types of service
+## Taxi
+The schedules of a taxi service are constrained to be an alternating sequence of `ScheduledPickUp` and `SchedulingDropOff` and these operations can only concern one `TripRequest` at a time, i.e. no sharing is possible (**how to model the situation when I am with my friends and we decide to take a taxi together?**). The `Driver` is free to decide the path to reach the pick up location from its current one, the drop off location and what to do between a drop-off and the next pick-up.
+
+## Uber-like
+In this kind of service, a `ScheduledPickUp` may concern more than one `User` at the time. The same applies for the `ScheduledDropOff`. Moreover, we can have one or more `ScheduledPickUp` in sequence. The `Driver` still decides her paths and what to do when empty (**Is it true**).
+
+## AMOD-controller
+Like the Uber-like service, except that the `Controller` decides the exact paths that the vehicle has to traverse.
 
 
 # References
