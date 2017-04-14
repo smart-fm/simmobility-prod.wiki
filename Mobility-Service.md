@@ -1,4 +1,4 @@
-Figures can be modified from this [google doc](https://docs.google.com/document/d/1m8ENXTHIDnxv5xH6-tjGKHK_TYFBSPLKgF8ClkAczQ0/edit#).
+Figures can be modified from this [google folder](https://drive.google.com/drive/folders/0B6ZsLaCJRtpfRWhpcDlEZEJzVEU?usp=sharing).
 
 # TODO in this document
 * Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us in this?**)
