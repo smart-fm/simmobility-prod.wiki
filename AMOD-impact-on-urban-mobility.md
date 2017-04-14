@@ -8,4 +8,4 @@ We modify `data/simulation.xml` as follows:
 * `total_runtime`=660 minutes
 * `<workers>.person.count`=20
 * `thread_number_in_person_loader`=20
-*  CellLoader::numThreads in medium/entities/MT_PersonLoader.cpp equal to 20
+* `CellLoader::numThreads` in `medium/entities/MT_PersonLoader.cpp` equal to 20
