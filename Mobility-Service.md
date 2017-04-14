@@ -15,7 +15,7 @@ Figures can be modified from this [google folder](https://drive.google.com/drive
    * Taxi vehicles or drivers should not be created by the BusController
 
 # Introduction
-A Mobility Service is a service provided by an organization (either public or private) satisfying trip requests from users. There may be different mobility services running in parallel, e.g. taxi service, Uber, Lyft, ... A single user may have access to different services at the same time and can choose on a trip-base. Actual trips are carried out by drivers. A drivers may join different services at the same time and is thus able to receive communication from any of them. Note that, in case of Autonomous Cars (AVs), we assume that the driver is a robot.
+A Mobility Service is a service provided by an organization (either public or private) satisfying trip requests from users. There may be different mobility services running in parallel, e.g. taxi service, Uber, Lyft, ... A single user may have access to different services at the same time and can choose on a trip-base. Actual trips are carried out by drivers. A driver may join different services at the same time and is thus able to receive communication from any of them. Note that, in case of Autonomous Cars (AVs), we assume that the driver is a robot.
 Each service controller receives requests from users, keeps them in a request queue and, periodically, decides a _schedule_ for a subset of drivers under its control, specifying the sequence of pickups and dropoffs.
 
 The classes we use to model mobility services are depicted in the figure below. 
