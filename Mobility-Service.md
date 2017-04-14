@@ -26,7 +26,7 @@ The sequence diagram below is an example of typical sequence of interactions bet
 
 Each `MobilityServiceDriver` (or, simply, `Driver`) chooses (**from where do we take this information?**) with which service she wants to work. At any moment, she can send a `joinMsg` or `leaveMsg` to the different controllers. If she is currently joining a certain service, she will receive the `schedulePropositionMsg`s from the respective controller. 
 
-`User`s send `TripRequestMsg`s to different controllers, which keep those in a pending list. Every `scheduleComputationPeriod`, a `Controller` computes a list of `Schedule`s, which it proposes to one of the `Drivers` joining at that moment. A schedule defines the sequence of operations the `Controller` wants the `Driver` to perform, e.g., moving from a node to another (leaving to the `Driver` the freedom to choose the path or specifying it), stopping at a certain node to recharge energy, to have a break or to pick `User`s up or drop them off.
+`User`s send `TripRequestMsg`s to different controllers, which keep those in a pending list. Every `scheduleComputationPeriod`, a `Controller` computes a list of `Schedule`s, which it proposes to one of the `Drivers` joining at that moment. A schedule defines the sequence of operations the `Controller` wants the `Driver` to perform, e.g., moving from a node to another (either leaving to the `Driver` the freedom to choose the path or specifying it), stopping at a certain node to recharge energy, to have a break or to pick `User`s up or drop them off.
 
 
 # References
