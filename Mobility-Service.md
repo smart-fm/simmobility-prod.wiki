@@ -20,6 +20,7 @@ Each service controller receives requests from users, keeps them in a request qu
 
 The classes we use to model mobility services are depicted in the figure below. 
 
+
 # Interactions
 The sequence diagram below is an example of typical sequence of interactions between the entities specified so far.
 `MobilityServiceControllerHandler` (or, briefly, `Handler`) (i) reads from the input (**DB or XML?**) the mobility services that must be instantiated, (ii) instantiate the relative `MobilityServiceController`s (or, briefly, `Controller`s) and (iii) keeps a `map` of the pointers to them vs. their identifiers. The meaning of the other classes will is specified in the following sections. Whenever a `MobilityServiceUser` (or, briefly `User`) is constructed in the simulation, she gets from the `Handler` a list of pointers to the `Controller`s to which that user has access (**How do we choose the subset of services that we want to make accessible to each `User`**?). Note that `Handler` is an pure simulation abstraction and it does not match any entity in reality. Indeed, in reality users already knows a list of services that they can access (they can browse the web, make a call on the phone, use an application to contact those services) and do not need any external entity that tells them. Moreover, there is no entity that "creates" services, as they are run by independent organizations.
