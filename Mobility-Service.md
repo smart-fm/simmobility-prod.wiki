@@ -3,6 +3,8 @@ Figures can be modified from this [google folder](https://drive.google.com/drive
 # TODO in this document
 * Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us in this?**)
 * Try to be as compliant as possible to the previous Taxi controller draft
+* Not urgent
+   * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
 
 # CURRENT IMPLEMENTATION STATUS
 * Work in progress
