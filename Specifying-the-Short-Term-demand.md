@@ -17,7 +17,7 @@ SimMobilityST requires _trip chains_ as input in order to simulate the agents at
 3. Open the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml)
 4. Set `<load_agents order = “database”>`  
 5. Go to the definition of the `proc_map` that you wish to use and set the `procedure` field of the mapping 
-`<mapping name = "trip_chains" procedure = ""/>` with the name of the stored procedure that returns the trip chains  
+`<mapping name = "trip_chains" procedure = "get_trip_chains"/>` with the name of the stored procedure that returns the trip chains  
 
    >Note: If the mapping name does not exist, add it with in the `proc_map` tag
    
