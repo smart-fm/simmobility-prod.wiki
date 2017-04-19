@@ -185,3 +185,19 @@ The format of the CSV generated is as below:
 * destination_type
 * origin_id
 * destination_id
+
+### sub_trips.csv
+Gives sub trips performed by the persons in withinday. This output is meant to be part of trip chain input for SimMobility short term along with trip_activities.csv
+```xml 
+<trip_chain_output enabled="true" trip_activities_file="trip_activities.csv" sub_trips_file="sub_trips.csv"/> 
+```
+The format of the CSV generated is as below:
+* trip_id
+* sequence_num
+* travel_mode
+* pt_line_id
+* cbd_traverse_type
+* origin_type
+* destination_type
+* origin_id
+* destination_id
