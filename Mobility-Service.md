@@ -11,7 +11,7 @@ Figures can be modified from this [google folder](https://drive.google.com/drive
    * Akshay is refactoring the code to be compliant with this design document
 * Work accomplished
    * Greedy controller is ready
-   * Akshay implemented [Ratti] controller algorithm almost completely. It handles sharing up to 2 travellers.
+   * Akshay implemented [Ratti] controller algorithm. It handles sharing up to 2 travellers.
 * Work needed
    * Travellers should be able to wait at the requesting node instead of escaping away toward taxi stands
    * Taxi vehicles or drivers should not be created by the BusController
