@@ -121,6 +121,13 @@ This element is used, for testing purposes, to completely prevent any agent from
 <public_transit enabled="true"/>
 ```
 
+### Trip chain output:
+This element is used to configure trips, activities and sub trips output while running withinday. The `enabled` attribute is used to turn on/off the trip chain output. The `trip_activities_file` attribute is used to specify the file name for storing trips and activities information. The `sub_trips_file` attribute is used to specify the file name for storing sub trips information.
+
+```xml 
+<trip_chain_output enabled="true" trip_activities_file="trip_activities.csv" sub_trips_file="sub_trips.csv"/>
+```
+
 ### Supply:
 The `supply` holds the configuration settings that are specific to supply simulator.   
   
