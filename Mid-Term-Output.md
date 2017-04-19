@@ -171,6 +171,17 @@ The format of the CSV that is generated is given below:
 *  NumberofPersonsBoarding: *The count of individuals boarding the corresponding _PT-Line_ from the corresponding _StopCode_ at the corresponding _Interval_ in that record.*
     
 ### trip_activities.csv
+Gives trips and activities performed by persons in withinday. This output is meant to be part of trip chain input for SimMobility short term along with sub_trips.csv.
 ```xml 
 <trip_chain_output enabled="true" trip_activities_file="trip_activities.csv" sub_trips_file="sub_trips.csv"/> 
 ```
+The format of the CSV generated is as below:
+* trip_id
+* person_id
+* trip_start_time
+* activity_start_time
+* activity_end_time
+* origin_type
+* destination_type
+* origin_id
+* destination_id
