@@ -6,7 +6,7 @@ SimMobilityST requires _trip chains_ as input in order to simulate the agents at
 ## How to generate trip chains from mid-term:
 1. Run SimMobility mid-term with [trip_chain_output](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration#trip-chain-output) setting enabled and get [trip_activities.csv](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Output#trip_activitiescsv) and [sub_trips.csv](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Output#sub_tripscsv)
 2. Import the trip_activities.csv and sub_trips.csv into trip_activities and sub_trips table in demand schema
-    >Note: Load factor is not part of trip_activities.csv and sub_trips.csv, so the user has to take care of it while importing the trip_chain to database
+    >Note: load_factor is not part of trip_activities.csv and sub_trips.csv, so the user has to take care of it while importing the trip_chain to database
 
 ## How to supply trip chains through the database:  
 1. Open the [common settings configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simulationxml)
