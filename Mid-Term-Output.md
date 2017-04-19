@@ -171,4 +171,4 @@ The format of the CSV that is generated is given below:
 *  NumberofPersonsBoarding: *The count of individuals boarding the corresponding _PT-Line_ from the corresponding _StopCode_ at the corresponding _Interval_ in that record.*
     
 ### trip_activities.csv
-` <trip_chain_output enabled="true" trip_activities_file="trip_activities.csv" sub_trips_file="sub_trips.csv"/> `
+```xml <trip_chain_output enabled="true" trip_activities_file="trip_activities.csv" sub_trips_file="sub_trips.csv"/> ```
