@@ -2,7 +2,7 @@ Travel demand data, namely the [Day Activity Schedule](Day-activity-schedule) (D
 
 Further, there is a distinction between paths generated for public transit modes like public bus, metro trains etc., and private modes like car, motorcycle etc. For private modes, a path is simply a sequence of links along the road network leading from the origin node to the destination node. However for Public Transit (PT) modes, a path defines the sequence of legs involving an access trip to a PT stop, a journey by a specific PT line from that stop to another specific destination PT stop, zero or more transfers and PT trips on other PT lines, and finally an egress trip from the last PT stop to the destination node. A PT path does not specify any links or road segments in the road network. It only specifies the sequence of edges in the PT graph built solely for the purpose of PT route choice. For more details about PT routechoice, refer [here](https://github.com/smart-fm/simmobility/wiki/Public-Route-Choice-modeling). 
 
-Note that the path computation algorithms that we will use cannot be applied directly to our road network and we need to operate a conversion [from road network to graph](From-road-network-to-graph) before.
+For more details about the implementation of path set computation, refer to [PathSet-computation-implementation](this page).
 
 Evidently, we use different graphs for generating PT paths and private paths. Therefore, we usually run PT and private pathset generation as separate jobs. Below are the steps involved in the generation of pathsets for ODs in the demand data involving both public and private modes.  
  
