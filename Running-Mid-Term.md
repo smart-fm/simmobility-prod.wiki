@@ -85,7 +85,7 @@ select * from load_das('/full/path/to/file/filename', 'das_example');
 ```
 
 ### 3. Pathset generation
-When new activity schedules are in place, we need to make sure that we have pathsets for all public transit and private traffic OD pairs in the activity schedule. If we have ODs for which pathsets are not available, we need to perform pathset generation for those ODs, with the [withinday pathset generation](Pathset-generation) mode.
+When new activity schedules are in place, we need to make sure that we have pathsets for all public transit and private traffic OD pairs in the activity schedule. If we have ODs for which pathsets are not available, we need to perform pathset generation for those ODs, with the [withinday pathset generation](Pathset-generation-how-to) mode.
 
 ### 4. Withinday & Supply
 As mentioned earlier, withinday normal simulation and supply are always executed together. The supply is responsible for tracking the state of the simulated network throughout the simulation and withinday simulation is responsible for allowing agents to take decisions like route-choice, mode choice, departure time choice etc. The following configuration settings need to be taken care of before running withinday simulations.
