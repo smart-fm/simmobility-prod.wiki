@@ -1,7 +1,7 @@
 We will explain here how "private path sets", i.e. the path sets for cars, are computed in SimMobility.
 
 # Origins and destinations
-PathSet computation starts in `PrivatePathsetGenerator::bulkPathSetGenerator()` which reads the Origin-Destination (OD) pairs for which we want to compute pathsets (as specified in )
+PathSet computation starts in `PrivatePathsetGenerator::bulkPathSetGenerator()`. It first transforms the road network into a graph, as explained in next section. Then, it reads the Origin-Destination (OD) pairs for which we want to compute pathsets (as specified in the [how to](Pathset-generation-how-to)). Then, for each origin, it constructs a `PathSetGroup`, which will  contain all the pathsets from that origin to all the intended destinations.  All these pathsets are empty, initially. The pathset computation is carried out by functions of `PathSetGroup`, which will fill the pathsets. The first function is `PathSetGroup::computeShortestDistancePaths(..)`, which computes one shortest path per each pathset.
 
 # From road network to graph
 
