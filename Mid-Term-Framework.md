@@ -14,4 +14,4 @@
    - [Vehicles movement design](https://github.com/smart-fm/simmobility/wiki/mrt_design)
 * [Mid-term calibration](https://github.com/smart-fm/simmobility/wiki/Mid-term-calibration)  
 * [Freight](https://www.dropbox.com/s/jx4hc4e93stvw6y/SimMobilityFreight_MT.docx?dl=0)
-* [Energy](https://github.com/smart-fm/simmobility/wiki/EnergyModelProposal_firstDraft.pdf)
+* [Energy](https://github.com/smart-fm/simmobility/wiki/Energy-Modeling)
