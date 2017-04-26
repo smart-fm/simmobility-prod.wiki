@@ -15,7 +15,11 @@ The trains are identified by their trainId and trainLine, since the trainIds are
 
 4.**restrict_passengers**(string platformName,int trainId,string lineId,int type)-This restricts certain type of movement of passengers for a given train at a given line at a particular platform. The restriction can be of boarding or alighting or both.
 
-5.**reset_holding_time_at_station**(string platformName,double duration,int trainId,string lineId)- This resets the default dwell holding time of a train at station ,it ignores the dwell time if the holding duration is greater than the dwell time calculated.
+5.**reset_holding_time_at_station**(string platformName,double duration,int trainId,string lineId)- This resets the default dwell holding time of a train at station, regardless of dwell time calculated from demand. It only affects the next instance of the train dwelling at the station.
+
+5a.**reset_max_holding_time_at_station**(string platformName,double duration,int trainId,string lineId)- This resets the default maximum holding time of a train at station, regardless of demand. It only affects the next instance of the train dwelling at the station.
+
+5b.**reset_min_holding_time_at_station**(string platformName,double duration,int trainId,string lineId)- This resets the default minimum holding time of a train at station, regardless of demand. It only affects the next instance of the train dwelling at the station.
 
 6.**terminate_trainservice**(string lineId)-This Api is not specific to a particular train. This terminates the service of all the trains running at a particular time. The trains running at the given line are moved forward to the next platform ,where passengers are force alighted and the train is sent back to depot. Invoking this Api also prevents the dispatch of future trains in the system ,the ones already dispatched and queued for running are also sent back to depot.
 
@@ -36,7 +40,7 @@ Note-Disruption can also be done by lua scripting invoking various Apis based on
 
 14.**insert_stop_point**(int trainId,string lineId,double distance,double duration)-This inserts a stop Point in the path of a given train at a particular distance specified. The train stops at that point for the duration specified. The train also adjusts its speed and acceleration before arriving at the point so that it can stop at it. The points are located at certain distance to each other in a polyline,so if the distance specified leads somewhere between two points then the stop point taken is the prior one.
 
-15.**update_platform_list**(int trainId,LuaRef platformsToBeIgnored,string lineId)-This Api updates the platform list of a particular train. By default the train stops at all the platforms we can override this by specifying the platforms to be ignored ,the trains simply do not stop at these platforms. If all subsequent platforms till the last last platform is to be ignored then the train is sent back to depot.
+15.**update_platform_list**(int trainId,LuaRef platformsToBeIgnored,string lineId)-This Api updates the platform list of a particular train. By default the train stops at all the platforms we can override this by specifying the platforms to be ignored ,the trains simply do not stop at these platforms. If all subsequent platforms till the last last platform is to be ignored then the train is sent back to depot. Refer to #44.
 
 16.**terminate_single_train_service**(int trainId,string lineId)-This Api terminates the service for a single train ,brings the train to nearest next platform,force alights all the passengers and return to the depot.
 
@@ -105,9 +109,12 @@ These states are returned as integers when the Api is invoked.
 
 43.**is_uturn_platform**(std::string platformName,std::string lineId)-This Api checks if the given platform on the line is the Uturn platform,that is if the Uturn is possible on that platform to the opposite platform on the opposite line.
 
-44.**add_platform**(int trainId,LuaRef platformsToBeAdded,std::string lineId)-This Api adds the platform on the train route if it was ignored by the update_platform_list initially so that the train does not skip that platform.
+44.**add_platform**(int trainId,LuaRef platformsToBeAdded,std::string lineId)-This Api adds the platform on the train route if it was ignored by the update_platform_list initially so that the train does not skip that platform. Refer to #15.
 
 45.**modify_passenger_number_coefficients**(std::string stationName,std::string platformName,double coefficientA,double coefficientB,double coefficientC)-This Api modifies the number of passengers on the platform via some scaling coefficients assigned by the user. The first parameter is station name. Second parameter is platform name. The remaining parameters scale the Boarding, Alighting, and Standing parameters respectively.
+
+46.**get_next_uturn_platform**(int trainId,std::string lineId)-This API returns the next platform with the "u-turn" characteristic.
+
     
 
   
