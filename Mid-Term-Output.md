@@ -62,9 +62,9 @@ Gives information on the arrival times, dwell times and occupancy for every bus/
 
 | Column name       | Data Type              | Description                                                            |
 |-------------------|------------------------|------------------------------------------------------------------------|
-| bus_stop_id       | character (50)         | Bus stop ID                                                            |
-| bus_line_id       | character (50)         | Bus line ID                                                            |
-| trip_id           | integer                | Run number ID of that bus line                                         |
+| pt_stop_id        | character (50)         | PT stop ID                                                             |
+| pt_line_id        | character (50)         | PT line ID                                                             |
+| trip_id           | integer                | Run number ID of that PT line                                          |
 | pc_occ            | double precision       | Percentage of occupancy of that vehicle at that stop                   |
 | sequence_id       | integer                | Sequence ID of the stop in the route of the PT line                    |
 | arrival_time      | time without time zone | Arrival time of the vehicle at that stop                               |
