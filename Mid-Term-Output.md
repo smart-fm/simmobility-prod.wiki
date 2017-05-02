@@ -73,16 +73,33 @@ Gives information on the arrival times, dwell times and occupancy for every bus/
 #### waitingcount.csv   
 This output lists the number of passengers waiting at each PT stop in every update interval. The name of this file is configurable and is mentioned in _output_statistics_ section of the _simrun_MidTerm.xml_ file as follows.   
 `<waiting_count file="waitingcount.csv"/>`      
-   
-The CSV file that is generated has following format.
-*  Stop
-*  Time
-*  Number of people waiting: Number of people waiting at the stop.  
+
+**Table: waiting_count**
+
+| Column name       | Data Type              | Description                                                            |
+|-------------------|------------------------|------------------------------------------------------------------------|
+| pt_stop_id        | character (50)         | PT stop ID                                                             |
+| curr_time         | time without time zone | Current timestamp                                                      |
+| num_waiting       | integer                | Number of people waiting at the stop                                   |
 
 #### waitingtime.csv  
 Gives information on the amount of time each person agent has waited at a particular bus stop or train station.  The name of this file is configurable and is mentioned in _output_pt_statistics_ section of the _simrun_MidTerm.xml_ file as follows.  
 `<waiting_time file="waitingtime.csv"/>`      
-   
+
+**Table: waiting_time**
+
+| Column name           | Data Type              | Description                                                        |
+|-----------------------|------------------------|--------------------------------------------------------------------|
+| person_id             | character varying      | Person ID                                                          |
+| pt_stop_id            | character (50)         | Origin bus/train stop code for person's trip                       |
+| dest_id               | integer                | Destination node ID                                                |
+| end_stop_id           | integer                | Ending bus/train stop ID                                           |
+| pt_line_id            | character varying      | PT line ID                                                         |
+| board_time            | time without time zone | Time at which the person was able to board the PT line             |
+| wait_time             | double precision       | Waiting time of the person at the stop [Unit - seconds]            |
+| denied_boarding_count | integer                | No. of times the person was denied boarding at that stop for the same PT line |
+
+
 The CSV file that is generated has the following format:
 *  Person id.
 *  PT Stop: origin bus/train stop code for person's trip
