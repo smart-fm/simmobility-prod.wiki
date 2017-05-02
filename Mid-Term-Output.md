@@ -58,26 +58,17 @@ These values are printed by the function `Conflux::updateAndReportSupplyStats(..
 Gives information on the arrival times, dwell times and occupancy for every bus/train line for every stop in its route. The name of this file is configurable in _simrun_MidTerm.xml_.   
 `<journey_time file="journeytime.csv"/>`
 
-**journey_time**
+**Table: journey_time**
 
-| Column name       | Data Type        | Description                                                            |
-|-------------------|------------------|------------------------------------------------------------------------|
-| bus_stop_id       | character(50)    | Bus stop ID                                                            |
-| bus_line_id       | character(50)    | Bus line ID                                                            |
-| trip_id           | integer          | Run number ID of that bus line                                         |
-| pc_occ            | double precision | Percentage of occupancy of that vehicle at that stop                   |
-| sequence_id       | integer          | Sequence ID of the stop in the route of the PT line                    |
-| arrival_time      | time             | Arrival time of the vehicle at that stop                               |
-| waiting_time      | time             | Waiting/dwell time of vehicle at that stop                             |
-
-The output is generated from supply in the following CSV format.  
-*  PT stop: Public transit stop code.
-*  PT line: Public Transit line id.
-*  Trip id: The run number of that pt line.
-*  % Occupancy: Percentage of occupancy of that vehicle at that stop.
-*  Sequence Id: Sequence id of the stop in the route of the PT line.
-*  Arrival time: Arrival time of the vehicle at that stop.
-*  Dwell time: The dwell time of vehicle at that stop.
+| Column name       | Data Type              | Description                                                            |
+|-------------------|------------------------|------------------------------------------------------------------------|
+| bus_stop_id       | character (50)         | Bus stop ID                                                            |
+| bus_line_id       | character (50)         | Bus line ID                                                            |
+| trip_id           | integer                | Run number ID of that bus line                                         |
+| pc_occ            | double precision       | Percentage of occupancy of that vehicle at that stop                   |
+| sequence_id       | integer                | Sequence ID of the stop in the route of the PT line                    |
+| arrival_time      | time without time zone | Arrival time of the vehicle at that stop                               |
+| waiting_time      | time without time zone | Waiting/dwell time of vehicle at that stop                             |
 
 #### waitingcount.csv   
 This output lists the number of passengers waiting at each PT stop in every update interval. The name of this file is configurable and is mentioned in _output_statistics_ section of the _simrun_MidTerm.xml_ file as follows.   
