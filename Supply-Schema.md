@@ -203,12 +203,17 @@ This table contains the information related to the geometry and characteristics 
 | x           | x position                                                            |
 | y           | y position                                                            |
 | z           | z position (we currently do not have any data)                        |
-| id          | id of the stop                                                        |
+| id          | id of the bus stop                                                       |
 | code        | bus stop code (assigned by the land transport authority of Singapore) |
-| section_id  | section id nearest to the bus stop                                    |
+| section_id  | segment id nearest to the bus stop                                    |
 | name        | bus stop name given by LTA Singapore                                  |
-| status      | status (active or inactive)                                           |
-| terminal    | whether a terminal bus stop                                           |
+| status      | status (operational or non-operational )                                           |
+| terminal    | whether a terminal bus stop (0 - not bus terminal; 1 - is bus terminal)                                    |
+| length    | the length of bus stops bay                                           |
+| section_offset| the distance of bus stops from the starting of segment (in meters). Computation of section_offset                                           |
+| tags    | any additional info                                           |
+| reverse_section    | (For Bus Terminal Only) the opposite segment of "section_id"                                           |
+| terminal_node    | (For Bus Terminal Only) node id which is sink node of "section_id" and source node of "reverse_section" |
 
 **pt_bus_stops**
 
