@@ -64,15 +64,23 @@ This section gives the steps to execute the R program.
 1. Install R (if not already done)  
 
 2. Install the following library dependencies for the program  
-  * stringr  
-  * oce  
-  * data  
+  * stringr
+
+ `sudo su - -c "R -e \"install.packages('stringr', repos='http://cran.rstudio.com/')\""
+`
+  * oce
+
+ `sudo su - -c "R -e \"install.packages('oce', repos='http://cran.rstudio.com/')\""` 
+
+  * data.table
+
+`sudo su - -c "R -e \"install.packages('data.table', repos='http://cran.rstudio.com/')\""`
 
 3. Download the R program and sample inputs from this [link] (https://drive.google.com/folderview?id=0B3DGIMFTIkyOYTkzMlA3U0NNRlk&usp=sharing). The _R files_ directory contains the source code for the program. A few sample input directories are also provided for reference.  
 
 4. Create a new directory with name as today's date in _ddmmmyy_ format. The input directory must be in the same level as the _R files_ directory. The name of the folder can actually be anything. However, we recommend the date format so that we can keep track of when the graph was generated.   
 
-5. Prepare input files in the correct format and put them under this input directory. All input files need to be  suffixed with the same date in _ddmmmyy_ format.  
+5. Prepare input files in the correct format and put them under this input directory. All input files need to be  suffixed with the same date in _ddmmmyy_ format. For example, "P_nodes_04May17.csv", "SimM_bus_stops_04May17.csv", "weekday_train_seq_04May17.csv" and so on. 
 
 6. Open _R files/MainFile_SimM_Network.R_ and set `vs` to the input directory name (which should also be the suffixes of the input files) in the first few lines of code.  
   ```R
@@ -81,11 +89,30 @@ This section gives the steps to execute the R program.
     #create a folder named after version
     vs<-"ddmmmyy"
   ```
-
-7. Run the program from the R command prompt
+7. Open _R files/MainFile_SimM_Network.R_ and setting the file input directory at few lines:
   ```R
-  > setwd("/path/to/parent/directory/where/inputs/and/R files/are/kept")
+  #  2) # ---------input folder dir
+  local_dir<-str_c("/path/where/R files/are kept/", vs, "/")
+  ```
+  ```R
+  #-----prepare SimMobility network -- generate intermediat output 5.1-5.7
+  source("/path/where/R files/are kept/R files/Prepare_SimM_Network.R")
+  ```
+  ```R
+  #----build simmobility network --- generate output 1-4       
+  source("/path/where/R files/are kept/R files/Build_SimM_Network.R")
+  ```
+8. Open _R files/Prepare_SimM_Network.R_ and setting the file input directory at the first lines:
+  ```R
+  #---load functions
+  source("/path/where/R files/are kept/R files/SimM_Access_Egress_legs.R")
+  source("/path/where/R files/are kept/R files/SimM_stopsTOwalk_legs.R")
+  source("/path/where/R files/are kept/R files/Generate_SimM_Route_Segment.R")
+  ```
+9. Run the program from the R command prompt
+  ```R
+  > setwd("/path/where/R files/are kept/R files")
   > source("R files/MainFile_SimM_Network.R")
   ```
 
-8. After the program finishes execution, you can find the vertices and edges of the public transit graph produced in the input directory among other outputs.
+10. After the program finishes execution, you can find the vertices and edges of the public transit graph produced in the input directory among other outputs.
