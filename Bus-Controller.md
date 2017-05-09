@@ -8,13 +8,19 @@ When user enable the bus controller, the SimMobility will simulate the buses’ 
 
 If ‘enabled’ value is ‘true’, the bus controller will get active and keep dispatching the buses in the SimMobility, otherwise if ‘enabled’ value is ‘false’, no buses are simulated on the road network. 
 
-In order to run the buses simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. The  structure of bus stops table as following, this table will define the list of bus stops at which buses need to stop to take passengers:
+In order to run the buses simulation, the bus routes need to be provided to the supply. Three tables respectively define bus routes, bus stops and bus dispatching frequency. 
+
+**pt_bus_stops**
+
+The  structure of bus stops table as following, this table will define the list of bus stops at which buses need to stop to take passengers:
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
 |route_id|string|Identify bus line|
 |stop_code|string|Identify bus stop|
 |sequence_no|integer|The index in the list|
+
+**pt_bus_routes**
 
 The structure of bus routes table as following, this table will define the list of bus routes along which bus will move forward:
 
@@ -23,6 +29,8 @@ The structure of bus routes table as following, this table will define the list 
 |route_id|string|Identify bus line|
 |section_id|integer|Identify road segment on the map|
 |sequence_no|integer|The index in the list|
+
+**pt_bus_dispatch_freq**
 
 The structure of bus dispatching table as following, this table will define the frequency of bus dispatching. On those times buses will start journey at the starting stops:
 
