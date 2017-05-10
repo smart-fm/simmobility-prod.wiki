@@ -1,10 +1,6 @@
 Figures can be modified from this [google folder](https://drive.google.com/drive/folders/0B6ZsLaCJRtpfRWhpcDlEZEJzVEU?usp=sharing).
 
-# TODO in this document
-* Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us in this?**)
-* Try to be as compliant as possible to the previous Taxi controller draft
-* Not urgent
-   * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
+
 
 # Introduction
 A Mobility Service is a service provided by an organization (either public or private) satisfying trip requests from users. There may be different mobility services running in parallel, e.g. taxi service, Uber, Lyft, ..., each one associated with a `MobilityServiceController`. A single user may have access to different services at the same time and can choose on a trip-base. Actual trips are carried out by drivers. A driver may join different services at the same time and is thus able to receive communication from any of them. Note that, in case of Autonomous Cars (AVs), we assume that the driver is a robot. When a `MobilityServiceDriver` is created, she does nothing until she sends a `joinMsg` to one or more service controllers and receives the related confirmations.
@@ -61,3 +57,10 @@ At the end of the simulation we will find a `mobilityService.csv` with a row for
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
+
+
+# TODO in this document
+* Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us in this?**)
+* Try to be as compliant as possible to the previous Taxi controller draft
+* Not urgent
+   * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
