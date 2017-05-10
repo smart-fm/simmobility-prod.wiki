@@ -15,7 +15,19 @@ The classes we use to model mobility services are depicted in the figure below.
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/classes.png)
 
 ## Driver status
+A `MobilityServiceDriver` can be in one of the states depicted as blue rectangles in the figure below. A driver can pass from a state to another if a specific event, serving as trigger (red rectangles), occurs. With the trigger "?" I denote an event that we have still to define. Note that some triggers can occur only if certain conditions (yellow diamons) are met. For example, a driver in the state `drive to taxi stand and searching` can only `accept a schedule` if it is currently joining an OnCall service. Or, another example, when a driver completes a schedule, she can return to the `cruising and seraching` state only if she is currently joining an onHail service.
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/states.png)
+
+An explanation of the states follows:
+* `inactive`: the driver cannot do anything. This is the initial state after the driver is created in the simulation.
+* `cruising and searching`: the driver moves in the road network and is willing to pickup any user hailing on the street, subjected to the constraint that the request of the latter is directed to a service to which the driver is subscribed
+* `drive to taxi stand and searching`: the driver is moving toward the taxi stand and she is willing to pick up users, subject to the constraint above
+* `queueing at taxi stand and searching`: the driver is in the taxi stand, she does not move and she is willing to pick up, subject to the constraint above
+* `servicing hailer`: the driver is carrying a user to the destination node. In this state, she cannot pick up anyone else
+* `driving to shift`: the driver is finishing her work activity and she is driving toward the location in which the shift to another driver will happen. She cannot pickup anyone in this state.
+* `cruising only`: the driver moves into the road network, not willing to pick up anyone.
+* `waiting`: the driver is parked.
+* `scheduled`: a driver is performing a schedule she has previously accepted. In other words, she is performing what the controller has commanded, e.g. she is driving toward a pick-up or drop-off location. In this state, she may or may not carry users, subject to the constraint that the users cannot exceed the vehicle capacity.
 
 ## Interactions
 The sequence diagram below is an example of typical sequence of interactions between the entities specified so far.
