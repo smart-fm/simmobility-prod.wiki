@@ -54,6 +54,9 @@ In this kind of service, the `Driver` is free to decide the path to reach the ne
 Like the Uber-like service, except that the `Controller` decides the exact paths that the vehicle has to traverse.
 
 ## Implementation in SimMobility
+In MidTerm, `Drivers` should be created by `MT_PersonLoader`, instantiated in `performMainSupply()`.
+In ShortTerm, `Drivers` should be created in the function `loadAgentsInOrder(..)`.
+
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/implementation.png)
 
 # Input-Output
