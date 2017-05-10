@@ -15,7 +15,7 @@ The classes we use to model mobility services are depicted in the figure below.
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/classes.png)
 
 ## Driver status
-![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/statespng)
+![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/states.png)
 
 ## Interactions
 The sequence diagram below is an example of typical sequence of interactions between the entities specified so far.
