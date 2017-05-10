@@ -7,19 +7,13 @@ Figures can be modified from this [google folder](https://drive.google.com/drive
    * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
 
 # Introduction
-A Mobility Service is a service provided by an organization (either public or private) satisfying trip requests from users. There may be different mobility services running in parallel, e.g. taxi service, Uber, Lyft, ... A single user may have access to different services at the same time and can choose on a trip-base. Actual trips are carried out by drivers. A driver may join different services at the same time and is thus able to receive communication from any of them. Note that, in case of Autonomous Cars (AVs), we assume that the driver is a robot.
+A Mobility Service is a service provided by an organization (either public or private) satisfying trip requests from users. There may be different mobility services running in parallel, e.g. taxi service, Uber, Lyft, ..., each one associated with a `MobilityServiceController`. A single user may have access to different services at the same time and can choose on a trip-base. Actual trips are carried out by drivers. A driver may join different services at the same time and is thus able to receive communication from any of them. Note that, in case of Autonomous Cars (AVs), we assume that the driver is a robot. When a `MobilityServiceDriver` is created, she does nothing until she sends a `joinMsg` to one or more service controllers and receives the related confirmations.
 
-We distinguish two types of mobility service:
-* **On Hail Taxi Service**: This service represents the classic urban taxi service, in which each driver acts independently, without any centralized controller. The users of this service are `OnHailTaxiUsers` and the drivers are `OnHailTaxiDrivers`. Each `OnHailTaxiUser` can be picked up by any `OnHailTaxiDriver` at any point of the street. If taxi stands are present, the `OnHailTaxiUser` walks to the closest one and waits there. `OnHailTaxiDrivers` take autonomous decisions about whether to pick up or not any user on the street or at the taxi stand, and about where to go while cruising.
+The basic function of the controller is to receive join and leave messages from drivers. The `OnHailTaxiController` only has this function, in fact just authorizing taxi drivers to operate in the streets and leaving them free to choose their pick-ups and drop-offs, the places where to cruise, etc. On the contrary, an `OnCallController` has richer functions. It receives `TripRequestMsg` by users, keeps them in a request queue and, periodically, decides a _schedule_ for a subset of drivers under its control, specifying the sequence of pickups and dropoffs. 
 
-* **On Call Mobility Service**: Users of this service are `OnCallMobilityServiceUsers` and drivers are `OnCallMobilityServiceDrivers`. Moreover, a centralized `Controller` is needed to manage both users and drivers. In this service, users do not communicate directly with the drivers in the street, but send messages to the controller, which assigns to them a specific driver. In this service, the users do not move toward the closest taxi stand, but go to the pick up node that the controller has decided, which in the simplest case is the same node where the user is when she generates her request. Moreover, `OnCallMobilityServiceDrivers` are restricted to only pick up the `OnCallMobilityServiceUsers` the controller has decided.
-
-The kind of drivers and users involved in these two categories of mobility services are depicted in the figure below.
-![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/ServiceTypes.png)
-
-
-# On Call Mobility Service
-Each service controller receives requests from users, keeps them in a request queue and, periodically, decides a _schedule_ for a subset of drivers under its control, specifying the sequence of pickups and dropoffs.
+A `MobilityServiceUser` generates a `TripRequest` to a specified service, denoted with a `serviceId`. Only a `MobilityServiceDriver` who has joined that service can pick up this user. A trip request can be _expressed_ in two ways, depending on the `serviceId`:
+* If the service is of type `OnHailTaxi`, the user hails on the street and can be picked up by any driver joining that service
+* If the service is of type `OnCall`, the user sends a `TripRequestMsg` to the respective controller and can be picked up only by the driver that the controller has assigned to her, following a procedure described later in this document.
 
 The classes we use to model mobility services are depicted in the figure below. 
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/classes.png)
