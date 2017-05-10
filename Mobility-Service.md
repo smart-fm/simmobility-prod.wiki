@@ -42,7 +42,7 @@ While the driver performs her schedule, she notifies to the controller every tim
 
 For simplicity, for the moment, we assume that the controller only computes one TripProposition per TripRequest, it just computes one `Schedule`, the `User` always accepts the TripProposition and the Driver always accepts the ScheduleProposition.
 
-## Types of controollers
+## Types of controllers
 
 ### On Hail Taxi Controller
 As explained before, a `OnHailTaxiController` has the only function to authorize drivers to pick up users expressing requests to itself. The drivers joining this controller are free to pick up any of these users, wherever they are. They are also free to move in the road network as they want.
@@ -52,6 +52,9 @@ In this kind of service, the `Driver` is free to decide the path to reach the ne
 
 ### AMOD-controller
 Like the Uber-like service, except that the `Controller` decides the exact paths that the vehicle has to traverse.
+
+## Implementation in SimMobility
+![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/implementation.png)
 
 # Input-Output
 ## Output
