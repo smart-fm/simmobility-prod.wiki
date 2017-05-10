@@ -2,7 +2,7 @@ Figures can be modified from this [google folder](https://drive.google.com/drive
 
 
 
-# Introduction
+## Introduction
 A Mobility Service is a service provided by an organization (either public or private) satisfying trip requests from users. There may be different mobility services running in parallel, e.g. taxi service, Uber, Lyft, ..., each one associated with a `MobilityServiceController`. A single user may have access to different services at the same time and can choose on a trip-base. Actual trips are carried out by drivers. A driver may join different services at the same time and is thus able to receive communication from any of them. Note that, in case of Autonomous Cars (AVs), we assume that the driver is a robot. When a `MobilityServiceDriver` is created, she does nothing until she sends a `joinMsg` to one or more service controllers and receives the related confirmations.
 
 The basic function of the controller is to receive join and leave messages from drivers. The `OnHailTaxiController` only has this function, in fact just authorizing taxi drivers to operate in the streets and leaving them free to choose their pick-ups and drop-offs, the places where to cruise, etc. On the contrary, an `OnCallController` has richer functions. It receives `TripRequestMsg` by users, keeps them in a request queue and, periodically, decides a _schedule_ for a subset of drivers under its control, specifying the sequence of pickups and dropoffs. 
@@ -13,6 +13,9 @@ A `MobilityServiceUser` generates a `TripRequest` to a specified service, denote
 
 The classes we use to model mobility services are depicted in the figure below. 
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/classes.png)
+
+## Driver status
+![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/statespng)
 
 ## Interactions
 The sequence diagram below is an example of typical sequence of interactions between the entities specified so far.
