@@ -94,12 +94,16 @@ Run SimMobility from the *simmobility* directory:
 The output file of bus routes generation will be produced in Basic/routes.csv which is ready to replace and import into database.supply.pt_bus_routes table. 
 
 
-# Bus Routes Generation
-In SimMobility, bus routes will be generated based on "Shortest Path", the shortest path (segments) between two bus stops is computed. However, there are some cases which buses are not taking shortest routes in the real world. Therefore, we need Virtual Bus Stop for such cases. 
+# Computation of Bus Routes Generation
+In SimMobility, bus routes will be generated based on "Shortest Path", the shortest path (segments) between two bus stops is computed. However, there are some cases which buses are not taking shortest routes in the real world. Therefore, we need Virtual Bus Stop to correct the bus routes. 
 ## Virtual Bus Stop
-Virtual Bus Stop is the dummy bus stop which buses have to pass through (without boarding and alighting) and will be added into database.supply.bus_stop and pt_bus_stops in order to correct bus routes.
+Virtual Bus Stop is the dummy bus stop where buses have to pass through (without boarding and alighting) and will be added into database.supply.bus_stop and pt_bus_stops in order to correct bus routes.
 
-<a href="images/virtualbusstop.png"><img src="images/virtualbusstop.png" height="323" width="246"></a>
+For example, bus route 100_1:
+
+<a href="images/virtualbusstop.png"><img src="images/virtualbusstop_before.png" height="400" width="1204"></a>
+
+<a href="images/virtualbusstop.png"><img src="images/virtualbusstop_after.png" height="400" width="1204"></a>
 
 
 
