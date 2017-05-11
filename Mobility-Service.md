@@ -1,48 +1,63 @@
 Figures can be modified from this [google folder](https://drive.google.com/drive/folders/0B6ZsLaCJRtpfRWhpcDlEZEJzVEU?usp=sharing).
 
-# TODO in this document
-* Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us in this?**)
-* Try to be as compliant as possible to the previous Taxi controller draft
-* Not urgent
-   * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
 
-# CURRENT IMPLEMENTATION STATUS
-* Work in progress
-   * Akshay is refactoring the code to be compliant with this design document
-* Work accomplished
-   * Greedy controller is ready
-   * Akshay implemented [Ratti] controller algorithm. It handles sharing up to 2 travellers.
-* Work needed
-   * Travellers should be able to wait at the requesting node instead of escaping away toward taxi stands
-   * Taxi vehicles or drivers should not be created by the BusController
 
-# Introduction
-A Mobility Service is a service provided by an organization (either public or private) satisfying trip requests from users. There may be different mobility services running in parallel, e.g. taxi service, Uber, Lyft, ... A single user may have access to different services at the same time and can choose on a trip-base. Actual trips are carried out by drivers. A driver may join different services at the same time and is thus able to receive communication from any of them. Note that, in case of Autonomous Cars (AVs), we assume that the driver is a robot.
-Each service controller receives requests from users, keeps them in a request queue and, periodically, decides a _schedule_ for a subset of drivers under its control, specifying the sequence of pickups and dropoffs.
+## Introduction
+A Mobility Service is a service provided by an organization (either public or private) satisfying trip requests from users. There may be different mobility services running in parallel, e.g. taxi service, Uber, Lyft, ..., each one associated with a `MobilityServiceController`. A single user may have access to different services at the same time and can choose on a trip-base. Actual trips are carried out by drivers. A driver may join different services at the same time and is thus able to receive communication from any of them. Note that, in case of Autonomous Cars (AVs), we assume that the driver is a robot. When a `MobilityServiceDriver` is created, she does nothing until she sends a `joinMsg` to one or more service controllers and receives the related confirmations.
+
+The basic function of the controller is to receive join and leave messages from drivers. The `OnHailTaxiController` only has this function, in fact just authorizing taxi drivers to operate in the streets and leaving them free to choose their pick-ups and drop-offs, the places where to cruise, etc. On the contrary, an `OnCallController` has richer functions. It receives `TripRequestMsg` by users, keeps them in a request queue and, periodically, decides a _schedule_ for a subset of drivers under its control, specifying the sequence of pickups and dropoffs. 
+
+A `MobilityServiceUser` generates a `TripRequest` to a specified service, denoted with a `serviceId`. Only a `MobilityServiceDriver` who has joined that service can pick up this user. A trip request can be _expressed_ in two ways, depending on the `serviceId`:
+* If the service is of type `OnHailTaxi`, the user hails on the street and can be picked up by any driver joining that service
+* If the service is of type `OnCall`, the user sends a `TripRequestMsg` to the respective controller and can be picked up only by the driver that the controller has assigned to her, following a procedure described later in this document.
 
 The classes we use to model mobility services are depicted in the figure below. 
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/classes.png)
 
-# Interactions
-The sequence diagram below is an example of typical sequence of interactions between the entities specified so far.
+## Driver status
+A `MobilityServiceDriver` can be in one of the states depicted as blue rectangles in the figure below. A driver can pass from a state to another if a specific event, serving as trigger (red rectangles), occurs. With the trigger "?" I denote an event that we have still to define. Note that some triggers can occur only if certain conditions (yellow diamons) are met. For example, a driver in the state `drive to taxi stand and searching` can only `accept a schedule` if it is currently joining an OnCall service. Or, another example, when a driver completes a schedule, she can return to the `cruising and seraching` state only if she is currently joining an onHail service.
+![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/states.png)
+
+An explanation of the states follows:
+* `inactive`: the driver cannot do anything. This is the initial state after the driver is created in the simulation.
+* `cruising and searching`: the driver moves in the road network and is willing to pickup any user hailing on the street, subjected to the constraint that the request of the latter is directed to a service to which the driver is subscribed
+* `drive to taxi stand and searching`: the driver is moving toward the taxi stand and she is willing to pick up users, subject to the constraint above
+* `queueing at taxi stand and searching`: the driver is in the taxi stand, she does not move and she is willing to pick up, subject to the constraint above
+* `servicing hailer`: the driver is carrying a user to the destination node. In this state, she cannot pick up anyone else
+* `driving to shift`: the driver is finishing her work activity and she is driving toward the location in which the shift to another driver will happen. She cannot pickup anyone in this state.
+* `cruising only`: the driver moves into the road network, not willing to pick up anyone.
+* `waiting`: the driver is parked.
+* `scheduled`: a driver is performing a schedule she has previously accepted. In other words, she is performing what the controller has commanded, e.g. she is driving toward a pick-up or drop-off location. In this state, she may or may not carry users, subject to the constraint that the users cannot exceed the vehicle capacity.
+
+## Interaction with the controller
+The sequence diagram below is an example of typical sequence of interactions between the entities specified so far. Note that, in case of `OnHailTaxiController`, the interaction stops at the `confirm` to the `joinMsg`.
+
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/sequence.png)
-`MobilityServiceControllerManager` (or, briefly, `Manager`) (i) reads from the input (**DB or XML?**) the mobility services that must be instantiated, (ii) instantiate the relative `MobilityServiceController`s (or, briefly, `Controller`s) and (iii) keeps a `map` of the pointers to them vs. their identifiers. The meaning of the other classes will is specified in the following sections. Whenever a `MobilityServiceUser` (or, briefly `User`) is constructed in the simulation, she gets from the `Manager` a list of pointers to the `Controller`s to which that user has access (**How do we choose the subset of services that we want to make accessible to each `User`**?). Note that `Manager` is an pure simulation abstraction and it does not match any entity in reality. Indeed, in reality users already knows a list of services that they can access (they can browse the web, make a call on the phone, use an application to contact those services) and do not need any external entity that tells them. Moreover, there is no entity that "creates" services, as they are run by independent organizations.
+`MobilityServiceControllerManager` (i) reads from the input (**DB or XML?**) the mobility services that must be instantiated, (ii) instantiate the relative `MobilityServiceController`s and (iii) keeps a `map` of the pointers to them vs. their identifiers. Whenever a `MobilityServiceUser` is constructed in the simulation, she gets from the Manager a list of pointers to the Controllers to which that user has access. Note that Manager is an pure simulation abstraction and it does not match any entity in reality. Indeed, in reality users already knows a list of services that they can access (they can browse the web, make a call on the phone, use an application to contact those services) and do not need any external entity that tells them. Moreover, there is no entity that "creates" services, as they are run by independent organizations.
 
-Each `MobilityServiceDriver` (or, simply, `Driver`) chooses (**from where do we take this information?**) with which service she wants to work. At any moment, she can send a `joinMsg` or `leaveMsg` to the different controllers. If she is currently joining a certain service, she will receive the `schedulePropositionMsg`s from the respective controller. 
+Each `MobilityServiceDriver` chooses for which service she wants to work. At any moment, she can send a `joinMsg` or `leaveMsg` to the different controllers. If she is currently joining a OnCall service, she will receive the `schedulePropositionMsg`s from the respective controller. 
 
-`User`s send `TripRequestMsg`s to different controllers, which keep those in a pending list. Every `scheduleComputationPeriod`, a `Controller` calls on itself `satisfyRequests()`, which retrieves the position of all the Drivers and calls `computeSchedules()`, which computes a list of `Schedule`s. Note that, while `satisfyRequests()` does the same operations for all the controllers, `computeSchedules()` is an algorithm that is specific of the kind of service (this is why it is `abstract`). A schedule defines the sequence of operations the `Controller` wants the `Driver` to perform, e.g., moving from a node to another (either leaving to the `Driver` the freedom to choose the path or specifying it), stopping at a certain node to recharge energy, to have a break or to pick `User`s up or drop them off. Based on the computed schedules, the driver generates `TripProposition`s to the `User`s, specifying the exact pick up and drop-off location, a time window in which the `User` must wait at the origin location to be picked up, a time window in which she is expected to arrive to the drop-off location and a price. A `User` may accept one of the propositions or decline all. In case it accepts, the controller selects a `Driver` and a `Schedule`, among the precomputed ones, to satisfy the selected trip proposition. Then, the controller sends this Schedule to the Driver. The `Driver` evaluates the `Schedule` and can accept or refuse. If it accepts, the Driver starts to obey to the schedule. Otherwise, the controller must find another schedule to satisfy the proposed trip.
+Users can send `TripRequestMsg`s to different OnCall controllers, which keep these requests in a pending list. Every `scheduleComputationPeriod`, an `OnCallController` calls on itself `satisfyRequests()`, which retrieves the position of all the Drivers and calls `computeSchedules()`, which computes a list of `Schedules`. Note that, while `satisfyRequests()` does the same operations for all the OnCall controllers, `computeSchedules()` is an algorithm that is specific of the kind of service (this is why it is `abstract`). A schedule defines the sequence of operations the Controller wants its drivers to perform, e.g., moving from a node to another (either leaving to the `Driver` the freedom to choose the path or specifying it), stopping at a certain node to recharge energy, to have a break or to pick `OnCallMobilityServiceUsers` up or drop them off. Based on the computed schedules, the controller generates `TripProposition`s to the users, specifying the exact pick up and drop-off location, a time window in which the user must wait at the origin location to be picked up, a time window in which she is expected to arrive to the drop-off location and a price. A `OnCallMobilityServiceUser` may accept one of the propositions or decline all. In case it accepts, the controller selects a `OnCallMobilityServiceDriver` and a `Schedule`, among the precomputed ones, to satisfy the selected trip proposition. Then, the controller sends this Schedule to the Driver. The `OnCallMobilityServiceDriver` evaluates the `Schedule` and can accept or refuse. If it accepts, the driver starts to obey to the schedule. Otherwise, the controller must find another schedule to satisfy the proposed trip.
+While the driver performs her schedule, she notifies to the controller every time she drops off a user.
 
-# Types of service
-For simplicity, for the moment, we assume that the controller only computes one TripProposition per TripReques, it just computes one `Schedule`, the `User` always accepts the TripProposition and the Driver always accepts the ScheduleProposition.
+For simplicity, for the moment, we assume that the controller only computes one TripProposition per TripRequest, it just computes one `Schedule`, the `User` always accepts the TripProposition and the Driver always accepts the ScheduleProposition.
 
-## Taxi
-The schedules of a taxi service are constrained to be an alternating sequence of `ScheduledPickUp` and `SchedulingDropOff` and these operations can only concern one `TripRequest` at a time, i.e. no sharing is possible (**how to model the situation when I am with my friends and we decide to take a taxi together?**). The `Driver` is free to decide the path to reach the pick up location from its current one, the drop off location and what to do between a drop-off and the next pick-up.
+## Types of controllers
 
-## Uber-like
-In this kind of service, a `ScheduledPickUp` may concern more than one `User` at the time. The same applies for the `ScheduledDropOff`. Moreover, we can have one or more `ScheduledPickUp` in sequence. The `Driver` still decides her paths and what to do when empty (**Is it true**).
+### On Hail Taxi Controller
+As explained before, a `OnHailTaxiController` has the only function to authorize drivers to pick up users expressing requests to itself. The drivers joining this controller are free to pick up any of these users, wherever they are. They are also free to move in the road network as they want.
 
-## AMOD-controller
+### Uber-like
+In this kind of service, the `Driver` is free to decide the path to reach the next pick up location from its current one, the drop off location and what to do, e.g. where to cruise, in case no passengers are in. The schedules of a Uber-like service are a sequence of `ScheduledPickUps` and `SchedulingDropOffs`. In general, the same `SchedulePickup` may concern more than one user. The same applies to a `ScheduledDropOffs`. In general, more than one user can be in the vehicle at any moment, as long as the capacity of the vehicle is not exceeded. The parameter `maxSharing` of the controller determines the maximum number of people that can be present at a moment, subject in any case to the maximum capacity of the vehicle. If a controller has `maxSharing=1`, then no sharing is possible and a pickup up can only be followed by a drop-off (and not another pickup). In this case, the service represent an on-call taxi service (**how to model the situation when I am with my friends and we decide to take a taxi together?**). `GreedyTaxiController` is a particular type of UberLikeController , with `maxSharing=1` and `computeSchedules()` is a simple greedy algorithm to assign drivers to requests. `RattiController` is another particular type, in which `maxSharing=2` and `computeSchedules()` is based on [Ratti].
+
+### AMOD-controller
 Like the Uber-like service, except that the `Controller` decides the exact paths that the vehicle has to traverse.
+
+## Implementation in SimMobility
+In MidTerm, `Drivers` should be created by `MT_PersonLoader`, instantiated in `performMainSupply()`.
+In ShortTerm, `Drivers` should be created in the function `loadAgentsInOrder(..)`.
+
+![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/implementation.png)
 
 # Input-Output
 ## Output
@@ -67,3 +82,10 @@ At the end of the simulation we will find a `mobilityService.csv` with a row for
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
+
+
+# TODO in this document
+* Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us in this?**)
+* Try to be as compliant as possible to the previous Taxi controller draft
+* Not urgent
+   * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
