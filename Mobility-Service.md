@@ -97,3 +97,11 @@ At the end of the simulation we will find a `mobilityService.csv` with a row for
 * Try to be as compliant as possible to the previous Taxi controller draft
 * Not urgent
    * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
+
+ **Comments:**
+* from kakali: 
+Thanks @andrea.araldo ya the logic is much cleaner now. I have few comments:
+
+1. Drive to Taxi stand is a specific state in the Taxi document and I understand you merged it with “waiting” activity. So the “?” in 'free box' will determine the behaviour whether the Taxi driver will “continue to cruise” or “will go to a taxi stand” or "accept a on-call request" right? @bathen need to confirm if her model is taking care of all these actions.
+
+2. "?" in the 'free box' is actually the behavioral component of the different service controller and will determine if the "cruising" state is only cruising/cruising and searching/drive towards the taxi stand/break. So may be in the next step we can blow up this "?" and design the behaviour.
