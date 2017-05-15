@@ -10,7 +10,9 @@ The SimMobility mid-term architecture comprises three interconnecting components
 Pre-day consists of models that predict if an individual will travel or not to models that predicts the mode chosen by an individual choses for an intermediate stop. 
 
 **Binary model to predict if an individual travels or not (dpb.lua)**
-A binary logit model predicts if an individual will travel or not. The utility is expressed as a function of alternative-specific variable (cons_travel), characteristics of the individual (employment type,age, adult gender/children, household composition, personal income, work at home_travel, two plus_car, one_car,motorcycle availability, logsums from the binary model for tour). More details can be found in the lua file (dpb.lua).
+A binary logit model predicts if an individual will travel or not. The utility is expressed as a function of alternative-specific variable (cons_travel), characteristics of the individual (employment type,age, adult gender/children, household composition, personal income, work at home_travel, two plus_car, one_car,motorcycle availability, logsums from the binary model for tour). More details can be found in the lua file (dpb.lua) and in the technical report for the Day Pattern Model
+***
+
 
 **Model to predict the number of tours (dpt.lua)**
 A Multinomial Logit model predicts the number of tours. A tour can be simple (work, education, shopping and others), or complex (work and shopping; work and others; education and shopping; education and others; shopping and others; work, education and shopping; education, shopping and others). 
