@@ -86,7 +86,7 @@ At the end of the simulation we will find a `mobilityService.csv` with a row for
 * actual destination location
 * request processed timestamp: the first time that the controller reads this request from its request queue
 * actual pick up time
-* actual droop off time
+* actual drop off time
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
