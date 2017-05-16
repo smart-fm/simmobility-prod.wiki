@@ -67,6 +67,8 @@ In ShortTerm, `Drivers` should be created in the function `loadAgentsInOrder(..)
 
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/implementation.png)
 
+![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/controller_implementation)
+
 # Input-Output
 ## Output
 At the end of the simulation we will find a `mobilityService.csv` with a row for each trip request with the following columns (**@Akshay, if some of them are not needed, please tell me. If some of them are not used now to get your result, you do not need to compute them, just write am empty field, like `, ,` at their place**):
