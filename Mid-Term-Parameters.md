@@ -7,25 +7,30 @@ The mid-term (day-to-day) simulator handles transportation demand for passengers
 The SimMobility mid-term architecture comprises three interconnecting components, namely the **Pre-day**, **Within-day** and **supply** simulators. Models within these simulators are developed utilizing the various datasets from Singapore. Pre-day simulator is responsible for generating the day activity schedule, modelling and simulating individual daily activity travel pattern using 22 models. Within-Day simulator simulates departure times and the route choice behavior incorporating en-route decisions (re-scheduling). Supply simulator takes care of network attributes and supply system in relation to both public and private transport. SimMobilityMT is an open source framework and aims to simulate millions of agents for a large network, which requires very high computing capabilities. Developed in C++, the performance improvements rely on parallel processing and distributed computing through boost threads and boost mpi, respectively. A lightweight, embeddable scripting language LUA is used for model specification. PostgresSQL database is used to store relational data.
 
 ### Pre-day Models
-Pre-day consists of models that predict if an individual will travel or not to models that predicts the mode chosen by an individual choses for an intermediate stop. 
+ 
+**Day Pattern level**
+More details can be found in the the ***Technical Report for Day Pattern Model.***
+
 
 **Binary model to predict if an individual travels or not (dpb.lua)**
-A binary logit model predicts if an individual will travel or not. The utility is expressed as a function of alternative-specific variable (cons_travel), characteristics of the individual (employment type,age, adult gender/children, household composition, personal income, work at home_travel, two plus_car, one_car,motorcycle availability, logsums from the binary model for tour). More details can be found in the lua file (dpb.lua), and in the ***Technical Report for Day Pattern Model.***
+A binary logit model predicts if an individual will travel or not. The utility is expressed as a function of alternative-specific variable (cons_travel), characteristics of the individual (employment type,age, adult gender/children, household composition, personal income, work at home_travel, two plus_car, one_car,motorcycle availability, logsums from the binary model for tour). More details can be found in the lua file (dpb.lua).
 
 
 **Model to predict the number of tours (dpt.lua)**
 A Multinomial Logit model predicts the number of tours. A tour can be simple (work, education, shopping and others), or complex (work and shopping; work and others; education and shopping; education and others; shopping and others; work, education and shopping; education, shopping and others). 
 
-The utility expression is expressed as a function of alternative-specific constants, combination of constants, person type based on employment for alternatives, age groups of adults, adult gender per children, household composition, personal income, work at home,  zero car ownership, single car ownership, two or more cars ownership, availability of a motorcycle, constants for single tour, two tours and three tours, and logsums. Details about the specification of the model, utility equation and coefficients can be found in dpt.lua, and in the ***Technical Report for Exact Number of Tour Model.***
-
+The utility expression is expressed as a function of alternative-specific constants, combination of constants, person type based on employment for alternatives, age groups of adults, adult gender per children, household composition, personal income, work at home,  zero car ownership, single car ownership, two or more cars ownership, availability of a motorcycle, constants for single tour, two tours and three tours, and logsums. Details about the specification of the model, utility equation and coefficients can be found in dpt.lua. 
 
 **Model to predict the exact number of stops (dps.lua)**
 This day pattern model that predicts the exact number of stops was also estimated using Multinomial Logit model. The choice of an individual making a tour with no stop, single stop (work, education, shopping and others), multiple stops (work and shopping; work and others; education and shopping; education and others; shopping and others). 
 
 Alternative-specific stop constants, person type, adult age group, adult gender/children, household composition, personal income, work at home, zero car, one car, two or more cars, availability of motorcycle availability, logsums and combination constants are part of the utility equation for the different alternatives. More details could be found in dps.lua.
 
+**Tour Level Model
+Please refer to the ***Technical Report for Exact Number of Tour Model.***
+
 **Model for exact number of tours for education (nte.lua)**
-The logit model used predicts the exact number of tours. The alternatives considered are 1 and 2. We consider alternative-specific coefficients for employment type, age, adults by gender per child, household composition, personal income, work at home, availability of car, availability of motorcycles and constant for education. Please refer to nte.lua, and the ***Technical Report for Exact Number of Tour Model.***
+The logit model used predicts the exact number of tours. The alternatives considered are 1 and 2. We consider alternative-specific coefficients for employment type, age, adults by gender per child, household composition, personal income, work at home, availability of car, availability of motorcycles and constant for education. Please refer to nte.lua.
 
 
 **Model for exact number of tours for other activites (nto.lua)**
@@ -43,22 +48,50 @@ This binary logit model predicts if an individual will pursue one or two tours f
 
 Number of adults by gender per child, work at home, availability of car, motorcycle, logsum and alternative-specific constants are included in the utility equation. Please refer to ntw.lua for more details.
 
-**Model for mode and destination choice for work-based tour (stmd.lua)**
-Multinomial logit model is used to predict the combined choice of mode and destination for a work-based tour. The choices available will depend on the number of modes and destinations available. For example, for 'n' modes and 'm' destinations, the number of alternatives will be 'n * m'.
+**Usual/Unusual work place (tuw.lua)**
+Please refer to the ***Technical Report for Binary Choice Between Usual and Unusual Work Location*** for more details.
 
-Alternative-specific coefficients for cost, travel time, log term for the size, mode used for the work tour and alternative-specific constant are used in the utility equation. Please refer to stmd.lua, and the ***Technical Report for   Mode Choice for Work Tour to Usual Location*** for more details.
+**Mode choice for education tour (usual location) (tme.lua)**
+Please refer to the ***Technical Report for Mode Choice for Education Tour*** for more details.
 
+**Mode choice for work tour to usual location (tmw.lua)**
+Please refer to the ***Technical Report for Mode Choice for Work Tour to Usual Location*** for more details.
+
+**Mode and destination choice for work tour to unusual location (tmdw.lua)**
+Please refer to the ***Technical Report for Mode and Destination Choice for Work Tour to Unusual Location*** for more details.
+
+
+**Mode and destination choice for shopping tour (tmds.lua)**
 
 **Model for predicting the mode and destination choice for other tours (tmdo.lua)**
 Multinomial logit model predict the combined choice of mode and destination choice for other tours. The choice set includes n (modes) * m (destinations) = n * m alternatives. 
 
-Variables included in the specification can be divided in two categories, the first including the personal (gender) and household demographic variables (zero cars, one of more cars, two or more cars, three or more cars) and the second including the destination and the mode to destination (travel cost, travel time, central business district, distance, alternative-specific constants). Purpose-specific size (log_size) variables derived from land-use characteristics are included in the model, as attractiveness of the zone. Please refer to tmdo.lua, and the ***Technical Report for Mode/Destination Choice for Work Tour to Unusual Location*** for more details.
+Variables included in the specification can be divided in two categories, the first including the personal (gender) and household demographic variables (zero cars, one of more cars, two or more cars, three or more cars) and the second including the destination and the mode to destination (travel cost, travel time, central business district, distance, alternative-specific constants). Purpose-specific size (log_size) variables derived from land-use characteristics are included in the model, as attractiveness of the zone. Please refer to tmdo.lua.
+
+*Work-based sub-tours**
+
+**Work-based sub-tour generation tws.lua**
+
+**Model for mode and destination choice for work-based tour (stmd.lua)**
+Multinomial logit model is used to predict the combined choice of mode and destination for a work-based tour. The choices available will depend on the number of modes and destinations available. For example, for 'n' modes and 'm' destinations, the number of alternatives will be 'n * m'.
+
+Alternative-specific coefficients for cost, travel time, log term for the size, mode used for the work tour and alternative-specific constant are used in the utility equation. Please refer to stmd.lua.
 
 **Model for tour time-of-day for other tours (sttd.lua)**
 Tour time-of-day model for other tours single model, that predicts the choice of the 30 minute time window for pursuing the tour. 48 30-minute time blocks are considered. Multinomial logit model is used for predicting it. 
 
 Utility equations are expressed as functions of trigonometric functions and constants. Please refer to sttd.lua
 
+**Tour time of day**
+
+**Tour time of day for education tour (ttde.lua)**
+**Tour time of day for other tour (ttdo.lua)**
+**Tour time of day for work tour (ttdw.lua)**
+Please refer to the ***Technical Report for Tour Time Of Day Model for Work Tour*** for more details.
+
+
+
+**Intermediate Stop Level
 
 **Model for intermediate stop generation (isg.lua)**
 A multinomial logit model that predicts if an individual will pursue an intermediate stop for work, education, shopping, others or no intermediate stop at all.
