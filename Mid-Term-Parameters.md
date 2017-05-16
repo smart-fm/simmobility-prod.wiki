@@ -10,7 +10,7 @@ The SimMobility mid-term architecture comprises three interconnecting components
  
 **Day Pattern level**
 
-More details can be found in the the ***Technical Report for Day Pattern Model.***
+The pattern choice is a function of many types of household characteristics and personal demographic variables. It predict the occurrence of tours and intermediate stops. The occurrence is expressed as a binary variable (0 or 1+). Noticed that this model is the very first model of benchmark models, the only available information is personal and household characteristics.More details can be found in the the ***Technical Report for Day Pattern Model.***
 
 
 **Binary model to predict if an individual travels or not (dpb.lua)**
@@ -32,7 +32,8 @@ Alternative-specific stop constants, person type, adult age group, adult gender/
 
 **Tour Level Model
 
-Please refer to the ***Technical Report for Exact Number of Tour Model.***
+The exact number of tour models will predict the exact number of tour for each of the tour purposes that has value 1 as predicted by day pattern model. There are four models in this section (work tour, education tour, shopping tour and
+other tour).Please refer to the ***Technical Report for Exact Number of Tour Model.***
 
 **Model for exact number of tours for education (nte.lua)**
 
@@ -59,19 +60,20 @@ Number of adults by gender per child, work at home, availability of car, motorcy
 
 **Usual/Unusual work place (tuw.lua)**
 
-Please refer to the ***Technical Report for Binary Choice Between Usual and Unusual Work Location*** for more details.
+This model will predicate whether an agent with an usual work location will go to usual work location or not for a particular work tour. It should be noted this choice is only for those that has a fixed work location. For those with out
+fixed work location, the choice is not necessary. The result of this model will determine if it is necessary to predicate work tour location. Please refer to the ***Technical Report for Binary Choice Between Usual and Unusual Work Location*** for more details.
 
 **Mode choice for education tour (usual location) (tme.lua)**
 
-Please refer to the ***Technical Report for Mode Choice for Education Tour*** for more details.
+This model will predict the mode choice for education tour. Education tour can only be conducted by full time student (we have such constrains in day pattern model) and the destination has been given. It is only necessary to predict the mode. Please refer to the ***Technical Report for Mode Choice for Education Tour*** for more details.
 
 **Mode choice for work tour to usual location (tmw.lua)**
 
-Please refer to the ***Technical Report for Mode Choice for Work Tour to Usual Location*** for more details.
+This model will predict the mode choice for work tour to usual location. For each tour, we need to determine the mode and destination of it. Some agents has fixed or usual work location. Model 2.1 whether these agents will go to the usual location or not. If they go to usual location, then only the mode need to be predicted. That’s when this model comes into action. Please refer to the ***Technical Report for Mode Choice for Work Tour to Usual Location*** for more details.
 
 **Mode and destination choice for work tour to unusual location (tmdw.lua)**
 
-Please refer to the ***Technical Report for Mode and Destination Choice for Work Tour to Unusual Location*** for more details.
+This model will predict both mode and destination for work tours to unusual location. Basically Mode/Destination Choice model for work tour to unusual location, shopping tour, and other tour have the same specification and variables.Please refer to the ***Technical Report for Mode and Destination Choice for Work Tour to Unusual Location*** for more details.
 
 
 **Mode and destination choice for shopping tour (tmds.lua)**
@@ -82,7 +84,7 @@ Multinomial logit model predict the combined choice of mode and destination choi
 
 Variables included in the specification can be divided in two categories, the first including the personal (gender) and household demographic variables (zero cars, one of more cars, two or more cars, three or more cars) and the second including the destination and the mode to destination (travel cost, travel time, central business district, distance, alternative-specific constants). Purpose-specific size (log_size) variables derived from land-use characteristics are included in the model, as attractiveness of the zone. Please refer to tmdo.lua.
 
-*Work-based sub-tours**
+**Work-based sub-tours**
 
 **Work-based sub-tour generation tws.lua**
 
@@ -106,8 +108,7 @@ Utility equations are expressed as functions of trigonometric functions and cons
 
 **Tour time of day for work tour (ttdw.lua)**
 
-Please refer to the ***Technical Report for Tour Time Of Day Model for Work Tour*** for more details.
-
+Time of day model at tour level jointly predicts the arrival time and departure time for primary activity in a tour. To model time of day choice in the context of discrete choice model, time is divided into blocks. Please refer to the ***Technical Report for Tour Time Of Day Model for Work Tour*** for more details.
 
 
 **Intermediate Stop Level
