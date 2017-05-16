@@ -74,6 +74,7 @@ The interactions between SimMobility and Mobility Services are as depicted below
 __@AA: Could the ConfigLoader just load MobilityServiceControllerManager and it will take the responsability to initialize MobilityServiceController?__
 
 ## TODO:
+* For the moment drivers are not compliant with what stated in the section "Driver Status", in that by default, they are OnHail drivers, while they should behave as OnHail drivers ONLY if they subscribed to the OnHail Service Controller.
 * We need the implementation to work without taxi stands
 * The BusController should not create drivers
 * Think what is done in Kasha's branch: fleet rebalancing, fleet creation, management of the stations, ...
