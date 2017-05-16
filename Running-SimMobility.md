@@ -38,7 +38,7 @@ To run SimMobility ST or MT in HPC follow the steps:
          > Note: This will always set up the master branch. 
            If you need to use a different branch, you can do: `git checkout <branch-name>`  
 
-   2.3. Create a new folder named Release using `$ mkdir Release`  
+   2.3. Create a new folder named Release (under \dev\Basic folder) using `$ mkdir Release`  
    2.4. Change the current directory to the newly created direcotry using `$ cd Release`  
    2.5. Execute the command:    
         `cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=OFF -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF`  
