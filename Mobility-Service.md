@@ -114,3 +114,15 @@ Thanks @andrea.araldo ya the logic is much cleaner now. I have few comments:
 1. Drive to Taxi stand is a specific state in the Taxi document and I understand you merged it with “waiting” activity. So the “?” in 'free box' will determine the behaviour whether the Taxi driver will “continue to cruise” or “will go to a taxi stand” or "accept a on-call request" right? @bathen need to confirm if her model is taking care of all these actions.
 
 2. "?" in the 'free box' is actually the behavioral component of the different service controller and will determine if the "cruising" state is only cruising/cruising and searching/drive towards the taxi stand/break. So may be in the next step we can blow up this "?" and design the behaviour.
+
+## What is in Kasha's branch
+* The number of vehicles created is fixed: `nvehs`, read by `int nvehs =  amodConfig.get("amod.num_vehicles", 0);` in `short/entitities/amodController/AMODController.cpp`
+* Two requests-to-matching are available: Greedy matching algo (already implemented by Akshay) and ASSIGNMENT, which computes the solution of the optimization with a solver (infeasible in any case if we want to do sharing)
+* Demand Estimation
+* Fleet rebalancing: vehicles are moved between stations based on the demand estimation: solved with a solver
+* Sharing is not implemented
+* Each vehicle belongs at any moment to a station. Customers are also assigned to stations. Why?
+
+`ManagerMatchRebalance` already reviewed
+
+setCostFactors, amod::SimpleDemandEstimator, useCurrentQueueForEstimation, loadBookingsHistFromFile,
