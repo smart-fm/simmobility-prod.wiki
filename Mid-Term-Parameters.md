@@ -86,7 +86,7 @@ Variables included in the specification can be divided in two categories, the fi
 
 **Work-based sub-tours**
 
-**Work-based sub-tour generation tws.lua**
+**Work-based sub-tour generation (tws.lua)**
 
 **Model for mode and destination choice for work-based tour (stmd.lua)**
 
@@ -111,7 +111,7 @@ Utility equations are expressed as functions of trigonometric functions and cons
 Time of day model at tour level jointly predicts the arrival time and departure time for primary activity in a tour. To model time of day choice in the context of discrete choice model, time is divided into blocks. Please refer to the ***Technical Report for Tour Time Of Day Model for Work Tour*** for more details.
 
 
-**Intermediate Stop Level
+**Intermediate Stop Level**
 
 **Model for intermediate stop generation (isg.lua)**
 
