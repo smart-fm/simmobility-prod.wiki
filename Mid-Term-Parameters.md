@@ -8,7 +8,7 @@ The SimMobility mid-term architecture comprises three interconnecting components
 
 ### Pre-day Models
  
-**Day Pattern level**
+**Day Pattern level***
 More details can be found in the the ***Technical Report for Day Pattern Model.***
 
 
