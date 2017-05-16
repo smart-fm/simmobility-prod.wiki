@@ -76,6 +76,10 @@ __@AA: Could the ConfigLoader just load MobilityServiceControllerManager and it 
 ## TODO:
 * We need the implementation to work without taxi stands
 * The BusController should not create drivers
+* Think what is done in Kasha's branch: fleet rebalancing, fleet creation, management of the stations, ...
+* Not urgent
+   * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
+
 
 # Input-Output
 ## Output
@@ -101,12 +105,6 @@ At the end of the simulation we will find a `mobilityService.csv` with a row for
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
 
-
-# TODO in this document
-* Understand what `User` and  `Driver` are in Mid and Short term. (**@Ravi, can you help us in this?**)
-* Try to be as compliant as possible to the previous Taxi controller draft
-* Not urgent
-   * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
 
  **Comments:**
 * from kakali: 
