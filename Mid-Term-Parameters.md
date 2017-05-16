@@ -30,7 +30,7 @@ This day pattern model that predicts the exact number of stops was also estimate
 
 Alternative-specific stop constants, person type, adult age group, adult gender/children, household composition, personal income, work at home, zero car, one car, two or more cars, availability of motorcycle availability, logsums and combination constants are part of the utility equation for the different alternatives. More details could be found in dps.lua.
 
-**Tour Level Model
+**Tour Level Models**
 
 The exact number of tour models will predict the exact number of tour for each of the tour purposes that has value 1 as predicted by day pattern model. There are four models in this section (work tour, education tour, shopping tour and
 other tour).Please refer to the ***Technical Report for Exact Number of Tour Model.***
