@@ -67,6 +67,8 @@ In ShortTerm, `Drivers` should be created in the function `loadAgentsInOrder(..)
 
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/implementation.png)
 
+The interactions between SimMobility and Mobility Services are as depicted below.
+
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/controller_implementation.png)
 
 # Input-Output
