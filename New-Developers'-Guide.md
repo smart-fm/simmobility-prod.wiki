@@ -299,8 +299,25 @@ mv <path_of_libjsoncpp>/libjsoncpp.a <path_of_libjsoncpp>/libjsoncpp.a.bak
 Of course, `<path_of_libjsoncpp>` changes from machine to machine, but it should look like `/usr/lib/x86_64-linux-gnu/`.
 Check that the file `<path_of_libjsoncpp>/libjsoncpp.so`, which is the shared library of `libjsoncpp`, has been correctly created. The steps above serve to force our compilation to use this shared library instead of the static version `libjsoncpp.a`. Launch again `cmake`. If the library `libjsoncpp` is still not found, modify `CMakeList.txt`, adding the line `set(JSONCPP_LIBRARY "<path_of_libjsoncpp>/libjsoncpp.so")` right before `LIST(APPEND LibraryList ${JSONCPP_LIBRARY})`. After you successfully run `cmake`, repeat all the passages explained in this section.
 
+### Building a static binary from the terminal
 
+  1. Open CMakeLists.txt found in simmobility/dev/basic
+  2. Change the BUILD_STATIC option to ON as shown below:
+```bash
+         option(BUILD_STATIC "If true, SimMobility is built in static mode." ON)
+```
+  3. Regenerate the cmake files with the following command:
+        
+```bash
+cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=ON -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=ON -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF
+```
 
+Note that the above cmake command will compute the short-term, mid-term and long-term binaries. If you only need one of these binaries, set the appropriate flags to true or false as needed.
+  
+   4. Compile the binaries with this command below:
+```bash
+      make -j6
+```
 
 ### Compiling from Eclipse
 You can build SimMobility in Eclipse --specifically the Eclipse CDT. 
