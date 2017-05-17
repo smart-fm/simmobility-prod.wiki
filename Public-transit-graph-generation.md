@@ -13,7 +13,7 @@ The **edge set** which connects pairs of these vertices can be categorized into 
 * **rail edge:** If a train-line serves station _c_ and then eventually station _d_, there is an edge (c,d) in the edge set representing this train-line
 * **walk edge:** There is a walk edge connecting each node vertex to each bus-stop or train-stop vertex (and vice-versa) if the distance between the node and the PT stop is "walkable". These walk edges would represent the access and egress trips of PT paths. Similarly, there is a walk edge between every pair of PT (bus or train) stops that are at a "walkable" distance from one-another. These walk edges would represent the walk-transfers between those stops.   
 
-The full details of how the graph is constructed is explained [here] (https://github.com/smart-fm/simmobility/wiki/Public-Route-Choice-modeling). We have a [program] (https://drive.google.com/folderview?id=0B3DGIMFTIkyOYTkzMlA3U0NNRlk&usp=sharing), written in [R] (https://www.r-project.org/), to build this PT graph. This page explains the inputs and outputs of the program and the steps to run this program. 
+The full details of how the graph is constructed is explained [here] (https://github.com/smart-fm/simmobility/wiki/Public-Route-Choice-modeling). We have a R script, written in [R] (https://www.r-project.org/), to build this PT graph. This page explains the inputs and outputs of the program and the steps to run this program. 
 
 ## inputs
 The R program takes 5 CSV files as inputs.
@@ -76,7 +76,10 @@ This section gives the steps to execute the R program.
 
 `sudo su - -c "R -e \"install.packages('data.table', repos='http://cran.rstudio.com/')\""`
 
-3. Download the R program and sample inputs from this [link] (https://drive.google.com/folderview?id=0B3DGIMFTIkyOYTkzMlA3U0NNRlk&usp=sharing). The _R files_ directory contains the source code for the program. A few sample input directories are also provided for reference.  
+3. Download the R program and sample inputs from the links below. The _R files_ directory contains the source code for the program. A few sample input directories are also provided for reference.  
+   [R script - generate Public Transit With Bus and Train Service](https://drive.google.com/folderview?id=0B3DGIMFTIkyOYTkzMlA3U0NNRlk&usp=sharing)
+   
+   [R script - generate Public Transit without Train Service](https://drive.google.com/open?id=0B6a4SnpaHgxhempSaXVPQmo2YTQ)
 
 4. Create a new directory with name as today's date in _ddmmmyy_ format. The input directory must be in the same level as the _R files_ directory. The name of the folder can actually be anything. However, we recommend the date format so that we can keep track of when the graph was generated.   
 
