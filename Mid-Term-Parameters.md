@@ -6,7 +6,7 @@ The mid-term (day-to-day) simulator handles transportation demand for passengers
 
 The SimMobility mid-term architecture comprises three interconnecting components, namely the **Pre-day**, **Within-day** and **supply** simulators. Models within these simulators are developed utilizing the various datasets from Singapore. Pre-day simulator is responsible for generating the day activity schedule, modelling and simulating individual daily activity travel pattern using 22 models. Within-Day simulator simulates departure times and the route choice behavior incorporating en-route decisions (re-scheduling). Supply simulator takes care of network attributes and supply system in relation to both public and private transport. SimMobilityMT is an open source framework and aims to simulate millions of agents for a large network, which requires very high computing capabilities. Developed in C++, the performance improvements rely on parallel processing and distributed computing through boost threads and boost mpi, respectively. A lightweight, embeddable scripting language LUA is used for model specification. 
 
-<a href="images/lua.jpg"><img src="images/lua.jpg" height="300" width="800"></a>
+<a href="images/lua.jpg"><img src="images/lua.jpg" height="500" width="800"></a>
 
 
 
@@ -15,7 +15,7 @@ The SimMobility mid-term architecture comprises three interconnecting components
  
 **Day Pattern level**
 
-The pattern choice is a function of many types of household characteristics and personal demographic variables. It predict the occurrence of tours and intermediate stops. The occurrence is expressed as a binary variable (0 or 1+). Noticed that this model is the very first model of benchmark models, the only available information is personal and household characteristics.More details can be found in the the ***Technical Report for Day Pattern Model.***
+The pattern choice is a function of many types of household characteristics and personal demographic variables. It predict the occurrence of tours and intermediate stops. The occurrence is expressed as a binary variable (0 or 1+). Noticed that this model is the very first model of benchmark models, the only available information is personal and household characteristics.More details can be found in the the ***Technical Report for Day Pattern Model.***(https://github.com/smart-fm/simmobility/wiki/specification_memo_dpd.pdf)
 
 
 **Binary model to predict if an individual travels or not (dpb.lua)**
