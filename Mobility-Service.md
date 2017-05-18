@@ -75,8 +75,9 @@ __@AA: Could the ConfigLoader just load MobilityServiceControllerManager and it 
 
 ## TODO:
 * For the moment drivers are not compliant with what stated in the section "Driver Status", in that by default, they are OnHail drivers, while they should behave as OnHail drivers ONLY if they subscribed to the OnHail Service Controller.
+* Taxi drivers currently cannot pick up multiple passengers on a trip (e.g., for ride sharing)
 * We need the implementation to work without taxi stands
-* The BusController should not create drivers
+* The BusController should not create taxi drivers
 * Think what is done in Kasha's branch: fleet rebalancing, fleet creation, management of the stations, ...
 * Not urgent
    * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
