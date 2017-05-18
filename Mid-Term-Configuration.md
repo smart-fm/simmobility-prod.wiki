@@ -1,8 +1,8 @@
  
 **Simrun_MidTerm.xml** is a configuration file specific to mid-term. This file allows users to configure  
-- Database from which the network is to be loaded
-- Names of database functions (stored procedures) through which the various components of the network is to be loaded 
-- Pre-day, within-day and supply model specific parameters
+- Database from which the network is loaded
+- Names of database functions (stored procedures) through which the various components of the network are loaded 
+- [Pre-day, within-day and supply model] (Mid-Term-Parameters) specific parameters
    
 ### run mode
 The first configuration is to specify the run-mode for mid-term.
@@ -64,7 +64,7 @@ The next section of the file contains groupings of the stored procedures that ar
 </db_proc_groups>    
 ```     
 ### databases
-In the `system` section, the databases holding the road network and population data. A sample is below.
+In the `system` section, the databases holding the road network and population data are specified. A sample is below.
 ```xml
 <system>
     <network_database database="dbid_from_simulation_xml" credentials="cred_id_from_simulation_xml" proc_map="proc_map_id_from_db_proc_groups"/>
@@ -75,9 +75,9 @@ In the `system` section, the databases holding the road network and population d
     </generic_props>
 </system>
 ```     
-As shown in the snippet above, the unique identifiers for the database connection parameters and corresponding credentials need to be mentioned here.  
-* `network_database` should point to the database where the road network, demand, pathsets and other pertinent data are stored. The `proc_map` attribute must point to a valid proc_map id from the `db_proc_groups` section of the same configuration file.  
-* `population_database` points to the database which hosts the population data from long-term. Note that the `proc_map` attribute is left blank. This is because the queries to fetch data from the long-term database is directly programmed in the SimMobility source-code files.  
+The element above specifies the unique identifiers for the database connection parameters and the corresponding credentials:  
+* `network_database` should point to the database where the road network, demand, pathsets and other pertinent data are stored. The `proc_map` attribute must point to a valid proc_map id from the `db_proc_groups` section of the same configuration file.  The `database` value must correspond to the `id` of one of the `<database>` tags specified in `simulation.xml`. Similarly, the `credentials` value must correspond to the `id` of one of the `plaintext-credential` or `file-based-credentials` tags specified in `simulation.xml`.
+* `population_database` points to the database which hosts the population data from long-term. Note that the `proc_map` attribute is left blank. This is because the queries to fetch data from the long-term database are directly programmed in the SimMobility source-code files. The values you insert as `database` and `credentials` must have a correspondence with `simulation.xml`, as explained in the bullet above.
 * There is also a `generic_props` element under `system` to allow developers to quickly add and test configurations for new features.
 
 ### workers
@@ -91,12 +91,12 @@ The _workers_ section is for specifying the workgroup types and pertinent proper
 The only workgroup type that is used in mid-term at the moment is the person workgroup. This work group manages all person agents in the simulation and takes care of their processing. The `count` attribute is used to specify the number of threads to be created within this work group. The `granularity` attribute is used to specify the wall-clock time interval which this work group is to be processed in every time step of the simulation. The granularity must be a multiple of the base granularity specified in simulation.xml. 
 
 ### bus controller 
-In order to enable buses in the simulation, the `busControlle` should be enabled. Also it is important to make sure that the stored procedures pertinant to bus dispatch frequency, bus routes, bus stops are provided in the configured proc_map. The `busline_control_type` attribute is used to specify the control strategy for buses to  reduce bus bunching. It can take values such as "headway_based", "evenheadway_based", "hybrid_based", or (default) "no_control". The value "headway_based" is commonly used as the consecutive buses of the same line maintain a specific headway, hence avoiding bus bunching. The format is as follows.   
+In order to enable buses in the simulation, the `busControlle` should be enabled. Moreover, it is important to make sure that the stored procedures pertinent to bus dispatch frequency, bus routes and bus stops are provided in the configured proc_map. The `busline_control_type` attribute is used to specify the control strategy for buses to  reduce bus bunching. It can take values such as "headway_based", "evenheadway_based", "hybrid_based", or (default) "no_control". The value "headway_based" is commonly used; it avoids bus bunching by making consecutive buses on the same line maintain a specific headway. The format is as follows.   
 ```xml
 <busController enabled="true" busline_control_type="headway_based"/>
 ```    
 ### pathset config file    
-The relative path of pathset_config.xml file is specified in the `pathset_config_file` element. This file contains configurations for pathset generation.
+The relative path of pathset_config.xml file is specified in the `pathset_config_file` element. This file contains configurations for pathset generation. See [here](Pathset-generation) for more details.
 ```xml
 <pathset_config_file value="data/pathset_config.xml" />
 ```    
@@ -106,7 +106,7 @@ This config is used for enabling region restriction for private vehicles. The re
 <region_restriction enabled="false"/>
 ```
 ### bus route generation
-`generateBusRoutes` should be enabled to generate the bus routes based on stops data for each bus line. Bus route generation needs to be done once when there are new stops or bus lines added to the network. 
+`generateBusRoutes` should be enabled to generate the bus routes based on stops data for each bus line. Bus route generation needs to be run once, only when adding new stops or new bus lines. 
 ```xml
 <generateBusRoutes enabled="false" />
 ```
@@ -116,9 +116,16 @@ The `travel_time_update` specifies the frequency for which the output file link_
 <travel_time_update interval= "300"/>
 ```
 ### public transit
-This element is used, for testing purposes, to completely prevent any agent from making trips in public transit modes. Note that this configuration does not however prevent buses and trains from running as per schedule. Setting this to true will prevent loading of the public transit graph and hence no agent will be able to to PT route choice. Any person agent in the demand who wants to do a bus or MRT trip is thrown out of the simulation.
+This element is used, for testing purposes, to completely prevent any agent from making trips in public transit modes. Note that this configuration does not however prevent buses and trains from running as per schedule. Setting this to true will prevent loading of the public transit graph and hence no agent will be able to choose a PT route. Any person agent in the demand who wants to do a bus or MRT trip is thrown out of the simulation.
 ```xml
 <public_transit enabled="true"/>
+```
+
+### trip chain output
+This element is used to configure trips, activities and sub trips output while running withinday. The `enabled` attribute is used to turn on/off the trip chain output. The `trip_activities_file` attribute is used to specify the file name for storing trips and activities information. The `sub_trips_file` attribute is used to specify the file name for storing sub trips information.
+
+```xml 
+<trip_chain_output enabled="true" trip_activities_file="trip_activities.csv" sub_trips_file="sub_trips.csv"/>
 ```
 
 ### Supply:
@@ -176,7 +183,7 @@ The `supply` holds the configuration settings that are specific to supply simula
 
     </supply>
 ```   
-Inline comments explaining each configuration is provided in the snippet above.     
+Inline comments explaining each configuration are provided in the snippet above.     
 
 ### Preday
 The `supply` section is followed by the `preday` section. This section holds the configuration settings that are specific to preday model. Explanatory comments are provided inline in the sample below.
@@ -264,7 +271,7 @@ The `supply` section is followed by the `preday` section. This section holds the
     </preday>
 ```
 ####Notes:
-1. `run_mode` controls the mode of execution of preday. to run simulation, calibration or logsum computation of preday model. The values that _run_mode_ take for these modes are "simulation", "logsum" and "calibration" respectively.   
+1. `run_mode` controls the mode of execution of preday, to run simulation, calibration or logsum computation of the preday model. The values that _run_mode_ take are "simulation", "calibration" and "logsum" respectively.   
 2. Preday is highly parallel. The input population can be divided equally among the threads and each thread can run completely independent of the others. The number of threads that are to be created for the preday demand simulator is specified in `threads`.
 3. If `console_output` is enabled, the person id and tour details for each person is printed on the console.   
 4. `calibration` section holds all the configuration settings that are related to calibration of the pre-day model. This section is seldom used as calibration of preday model alone does not make much sense. Usually, mid-term is calibrated as a whole.

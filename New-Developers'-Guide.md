@@ -31,19 +31,22 @@ Note: To build the unit tests you need cppunit lib.
 On Ubuntu, most of these can simply be installed via apt-get. Open a console, and type:
 
 ```
-sudo apt-get install libboost-all-dev 
-     libtinyxml-dev 
-     libpq-dev 
-     libxerces-c-dev 
-     libjsoncpp-dev 
-     xsdcxx 
-     liblua5.2-dev 
-     mongodb 
-     g++ 
-     git 
-     qgit 
-     cmake 
-     libcppunit-dev
+sudo apt-get install libboost-all-dev \
+     libtinyxml-dev \
+     libpq-dev \
+     libxerces-c-dev \
+     libjsoncpp-dev \
+     xsdcxx \
+     liblua5.2-dev \
+     mongodb \
+     g++ \
+     git \
+     qgit \
+     cmake \
+     libcppunit-dev \
+     doxygen \
+     libglpk-dev \
+     libssl-dev
 ```
 
 Note: The version of boost must be 1.54 or higher. Install the libboost-all-dev metapackage only if you have a fairly recent version of Ubuntu. Please double check before installing.
@@ -54,6 +57,17 @@ Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if y
 ```bash
 sudo apt-get install libboost1.54-all-dev```
 ```
+
+## Installing CMake 2.8.8 (or newer)
+SimMobility is built by CMake 2.8.8 or newer. Please carefully **check CMake version** before you process through next step.
+
+check CMake version:
+```bash
+cmake --version
+``` 
+
+if it is not installed or the version is not 2.8.8 or newer, you have to go to [CMake download](http://www.cmake.org/cmake/resources/software.html) to download and install CMake 2.8.8
+
 
 ### Installing SOCI
 Unfortunately, SOCI will be slightly more complicated. SOCI is no longer bundled with Ubuntu for some reason. Previously, we've been pulling packages from natty and lucid, but both of those options are now infeasible. Moreover, there does not appear to be a viable PPA for SOCI. We recommend building and installing SOCI from source, as you will get all the latest updates and will avoid a nasty bug in older versions of the software. 
@@ -80,6 +94,9 @@ You should see the text "Build files have been written to:..." when the build is
 make
 sudo make install
 ```
+
+#### Equivs
+Try to skip this section first. If you see that you have problems, come back and execute these operations. Otherwise, simply ignore them.
 At this point, Sim Mobility will build correctly. However, **apt-get** will not know that you installed SOCI, so you may run into problems later when trying to install the GUI. To solve this, we can create a fake package using '''equivs'''. Note that you can skip this step if you intend to build the GUI from source.
 ```bash
 sudo apt-get install equivs
@@ -142,16 +159,6 @@ sudo dpkg -i libsoci*.deb
 ```
 That's it! Just remember that these are fake packages; the real SOCI source is in "/usr/local".
 
-## Installing CMake 2.8.8 (or newer)
-SimMobility is built by CMake 2.8.8 or newer. Please carefully **check CMake version** before you process through next step.
-
-check CMake version:
-```bash
-cmake --version
-``` 
-
-if it is not installed or the version is not 2.8.8 or newer, you have to go to [CMake download](http://www.cmake.org/cmake/resources/software.html) to download and install CMake 2.8.8
-
 ## Getting the Source
 You will need git installed to retrieve the source and push your own updates to it. 
 
@@ -186,7 +193,7 @@ Note: If you have not signed an NDA, we cannot provide you with our private netw
 ### Constructs: Describing Potential Data Sources
 If you open the Sim Mobility config file (e.g., "data/test_road_network.xml"), you will see a section called **<constructs>**. This is used to define various XML and database configurations. Note that declaring a construct does **not** cause it to load; you will also have to select it (later).
 
-Currently, XML constructs are disabled, so you only need to be concerned with database ones. These looks something like this:
+Currently, XML constructs are disabled, so you only need to be concerned with database ones. These look something like this:
 ```xml
 <database id="fm_remote" dbtype="postgres"> 
     <host value="172.25.184.48"/>
@@ -208,7 +215,7 @@ To connect to the database, make sure the following properties are set according
 <network_database database="fm_remote" credentials="fm_remote" proc_map="bugis_small"/>
 ```
 
-Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell SimMobility to load from the master database. Note that you will have to put the credentials file into the **private** directory. Just ask for it from one of the developers in the team.
+Assuming the three constructs you referenced exist (fm_remote, fm_remote, and bugis_small), this will tell SimMobility to load from the master database. Note that you will have to put the credentials file into the **private** directory. Just ask for it to one of the developers in the team.
 
 ### Copying and then connecting to a local database
 For performance and reliability purposes, it is often desirable to mirror the remote database on your machine and then connect to this. First, change your config file:
@@ -256,9 +263,69 @@ This will take some time to complete. Then:
 It will ask for the password twice. At this point, enter **YOUR OWN** password (the one you put in the **<constructs>** section. **WARNING:** do NOT use the remote password here, since you will then have to add it to the constructs file in plain text.
 
 At this point, you can run SimMobility and it should connect to the local database without issue.
+## Building SimMobility
+You can build SimMobility from either Linux terminal or Eclipse. For completeness, we explain both procedures, but we warmly suggest to build from Linux.
 
-## Loading the Project in Eclipse
-For now, all building takes place in Eclipse --specifically the Eclipse CDT. Once you have that installed (along with gcc, g++ and the java sdk), open Eclipse and click on "File" then "Import...", then choose "Existing Projects into Workspace" from the "General" tab. 
+### Bulding from Linux terminal
+We need at first to create the `Makefile`, which is the sequence of commands to compile the code. We will let the application `cmake` create it for us:
+```bash
+cd <simmobility>/dev/Basic
+mkdir Debug
+cd Debug
+cmake ..
+```
+
+_NOTE_: If you want to have a "Debug" version, in case you want to use some debug tool like [gdb](https://www.sourceware.org/gdb/), run `cmake -DCMAKE_BUILD_TYPE=Debug ..` instead of simply `cmake ..`.
+
+If everything is properly set, you should see a message like `Build files have been written to: <simmobility>/dev/Basic`. But some libraries may not be found. In this case, you will see a message like `Could NOT find <missing_package>`, instead. It may happen, for example, with `PostgreSQL` and `GLPK`. Installing them from their respective source code should solve the problem. The PostgreSQL version we suggest is 9.4. Whenever you want to re-try to create the make file, you should first run
+```bash
+cd <simmobility>/dev/Basic
+rm -r Debug
+```
+and then repeat the `cmake` procedure written above.
+
+If you manage to obtain the message `Build files have been written to: <simmobility>/dev/Basic`, you are done with `cmake` and you should see a `Makefile` file has been created. Then, you can simply run `make`. An error may occur at this point, like 
+```bash
+/usr/bin/ld: <erroneous_library>(<an_object_file>):
+relocation R_X86_64_32S against <some_id> can not be used when making a shared object
+```
+We will now explain how to solve this kinds of problems. Let us suppose that the erroneous library is `libjsoncpp`. Donwload the source code of `libjsoncpp` and install it as a shared library:
+```bash
+cd <source_code_folder_of_libjsoncpp>
+make SHARED=1
+sudo make install SHARED=1
+mv <path_of_libjsoncpp>/libjsoncpp.a <path_of_libjsoncpp>/libjsoncpp.a.bak
+```
+Of course, `<path_of_libjsoncpp>` changes from machine to machine, but it should look like `/usr/lib/x86_64-linux-gnu/`.
+Check that the file `<path_of_libjsoncpp>/libjsoncpp.so`, which is the shared library of `libjsoncpp`, has been correctly created. The steps above serve to force our compilation to use this shared library instead of the static version `libjsoncpp.a`. Launch again `cmake`. If the library `libjsoncpp` is still not found, modify `CMakeList.txt`, adding the line `set(JSONCPP_LIBRARY "<path_of_libjsoncpp>/libjsoncpp.so")` right before `LIST(APPEND LibraryList ${JSONCPP_LIBRARY})`. After you successfully run `cmake`, repeat all the passages explained in this section.
+
+### Building a static binary from the terminal
+
+  1. Open CMakeLists.txt found in simmobility/dev/basic
+  2. Change the BUILD_STATIC option to ON as shown below:
+```bash
+         option(BUILD_STATIC "If true, SimMobility is built in static mode." ON)
+```
+  3. Go to the Debug (or Release) folder found in simmobility/dev/basic/Debug (or Release)
+
+  4. Regenerate the cmake files with the following command:
+        
+```bash
+cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=ON -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=ON -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF
+```
+
+Note that the above cmake command will compute the short-term, mid-term and long-term binaries. If you only need one of these binaries, set the appropriate flags to true or false as needed. Also note that you can toggle between Debug and Release modes from the cmake line above.
+  
+   5. Compile the binaries with this command below:
+```bash
+      make -j6
+```
+
+### Compiling from Eclipse
+You can build SimMobility in Eclipse --specifically the Eclipse CDT. 
+
+#### Import the project
+Once you have that installed (along with gcc, g++ and the java sdk), open Eclipse and click on "File" then "Import...", then choose "Existing Projects into Workspace" from the "General" tab. 
 
 In this new dialog, select "Browse" from the line "Select root directory" and browse to the folder "dev" in the main source folder. You should see several projects, including "Basic", which contains the main SimMobility code. 
 
@@ -279,7 +346,7 @@ If you are not familiar with Eclipse, you should take some time to read up on it
 * Eclipse tries to constantly build your project as you are coding. You may find this restrictive; in that case click "Project" and then **un-tick** "Build automatically". Now, you will have to choose "Project-&gt;Build Project" every time you want to compile your new code. 
 * Eclipse uses "make", which tries to only rebuild the files that need rebuilding. Obviously, C++ is a very complicated language, and things such as macros and templates occasionally trip make up. In that case, right-click on your project in the Project Explorer and choose "Clean Project". This will remove all object files and will force a full rebuild.
 
-## Building SimMobility
+If you are unable to perform any of the following steps, please check that Eclipse CDT features are correctly installed. Try to follow [these instructions](http://stackoverflow.com/a/17407198/2110769), if needed.
 
 ### Generate Makefiles by CMake
 SimMobility uses the "CMake" build system internally. Most of the details of this are hidden by Eclipse. Still, you should be aware of a few things. First, CMake is used to generate the Makefiles which Eclipse then uses to build the project. Any file named **CMakeLists.txt** is a CMake file. To force CMake to run, click on "Windown -&gt; Show View -&gt; Make Targets" in Eclipse. 
@@ -288,6 +355,8 @@ Then, expand the "Basic" project, right-click on **CMake [D.1] Short** for short
 <p align="left">
   <img src="images/400px-Cmake_run.png" alt="framework image" height="400" width="400"/>
 </p>
+
+If Eclipse complains, manually creating a new folder Basic/Debug may solve the problem.
 
 The first time you run this, you should see something like the following for output: 
 ```bash

@@ -2,6 +2,7 @@
 
 | Column name                 | Description                                                                |
 |-------------------|--------------------------------------------------------------------------------------|
+| id                | node id                                                                              |
 | x                 | x position                                                                           |
 | y                 | y position                                                                           |
 | z                 | z position (currently we do not have this data)                                      |
@@ -18,12 +19,12 @@
 |---------------|---------------|
 | id            | segment id    |    
 | link_id       | every segment is part of the link |
-| sequence_num  | sequence number in the link |
+| sequence_num  | sequence number of segment in the link |
 | num_lanes     | number of lanes                                                                                                               |
-| capacity      | capacity of the segment                                                                                                       |
-| max_speed     | max speed allowed in that segment (km/hr)                                                                                     |
+| capacity      | capacity of the segment (vehicle per hour per lane * num_lanes)                                                                                                       |
+| max_speed     | speed limit of the segment (km/hr)                                                                                     |
 | tags          | to store any additional info                                                                                                  |
-| link_category | category of the link  foreign key to the link category table                                                                  |
+| link_category | category of the link foreign key to the link category table                                                                  |
 |               | (for more information on the category please refer to this doc https://drive.google.com/open?id=0B7nY3SIrOWlSR0c3SGVwc0VyQzA) |
 
 **segment_polyline** 
@@ -43,8 +44,8 @@ segment is a collection of points to correctly represent the geometry and this t
 | Column name       | Description                                                                                                                                                         |
 |-------------      |---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | id          |                                                                                                                                                                     |
-| road_type   | LINK_TYPE_DEFAULT = 0, LINK_TYPE_EXPRESSWAY = 1, LINK_TYPE_URBAN = 2, LINK_TYPE_RAMP = 3, LINK_TYPE_ROUNDABOUT = 4, LINK_TYPE_ACCESS = 5                            |
-| category    | LINK_CATEGORY_A = 1, LINK_CATEGORY_B = 2, LINK_CATEGORY_C = 3, LINK_CATEGORY_D = 4, LINK_CATEGORY_E = 5, LINK_CATEGORY_SLIP_ROAD = 6, LINK_CATEGORY_ROUND_ABOUT = 7 |
+| road_type   | Road type EXPRESSWAY = 1, Road type URBAN = 2, Road type SLIPROAD = 3, Road type ROUNDABOUT = 4, Road type ACCESS = 5                            |
+| category    | Road type EXPRESSWAY(Linkcat A) = 1, Road type URBAN(Linkcat B) = 2, Road type URBAN(Linkcat C) = 3, Road type ACCESS(Linkcat D) = 4, Road type ACCESS(Linkcat E) = 5, Road type SLIPROAD (Linkcat SLIPROAD) = 6, Road type ROUNDABOUT(Linkcat ROUNDABOUT) = 7 |
 | from_node   | Start node of the link                                                                                                                                              |
 | to_node     | end node of the link                                                                                                                                                |
 | road_name   | Name of the road                                                                                                                                                    |
@@ -202,12 +203,17 @@ This table contains the information related to the geometry and characteristics 
 | x           | x position                                                            |
 | y           | y position                                                            |
 | z           | z position (we currently do not have any data)                        |
-| id          | id of the stop                                                        |
+| id          | id of the bus stop                                                       |
 | code        | bus stop code (assigned by the land transport authority of Singapore) |
-| section_id  | section id nearest to the bus stop                                    |
+| section_id  | segment id nearest to the bus stop                                    |
 | name        | bus stop name given by LTA Singapore                                  |
-| status      | status (active or inactive)                                           |
-| terminal    | whether a terminal bus stop                                           |
+| status      | status (operational or non-operational )                                           |
+| terminal    | whether a terminal bus stop (0 - not bus terminal; 1 - is bus terminal)                                    |
+| length    | the length of bus stops bay                                           |
+| section_offset| the distance of bus stops from the starting of segment (in meters). Please refer to [Computation of Bus Stop's offset](https://github.com/smart-fm/simmobility/wiki/Computation-of-Bus-Stop's-Offset).                                            |
+| tags    | any additional info                                           |
+| reverse_section    | (For Bus Terminal Only) the opposite segment of "section_id"                                           |
+| terminal_node    | (For Bus Terminal Only) node id which is sink node of "section_id" and source node of "reverse_section" |
 
 **pt_bus_stops**
 

@@ -8,17 +8,17 @@ Every person agent in the simulation has a trip chain. The trip chain is a conce
 
 A trip chain consists of trips and activities. 
 * a **trip** is a journey from one simmobility node to another. A trip specifies the origin, destination, start time of the trip and primary mode of travel.
-* trips are further broken down into sub-trips. A **sub-trip** represents a leg of its parent trip which is covered by a single mode of travel. For example, a PT bus trip would have at least four sub-trips representing access walk, waiting at bus stop, in-vehicle bus travel and finally the egress walk. A sub-trip specifies the origin location, destination location, mode of travel and other pertinent information. 
+* trips are further broken down into sub-trips. A **sub-trip** represents a leg of its parent trip which is covered by a single mode of travel. For example, a Public Transport (PT) bus trip would have at least four sub-trips representing access walk, waiting at bus stop, in-vehicle bus travel and finally the egress walk. A sub-trip specifies the origin location, destination location, mode of travel and other pertinent information. 
 * an **activity** represents any non-commuting task performed by a person. For instance, a person working at his office is conceptualized as an activity. An activity is specified by the activity duration and the location of the activity. 
 * The trips, sub-trips and activities are generically referred to as **trip chain items**
 
 For a trip chain to make sense, the sequence of trips and activities must be connected. The destination of a trip must be the location of the subsequent activity and the origin of any subsequent trip after the activity. 
 
-The trip chain of a person in the population is built at a high level from his activity schedule predicted by preday. Some specific details of sub-trips like the boarding stop, bus or train line, alighting point etc. are determined from the pre-trip route choice. The trip chain may sometimes be modified when the person is already in the simulation due to activity rescheduling or en-route route choice. 
+The trip chain of a person in the population is built at a high level from his activity schedule predicted by [preday](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Parameters#simmobility-mid-term-module-parameters). Some specific details of sub-trips like the boarding stop, bus or train line, alighting point etc. are determined from the pre-trip route choice. The trip chain may sometimes be modified when the person is already in the simulation due to activity rescheduling or en-route route choice. 
 
 Persons driving the PT buses and trains are not represented in the population. They are created solely for the purpose of driving PT vehicles. For such persons, the respective controllers provide customized trip chains. The bus controller provides the sequence of bus trips to persons responsible for driving a PT bus line trip. Similarly, the train controller provides a sequence of train trips to persons responsible for doing train line trips. 
 
-Every person in the simulation, systematically goes through his trip chain and takes pertinent actions during the course of the simulation. The person enters the simulation at the start time of the first sub-trip of the first trip. The person is killed when his entire trip chain is complete. 
+Every person in the simulation systematically goes through his trip chain and takes pertinent actions during the course of the simulation. The person enters the simulation at the start time of the first sub-trip of the first trip. The person is killed when his entire trip chain is complete. 
 
 ### Roles
 In withinday simulations, every person, at any given point during the simulation, has a **role**. The role of a person defines what the person will do in each time step of the simulation. The role assigned to the person is aligned with his current _trip chain item_. 
@@ -47,12 +47,12 @@ The diagram below shows the possible role changes that can happen during the cou
 
 ![allowed role changes](images/possible_role_changes.png)
 
-Each ellipse in this diagram represents a role. The possible roles that the person can switch to from that role is given by the outgoing arrows from the respective ellipse. Persons with train driver and bus driver roles do not change roles. This is because a person agent driving a PT vehicle are not represented in the population data and these persons are created in the simulation just for the purpose of driving the PT vehicle. 
+Each ellipse in this diagram represents a role. The possible roles to which a person can switch from a specific role is given by the outgoing arrows from the respective ellipse. Persons with train driver and bus driver roles do not change roles. This is because a person agent driving a PT vehicle are not represented in the population data and these persons are created in the simulation just for the purpose of driving the PT vehicle. 
 
 ### Mid-term person life cycle
-In mid-term a `Person` is instantiated for every complete activity schedule that is loaded from the database. A  trip chain is constructed out of each activity schedule and passed to the person object. The person agent takes ownership of the constructed trip chain and all actions that the agent does during the course of the simulation is aligned to the sequence of trips and activities defined in the trip chain. 
+In mid-term a `Person` is instantiated for every complete activity schedule that is loaded from the database (you can find [here](https://github.com/smart-fm/simmobility/wiki/Running-Mid-Term#2-preday-simulation) more details about how the activity schedule is generated). A  trip chain is constructed out of each activity schedule and passed to the person object. The person agent takes ownership of the constructed trip chain and all actions that the agent does during the course of the simulation are aligned to the sequence of trips and activities defined in the trip chain. 
 
-When the person agent has been instantiated and given a trip chain, he is dispatched to a loading conflux. The sole purpose of a loader conflux is to initialize the first role of the person as per the trip chain and deliver the person to his appropriate starting conflux for the person to enter the simulation. The starting conflux is determined based on where the person is starting his first sub-trip. 
+When the person agent has been instantiated and given a trip chain, he is dispatched to a loading [conflux](https://github.com/smart-fm/simmobility/wiki/Conflux). The sole purpose of a loader conflux is to initialize the first role of the person as per the trip chain and deliver the person to his appropriate starting conflux for the person to enter the simulation. The starting conflux is determined based on where the person is starting his first sub-trip. 
 
 After this, the confluxes take full control of storing and managing the person agents until either their trip chain is completed or the simulation ends. In every time step, the conflux that manages the person takes a snapshot of the person's current position and pertinent details, allows the person to update for that time step, captures a similar snapshot of the person's position and other details and does housekeeping based on the differences between the two snapshots. 
 

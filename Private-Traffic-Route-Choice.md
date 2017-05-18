@@ -1,11 +1,6 @@
-The benchmark route choice model includes two steps: path choice set generation and the choice model.   
-###Path choice set generation   
-The path choice set generation is conducted with regards to each destination in the pre-defined ODs (i.e., to generate path choice sets from all other nodes to a given destination), or, if needed, every node in the network. Another option is to generate path choice sets for pre-defined ODs only.    
-    
-The path choice set generation consists of three steps:   
-1) shortest path calculation    
-2) link elimination (link penalty)    
-3) random perturbation (simulation method).   
+The benchmark route choice model includes two steps: Pathset generation and the choice model.   
+###Pathset generation   
+The [Pathset generation](Pathset-generation) is conducted with regards to each destination in the pre-defined ODs (i.e., to generate Pathsets from all other nodes to a given destination), or, if needed, every node in the network. Another option is to generate Pathsets for pre-defined ODs only.
   
 The path generation algorithm involves three steps:      
       
@@ -16,7 +11,7 @@ A **link elimination** step augments the paths from the shortest path set with a
 A **random perturbation** step is performed in order to obtain a richer path set. The impedance of the links are perturbed randomly to simulate varying travel times. Another set of shortest paths are now computed, and appended to the existing set. The number of random perturbations performed can be controlled by the user. The algorithm also screens the final path set for uniqueness, and eliminates unreasonably long paths.   
       
 The pseudo code is provided as follows:
-####PathChoiceSetGeneration(graph G, destination D, link weights W)  
+####PathSetGeneration(graph G, destination D, link weights W)  
 ```
 Step 1:   
 For each link in G:    
@@ -49,20 +44,20 @@ Call Dijkstra(G, D, W) to calculate the shortest path tree from all nodes in G t
     
 Step 2:   
 For each node O in G:    
-    Check if the shortest path from O to D calculated in Step 1 is already in the path choice set for this OD pair PathSet(O, D).   
+    Check if the shortest path from O to D calculated in Step 1 is already in the Pathset for this OD pair PathSet(O, D).   
     If not:   
         Add the path into PathSet(O, D).   
 ```
    
 ####The choice model
-Path-size logit model is used as the choice model. It calculates the probability for each path in the path choice set for a given OD based on the utility. The utility consists of travel time, path size, travel distance, highway distance, travel cost, number of signalized intersections, number of right turns (left turns in right-hand driving countries), and purpose of travel.  
+Path-size logit model is used as the choice model. It calculates the probability for each path in the Pathset for a given OD based on the utility. The utility consists of travel time, path size, travel distance, highway distance, travel cost, number of signalized intersections, number of right turns (left turns in right-hand driving countries), and purpose of travel.  
 The pseudo code is provided as follows:   
 ####ChoiceModel(agent A, graph G, origin O, destination D)  
 ```
 Step 1:  
 Set logsum = 0.    
    
-For each path i in the path choice set PathSet(O, D):   
+For each path i in the Pathset PathSet(O, D):   
     Set utility = 0. 
      
     Obtain the travel time tt of the path.   
@@ -98,11 +93,11 @@ Step 2:
 Set upperProb = 0.   
 Draw a random number X between 0.0 and 1.0 for agent A.    
     
-For each path i in the path choice set PathSet(O, D):    
+For each path i in the Pathset PathSet(O, D):    
     Set prob = utility(i) / logsum.    
     Set upperProb += prob.   
     If X <= upperProb:   
-        agent A chooses path i from the path choice set.   
+        agent A chooses path i from the Pathset.   
 ```
       
 ###SimMobility Private Route Choice   
@@ -111,16 +106,16 @@ This specifies how to compute the travel cost in private route choice model for 
 ####Specification of Travel Cost
 The travel cost C n k for agent n taking path k used for private route choice of SimMobility project
 consists three parts:   
-- ERP cost
+- ERP (Electronic Road Pricing) cost
 - Petrol Cost
 - Parking Cost    
     
 #####ERP cost   
 The ERP cost _CERP(k)_ for path k can be computed based on the current/proposed ERP gantry locations in Singapore. A pre-defined cost in Singapore dollar (S$) will be added to the ERP cost per passing by the ERP gantry. The total ERP cost for each path is the additive sum of ERP gantry cost along the path.   
     
-Before moving on to specifying detailed computation of the EPR cost, here are some pre-assumptions on the data structure:   
+Before moving on to specifying detailed computation of the ERP cost, here are some pre-assumptions on the data structure:   
     
-1) EPR information is embedded as link attribute in the network. for link l, denote its ERP cost of passing through the ERP gantry along link l as l$ERP    
+1) ERP information is embedded as link attribute in the network. For link l, denote its ERP cost of passing through the ERP gantry along link l as l$ERP    
 2) For each path, it is recorded as a sequence of links it traverses. For path k, denote its set of links as {k_1,k_2, ..., k_n_k} where n_k is the total number of links along path k.    
     
 **Computing ERP cost:**
@@ -133,7 +128,7 @@ The ERP cost for path k is then:
 The petrol cost C Petrol k for path k is the total petrol cost needed to travel along path k. It can be computed based on the total travel distance times the petrol consumption per km times the petrol price per unit consumption. The unit of petrol cost will be in (S$).   
     
 Before moving on to specifying detailed computation of the Petrol cost, here are some pre-assumptions on the data structure:   
-1) Link distance is embedded as link attribute in the network. for link l, denote its link
+1) Link distance is embedded as link attribute in the network. For link l, denote its link
 distance as l$dist.  
 2) For each path, it is recorded as a sequence of links it traverses. For path k, denote its set of links as {k_1,k_2, ..., k_n_k} where n_k is the total number of links along path k.   
 3) Denote the petrol consumption per km as _Petrolperkm_  

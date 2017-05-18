@@ -1,4 +1,4 @@
-- [Inputs] (https://github.com/smart-fm/simmobility/wiki/Simulation-Inputs)
-- [Model parameters] (https://github.com/smart-fm/simmobility/wiki/Model-Parameters)
-- [Configurations] (https://github.com/smart-fm/simmobility/wiki/SimMobility-Configuration)
-- [Outputs]  (https://github.com/smart-fm/simmobility/wiki/Simulation-output)
+- [Inputs](https://github.com/smart-fm/simmobility/wiki/Simulation-Inputs)
+- [Model parameters](https://github.com/smart-fm/simmobility/wiki/Model-Parameters)
+- [Configurations](https://github.com/smart-fm/simmobility/wiki/SimMobility-Configuration)
+- [Outputs](https://github.com/smart-fm/simmobility/wiki/Simulation-output)

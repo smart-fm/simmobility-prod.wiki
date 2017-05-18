@@ -1,8 +1,8 @@
-##Introduction
+## Introduction
 
 [MessageBus](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageBus.hpp) is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
 
-The basic idea is to have a simple and static API for communication using messages and events. The system differentiates the concept of a message and an event and it uses the following assumptions:
+The basic idea is to have a simple and static API for communication using messages and events. As explained also [here](Communication-Framework), the system differentiates the concept of a message and an event and it uses the following assumptions:
 
 * **Message:** one-to-one communication
 
@@ -22,17 +22,17 @@ _(**Note:** These components are injected automatically using [boost::thread_spe
 
 ![Figure 1: MessageBus architecture.](http://137.132.22.82:15012/simmob/images/7/7e/MessageBus.png)
 
-_SimMobility_ has well defined cycles/ticks where at the end of each one the system has a bunch of barriers which guarantee the synchronization among all workers/threads. When all threads are waiting on those barriers, it is possible to perform some actions in a _single thread apartment (using the main-thread)_ avoiding concurrency.
+_SimMobility_ has well defined cycles/ticks where at the end of each one the system has a bunch of [barriers](Parallel-Framework#barriers) which guarantee the synchronization among all workers/threads. When all threads are waiting on those barriers, it is possible to perform some actions in a _single thread apartment (using the main-thread)_ avoiding concurrency.
 
 Thus, _MessageBus_ is taking advantage of this particularity of the system and basically the idea is that all messages produced within a cycle/tick are pushed into the **output queue** of the current thread context. **At the end of each cycle/tick** those messages are distributed to the corresponding **input queue** using the **main thread context** when this is on a single thread apartment "mode". At the very beginning of the next cycle/tick messages within **input queue** are processed in the correspondent thread context. _The direct consequence of this is that by default the system has **one cycle/tick delay to delivery messages**._
 
 The system was built on this way because one of the major concerns was the use of locks to exchange messages among different thread contexts. _SimMobility_ aims to simulate millions of agents distributed by several workers/threads and locking could be a severe bottleneck.
 
-##How to send a message
+## How to send a message
 
 To send a message you need to follow these steps:
 
-###1. Define your [Message](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/Message.hpp) and [Message::MessageType](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/Message.hpp)
+### 1. Define your [Message](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/Message.hpp) and [Message::MessageType](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/Message.hpp)
 
 ```c++
    #include "message/Message.hpp"
@@ -60,7 +60,7 @@ To send a message you need to follow these steps:
 ```
 _(**Note:** The `priority` definition is optional and by default it value is 5.)_
 
-###2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface
+### 2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface
 
 ```c++
    #include "message/MessageHandler.hpp"
@@ -88,7 +88,7 @@ _(**Note:** The `priority` definition is optional and by default it value is 5.)
 
 _(**Note:** `Entities` and `Agents` already implement `MessageHandler`. Your `Entity/Agent` doesn't need to implement it again and in that case you only need to override the method `HandleMessage`)_
 
-###3. Register/UnRegister an handler
+### 3. Register/UnRegister an handler
 
 ```c++
    {  // Important: both calls Register and UnRegister **MUST** be called within the correct thread context.
@@ -106,7 +106,7 @@ _(**Note 1:** `Register` and `UnRegister` **MUST** be called within the correspo
 
 _(**Note 2:** `Entities` and `Agents` are registered and unregistered automatically when they are assigned to a worker.)_
 
-###4. Post a message
+### 4. Post a message
 
 ```c++
    MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")));
@@ -119,7 +119,7 @@ Sometimes it's possible to have lot of messages being processed at the same time
    MessageBus::PostMessage(myReceiver, MY_NEW_MSG, MessageBus::MessagePtr(new MyNewMessage("msg data")), true);
 ```
 
-##How to subscribe/publish an event
+## How to subscribe/publish an event
 
 As was mentioned previously, _MessageBus_ supports events for one-to-many communication. Basically, each _MessageBus_ worker/thread has one `EventPublisher` instance which is used to hold all listener subscriptions. 
 
@@ -127,7 +127,7 @@ Internally, to propagate events within the bus each event is converted into an i
  
 To publish and subscribe an event you need to follow these steps:
 
-###1. Define your [EventId](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/args/EventArgs.hpp) and [EventArgs](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/args/EventArgs.hpp)
+### 1. Define your [EventId](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/args/EventArgs.hpp) and [EventArgs](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/args/EventArgs.hpp)
 
 ```c++
    #include "event/EventArgs.hpp"
@@ -154,7 +154,7 @@ To publish and subscribe an event you need to follow these steps:
    };
 ```
 
-###2. Implement the [EventListener](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/EventListener.hpp) interface
+### 2. Implement the [EventListener](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/EventListener.hpp) interface
 
 ```c++
    #include "event/EventListener.hpp"
@@ -183,7 +183,7 @@ To publish and subscribe an event you need to follow these steps:
 
 _(**Note:** `Entities` and `Agents` already implement `EventListener`. Your Entity/Agent doesn't need to implement it again and in that case you only need to override the method `onEvent`)_
 
-###3. Subscribe/UnSubscribe an event
+### 3. Subscribe/UnSubscribe an event
 
 ```c++
    MySubscriber mySubscriber;
@@ -214,7 +214,7 @@ The above example, this is equivalent to send a Message. However, this give us m
    messaging::MessageBus::UnSubscribeEvent(BUS_STOPPED, bus, passenger);
 ```
 
-###4. Publish an event
+### 4. Publish an event
 
 ```c++
    //publishes a global event
@@ -233,7 +233,7 @@ As was mentioned previously, _MessageBus_ supports events for one-to-many commun
 Internally, to propagate events within the bus each event is converted into an internal message which distributes it _(cloning)_ for all workers/threads in the system. Consequentially, this message/event is delivered to all subscribers within worker/thread. In this way, it is guaranteed that events reach the correspondent subscriber even if publisher and subscribers are running within different workers/threads. 
 
 
-##Limitations
+## Limitations
 
 _MessageBus_ is using [boost::thread_specific_ptr](http://www.boost.org/doc/libs/1_55_0/doc/html/thread/thread_local_storage.html) which for some platforms has some problems when you are working with other thread implementations. To avoid inconsistencies, you should use always boost threads. See [here](http://stackoverflow.com/questions/22448022/using-boostthread-specific-ptr-in-a-non-boost-thread). 
 

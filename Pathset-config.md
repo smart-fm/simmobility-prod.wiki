@@ -1,4 +1,6 @@
-The pathset_config.xml configuration file corresponds to settings that are related to pathset generation and route-choice.   
+The pathset_config.xml configuration file corresponds to settings that are related to pathset generation and route-choice.
+
+__NOTE__: If running MidTerm, this configuration file has only effect when `<mid_term_run_mode value="withinday"/>`
 
 The root `pathset` section of the file can be enabled or disabled. If it is set to true, SimMobility will include route-choice in its simulation. Otherwise, the shortest paths available will be chosen.   
 ```xml 

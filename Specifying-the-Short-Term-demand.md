@@ -2,7 +2,12 @@ SimMobilityST requires _trip chains_ as input in order to simulate the agents at
 
 1. Database  
 2. XML file  
-   
+
+## How to generate trip chains from mid-term:
+1. Run SimMobility mid-term with [trip_chain_output](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Configuration#trip-chain-output) setting enabled to get [trip_activities.csv](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Output#trip_activitiescsv) and [sub_trips.csv](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Output#sub_tripscsv)
+2. Import the trip_activities.csv and sub_trips.csv into trip_activities and sub_trips table in demand schema
+    >Note: load_factor is not part of trip_activities.csv and sub_trips.csv, so the user has to take care of it while importing the trip_chain to database
+
 ## How to supply trip chains through the database:  
 1. Open the [common settings configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simulationxml)
 2. Ensure that the `databases` and `credentials` sections contain the necessary information to connect to the database containing the road network components. 
@@ -12,7 +17,7 @@ SimMobilityST requires _trip chains_ as input in order to simulate the agents at
 3. Open the [short-term specific configuration file](https://github.com/smart-fm/simmobility/wiki/Short-Term-Configuration#simrun_shorttermxml)
 4. Set `<load_agents order = “database”>`  
 5. Go to the definition of the `proc_map` that you wish to use and set the `procedure` field of the mapping 
-`<mapping name = "trip_chains" procedure = ""/>` with the name of the stored procedure that returns the trip chains  
+`<mapping name = "trip_chains" procedure = "get_trip_chains"/>` with the name of the stored procedure that returns the trip chains  
 
    >Note: If the mapping name does not exist, add it with in the `proc_map` tag
    
