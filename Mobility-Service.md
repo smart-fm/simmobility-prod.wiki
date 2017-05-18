@@ -121,7 +121,7 @@ Thanks @andrea.araldo ya the logic is much cleaner now. I have few comments:
 * Demand Estimation
 * Fleet rebalancing: vehicles are moved between stations based on the demand estimation: solved with a solver
 * Sharing is not implemented
-* Each vehicle belongs at any moment to a station. Customers are also assigned to stations. Why?
+* Each vehicle belongs at any moment to a station. Customers are also assigned to stations. 
 
 `ManagerMatchRebalance` already reviewed
 
