@@ -112,4 +112,4 @@ The below table will define the blocks for train movement. The structure of the 
 |y_position|double|current y coordinate|
 |acceleration|double|the current acceleration|
 |passenger_number|integer|the passengers' number inside the current train|
-|dwell_time|double|the dwell time if the train is stopping at current|
+|dwell_time|double|the dwell time if the train is stopping at current platform|
