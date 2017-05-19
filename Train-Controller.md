@@ -87,3 +87,9 @@ The predefined train routes are supplied to the simulation through pt_mrt_route,
 ```
 
 There, you can find the corresponding stored procedures that are used to access the train routes table, train platform tables, and train dispatching frequency. 
+
+```xml
+<TrainController enabled="true" >
+    <output_filename value="pt_mrt_movement.csv"/>
+</TrainController>.
+```
