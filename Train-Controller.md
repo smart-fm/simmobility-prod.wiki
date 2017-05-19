@@ -95,3 +95,21 @@ The below setting of "output_filename" inside the "trainController", can control
     <output_filename value="pt_mrt_movement.csv"/>
 </TrainController>.
 ```
+In the output file "pt_mrt_movement.csv" about train movement, several columns are included to represent different meanings, the details are descripted as following:
+
+The below table will define the blocks for train movement. The structure of the block table is as follows:
+
+|column|data type|explanation|
+|:-----|:--------|:-----------|
+|line_id|string|mrt line|
+|train_id|string|the current train id|
+|trip_id|string|the current trip id|
+|current_speed|double|the train movement's speed at the moment|
+|next_platform|string|next approaching platform|
+|distance_to_platform|double|the distance to next platform|
+|total_distance|double|the total distance away from the starting point|
+|x_position|double|current x coordinate|
+|y_position|double|current y coordinate|
+|acceleration|double|the current acceleration|
+|passenger_number|integer|the passengers' number inside the current train|
+|dwell_time|double|the dwell time if the train is stopping at current|
