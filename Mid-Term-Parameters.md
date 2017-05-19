@@ -15,7 +15,7 @@ The SimMobility mid-term architecture comprises three interconnecting components
  
 **Day Pattern level**
 
-The pattern choice is a function of many types of household characteristics and personal demographic variables. It predict the occurrence of tours and intermediate stops. The occurrence is expressed as a binary variable (0 or 1+). Noticed that this model is the very first model of benchmark models, the only available information is personal and household characteristics.More details can be found in the the ***[Technical Report for Day Pattern Model](github.com/smart-fm/simmobility/wiki/images/specification_memo_dpb.pdf)
+The pattern choice is a function of many types of household characteristics and personal demographic variables. It predict the occurrence of tours and intermediate stops. The occurrence is expressed as a binary variable (0 or 1+). Noticed that this model is the very first model of benchmark models, the only available information is personal and household characteristics.More details can be found in the the ***[Technical Report for Day Pattern Model](github.com/smart-fm/simmobility/wiki/images/specification_memo_dpd.pdf)
 
 
 **Binary model to predict if an individual travels or not (dpb.lua)**
