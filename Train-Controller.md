@@ -88,6 +88,8 @@ The predefined train routes are supplied to the simulation through pt_mrt_route,
 
 There, you can find the corresponding stored procedures that are used to access the train routes table, train platform tables, and train dispatching frequency. 
 
+The below setting of "output_filename" inside the "trainController", can control to generate movement output or not. If you set a file name for this output in the value property, a log file will be produced named as pt_mrt_movement.csv. if you set empty string for the output file name, nothing will be produced about train movement.
+ 
 ```xml
 <TrainController enabled="true" >
     <output_filename value="pt_mrt_movement.csv"/>
