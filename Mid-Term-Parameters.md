@@ -78,7 +78,7 @@ This model will predict the mode choice for work tour to usual location. For eac
 
 **Mode and destination choice for work tour to unusual location (tmdw.lua)**
 
-This model will predict both mode and destination for work tours to unusual location. Basically Mode/Destination Choice model for work tour to unusual location, shopping tour, and other tour have the same specification and variables.Please refer to the ***Technical Report for Mode and Destination Choice for Work Tour to Unusual Location*** for more details.
+This model will predict both mode and destination for work tours to unusual location. Basically Mode/Destination Choice model for work tour to unusual location, shopping tour, and other tour have the same specification and variables.Please refer to the ***[Technical Report for Mode and Destination Choice for Work Tour to Unusual Location](https://github.com/smart-fm/simmobility/wiki/images/specification_memo_tmdw.pdf)*** for more details.
 
 
 **Mode and destination choice for shopping tour (tmds.lua)**
