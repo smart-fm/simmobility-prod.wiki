@@ -38,7 +38,7 @@ Alternative-specific stop constants, person type, adult age group, adult gender/
 **Tour Level Models**
 
 The exact number of tour models will predict the exact number of tour for each of the tour purposes that has value 1 as predicted by day pattern model. There are four models in this section (work tour, education tour, shopping tour and
-other tour).Please refer to the ***[Technical Report for Exact Number of Tour Model](https://github.com/smart-fm/simmobility/wiki/images/specification_memo_exact num of tour.pdf)***
+other tour).Please refer to the ***[Technical Report for Exact Number of Tour Model](https://github.com/smart-fm/simmobility/wiki/images/specification_memo_exact%20num%20of%20tour.pdf)***
 
 **Model for exact number of tours for education (nte.lua)**
 
