@@ -56,7 +56,7 @@ Note: The version of boost must be 1.54 or higher. Install the libboost-all-dev 
 Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if you require good runtime performance for short-term. If your package tool (apt-get) lists a lower version or if you need a specific (possibly higher than listed) version of boost, follow the instructions below:
 
 ```bash
-sudo apt-get install libboost1.54-all-dev
+sudo apt-get install libboost1.58-all-dev
 ```
 
 ## Installing CMake 2.8.8 (or newer)
@@ -69,11 +69,8 @@ cmake --version
 
 if it is not installed or the version is not 2.8.8 or newer, you have to go to [CMake download](http://www.cmake.org/cmake/resources/software.html) to download and install CMake 2.8.8
 
-
-### Installing SOCI
-Unfortunately, SOCI will be slightly more complicated. SOCI is no longer bundled with Ubuntu for some reason. Previously, we've been pulling packages from natty and lucid, but both of those options are now infeasible. Moreover, there does not appear to be a viable PPA for SOCI. We recommend building and installing SOCI from source, as you will get all the latest updates and will avoid a nasty bug in older versions of the software. 
-
-Note that you **only** have to follow one of the following sections ("From Source" or "From Updates"), **NOT** both.
+#### Getting SOCI from source (optional)
+You do not need to do this. If you know what you're doing or what I'm talking  about: chick [here](https://github.com/smart-fm/simmobility/wiki/installing-soci-from-source)  
 
 
 
