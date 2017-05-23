@@ -102,15 +102,16 @@ At the end of the simulation we will find a `mobilityService.csv` with a row for
 * origin location radius: the `Users` who issued this request was accepting to be picked up in a circle centered in the origin location center and with radius specified in this column. If the user wants to be picked up exactly at the location center, the radius will be 0.
 * destination location center
 * destination location radius
-* earliest pick up time
-* latest pick up time: the user was accepting to be picked up in the interval between the earliest and the latest pick up time
-* earliest drop off time
-* latest drop off time
+* earliest requested pick up time
+* latest requested pick up time: the user was accepting to be picked up in the interval between the earliest and the latest pick up time
+* earliest requested drop off time
+* latest requested drop off time
 * actual start location
 * actual destination location
 * request processed timestamp: the first time that the controller reads this request from its request queue
 * actual pick up time
 * actual drop off time
+* driver id: the driver that actually picked up the user
 __AA: is the output compliant with this now?__
 
 # References
