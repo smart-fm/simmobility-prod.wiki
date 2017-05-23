@@ -25,6 +25,7 @@ You will need the following libraries to compile Sim Mobility:
 * cmake
 * libcppunit-dev
 * libglpk
+* libsoci
 
 Note: To build the unit tests you need cppunit lib.
 
