@@ -55,7 +55,7 @@ Note: The version of boost must be 1.54 or higher. Install the libboost-all-dev 
 Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if you require good runtime performance for short-term. If your package tool (apt-get) lists a lower version or if you need a specific (possibly higher than listed) version of boost, follow the instructions below:
 
 ```bash
-sudo apt-get install libboost1.54-all-dev```
+sudo apt-get install libboost1.54-all-dev
 ```
 
 ## Installing CMake 2.8.8 (or newer)
