@@ -71,7 +71,8 @@ The interactions between SimMobility and Mobility Services are as depicted below
 
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/controller_implementation.png)
 
-__@AA: Could the ConfigLoader just load MobilityServiceControllerManager and it will take the responsability to initialize MobilityServiceController?__
+__AA: Could the ConfigLoader just load MobilityServiceControllerManager and it will take the responsability to initialize MobilityServiceController?__
+__AA: Could you please check the consistency of the names between this plot and the previous? __
 
 ## Schedule
 A `Schedule` is a sequence of `ScheduleItems`, each being a command that the controller sends to the driver. Here, we report the most common schedule items, but the developer can introduce new ones as needed.
