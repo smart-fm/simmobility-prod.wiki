@@ -13,6 +13,7 @@ A `MobilityServiceUser` generates a `TripRequest` to a specified service, denote
 
 The classes we use to model mobility services are depicted in the figure below. 
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/classes.png)
+__AA: is the code compliant with this now? __
 
 ## Driver status
 A `MobilityServiceDriver` can be in one of the states depicted ( bòue, yellow or green rectangles) in the figure below. A driver can pass from a state to another if a specific event, serving as trigger (red rectangles), occurs. With the trigger "?" I denote an event that we have still to define (__AA: I should look at the taxi document to see if already defined__). Transitions from a state to another are denoted by arrows. Note that some transition can happen only if the driver is joining an OnHail service or an OnCall state. All the other transitions can happen in either case.
@@ -110,6 +111,7 @@ At the end of the simulation we will find a `mobilityService.csv` with a row for
 * request processed timestamp: the first time that the controller reads this request from its request queue
 * actual pick up time
 * actual drop off time
+__AA: is the output compliant with this now?__
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
