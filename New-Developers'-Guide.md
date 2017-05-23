@@ -69,7 +69,7 @@ cmake --version
 
 if it is not installed or the version is not 2.8.8 or newer, you have to go to [CMake download](http://www.cmake.org/cmake/resources/software.html) to download and install CMake 2.8.8
 
-#### Getting SOCI from source (optional)
+## Getting SOCI from source (optional)
 You do not need to do this. If you know what you're doing or what I'm talking  about: chick [here](https://github.com/smart-fm/simmobility/wiki/installing-soci-from-source)  
 
 
