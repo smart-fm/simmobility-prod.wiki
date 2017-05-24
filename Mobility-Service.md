@@ -79,8 +79,14 @@ __AA: Could you please check the consistency of the names between this plot and 
 A `Schedule` is a sequence of `ScheduleItems`, each being a command that the controller sends to the driver. Here, we report the most common schedule items, but the developer can introduce new ones as needed.
 * `PickUp`: the controller instructs the driver to pick up a User at a certain node. The node and the user id are specified in this schedule item
 * `DropOff`: the controller instructs the driver to drop off a User at a certain node. The node and the user id are specified in this schedule item
-* `CruiseInATAZ`: the driver must cruise in a specific Traffic Analysis Zone (TAZ), i.e. a specific area of the city
+* `CruiseTAZ`: the driver must cruise in a specific Traffic Analysis Zone (TAZ), i.e. a specific area of the city
 * `GoToPark` [not important now]: the controller wants the user to go to a specific node and park there. If a station id is specified, the driver will park at the station. Otherwise, she will park on the street. This schedule item may be used, for example, to implement fleet rebalancing.
+
+## Rebalancing
+Rebalancing means directing vehicles that are in the [available state](https://github.com/smart-fm/simmobility/wiki/Mobility-Service#driver-status) to a specific area of the network, in order to anticipate future trips requests that are predicted to come from there. In an OnHail service, each single driver decides where to go based on his experience. In an OnCall service the same may happen but the controller can as well instruct drivers where to go when they are available.
+For the moment, we only describe rebalancing mechanisms handled by the controller. We have different possibilities:
+* _Reactive probabilistic rebalancing_: every time the controller receives a trip request, not only it sends a driver to pick up the user, but also send, with a specified probability, say 50%, a `CruiseTAZ` ScheduleItem to a driver, randomly selected amongst the available.
+* _Prediction based rebalancing_: a prediction mechanism provides the zones in which many requests are expected to come and the controller sends proactively `CruiseTAZ` messages to some drivers to move them in those zones.
 
 ## How-To
 ### Installation
@@ -119,7 +125,7 @@ For schedule computation period, as described before, this parameter can be chan
 * The BusController should not create taxi drivers
 * For the moment, the other regular traffic of private cars cannot be simulated together with the mobility services. We should solve this
 * Cruising in a specific TAZ
-* Rebalancing
+* Rebalancing: [[simple reactive strategy](https://github.com/smart-fm/simmobility/wiki/Mobility-Service#rebalancing) one, before June 2]
 * Not urgent
    * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
 
