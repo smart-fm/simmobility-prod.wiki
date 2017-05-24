@@ -85,13 +85,14 @@ A `Schedule` is a sequence of `ScheduleItems`, each being a command that the con
 ## How-To
 * **AA: What, in the xml, should I change in order to activate the Mobility Services**
 * **AA: How can I activate/deactivate a specific service**
-* **AA: How can I decide the percentage of demand to be served with taxi / uber? (even if the way it is done is temporary, could you explain it here) **
+* **AA: How can I decide the percentage of demand to be served with taxi / uber? (even if the way it is done is temporary, could you explain it here)**
 
 ## TODO:
 * For the moment drivers are not compliant with what stated in the section "Driver Status", in that by default, they are OnHail drivers, while they should behave as OnHail drivers ONLY if they subscribed to the OnHail Service Controller.
 * Taxi drivers currently cannot pick up multiple passengers on a trip (e.g., for ride sharing)
 * We need the implementation to work without taxi stands
 * The BusController should not create taxi drivers
+* For the moment, the other regular traffic of private cars cannot be simulated together with the mobility services. We should solve this
 * Cruising in a specific TAZ
 * Rebalancing
 * Not urgent
