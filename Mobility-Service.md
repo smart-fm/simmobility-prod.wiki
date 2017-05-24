@@ -79,14 +79,21 @@ __AA: Could you please check the consistency of the names between this plot and 
 A `Schedule` is a sequence of `ScheduleItems`, each being a command that the controller sends to the driver. Here, we report the most common schedule items, but the developer can introduce new ones as needed.
 * `PickUp`: the controller instructs the driver to pick up a User at a certain node. The node and the user id are specified in this schedule item
 * `DropOff`: the controller instructs the driver to drop off a User at a certain node. The node and the user id are specified in this schedule item
-* `GoToPark`: the controller wants the user to go to a specific node and park there. If a station id is specified, the driver will park at the station. Otherwise, she will park on the street. This schedule item may be used, for example, to implement fleet rebalancing.
+* `CruiseInATAZ`: the driver must cruise in a specific Traffic Analysis Zone (TAZ), i.e. a specific area of the city
+* `GoToPark` [not important now]: the controller wants the user to go to a specific node and park there. If a station id is specified, the driver will park at the station. Otherwise, she will park on the street. This schedule item may be used, for example, to implement fleet rebalancing.
+
+## How-To
+* **AA: What, in the xml, should I change in order to activate the Mobility Services**
+* **AA: How can I activate/deactivate a specific service**
+* **AA: How can I decide the percentage of demand to be served with taxi / uber? (even if the way it is done is temporary, could you explain it here) **
 
 ## TODO:
 * For the moment drivers are not compliant with what stated in the section "Driver Status", in that by default, they are OnHail drivers, while they should behave as OnHail drivers ONLY if they subscribed to the OnHail Service Controller.
 * Taxi drivers currently cannot pick up multiple passengers on a trip (e.g., for ride sharing)
 * We need the implementation to work without taxi stands
 * The BusController should not create taxi drivers
-* Think what is done in Kasha's branch: fleet rebalancing, fleet creation, management of the stations, ...
+* Cruising in a specific TAZ
+* Rebalancing
 * Not urgent
    * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
 
