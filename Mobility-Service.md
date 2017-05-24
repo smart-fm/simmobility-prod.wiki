@@ -83,9 +83,29 @@ A `Schedule` is a sequence of `ScheduleItems`, each being a command that the con
 * `GoToPark` [not important now]: the controller wants the user to go to a specific node and park there. If a station id is specified, the driver will park at the station. Otherwise, she will park on the street. This schedule item may be used, for example, to implement fleet rebalancing.
 
 ## How-To
-* **AA: What, in the xml, should I change in order to activate the Mobility Services**
-* **AA: How can I activate/deactivate a specific service**
-* **AA: How can I decide the percentage of demand to be served with taxi / uber? (even if the way it is done is temporary, could you explain it here)**
+### Installation
+
+Pull the `mid-ftr-taxi-controller` branch, compile, and run (if you are in Boston). Commit `757a27d` is the most recent commit that is **confirmed** to be working. Commit `757a27d` is the most recent commit that **seems** to be working (please change these commits as the branch gets updated).
+
+Note: if you are in Singapore, you will need to change `simulation.xml` to use the IP address of your servers, along with your own maps.
+
+### Use of Mobility Service Controller
+
+In `simulation.xml`, there is a tag called `mobilityServiceController` that is enabled if the `enabled` tag is set to `true`. This activates the mobility services.
+
+Within this tag, there are tags called `controller`. These tags correspond to the controllers that are in use in the simulation. Each tag contains 4 fields: `id`, `type`, `scheduleComputationPerdiod`, and `vehicleIds` (which is currently not in use). `id` corresponds to the ID of the controller (this is a unique identifier per controller). `type` corresponds to the type of controller that the tag corresponds to (as of 5/24/17, 1 maps to the greedy controller, 2 maps to the shared controller, and 3 maps to the on-hail controller). 
+
+To activate a controller, you can add a new `controller` tag with a unique identifier and fill out the fields corresponding to the controller you want to instantiate. To deactivate a controller, you can remove the tag corresponding to the controller from `simulation.xml`.
+
+### Creating a new controller
+
+
+### Altering demand, taxi fleet size, and schedule computation period
+For demand, there is a tag in `simrun_MidTerm.xml` called `on_demand_traveler_percentage`. This corresponds to the percentage of traveling pedestrians that are on-demand (that is, the percentage of pedestrians who want to take a taxi trip that do not move).
+
+For taxi fleet size, we change the number of taxis loaded in `medium/entities/BusController_MT.cpp`. There is a variable named `numberOfTaxis` that corresponds to the number of taxis loaded in the simulation. When changing this parameter, SimMobility must be re-compiled to capture these changes.
+
+For schedule computation period, as described before, this parameter can be changed within the `controller` tag in `simulation.xml`
 
 ## TODO:
 * For the moment drivers are not compliant with what stated in the section "Driver Status", in that by default, they are OnHail drivers, while they should behave as OnHail drivers ONLY if they subscribed to the OnHail Service Controller.
