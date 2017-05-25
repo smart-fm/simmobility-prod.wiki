@@ -1,4 +1,4 @@
-# New Feature Development
+## New Feature Development
 
 1. [New Feature Request Form] must include the design document and Test case document in wiki
 
