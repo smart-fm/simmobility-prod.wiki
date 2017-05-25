@@ -67,15 +67,15 @@ For the existing code steps 4,5,8 and 9 must be repeated to ensure the robustnes
 
 ### Within-day
 * Choice-set generation (Andrea + Neeraj[Private] + JJD[Public])
-* Private Route Choice (Arun + Neeraj]
-* Public Route Choice (Ravi + JJD) 
+* Private Route Choice (Arun + Ravi + Neeraj]
+* Public Route Choice (Ravi + Arun + JJD) 
 
 ### Supply
-* Private Traffic Movement (Arun + Bala's replacement)
-* Bus Movement (Ravi + JJD)
-* MRT Movement
+* Private Traffic Movement (Arun + Ravi + Bala's replacement)
+* Bus Movement (Arun + Ravi + JJD)
+* MRT Movement 
 
 ### Controls
-* Bus Controller (Ravi + JJD)
+* Bus Controller (Ravi + Arun + JJD)
 * Rail Controller
 * Mobility Service Controller (Andrea + Pankaj[ST] + Neeraj[MT])
