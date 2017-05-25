@@ -1,19 +1,44 @@
-# Existing Features
+# New Feature Development
 
-1. Identify the features which will be included in the master branch (currently under development features like freight/Service Controller will be excluded)
+1. [New Feature Request Form] must include the design document and Test case document in wiki
 
-2. Tag the version for testing and review
+2. [New Feature Implementation Form] must include implementation design document in wiki and task time line
 
-3. One modeler and one SE will be assigned for functional and unit testing.<br><br>
+3. Develop the feature and submit the branch along with Unite Test Result (by developer)
 > **Unit testing** will include the following
 * **Functionality Testing** (code is producing the expected result)
-* **Code crash testing** (must test the feature with Virtual city + SG + Boston)
-* **Boundary testing** (If a range of values are specified then the software need to test the extreme conditions)
-* **Modularity Testing** (Each function should not be longer than 50-60 lines of code)
-* **Re-usablility Testing** (The code must be able to use for different set of data)
+* **Code crash** (must test the feature with Virtual city + SG + Boston)
+* **Boundary** (If a range of values are specified then the software need to test the extreme conditions)
+* **Modularity** (Each function should not be longer than 50-60 lines of code)
+* **Re-usablility** (The code must be able to use for different set of data)
+* **Memory Usage** (To ensure memory is de-allocated properly)
+<br><br>Must Submit Unit Test Case Result Document. The template is here []
 
+4. Modeler (or feature requester) must test the branch and produce the Functional test result
 > **Functional testing** will include the following
-* **Output Testing** (must produce the required output for validating the functionality
+* **Validation** (must produce the required output and validate them to ensure the module is producing meaningful result)
+* **Usability** (to ensure the parameters are easily able to configure either through XML file or LUA file)
+* **Acceptance** (code must produce meaningful and consistent result for Virtual City + Singapore + Boston data)
+
+5. There should be a joint code review by modeler and developer for explaining and understanding the code and to make sure 
+- the code is easily readable and understandable by the external user
+- Listing any known issue 
+
+6. Developer now should merge the 'Master Branch' into his branch and follow the Test Case document 
+
+7. After the step 6 developer should issue a 'Pull Request'
+
+8. Code reviewer must ensure 
+- the code is as per the [coding standard](https://github.com/smart-fm/simmobility/wiki/Coding-Standard), 
+- presence of documentation comments, 
+- suggest ways to improve the implemented code
+
+9. After the Review comments are addressed by the developer the software is ready for the 'Integration Testing'
+> **Integration Testing** must ensure
+- **Robustness** (the software must be tested with different combination of configuration for Virtual City + Singapore + Boston and it shouldn't crash)
+- **Performance Testing** (the software must not degrade it's run time significantly) 
+
+
 
 ## Pre-day
 ### Known Issues
