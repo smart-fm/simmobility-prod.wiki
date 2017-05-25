@@ -8,8 +8,8 @@
 > **Unit testing** must include the following tests
 
 ***
-* **Functionality** (code is producing the expected result)
-* **Crashing** (must test the feature with Virtual city + SG + Boston and if the Feature is for ST + MT must check both)
+* **Functionality** (code is producing the expected result in the corresponding level (ST/MT/ST+MT)
+* **Crashing** (must test the feature with Virtual city + SG + Boston)
 * **Boundary** (If a range of values are specified then the software need to test the extreme conditions)
 * **Modularity** (Each function should not be longer than 50-60 lines of code)
 * **Re-usablility** (The code must be able to use for different set of data)
