@@ -28,9 +28,9 @@
 - the code is easily readable and understandable by the external user
 - Listing any known issue 
 
-6. Developer now should merge the 'Master Branch' into his branch and follow the Test Case document 
+6. Developer now should merge the '**Master Branch**' into his branch and follow the Test Case document 
 
-7. After the step 6 developer should issue a 'Pull Request'
+7. After the step 6 developer should issue a '**Pull Request**'
 
 8. Code reviewer must ensure 
 - the code is as per the [coding standard](https://github.com/smart-fm/simmobility/wiki/Coding-Standard), 
