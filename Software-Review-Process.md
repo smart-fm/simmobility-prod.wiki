@@ -5,21 +5,24 @@
 2. [New Feature Implementation Form] must include implementation design document in wiki and task time line
 
 3. Develop the feature and submit the branch along with Unite Test Result (by developer)
-> **Unit testing** will include the following
-* **Functionality Testing** (code is producing the expected result)
-* **Code crash** (must test the feature with Virtual city + SG + Boston)
+> **Unit testing** must include the following tests
+
+***
+* **Functionality** (code is producing the expected result)
+* **Crashing** (must test the feature with Virtual city + SG + Boston)
 * **Boundary** (If a range of values are specified then the software need to test the extreme conditions)
 * **Modularity** (Each function should not be longer than 50-60 lines of code)
 * **Re-usablility** (The code must be able to use for different set of data)
 * **Memory Usage** (To ensure memory is de-allocated properly)
 <br><br>Must Submit Unit Test Case Result Document. The template is here []
-
+***
 4. Modeler (or feature requester) must test the branch and produce the Functional test result
 > **Functional testing** will include the following
+***
 * **Validation** (must produce the required output and validate them to ensure the module is producing meaningful result)
 * **Usability** (to ensure the parameters are easily able to configure either through XML file or LUA file)
 * **Acceptance** (code must produce meaningful and consistent result for Virtual City + Singapore + Boston data)
-
+***
 5. There should be a joint code review by modeler and developer for explaining and understanding the code and to make sure 
 - the code is easily readable and understandable by the external user
 - Listing any known issue 
@@ -35,9 +38,19 @@
 
 9. After the Review comments are addressed by the developer the software is ready for the 'Integration Testing'
 > **Integration Testing** must ensure
+***
 - **Robustness** (the software must be tested with different combination of configuration for Virtual City + Singapore + Boston and it shouldn't crash)
-- **Performance Testing** (the software must not degrade it's run time significantly) 
+- **Performance** (the software must not degrade it's run time significantly) 
+***
 
+10. After the integration testing the code should be merged with Master Branch and submit to the modeler for 'User Acceptance Testing'
+> **User Acceptance Testing** must include the following
+***
+* **Existing functionality** (existing features must produce the same result before adding the new feature)
+* **New Functionality** (new features are working properly and the simulation statistics are meaningful)
+
+Must log the issues in the issue list if any of the above test fails otherwise must produce a [User Acceptance Document]
+***
 
 
 ## Pre-day
