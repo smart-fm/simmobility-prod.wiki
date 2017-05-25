@@ -22,6 +22,7 @@
 * **Validation** (must produce the required output and validate them to ensure the module is producing meaningful result)
 * **Usability** (to ensure the parameters are easily able to configure either through XML file or LUA file)
 * **Acceptance** (code must produce meaningful and consistent result for Virtual City + Singapore + Boston data)
+<br><br> Must submit [Functional Test Form](https://docs.google.com/forms/d/1Lu3rF4OXugAEE-UYV7MZNJGFj2cjnOlk3mVj7zprKeA/edit)
 ***
 5. There should be a joint code review by modeler and developer for explaining and understanding the code and to make sure 
 - the code is easily readable and understandable by the external user
