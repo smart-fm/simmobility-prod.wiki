@@ -52,7 +52,7 @@ For each node O in G:
 #### The choice model
 Path-size logit model is used as the choice model. It calculates the probability for each path in the Pathset for a given OD based on the utility. The utility consists of travel time, path size, travel distance, highway distance, travel cost, number of signalized intersections, number of right turns (left turns in right-hand driving countries), and purpose of travel.  
 The pseudo code is provided as follows:   
-####ChoiceModel(agent A, graph G, origin O, destination D)  
+#### ChoiceModel(agent A, graph G, origin O, destination D)  
 ```
 Step 1:  
 Set logsum = 0.    
