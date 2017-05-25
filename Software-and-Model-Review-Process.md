@@ -44,6 +44,11 @@
 - **Performance** (the software must not degrade it's run time significantly) 
 
 Code Reviewer must submit [Integration Test Form](https://docs.google.com/forms/d/e/1FAIpQLSdZpL9ULj1y-N8n5kfkdC11BZUVv80qfeAEWuG2t-kVB0Wn4A/viewform?c=0&w=1)
+
+
+**AA: It is helpful to add a hypelink for "Debug flag implemented" to the wiki page explaining how to use this flag. The same for "coding standard" . In addition to the const syntax, we could also enforce the correct use of passing parameters by reference instead of by values, i.e. using the &**
+
+**AA: We could take into consideratiin 3 run times: i) runtime of tge latest master branch (without the new dmfubctionality), runtime of the new code with the functionality disabled, runtime with the functionality enabled. We could ask to enter dieectly the values of the runtime instead of a simple yes/no answer, which may tempte to answer "yes, that's ok", without seriously running the tests **
 ***
 
 10. After the integration testing the code should be merged with Master Branch and submit to the modeler for 'User Acceptance Testing'
