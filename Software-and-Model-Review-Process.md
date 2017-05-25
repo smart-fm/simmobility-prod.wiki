@@ -52,7 +52,7 @@ Code Reviewer must submit [Integration Test Form](https://docs.google.com/forms/
 * **Existing functionality** (existing features must produce the same result before adding the new feature)
 * **New Functionality** (new features are working properly and the simulation statistics are meaningful)
 
-Must log the issues in the issue list if any of the above test fails otherwise must produce a [User Acceptance Document]
+Must log the issues in the issue list if any of the above test fails otherwise must produce a [User Acceptance Document] --Need to discuss the format of this document
 ***
 
 
