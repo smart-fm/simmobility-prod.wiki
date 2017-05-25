@@ -56,8 +56,26 @@ Must log the issues in the issue list if any of the above test fails otherwise m
 ***
 
 
-## Pre-day
-### Known Issues
-* Generic Pre-day implementation (Nishant + Arun)
+## Existing Features Review Process
+
+For the existing code steps 4,5,8 and 9 must be repeated to ensure the robustness of the software.
+
+### Pre-day
+* Existing Pre-day + Generic implementation (Nishant + Arun)
 * Code Re-structing (Aditi + Kakali)
 * Two-stage Grammar based implementation (Nishant + Bathen) 
+
+### Within-day
+* Choice-set generation (Andrea + Neeraj[Private] + JJD[Public])
+* Private Route Choice (Arun + Neeraj]
+* Public Route Choice (Ravi + JJD) 
+
+### Supply
+* Private Traffic Movement (Arun + Bala's replacement)
+* Bus Movement (Ravi + JJD)
+* MRT Movement
+
+### Controls
+* Bus Controller (Ravi + JJD)
+* Rail Controller
+* Mobility Service Controller (Andrea + Pankaj[ST] + Neeraj[MT])
