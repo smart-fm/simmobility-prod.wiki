@@ -1,5 +1,5 @@
 The benchmark route choice model includes two steps: Pathset generation and the choice model.   
-###Pathset generation   
+### Pathset generation   
 The [Pathset generation](Pathset-generation) is conducted with regards to each destination in the pre-defined ODs (i.e., to generate Pathsets from all other nodes to a given destination), or, if needed, every node in the network. Another option is to generate Pathsets for pre-defined ODs only.
   
 The path generation algorithm involves three steps:      
@@ -11,7 +11,7 @@ A **link elimination** step augments the paths from the shortest path set with a
 A **random perturbation** step is performed in order to obtain a richer path set. The impedance of the links are perturbed randomly to simulate varying travel times. Another set of shortest paths are now computed, and appended to the existing set. The number of random perturbations performed can be controlled by the user. The algorithm also screens the final path set for uniqueness, and eliminates unreasonably long paths.   
       
 The pseudo code is provided as follows:
-####PathSetGeneration(graph G, destination D, link weights W)  
+#### PathSetGeneration(graph G, destination D, link weights W)  
 ```
 Step 1:   
 For each link in G:    
@@ -37,7 +37,7 @@ For each link in G:
 Step 3 can be conducted for multiple times.    
 ``` 
     
-###ShortestPathTree(graph G, destination D, link weights W)    
+### ShortestPathTree(graph G, destination D, link weights W)    
 ```
 Step 1:   
 Call Dijkstra(G, D, W) to calculate the shortest path tree from all nodes in G to D with W.  
@@ -49,7 +49,7 @@ For each node O in G:
         Add the path into PathSet(O, D).   
 ```
    
-####The choice model
+#### The choice model
 Path-size logit model is used as the choice model. It calculates the probability for each path in the Pathset for a given OD based on the utility. The utility consists of travel time, path size, travel distance, highway distance, travel cost, number of signalized intersections, number of right turns (left turns in right-hand driving countries), and purpose of travel.  
 The pseudo code is provided as follows:   
 ####ChoiceModel(agent A, graph G, origin O, destination D)  
@@ -100,17 +100,17 @@ For each path i in the Pathset PathSet(O, D):
         agent A chooses path i from the Pathset.   
 ```
       
-###SimMobility Private Route Choice   
+### SimMobility Private Route Choice   
 This specifies how to compute the travel cost in private route choice model for SimMobility project, as well as about the coefficient of travel cost used in utility computation. The travel cost computation can be used without loss of generality, however, the proposed specification of travel cost coefficient is only to overcome the missing estimated coefficient on travel cost. Whereas, ideally, if the data is available, travel cost coefficient should be estimated based on real data observations.   
    
-####Specification of Travel Cost
+#### Specification of Travel Cost
 The travel cost C n k for agent n taking path k used for private route choice of SimMobility project
 consists three parts:   
 - ERP (Electronic Road Pricing) cost
 - Petrol Cost
 - Parking Cost    
     
-#####ERP cost   
+##### ERP cost   
 The ERP cost _CERP(k)_ for path k can be computed based on the current/proposed ERP gantry locations in Singapore. A pre-defined cost in Singapore dollar (S$) will be added to the ERP cost per passing by the ERP gantry. The total ERP cost for each path is the additive sum of ERP gantry cost along the path.   
     
 Before moving on to specifying detailed computation of the ERP cost, here are some pre-assumptions on the data structure:   
@@ -124,7 +124,7 @@ The ERP cost for path k is then:
 <p align="center">
   <img src="images/erpcostequation.png" alt="eq1" />
 </p>     
-#####Petrol Cost   
+##### Petrol Cost   
 The petrol cost C Petrol k for path k is the total petrol cost needed to travel along path k. It can be computed based on the total travel distance times the petrol consumption per km times the petrol price per unit consumption. The unit of petrol cost will be in (S$).   
     
 Before moving on to specifying detailed computation of the Petrol cost, here are some pre-assumptions on the data structure:   
@@ -149,7 +149,7 @@ To make this computation in consistent with SimMobility Pre-day specification,
   <img src="images/petrolspceqn.png" alt="eq" />
 </p>   
     
-#####Parking Cost  
+##### Parking Cost  
 The parking cost is associated with trip destination and trip end activity duration. Denote the trip destination MTZ zone for agent n along path k as k n $MTZ, and denote the activity duration at trip end for agent n as k n $activity_duration. Inside each MTZ there is a parking rate R MTZ with unit of S$/hour. Ideally, the computation of parking cost C parking ,n (k) is:    
 <p align="center">
   <img src="images/parkingcosteqn.png" alt="eq3" />
@@ -160,14 +160,14 @@ As it is independent of the actual path taking, in route choice models, it shoul
 </p>    
 where _d$MTZ_ is the destination MTZ for destination d of OD pair od; and k is any path in the choice set for OD pair od.   
     
-#####Total Travel Cost
+##### Total Travel Cost
 The total travel cost _Cn(k)_ for agent n taking path k is then the summation of the three types of cost
 specified above.
 <p align="center">
   <img src="images/totaltravelcosteqn.png" alt="eq" />
 </p>  
        
-####Specification of Travel Cost Coefficient  
+#### Specification of Travel Cost Coefficient  
 This section presents an practical approach to compute the missing coefficient of travel cost based on coefficient of travel time and value of time (VOT). Given the coefficient on travel time β tt , the coefficient on travel cost _βcost_ is then:   
 <p align="center">
   <img src="images/betacosteqn.png" alt="eq6" />
