@@ -42,6 +42,8 @@
 ***
 - **Robustness** (the software must be tested with different combination of configuration for Virtual City + Singapore + Boston and it shouldn't crash)
 - **Performance** (the software must not degrade it's run time significantly) 
+
+Code Reviewer must submit [Integration Test Form](https://docs.google.com/forms/d/e/1FAIpQLSdZpL9ULj1y-N8n5kfkdC11BZUVv80qfeAEWuG2t-kVB0Wn4A/viewform?c=0&w=1)
 ***
 
 10. After the integration testing the code should be merged with Master Branch and submit to the modeler for 'User Acceptance Testing'
