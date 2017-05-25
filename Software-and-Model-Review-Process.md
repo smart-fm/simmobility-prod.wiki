@@ -58,7 +58,7 @@ Must log the issues in the issue list if any of the above test fails otherwise m
 
 ## Existing Features Review Process
 
-For the existing code steps 4,5,8 and 9 must be repeated to ensure the robustness of the software.
+For the existing code steps 4,5,8 and 9 must be repeated to ensure the robustness of the software after tagging a version from the master branch.
 
 ### Pre-day
 * Existing Pre-day + Generic implementation (Nishant + Arun)
