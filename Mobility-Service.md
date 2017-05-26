@@ -72,9 +72,6 @@ The interactions between SimMobility and Mobility Services are as depicted below
 
 ![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/controller_implementation.png)
 
-__AA: Could the ConfigLoader just load MobilityServiceControllerManager and it will take the responsability to initialize MobilityServiceController?__
-__AA: Could you please check the consistency of the names between this plot and the previous? __
-
 ## Schedule
 A `Schedule` is a sequence of `ScheduleItems`, each being a command that the controller sends to the driver. Here, we report the most common schedule items, but the developer can introduce new ones as needed.
 * `PickUp`: the controller instructs the driver to pick up a User at a certain node. The node and the user id are specified in this schedule item
@@ -132,7 +129,7 @@ For schedule computation period, as described before, this parameter can be chan
 
 # Input-Output
 ## Output
-At the end of the simulation we will find a `mobilityService.csv` with a row for each trip request with the following columns (**@Akshay, if some of them are not needed, please tell me. If some of them are not used now to get your result, you do not need to compute them, just write am empty field, like `, ,` at their place**):
+At the end of the simulation we will find a `controller.log` which contains detailed text depicting the workings of the mobility services in the simulation. However, after running `controller_create_csv.py`, a file named `mobilityService.csv` will be created, with a row for each trip request with the following columns:
 * request id
 * user id
 * service id
@@ -151,7 +148,6 @@ At the end of the simulation we will find a `mobilityService.csv` with a row for
 * actual pick up time
 * actual drop off time
 * driver id: the driver that actually picked up the user
-__AA: is the output compliant with this now?__
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
