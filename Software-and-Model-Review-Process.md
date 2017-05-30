@@ -84,3 +84,11 @@ For the existing code steps 4,5,8 and 9 must be repeated to ensure the robustnes
 * Bus Controller (Ravi + Arun + JJD)
 * Rail Controller
 * Mobility Service Controller (Andrea + Pankaj[ST] + Neeraj[MT])
+
+
+## Automatic tools
+The following tools should be evaluated:
+* Jenkins
+* CLion
+* [PMD](pmd.github.io): to check code quality (no copy&paste code, etc.)
+* [Valgrind](http://valgrind.org/): to check if memory is correctly handled (no memory leaks,etc.)
