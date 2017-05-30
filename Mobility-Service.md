@@ -116,6 +116,7 @@ For taxi fleet size, we change the number of taxis loaded in `medium/entities/Bu
 For schedule computation period, as described before, this parameter can be changed within the `controller` tag in `simulation.xml`
 
 ## TODO:
+* Pull latest modifications from the master
 * For the moment drivers are not compliant with what stated in the section "Driver Status", in that by default, they are OnHail drivers, while they should behave as OnHail drivers ONLY if they subscribed to the OnHail Service Controller.
 * Taxi drivers currently cannot pick up multiple passengers on a trip (e.g., for ride sharing)
 * We need the implementation to work without taxi stands
