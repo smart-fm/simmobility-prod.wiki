@@ -86,9 +86,11 @@ For the existing code steps 4,5,8 and 9 must be repeated to ensure the robustnes
 * Mobility Service Controller (Andrea + Pankaj[ST] + Neeraj[MT])
 
 
-## Automatic tools
+## Automatic tools / Continuous Integration (CI) / Continuous Testing (CT)
 The following tools should be evaluated:
-* Jenkins
+* Jenkins: every time a new code is pushed, Jenkins automatically builds and runs tests
 * CLion
 * [PMD](pmd.github.io): to check code quality (no copy&paste code, etc.)
-* [Valgrind](http://valgrind.org/): to check if memory is correctly handled (no memory leaks,etc.)
+* [Valgrind](http://www.cprogramming.com/debugging/valgrind.html): to check if memory is correctly handled (no memory leaks,etc.)
+    * We can run each test using valgrind and ouputting its results as an xml file. We can check whether i) the number of allocs == number of frees, there are ii) invalid writes, iii) uninitialized values
+* Google test: should the tests be the ones we proposed in [Consistency Checks Requirements](https://docs.google.com/document/d/1YzKZXJIQkTMf3P-oqWKlEwy3YesbLd4cy6ni3z6lhRk/edit)?
