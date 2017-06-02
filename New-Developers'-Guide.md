@@ -200,7 +200,11 @@ rm -r Debug
 ```
 and then repeat the `cmake` procedure written above.
 
-If you manage to obtain the message `Build files have been written to: <simmobility>/dev/Basic`, you are done with `cmake` and you should see a `Makefile` file has been created. Then, you can simply run `make`. An error may occur at this point, like 
+If you manage to obtain the message `Build files have been written to: <simmobility>/dev/Basic`, you are done with `cmake` and you should see a `Makefile` file has been created. 
+Otherwise, if what explained above does not work with jsoncpp, restore the original `CMakeLists.txt` file and change `JSONCPP_LIBRARY` to `JSONCPP_LIBRARIES`. Try to run cmake again.
+
+
+If you finally managed to successfully run cmake and you see a `Makefile` created, you can simply run `make`. An error may occur at this point, like 
 ```bash
 /usr/bin/ld: <erroneous_library>(<an_object_file>):
 relocation R_X86_64_32S against <some_id> can not be used when making a shared object
@@ -214,6 +218,8 @@ mv <path_of_libjsoncpp>/libjsoncpp.a <path_of_libjsoncpp>/libjsoncpp.a.bak
 ```
 Of course, `<path_of_libjsoncpp>` changes from machine to machine, but it should look like `/usr/lib/x86_64-linux-gnu/`.
 Check that the file `<path_of_libjsoncpp>/libjsoncpp.so`, which is the shared library of `libjsoncpp`, has been correctly created. The steps above serve to force our compilation to use this shared library instead of the static version `libjsoncpp.a`. Launch again `cmake`. If the library `libjsoncpp` is still not found, modify `CMakeList.txt`, adding the line `set(JSONCPP_LIBRARY "<path_of_libjsoncpp>/libjsoncpp.so")` right before `LIST(APPEND LibraryList ${JSONCPP_LIBRARY})`. After you successfully run `cmake`, repeat all the passages explained in this section.
+
+
 
 ### Building a static binary from the terminal
 
