@@ -173,3 +173,10 @@ Thanks @andrea.araldo ya the logic is much cleaner now. I have few comments:
 `ManagerMatchRebalance` already reviewed
 
 setCostFactors, amod::SimpleDemandEstimator, useCurrentQueueForEstimation, loadBookingsHistFromFile,
+
+#Taxi Driver Subscription Implementation
+The driver subscriptions are added to the taxi_fleet table in the form a new column. The data type of this column is bigint. Each bit in the value corresponds to a controller. The association for the bits are as follows:
+Greedy: 0b0001
+Shared: 0b0010
+OnHail: 0b0100
+So, a driver subscribed to the greedy controller will have value = 1, but the one subscribed to both, greedy and shared, will have value = 3
