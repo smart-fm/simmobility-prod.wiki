@@ -174,7 +174,7 @@ Thanks @andrea.araldo ya the logic is much cleaner now. I have few comments:
 
 setCostFactors, amod::SimpleDemandEstimator, useCurrentQueueForEstimation, loadBookingsHistFromFile,
 
-#Taxi Driver Subscription Implementation
+# Taxi Driver Subscription Implementation
 The driver subscriptions are added to the taxi_fleet table in the form a new column. The data type of this column is bigint. Each bit in the value corresponds to a controller. The association for the bits are as follows:
 Greedy: 0b0001
 Shared: 0b0010
