@@ -63,7 +63,7 @@ In this kind of service, the `Driver` is free to decide the path to reach the ne
 Like the Driver on-call service, except that the `Controller` decides the exact paths that the vehicle has to traverse.
 
 ### BringMeToTransit-controller
-This service is tailored to assist public transit. We start from `AlmostOptimalSharedController`, but we only aggregate trips whose destination station is the same, which decreases the computation complexity. Moreover, the scheduling is dictated by the public transit schedules. If a train will arrive in 1/2h, the vehicle can move around more and pick more people together.
+This service is tailored to assist public transit. We start from `AlmostOptimalSharedController`, but we only aggregate trips whose destination station is the same, which decreases the computation complexity. Moreover, the scheduling is dictated by the public transit schedules. If a train will arrive in 1/2h, the vehicle can move around more and pick more people together. Moreover, since the destination point of each trip is one, i.e., the metro station, the controller has only to decide the combination of pickups, which, again, reduces the computational complexity.
 
 ## Implementation in SimMobility
 In MidTerm, `Drivers` should be created by `MT_PersonLoader`, instantiated in `performMainSupply()`.
