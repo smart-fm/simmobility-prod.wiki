@@ -17,3 +17,33 @@ Options:
 * Oracle VM VirtualBox: https://www.virtualbox.org/
 * VMware
 * others
+
+3. Open Oracle VM VirtualBox
+
+4. Click "New"
+
+5. Give new VM a name of your choice
+
+6. Type: Linux
+
+7. Version: Ubuntu 64 bit
+
+8. Click "Next"
+
+9. Accept all default settings
+
+10. Click "Settings" (top left)
+
+11. Storage
+
+12. Under "Controller: IDE - Empty": Click "Empty"
+
+13. Click CD icon on top right
+
+14. "Choose Optical Disk or File"
+
+15. Find and select you saved .iso file, click "Open" or double click
+
+16. Ok
+
+Now you have your virtual Computer installed.
