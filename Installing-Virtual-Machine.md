@@ -46,4 +46,34 @@ Options:
 
 16. Ok
 
+Now let us open our new VM. Installation is not complete, but we are getting close.
+
+17. Click your new VM
+
+18. Click "Install Ubuntu"
+
+19. "Download updates while installing Ubuntu" (or any other setting of your choice)
+
+20. Continue
+
+21. "Erase Disk and Install Ubuntu"
+
+22. Install Now
+
+23. Continue
+
+24. Select Time Zone (The default is fine)
+
+25. Continue
+
+26. Select Language (default is fine)
+
+27. Continue
+
+28. Choose your settings
+
+29. Continue
+
+30. Wait a while. Then Click "Restart Now"
+
 Now you have your virtual Computer installed.
