@@ -56,11 +56,14 @@ For simplicity, for the moment, we assume that the controller only computes one 
 ### On Hail Taxi Controller
 As explained before, a `OnHailTaxiController` has the only function to authorize drivers to pick up users expressing requests to itself. The drivers joining this controller are free to pick up any of these users, wherever they are. They are also free to move in the road network as they want.
 
-### Driver On Call Controller
-In this kind of service, the `Driver` is free to decide the path to reach the next pick up location from its current one, the drop off location and what to do, e.g. where to cruise, in case no passengers are in. The schedules of an on-call service with drivers are a sequence of `ScheduledPickUps` and `SchedulingDropOffs`. In general, the same `SchedulePickup` may concern more than one user. The same applies to a `ScheduledDropOffs`. In general, more than one user can be in the vehicle at any moment, as long as the capacity of the vehicle is not exceeded. The parameter `maxSharing` of the controller determines the maximum number of people that can be present at a moment, subject in any case to the maximum capacity of the vehicle. If a controller has `maxSharing=1`, then no sharing is possible and a pickup up can only be followed by a drop-off (and not another pickup). In this case, the service represent an on-call taxi service (**how to model the situation when I am with my friends and we decide to take a taxi together?**). `GreedyTaxiController` is a particular type of DriverOnCallController , with `maxSharing=1` and `computeSchedules()` is a simple greedy algorithm to assign drivers to requests. `RattiController` is another particular type, in which `maxSharing=2` and `computeSchedules()` is based on [Ratti].
+### On Call Controller
+In this kind of service, the `Driver` is free to decide the path to reach the next pick up location from its current one, the drop off location and what to do, e.g. where to cruise, in case no passengers are in. The schedules of an on-call service with drivers are a sequence of `ScheduledPickUps` and `SchedulingDropOffs`. In general, the same `SchedulePickup` may concern more than one user. The same applies to a `ScheduledDropOffs`. In general, more than one user can be in the vehicle at any moment, as long as the capacity of the vehicle is not exceeded. The parameter `maxSharing` of the controller determines the maximum number of people that can be present at a moment, subject in any case to the maximum capacity of the vehicle. If a controller has `maxSharing=1`, then no sharing is possible and a pickup up can only be followed by a drop-off (and not another pickup). In this case, the service represent an on-call taxi service (**how to model the situation when I am with my friends and we decide to take a taxi together?**). `GreedyTaxiController` is a particular type of DriverOnCallController , with `maxSharing=1` and `computeSchedules()` is a simple greedy algorithm to assign drivers to requests. `SimpleSharedController` is another particular type, in which `maxSharing=2` and `computeSchedules()` is based on [Ratti]. `AlmostOptimalSharedController` is described in [Frazzoli]. In particular, we implemented the `GreedyAssignment` version.
 
 ### AMOD-controller
 Like the Driver on-call service, except that the `Controller` decides the exact paths that the vehicle has to traverse.
+
+### BringMeToTransit-controller
+This service is tailored to assist public transit. We start from `AlmostOptimalSharedController`, but we only aggregate trips whose destination station is the same, which decreases the computation complexity. Moreover, the scheduling is dictated by the public transit schedules. If a train will arrive in 1/2h, the vehicle can move around more and pick more people together.
 
 ## Implementation in SimMobility
 In MidTerm, `Drivers` should be created by `MT_PersonLoader`, instantiated in `performMainSupply()`.
@@ -116,14 +119,6 @@ For taxi fleet size, we change the number of taxis loaded in `medium/entities/Bu
 For schedule computation period, as described before, this parameter can be changed within the `controller` tag in `simulation.xml`
 
 ## TODO:
-* Pull latest modifications from the master
-* For the moment drivers are not compliant with what stated in the section "Driver Status", in that by default, they are OnHail drivers, while they should behave as OnHail drivers ONLY if they subscribed to the OnHail Service Controller.
-* Taxi drivers currently cannot pick up multiple passengers on a trip (e.g., for ride sharing)
-* We need the implementation to work without taxi stands
-* The BusController should not create taxi drivers
-* For the moment, the other regular traffic of private cars cannot be simulated together with the mobility services. We should solve this
-* Cruising in a specific TAZ
-* Rebalancing: [[simple reactive strategy](https://github.com/smart-fm/simmobility/wiki/Mobility-Service#rebalancing) one, before June 2]
 * Not urgent
    * Think about a cookbook of functionalities decoupled from the classes. Have a look at [Builder](https://www.tutorialspoint.com/design_pattern/builder_pattern.htm) or [Decorator](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm) or other design patterns.
 
@@ -152,15 +147,16 @@ At the end of the simulation we will find a `controller.log` which contains deta
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
+[Frazzoli] Alonso-mora, J., Samaranayake, S., Wallar, A., Frazzoli, E., & Rus, D. (2017). On-demand high-capacity ride-sharing via dynamic trip-vehicle assignment - Supplemental Material. Proceedings of the National Academy of Sciences of the United States of America, 114(3).
 
 
  **Comments:**
 * from kakali: 
 Thanks @andrea.araldo ya the logic is much cleaner now. I have few comments:
 
-1. Drive to Taxi stand is a specific state in the Taxi document and I understand you merged it with “waiting” activity. So the “?” in 'free box' will determine the behaviour whether the Taxi driver will “continue to cruise” or “will go to a taxi stand” or "accept a on-call request" right? @bathen need to confirm if her model is taking care of all these actions.
+1. Drive to Taxi stand is a specific state in the Taxi document and I understand you merged it with “waiting” activity. So the “?” in 'free box' will determine the behaviour whether the Taxi driver will “continue to cruise” or “will go to a taxi stand” or "accept a on-call request" right? @bathen need to confirm if her model is taking care of all these actions. AA: yes
 
-2. "?" in the 'free box' is actually the behavioral component of the different service controller and will determine if the "cruising" state is only cruising/cruising and searching/drive towards the taxi stand/break. So may be in the next step we can blow up this "?" and design the behaviour.
+2. "?" in the 'free box' is actually the behavioral component of the different service controller and will determine if the "cruising" state is only cruising/cruising and searching/drive towards the taxi stand/break. So may be in the next step we can blow up this "?" and design the behaviour. AA: I agree
 
 ## What is in Kasha's branch
 * The number of vehicles created is fixed: `nvehs`, read by `int nvehs =  amodConfig.get("amod.num_vehicles", 0);` in `short/entitities/amodController/AMODController.cpp`
