@@ -4,7 +4,7 @@
 
 2. [New Feature Implementation Form](https://docs.google.com/forms/d/1r3XiLeuVIPg_u1x5LinpSY3z3_aRaFYnLS5HLeGo_4s/edit) must include implementation design document in wiki and task time line
 
-**ARA: why the two above instead of just one merging both forms?&**
+**ARA: why the two above instead of just one merging both forms?**
 
 3. Develop the feature and submit the branch along with Unite Test Result (by developer)
 > **Unit testing** must include the following tests
