@@ -15,6 +15,7 @@ The following instructions have been tested on Ubuntu 14.04 or higher. The pre-c
    ```
    ./Release/SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
    ```
-5. File any issues on [issue tracker] (https://github.com/smart-fm/simmobility/issues) on GitHub.  
+5. File any issues on the GitHub [issue tracker][2].  
 
 [1]: https://github.com/smart-fm/simmobility/wiki/New-Developers'-Guide
+[2]: https://github.com/smart-fm/simmobility/issues
