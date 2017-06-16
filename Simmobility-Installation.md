@@ -1,5 +1,6 @@
-### Instructions to install and execute SimMobility
-> NOTE: The following instructions works for Ubuntu version 14.04 or higher  
+### Instructions for installing and executing SimMobility
+
+The following instructions have been tested on Ubuntu 14.04 or higher. The pre-compiled executable may not always be the latest version. Therefore, in order to use the most current implementation, refer to the [New Developer's Guide][1] for instructions on building SimMobility from source and maintaining your installation.
 
 1. Download the SimMobility [executable](https://drive.google.com/open?id=0B-Naybf40TcANjFKZVU3QnlFTTg).        **NOTE**: Only the mid-term executable is provided for now. Rail transit implementation is not included in this executable since it is still under development. 
 2. In a terminal, run the following command:  
@@ -15,3 +16,5 @@
    ./Release/SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
    ```
 5. File any issues on [issue tracker] (https://github.com/smart-fm/simmobility/issues) on GitHub.  
+
+[1]: https://github.com/smart-fm/simmobility/wiki/New-Developers'-Guide
