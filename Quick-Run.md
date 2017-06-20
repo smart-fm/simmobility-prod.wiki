@@ -1,6 +1,6 @@
 To quickly run SimMobility, copy the following code into a .sh file.
 The following code will store your SimMobility outputs and inputs in uniqu location, so you can track your simulations over time.
-`#!/bin/bash
+`(#!/bin/bash
 
 location=location/of/your/choice	# Specify desired output location. This should be a permanent directory.
 
@@ -65,7 +65,8 @@ echo Simulation output files copied.
 b=`date +%s`	# meansure the time at ending point
 c=$((b - a))
 echo Program ran in $c seconds.
-echo Program ran in $c seconds.>>$i'_out_siminfo'.txt `
+echo Program ran in $c seconds.>>$i'_out_siminfo'.txt
+)`
 
 It is recommended you name file `new_simulation.sh`, and store it anywhere you like.
 You MUST specify an output file directory. It is recommended this be a permanent directory.
