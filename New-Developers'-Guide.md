@@ -60,7 +60,7 @@ Boost version should be 1.54 or higher. Version 1.56 or higher is preferred if y
 sudo apt-get install libboost1.58-all-dev
 ```
 
-### Installing Freight Libraries
+### Installing Libraries on Freight
 Freight needs boost.python, coinor-cbc and pyomo, current boost.python version is 1.58, follow the instructions below:
 
 ```bash
