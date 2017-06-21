@@ -73,4 +73,4 @@ It is recommended you name file `new_simulation.sh`, and store it anywhere you l
 You MUST specify an output file directory. It is recommended this be a permanent directory.
 
 To call this file, you can insert into the terminal:
-	bash ~/location/where/file/is/stored/new_simulation.sh
+	`bash ~/location/where/file/is/stored/new_simulation.sh`
