@@ -84,9 +84,11 @@ A `Schedule` is a sequence of `ScheduleItems`, each being a command that the con
 
 ## Rebalancing
 Rebalancing means directing vehicles that are in the [available state](https://github.com/smart-fm/simmobility/wiki/Mobility-Service#driver-status) to a specific area of the network, in order to anticipate future trips requests that are predicted to come from there. In an OnHail service, each single driver decides where to go based on his experience. In an OnCall service the same may happen but the controller can as well instruct drivers where to go when they are available.
-For the moment, we only describe rebalancing mechanisms handled by the controller. We have different possibilities:
+In this section, we only describe rebalancing mechanisms handled by the controller. We have different possibilities:
 * _Reactive probabilistic rebalancing_: every time the controller receives a trip request, not only it sends a driver to pick up the user, but also send, with a specified probability, say 50%, a `CruiseTAZ` ScheduleItem to a driver, randomly selected amongst the available.
 * _Prediction based rebalancing_: a prediction mechanism provides the zones in which many requests are expected to come and the controller sends proactively `CruiseTAZ` messages to some drivers to move them in those zones.
+
+Each OnCall controller owns a `Rebalancer`, which abstracts the rebalancing logic. Each different rebalancing policy is implemented in a separate class, which extends `Rebalancer` and implements the function `rebalance()`. The rebalancer is triggered every time a schedule is computed. Every time a new request is received, the OnCall controller notifies the rebalancer by calling the function `onRequestReceived(..)`, in which the developer can write the operations to collect the historical request data that can be later used for the rebalance logic.
 
 ## How-To
 ### Installation
