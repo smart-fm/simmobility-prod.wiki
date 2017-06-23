@@ -24,7 +24,7 @@ The following code will store your SimMobility outputs and inputs in uniqu locat
 
 	cd ~/simmobility/dev/Basic	# Now we move to where the magic happens. This should be a standard directory for anyone who properly installs SimMobility on Linux.
 
-	if [ $answer=y -o $answer=Y ]; then # We check if the user chooses to run a new simulation
+	if [ $answer == y -o $answer == Y ]; then # We check if the user chooses to run a new simulation
 		./Debug/SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
 		echo Simulation Produced
 	else
