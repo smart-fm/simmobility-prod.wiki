@@ -65,9 +65,16 @@ The following code will store your SimMobility outputs and inputs in uniqu locat
 	echo Simulation output files copied.
 	b=`date +%s`	# meansure the time at ending point
 	c=$((b - a))
-	echo Program ran in $c seconds.
-	echo Program ran in $c seconds.>>$i'_out_siminfo'.txt
+	m=$((c/60))	# running time in minutes
+	c=$((c-(m*60)))	# Remaining seconds
 
+	if [ "$m" -gt 0 ]; then
+		echo Program ran in $m mintes and $c seconds.
+	else
+		echo Program ran in $c seconds
+	fi
+
+	echo Program ran in $m mintes and $c seconds.>>$i'_out_siminfo'.txt
 
 It is recommended you name file `new_simulation.sh`, and store it anywhere you like.
 You MUST specify an output file directory. It is recommended this be a permanent directory.
