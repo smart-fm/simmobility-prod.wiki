@@ -3,9 +3,11 @@ The following code will store your SimMobility outputs and inputs in uniqu locat
 
 	#!/bin/bash
 
-	location=location/of/your/choice	# Specify desired output location. This should be a permanent directory.
+	location=location/of/your/choice	# Specify desired output location.
+	#This should be a permanent directory.
 
-	echo Run new simulation on SimMobility? [y/n]	# This asks the user if they want to run a new simulation, or just copy an existing output. 
+	echo Run new simulation on SimMobility? [y/n]	# This asks the user if they want to
+	# run a new simulation, or just copy an existing output. 
 	read answer
 	a=`date +%s`		# meansure the time at starting point
 
@@ -14,7 +16,8 @@ The following code will store your SimMobility outputs and inputs in uniqu locat
 	if [ ! -d $d ]; then	# The program starts by craeting a directory for today's date
 		mkdir $d
 		cd $d
-		echo "1">index.txt	# And we start counting the number of simulations produced today. This is stored in a text file called "index", within the date's directory.
+		echo "1">index.txt	# And we start counting the number of simulations produced today.
+	# This is stored in a text file called "index", within the date's directory.
 		i=1
 	else cd $d			# if today's directory already exists, we enter it
 		i=`cat index.txt`	# We check what the index is.
