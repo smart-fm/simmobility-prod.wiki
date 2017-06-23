@@ -16,8 +16,9 @@ The following code will store your SimMobility outputs and inputs in uniqu locat
 	if [ ! -d $d ]; then	# The program starts by craeting a directory for today's date
 		mkdir $d
 		cd $d
-		echo "1">index.txt	# And we start counting the number of simulations produced today.
-	# This is stored in a text file called "index", within the date's directory.
+		echo "1">index.txt	# And we start counting the number of simulations
+	# produced today. This is stored in a text file called "index", within the date's
+	# directory.
 		i=1
 	else cd $d			# if today's directory already exists, we enter it
 		i=`cat index.txt`	# We check what the index is.
@@ -25,16 +26,19 @@ The following code will store your SimMobility outputs and inputs in uniqu locat
 		echo "$i">index.txt	# And we put the new index back into the index file
 	fi
 
-	cd ~/simmobility/dev/Basic	# Now we move to where the magic happens. This should be a standard directory for anyone who properly installs SimMobility on Linux.
+	cd ~/simmobility/dev/Basic	# Now we move to where the magic happens. This
+	# should be a standard directory for anyone who properly installs SimMobility on Linux.
 
-	if [ $answer == y -o $answer == Y ]; then # We check if the user chooses to run a new simulation
+	if [ $answer == y -o $answer == Y ]; then # We check if the user chooses to run a new
+	# simulation
 		./Debug/SimMobility_Medium data/simulation.xml data/simrun_MidTerm.xml
 		echo Simulation Produced
 	else
 		echo No new simulation produced 
 	fi
 
-	# Here we start copying the output files. Each file is copied into today's directory and the index is added to its name.
+	# Here we start copying the output files. Each file is copied into today's directory
+	# and the index is added to its name.
 	cp BoardingCount.csv ~/$location/$d/$i'_BoardingCount'.csv
 	cp journeytime.csv ~/$location/$d/$i'_journey_time'.csv
 	cp link_travel_time.csv ~/$location/$d/$i'_link_travel_time'.csv
@@ -60,14 +64,15 @@ The following code will store your SimMobility outputs and inputs in uniqu locat
 	cp simrun_MidTerm.xml ~/$location/$d/$i'_simrun_MidTerm'.xml
 	mintues=$(grep "  <total_runtime" simulation.xml)
 
-	cd ~/$location/$d # A few files are also converted to excel. one must install the gnumeric library for the ssconvert command to work.
+	cd ~/$location/$d # A few files are also converted to excel.
+	# one must install the gnumeric library for the ssconvert command to work.
 	ssconvert $i'_journey_time'.csv $i'_journey_time'.xlsx
 	ssconvert $i'_sub_trips'.csv $i'_sub_trips'.xlsx
 	ssconvert $i'_travel_time'.csv $i'_travel_time'.xlsx
 
 	echo Simulation output files copied.
 	b=`date +%s`	# meansure the time at ending point
-	c=$((b - a))
+	c=$((b - a))	# running time in seconds
 	m=$((c/60))	# running time in minutes
 	c=$((c-(m*60)))	# Remaining seconds
 
