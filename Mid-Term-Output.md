@@ -220,6 +220,7 @@ The below table will define the blocks for train movement. The structure of the 
 
 |column|data type|explanation|
 |:-----|:--------|:-----------|
+|current_time|time|
 |line_id|string|mrt line|
 |train_id|string|the current train id|
 |trip_id|string|the current trip id|
