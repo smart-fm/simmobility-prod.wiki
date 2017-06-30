@@ -51,6 +51,9 @@ While the driver performs her schedule, she notifies to the controller every tim
 
 For simplicity, for the moment, we assume that the controller only computes one TripProposition per TripRequest, it just computes one `Schedule`, the `User` always accepts the TripProposition and the Driver always accepts the ScheduleProposition.
 
+An example of schedule exchange follows:
+![](https://github.com/smart-fm/simmobility/raw/mid-ftr-taxi-controller/images/schedule_exchange.png)
+
 ## Types of controllers
 
 ### On Hail Taxi Controller
