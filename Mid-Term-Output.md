@@ -133,7 +133,7 @@ This output is configured in the _output_statistics_ section of _simrun_MidTerm.
 This file contains the travel time for each person for each trip. 
 Travel Time file also includes the **waiting time** for Public Transit
 
-Currently it includes the following travel modes: ON_BUS, ON_MRT, ON_PBUS (private bus), WALK, WAIT_BUS, WAIT_MRT, ON_CAR, ON_TAXI  
+Currently it includes the following travel modes: ON_BUS, ON_MRT, ON_PBUS (private bus), WALK, WAIT_BUS, WAIT_MRT, ON_SHARINGCAR, TAXI_PASSENGER, TaxiTraveler (people going towards the Taxi Stand)  
 
 The format of the CSV that is generated is given below:
 *  person_id.
