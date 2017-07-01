@@ -67,6 +67,13 @@ If you want to remove parallelism, put to 1 the following values:
  * `<preday>/<threads>` in `data/simrun_MidTerm.xml`
  * `<workers>/<person>`, field `count` and `<preday>/<threads>` in `data/simrun_MidTerm.xml`
  * `<pathset>/<thread_pool>` in `data/pathset_config.xml`
+ * In `medium/main_impl.cc` in the `performMain()` you should set something like:
+```
+	WorkGroupManager wgMgr;
+	wgMgr.setSingleThreadMode(false);
+```
+
+and recompile again
 
 In Short Term:
  * in `data/simrun_ShortTerm.xml` workers/person and io threads
