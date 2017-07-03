@@ -233,3 +233,26 @@ The below table will define the blocks for train movement. The structure of the 
 |acceleration|double|the current acceleration|
 |passenger_number|integer|the passengers' number inside the current train|
 |dwell_time|double|the dwell time if the train is stopping at current platform|
+
+
+#### taxi_trajectory.csv
+Output file "taxi_trajectory.csv" will log the taxi status, location and time at every 5 second interval.
+
+The below table will define the Taxi trajectory. The structure of the table is as follows:
+
+|column|data type|explanation|
+|:-----|:--------|:-----------|
+|vehicle_id|string|
+|driver_id|string|database driver id|
+|origin_node|integer|current node|
+|curr_time|time|logging time|
+|road_segment|integer|segment id of the Taxi's current location|
+|lane_id|integer|lane id of the Taxi's current location|
+|driver_status|string|current status of the drivers|
+
+Currently the following status are logged in the taxi trajectory. 
+"CRUISING"
+"DRIVE_ON_CALL"
+"DRIVE_TO_TAXISTAND"
+"DRIVE_WITH_PASSENGER"
+"QUEUING_AT_TAXISTAND"
