@@ -108,6 +108,9 @@ Within this tag, there are tags called `controller`. These tags correspond to th
 
 To activate a controller, you can add a new `controller` tag with a unique identifier and fill out the fields corresponding to the controller you want to instantiate. To deactivate a controller, you can remove the tag corresponding to the controller from `simulation.xml`.
 
+### Use cases (temporary)
+To run the case with mobility services, in `data/simurun_MidTerm.xml` change  the mapping of `day_activity_schedule` to `get_persons_between_no_subsidy`
+
 ### Creating a new controller
 When creating a new controller, you must do the following things:
 
