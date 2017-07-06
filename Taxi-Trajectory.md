@@ -2,15 +2,19 @@ Now for Mid Term Simulation, a Taxi Trajectory file (~<CodeBase>/simmobility/dev
 
 Below is the format for generated file:
 
-Vehicle Number, Driver ID, Current Node ID,Current Time,Segment ID,Lane ID,Driver Status (Mode),Passenger ID
-SHD3753A,	2513243,	53,	00:01:00,	0,	0,	CRUSING,	No Passenger
-SHA3552D,	1589186,	92,	00:01:10,	360,	36000,	CRUSING,	13348-1
+
+
+|Vehicle Number|Driver ID|Current Node ID|Current Time|Segment ID|Lane ID|Driver Status (Mode)|Passenger ID|
+| ------ |:----------:| -----:|:-------------:| -----:|:-------------:| -----:|-----:|
+|SHD3753A|2513243|53|00:01:00|0|0|CRUSING|No Passenger|
+|SHA3552D|1589186|92|00:01:10|360|36000|CRUSING|13348-1|
+
 
 
 Note:
 1.The point When any Taxi entered in Simulation, can easily filtered as for that point Segment ID and Lane ID are kept as 0.
 
-2. Simulation start time for any Taxi can be get from the row when it entered in simulation (from the row for which Segment ID and Lane ID are '0'). Note that this start time is not actually calculated , it is taken from Database.For rest other trajectory point the current time is actually calculated.
+2.Simulation start time for any Taxi can be get from the row when it entered in simulation (from the row for which Segment ID and Lane ID are '0'). Note that this start time is not actually calculated , it is taken from Database.For rest other trajectory point the current time is actually calculated.
 
 3.Currently we have below Driver Status (Mode):
  	DRIVE_START =0,
