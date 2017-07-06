@@ -245,20 +245,26 @@ The below table will define the Taxi trajectory. The structure of the table is a
 |:-----|:--------|:-----------|
 |vehicle_id|string|
 |driver_id|string|database driver id|
-|origin_node|integer|current node|
+|current node id|integer|current node id showing taxi position|
 |curr_time|time|logging time|
-|road_segment|integer|segment id of the Taxi's current location|
+|road_segment_id|integer|segment id of the Taxi's current location|
 |lane_id|integer|lane id of the Taxi's current location|
 |driver_status|string|current status(mode) of the drivers|
 |passenger_id|string|taxi Passenger id
 
+Example:
+|vehicle_id|driver_id|Current Node ID|curr_time|road_segment_id|lane_id|driver_status (Mode)|passenger_id|
+|:------ |:-----|:--|:--------|:-----|:-------|:-----|:-----|
+|SHD3753A|2513243|53|00:01:00|0|0|CRUSING|No Passenger|
+|SHA3552D|1589186|92|00:01:10|360|36000|DRIVE_WITH_PASSENGER|1334448-1|
+
 Note:
 
-1.The point When any Taxi entered in Simulation, can easily filtered as for that point Segment ID and Lane ID are kept as 0.
+1. The point When any Taxi entered in Simulation, can easily filtered as for that point Segment ID and Lane ID are kept as 0.
 
-2.Simulation start time for any Taxi can be get from the row when it entered in simulation (from the row for which Segment ID and Lane ID are '0'). Note that this start time is not actually calculated , it is taken from Database.For rest other trajectory point the current time is actually calculated.
+2. Simulation start time for any Taxi can be get from the row when it entered in simulation (from the row for which Segment ID and Lane ID are '0'). Note that this start time is not actually calculated , it is taken from Database.For rest other trajectory point the current time is actually calculated.
 
-3.Currently we have below Driver Status (Mode):
+3. Currently we have below Driver Status (Mode):
 
  	DRIVE_START
 	CRUISING
@@ -272,4 +278,4 @@ Note:
 	DRIVE_TO_PARK
 	QUEUED_AT_PARKING
 
-4.Please note Passenger ID is only reflected for Driver Mode "DRIVE_WITH_PASSENGER". For rest cases ,since there's No Passenger in Taxi. So it will show "No Passenger". 
+4. Passenger ID is only reflected for Driver Mode "DRIVE_WITH_PASSENGER". For rest cases ,since there's no Passenger in Taxi. So it will show "No Passenger". 
