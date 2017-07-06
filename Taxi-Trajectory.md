@@ -25,5 +25,5 @@ Note:
 	DRIVE_TO_PARK,
 	QUEUED_AT_PARKING
 
-4. Please note Passenger ID is only reflected for Driver Mode "DRIVE_WITH_PASSENGER". For rest cases ,since there's No Passenger in Taxi. So it will show "No Passenger". 
+4.Please note Passenger ID is only reflected for Driver Mode "DRIVE_WITH_PASSENGER". For rest cases ,since there's No Passenger in Taxi. So it will show "No Passenger". 
   
