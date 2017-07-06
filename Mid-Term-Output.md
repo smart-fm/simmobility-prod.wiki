@@ -146,6 +146,7 @@ The format of the CSV that is generated is given below:
 *  travel_mode.
 *  arrival_time. 
 *  travel_time: **unit**: seconds
+*  pt_line: Public transport (Bus/MRT line)
       
 #### screenLineCount.txt   
 This output is configured in the _output_statistics_ section of _simrun_MidTerm.xml_ file as follows. 
