@@ -7,7 +7,7 @@ Below is the format for generated file:
 |Vehicle Number|Driver ID|Current Node ID|Current Time|Segment ID|Lane ID|Driver Status (Mode)|Passenger ID|
 | ------ |:-----:| --:|:--------:| -----:|:-------:| -----:|-----:|
 |SHD3753A|2513243|53|00:01:00|0|0|CRUSING|No Passenger|
-|SHA3552D|1589186|92|00:01:10|360|36000|CRUSING|13348-1|
+|SHA3552D|1589186|92|00:01:10|360|36000|DRIVE_WITH_PASSENGER|1334448-1|
 
 
 
