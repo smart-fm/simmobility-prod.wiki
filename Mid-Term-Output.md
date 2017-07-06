@@ -265,8 +265,7 @@ Note:
 
 2. Simulation start time for any Taxi can be get from the row when it entered in simulation (from the row for which Segment ID and Lane ID are '0'). Note that this start time is not actually calculated , it is taken from Database.For rest other trajectory point the current time is actually calculated.
 
-3. Currently we have below Driver Status (Mode):
-
+3.Currently we have below Driver Status (Mode):
 
  	DRIVE_START
 	CRUISING
