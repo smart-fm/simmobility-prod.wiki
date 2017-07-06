@@ -267,6 +267,7 @@ Note:
 
 3. Currently we have below Driver Status (Mode):
 
+
  	DRIVE_START
 	CRUISING
 	DRIVE_TO_TAXISTAND
