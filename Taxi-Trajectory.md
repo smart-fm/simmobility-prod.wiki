@@ -12,6 +12,7 @@ Below is the format for generated file:
 
 
 #Note:-
+=======
 1.The point When any Taxi entered in Simulation, can easily filtered as for that point Segment ID and Lane ID are kept as 0.
 
 2.Simulation start time for any Taxi can be get from the row when it entered in simulation (from the row for which Segment ID and Lane ID are '0'). Note that this start time is not actually calculated , it is taken from Database.For rest other trajectory point the current time is actually calculated.
