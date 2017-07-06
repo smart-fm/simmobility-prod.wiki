@@ -253,6 +253,7 @@ The below table will define the Taxi trajectory. The structure of the table is a
 |passenger_id|string|taxi Passenger id
 
 Example:
+
 |vehicle_id|driver_id|Current Node ID|curr_time|road_segment_id|lane_id|driver_status (Mode)|passenger_id|
 |:------ |:-----|:--|:--------|:-----|:-------|:-----|:-----|
 |SHD3753A|2513243|53|00:01:00|0|0|CRUSING|No Passenger|
