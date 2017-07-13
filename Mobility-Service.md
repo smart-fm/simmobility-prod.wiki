@@ -125,7 +125,7 @@ For demand, there is a tag in `simrun_MidTerm.xml` called `on_demand_traveler_pe
 
 For taxi fleet size, we change the number of taxis loaded in `medium/entities/BusController_MT.cpp`. There is a variable named `numberOfTaxis` that corresponds to the number of taxis loaded in the simulation. When changing this parameter, SimMobility must be re-compiled to capture these changes. (Note: there is a threshold of taxis that are loaded from the stored procedure. As of 05/24/17, that threshold is 235 taxis loaded from the DB.)
 
-For schedule computation period, as described before, this parameter can be changed within the `controller` tag in `simulation.xml`
+For schedule computation period, as described before, this parameter can be changed within the `controller` tag in `simulation.xml`. With the SharedController, each passenger accepts to share a trip with another if this induces an extra delay below a certain threshold. This threshold is the value `toleratedExtraTime` hardcoded in `MobilityServiceController.cpp`. When the SharedController tries to pair two trips together, in order to check whether this `toleratedExtraTime` is respected, it needs to estimate the travel time of the combined trip. The estimation can be more or less accurate (and thus more or less computational expensive). The type of estim ation is established via the value `ttEstimateType` hardcoded in `SharedController.cpp`.
 
 ## TODO:
 * Not urgent
@@ -159,25 +159,6 @@ At the end of the simulation we will find a `controller.log` which contains deta
 [Frazzoli] Alonso-mora, J., Samaranayake, S., Wallar, A., Frazzoli, E., & Rus, D. (2017). On-demand high-capacity ride-sharing via dynamic trip-vehicle assignment - Supplemental Material. Proceedings of the National Academy of Sciences of the United States of America, 114(3).
 
 
- **Comments:**
-* from kakali: 
-Thanks @andrea.araldo ya the logic is much cleaner now. I have few comments:
-
-1. Drive to Taxi stand is a specific state in the Taxi document and I understand you merged it with “waiting” activity. So the “?” in 'free box' will determine the behaviour whether the Taxi driver will “continue to cruise” or “will go to a taxi stand” or "accept a on-call request" right? @bathen need to confirm if her model is taking care of all these actions. AA: yes
-
-2. "?" in the 'free box' is actually the behavioral component of the different service controller and will determine if the "cruising" state is only cruising/cruising and searching/drive towards the taxi stand/break. So may be in the next step we can blow up this "?" and design the behaviour. AA: I agree
-
-## What is in Kasha's branch
-* The number of vehicles created is fixed: `nvehs`, read by `int nvehs =  amodConfig.get("amod.num_vehicles", 0);` in `short/entitities/amodController/AMODController.cpp`
-* Two requests-to-matching are available: Greedy matching algo (already implemented by Akshay) and ASSIGNMENT, which computes the solution of the optimization with a solver (infeasible in any case if we want to do sharing)
-* Demand Estimation
-* Fleet rebalancing: vehicles are moved between stations based on the demand estimation: solved with a solver
-* Sharing is not implemented
-* Each vehicle belongs at any moment to a station. Customers are also assigned to stations. 
-
-`ManagerMatchRebalance` already reviewed
-
-setCostFactors, amod::SimpleDemandEstimator, useCurrentQueueForEstimation, loadBookingsHistFromFile,
 
 # Taxi Driver Subscription Implementation
 The driver subscriptions are added to the taxi_fleet table in the form a new column. The data type of this column is bigint. Each bit in the value corresponds to a controller. The association for the bits are as follows:
