@@ -172,3 +172,5 @@ So, a driver subscribed to the greedy controller will have value = 1, but the on
 # Incremental
 Schedule may be a list instead of a vector.Tolerated extra time is defined in the request and in the MobilityService as well. This redundancy is dangerous.
 Bad use of .begin()
+
+For every possible insertion, `evaluateSchedule` is called and re-evaluate many of the things that have already been evaluated. For example, if a certain pickup time was ok (because it was respecting the maxWaitTime), everytime we do another insertion of another requests, due to the fact that we call evaluateSchedule from the beginning, we always check if that pickup is ok.
