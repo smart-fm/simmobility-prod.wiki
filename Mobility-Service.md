@@ -166,3 +166,8 @@ Greedy: 0b0001
 Shared: 0b0010
 OnHail: 0b0100
 So, a driver subscribed to the greedy controller will have value = 1, but the one subscribed to both, greedy and shared, will have value = 3
+
+
+
+# Incremental
+Schedule may be a list instead of a vector.
