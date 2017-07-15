@@ -174,3 +174,12 @@ Schedule may be a list instead of a vector.Tolerated extra time is defined in th
 Bad use of .begin()
 
 For every possible insertion, `evaluateSchedule` is called and re-evaluate many of the things that have already been evaluated. For example, if a certain pickup time was ok (because it was respecting the maxWaitTime), everytime we do another insertion of another requests, due to the fact that we call evaluateSchedule from the beginning, we always check if that pickup is ok.
+
+### Things we may want to consider to improve efficiency
+
+Given that most of the time we use Node* instead of nodeId, we should direcyl write Node* in the request instead of nodeId, as searchin the nodeVsIdMap is expensive.
+To insert elements in a list at a certain position, I use something like
+```
+scheduleHypothesis.insert(scheduleHypothesis.begin()+pickupIdx, newPickup);
+```
+I guess it is inefficient to always start from begin() and then adding an offset. I guess there are other more efficient ways (like std::advance). But, pay attention: as you will see in the logic of the algorithm, we need to move at the same time across different schedules (for example `schedule` and `scheduleHypothesis`) and we want to make the same moves (for example move at location i in both vectors). With the indices I am using is relatively easy. With other techniques, it may be possible as well, but I did not even try.
