@@ -1,6 +1,6 @@
 The following are the outputs of short-term:   
 - **out.txt** - Actual movement trajectories to be simulated. This file is used to visualize the simulation. The informations in out.txt as the following:
-  * Role. *Roles: Car, Bus Driver.*
+  * Role. *Roles: Driver (Car/Taxi driver), Bus Driver.*
   * Frame_no. *The number of frame interval.* 
   * agent_id.
   * X_pos, Y_pos. *The location of vehicles.* 
