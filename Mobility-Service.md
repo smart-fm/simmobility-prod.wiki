@@ -165,7 +165,9 @@ At the end of the simulation we will find a `controller.log` which contains deta
 
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
+
 [Frazzoli] Alonso-mora, J., Samaranayake, S., Wallar, A., Frazzoli, E., & Rus, D. (2017). On-demand high-capacity ride-sharing via dynamic trip-vehicle assignment - Supplemental Material. Proceedings of the National Academy of Sciences of the United States of America, 114(3).
+
 [Marczuk] Marczuk, K., (2017). Modeling and Analysis of an Autonomous Mobility on Demand System. Department of Civil and Environmental Engineering, National University of Singapore.
 
 
