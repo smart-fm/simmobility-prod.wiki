@@ -95,7 +95,7 @@ Each OnCall controller owns a `Rebalancer`, which abstracts the rebalancing logi
 
 The `Rebalancer` is called at specified intervals, given by the parameter `rebalancingInterval` declared in `OnCallController.hpp`. Once the current frame reaches or exceeds this, the rebalancing is performed and the update is given by `nextRebalancingFrame`. The default value of `rebalancingInterval` is 720 frames (corresponding to 1 hour).
 
-###KasiaRebalancer function
+### KasiaRebalancer function
 The function `KasiaRebalancer` performs the dynamic rebalancing algorithm as described in Chapter 5 of Katarzyna (Kasia) Marczuk's thesis [Marczuk]. NOTE: It is yet to be fully tested!  
 
 The `availableDrivers` provides the supply of vehicles to use for rebalancing. The `getNumVehicles()` function obtains the vehicle IDs from each of the available drivers by zone. The `latestStartNodes` vector stores the nodes of all requests received in the prior interval. From these, we obtain the stations, which are considered as zones. The `getNumCustomers()` function obtains the demand by zone. Currently, we use the demand from the prior interval as a proxy for the demand in the current interval, in order to initialize the rebalancing procedure.
