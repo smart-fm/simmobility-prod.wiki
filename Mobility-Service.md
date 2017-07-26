@@ -93,6 +93,15 @@ In this section, we only describe rebalancing mechanisms handled by the controll
 
 Each OnCall controller owns a `Rebalancer`, which abstracts the rebalancing logic. Each different rebalancing policy is implemented in a separate class, which extends `Rebalancer` and implements the function `rebalance()`. The rebalancer is triggered every time a schedule is computed. Every time a new request is received, the OnCall controller notifies the rebalancer by calling the function `onRequestReceived(..)`, in which the developer can write the operations to collect the historical request data that can be later used for the rebalance logic.
 
+The `Rebalancer` is called at specified intervals, given by the parameter `rebalancingInterval` declared in `OnCallController.hpp`. Once the current frame reaches or exceeds this, the rebalancing is performed and the update is given by `nextRebalancingFrame`. The default value of `rebalancingInterval` is 720 frames (corresponding to 1 hour).
+
+###KasiaRebalancer function
+The function `KasiaRebalancer` performs the dynamic rebalancing algorithm as described in Chapter 5 of Katarzyna (Kasia) Marczuk's thesis [Marczuk]. NOTE: It is yet to be fully tested!  
+
+The `availableDrivers` provides the supply of vehicles to use for rebalancing. The `getNumVehicles()` function obtains the vehicle IDs from each of the available drivers by zone. The `latestStartNodes` vector stores the nodes of all requests received in the prior interval. From these, we obtain the stations, which are considered as zones. The `getNumCustomers()` function obtains the demand by zone. Currently, we use the demand from the prior interval as a proxy for the demand in the current interval, in order to initialize the rebalancing procedure.
+
+If there are available drivers, the solver proceeds. The objective of the linear program is to minimize the total cost of moving one vehicle from one zone to another. We obtain the zone-based OD travel time using the `getArrivalBasedTT()` function. This serves as the cost. The decision variable is the number of vehicles to send from the zones in which drivers are currently available to zones in which there is excess demand (based on prior interval). 
+
 ## How-To
 ### Installation
 
@@ -157,7 +166,7 @@ At the end of the simulation we will find a `controller.log` which contains deta
 # References
 [Ratti] Santi, P., Resta, G., Szell, M., Sobolevsky, S., Strogatz, S. H., & Ratti, C. (2014). Quantifying the benefits of vehicle pooling with shareability networks. Proceedings of the National Academy of Sciences, 111(37), 13290–4. https://doi.org/10.1073/pnas.1403657111
 [Frazzoli] Alonso-mora, J., Samaranayake, S., Wallar, A., Frazzoli, E., & Rus, D. (2017). On-demand high-capacity ride-sharing via dynamic trip-vehicle assignment - Supplemental Material. Proceedings of the National Academy of Sciences of the United States of America, 114(3).
-
+[Marczuk] Marczuk, K., (2017). Modeling and Analysis of an Autonomous Mobility on Demand System. Department of Civil and Environmental Engineering, National University of Singapore.
 
 
 # Taxi Driver Subscription Implementation
