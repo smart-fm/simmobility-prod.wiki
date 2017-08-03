@@ -196,6 +196,7 @@ At this point, you can run SimMobility and it should connect to the local databa
 You can build SimMobility from either Linux terminal or Eclipse. For completeness, we explain both procedures, but we warmly suggest to build from Linux.
 
 ### Bulding from Linux terminal
+If you have problems following these instructions, you may find useful to have a look to the [Troubleshooting](Troubleshooting) page.
 We need at first to create the `Makefile`, which is the sequence of commands to compile the code. We will let the application `cmake` create it for us:
 ```bash
 cd <simmobility>/dev/Basic
