@@ -1,0 +1,25 @@
+### __GNUCCPREREQ
+If you have the following error when you compile:
+```
+In file included from /usr/include/sched.h:42:0,
+                 from /usr/include/pthread.h:23,
+                 from /home/software/gcc/6.2.0/include/c++/6.2.0/x86_64-pc-linux-gnu/bits/gthr-default.h:35,
+                 from /home/software/gcc/6.2.0/include/c++/6.2.0/x86_64-pc-linux-gnu/bits/gthr.h:148,
+                 from /home/software/gcc/6.2.0/include/c++/6.2.0/ext/atomicity.h:35,
+                 from /home/software/gcc/6.2.0/include/c++/6.2.0/bits/basic_string.h:39,
+                 from /home/software/gcc/6.2.0/include/c++/6.2.0/string:52,
+                 from /home/itslab/software/include/json/config.h:9,
+                 from /home/itslab/software/include/json/forwards.h:10,
+                 from /home/itslab/software/include/json/features.h:10,
+                 from /home/software/gcc/6.2.0/include/c++/6.2.0/x86_64-pc-linux-gnu/bits/os_defines.h:39,
+                 from /home/software/gcc/6.2.0/include/c++/6.2.0/x86_64-pc-linux-gnu/bits/c++config.h:495,
+                 from /home/software/gcc/6.2.0/include/c++/6.2.0/cstddef:49,
+                 from /cm/shared/engaging/boost/1.56.0/include/boost/config/select_stdlib_config.hpp:18,
+                 from /cm/shared/engaging/boost/1.56.0/include/boost/config.hpp:44,
+                 from /cm/shared/engaging/boost/1.56.0/include/boost/core/noncopyable.hpp:12,
+                 from /cm/shared/engaging/boost/1.56.0/include/boost/noncopyable.hpp:15,
+                 from /home/itslab/software/simmobility-master/dev/Basic/shared/behavioral/PredayLT_Logsum.hpp:7,
+                 from /home/itslab/software/simmobility-master/dev/Basic/shared/behavioral/PredayLT_Logsum.cpp:5:
+/usr/include/bits/sched.h:132:20: error: missing binary operator before token "("
+ # if __GNUC_PREREQ (2, 91)
+```
