@@ -79,5 +79,10 @@ make
 cd $SMFOLDER
 mkdir Debug
 cd Debug
+#sed -i 's/c++11/c++0x/g' ../CMakeLists.txt
+#sed -i 's/gnu++11/c++0x/g' ../CMakeLists.txt
+#sed -i 's/-static-libstdc++/ /g' ../CMakeLists.txt
+export CC=/home/software/gcc/6.2.0/bin/gcc
+export CXX=/home/software/gcc/6.2.0/bin/g++
 cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=/cm/shared/engaging/boost/1.56.0 -DBOOST_INCLUDEDIR=/cm/shared/engaging/boost/1.56.0/include -DBOOST_LIBRARYDIR=/cm/shared/engaging/boost/1.56.0/lib -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/soci-3.2.3/core -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/json -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -D XSD_INCLUDE_DIR=$SW/xsd-4.0.0-x86_64-linux-gnu/libxsd/xsd/cxx -DDOXYGEN_EXECUTABLE=$SW/doxygen/Build/bin/doxygen -DLUA_INCLUDE_DIRS=$SW/lua-5.3.4/src -DLUA_LIBRARIES=$SW/lua-5.3.4/src ..
 ```
