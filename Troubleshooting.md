@@ -29,3 +29,11 @@ The problem has been detected in this [stackoverflow](https://stackoverflow.com/
 
 ## Base64
 If the compiler complains that `Base64` is not defined, refer to [this issue](https://github.com/smart-fm/simmobility/issues/641)
+
+## Missing buckets.hpp
+You may have an error like:
+```
+/home/itslab/software/simmobility-master/dev/Basic/shared/behavioral/WithindayHelper.cpp:13:46: fatal error: boost/unordered/detail/buckets.hpp: No such file or directory
+```
+
+It may be due to a version of boost.
