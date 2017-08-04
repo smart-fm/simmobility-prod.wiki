@@ -1,3 +1,4 @@
+## Compilation
 ### __GNUCCPREREQ
 If you have the following error when you compile:
 ```
@@ -23,3 +24,5 @@ In file included from /usr/include/sched.h:42:0,
 /usr/include/bits/sched.h:132:20: error: missing binary operator before token "("
  # if __GNUC_PREREQ (2, 91)
 ```
+
+The problem has been detected in this [stackoverflow](https://stackoverflow.com/q/3042795/2110769) post. To solve it, you should make sure that, if the default include directory of your system is, for example, `/usr/include`, your json header files are not directly under the folder `/usr/include/json`. If it is the case, you can, for example, move those files into `/usr/include/jsoncpp/json` and cmake again.
