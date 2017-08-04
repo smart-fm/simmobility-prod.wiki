@@ -76,17 +76,19 @@ This algorithm tries to assign a trip to a driver who is in the proximity of the
 for (request in requests)
 {
     bool isRequestAssigned = false;
-    for (driver in drivers) // It can be any driver in the driverSchedules map
+    for (driver in drivers)
     {
-        if ( getTT(driver.currentLocation,request.origin) <= maxWait && 
-             driver.currentSchedule.passengers < maxOccupancy
+        currLocation = driver.getCurrentLocation();
+        currOccupancy = driver.getCurrentOccupancy();
+        barycenter = driver.getCurrDropOffBarycenter();
+        if ( getTT(currLocation, request.origin) <= maxWait && 
+             currOccupancy < maxOccupancy
              // Note that if the driver is too far or already fully occupied, the driver 
              // is immediately skipped
         )
         {
-            if (driver.currentSchedule.empty ||
-                distance( barycenter( driver.currentSchedule.dropOffsToAccomplish) , request.destination ) <=
-                proximityThreshold
+            if (currOccupancy==0 ||
+                distance( barycenter, request.destination ) <= proximityThreshold
             )
             {
                 . assign the request to the the driver
@@ -103,7 +105,6 @@ for (request in requests)
 }
 ```
 Note that `getTT` should be the eculidean-approximation one, without accessing the database.
-To boost this computation, it may be worth adding to the `Schedule` object a list of the nodes of the dropOffs still to be performed. This list may be used in the barycenter calculation and, also, its size tells directly the current vehicle occupancy.
 
 ## Implementation in SimMobility
 In MidTerm, `Drivers` should be created by `MT_PersonLoader`, instantiated in `performMainSupply()`.
