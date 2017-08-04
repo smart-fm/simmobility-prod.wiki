@@ -68,6 +68,43 @@ Like the Driver on-call service, except that the `Controller` decides the exact 
 ### BringMeToTransit-controller
 This service is tailored to assist public transit. We start from `AlmostOptimalSharedController`, but we only aggregate trips whose destination station is the same, which decreases the computation complexity. Moreover, the scheduling is dictated by the public transit schedules. If a train will arrive in 1/2h, the vehicle can move around more and pick more people together. Moreover, since the destination point of each trip is one, i.e., the metro station, the controller has only to decide the combination of pickups, which, again, reduces the computational complexity.
 
+### Endpoint proximity controller
+Endpoint proximity matching
+This algorithm tries to assign a trip to a driver who is in the proximity of the origin, having scheduled passengers going “close enough” to the destination of the trip.
+
+```
+for (request in requests)
+{
+    bool isRequestAssigned = false;
+    for (driver in drivers) // It can be any driver in the driverSchedules map
+    {
+        if ( getTT(driver.currentLocation,request.origin) <= maxWait && 
+             driver.currentSchedule.passengers < maxOccupancy
+             // Note that if the driver is too far or already fully occupied, the driver 
+             // is immediately skipped
+        )
+        {
+            if (driver.currentSchedule.empty ||
+                distance( barycenter( driver.currentSchedule.dropOffsToAccomplish) , request.destination ) <=
+                proximityThreshold
+            )
+            {
+                . assign the request to the the driver
+                . In particular, put the pickup of the new passenger at the 1st position in the schedule
+                . Put the drop off of the new passenger as the first dropoff in the schedule
+                requestAssigned = true;
+            }
+        }
+    }
+    if (!requestAssigned)
+    {
+        . Assign this request to any of the empty vehicles, even if it is far
+    }
+}
+```
+Note that `getTT` should be the eculidean-approximation one, without accessing the database.
+To boost this computation, it may be worth adding to the `Schedule` object a list of the nodes of the dropOffs still to be performed. This list may be used in the barycenter calculation and, also, its size tells directly the current vehicle occupancy.
+
 ## Implementation in SimMobility
 In MidTerm, `Drivers` should be created by `MT_PersonLoader`, instantiated in `performMainSupply()`.
 In ShortTerm, `Drivers` should be created in the function `loadAgentsInOrder(..)`.
