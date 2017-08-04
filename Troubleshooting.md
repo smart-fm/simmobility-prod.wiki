@@ -26,3 +26,6 @@ In file included from /usr/include/sched.h:42:0,
 ```
 
 The problem has been detected in this [stackoverflow](https://stackoverflow.com/q/3042795/2110769) post. To solve it, you should make sure that, if the default include directory of your system is, for example, `/usr/include`, your json header files are not directly under the folder `/usr/include/json`. If it is the case, you can, for example, move those files into `/usr/include/jsoncpp/json` and cmake again.
+
+## Base64
+If the compiler complains that `Base64` is not defined, refer to [this issue](https://github.com/smart-fm/simmobility/issues/641)
