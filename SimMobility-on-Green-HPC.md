@@ -75,6 +75,17 @@ cd lua-5.3.4
 make linux
 
 
+## BOOST
+cd $SW
+wget https://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.tar.gz/download
+mv download boost_1_61_0.tar.gz
+tar xvf tar xvf boost_1_61_0.tar.gz
+cd boost_1_61_0/
+./bootstrap.sh
+./b2
+
+
+
 
 
 ## BUILD SIMMOBILITY
@@ -86,7 +97,7 @@ cd Debug
 #sed -i 's/-static-libstdc++/ /g' ../CMakeLists.txt
 export CC=/home/software/gcc/6.2.0/bin/gcc
 export CXX=/home/software/gcc/6.2.0/bin/g++
-cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=/cm/shared/engaging/boost/1.56.0 -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci/postgresql -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/jsoncpp -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -D XSD_INCLUDE_DIR=$SW/xsd-4.0.0-x86_64-linux-gnu/libxsd/xsd/cxx -DDOXYGEN_EXECUTABLE=$SW/doxygen/Build/bin/doxygen -DLUA_INCLUDE_DIRS=$SW/lua-5.3.4/src -DLUA_LIBRARIES=$SW/lua-5.3.4/src ..
+cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_INCLUDEDIR=$SW/boost_1_61_0 -DBOOST_LIBRARIES=$SW/boost_1_61_0/stage/lib -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci/postgresql -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/jsoncpp -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -D XSD_INCLUDE_DIR=$SW/xsd-4.0.0-x86_64-linux-gnu/libxsd/xsd/cxx -DDOXYGEN_EXECUTABLE=$SW/doxygen/Build/bin/doxygen -DLUA_INCLUDE_DIRS=$SW/lua-5.3.4/src -DLUA_LIBRARIES=$SW/lua-5.3.4/src ..
 
 make
 ```
