@@ -3,6 +3,7 @@ Some notes on running SimMobility on the Green Massachusetts HPC. We suppose tha
 ```
 module load engaging/boost/1.56.0
 module load engaging/lua/5.3.2
+module load engaging/cmake/3.5.2
 
 mkdir -p ~/software
 export SW=/home/itslab/software
@@ -40,15 +41,16 @@ make install
 
 ## JSON_CPP
 cd ~/software
-wget https://github.com/open-source-parsers/jsoncpp/archive/master.zip
-unzip master.zip
-cd jsoncpp-master
-sed -i 's/nullprt/NULL/g' $HOME/software/jsoncpp-master/src/lib_json/json_value.cpp
+git clone https://github.com/open-source-parsers/jsoncpp.git
+cd jsoncpp/
+# sed -i 's/nullprt/NULL/g' $HOME/software/jsoncpp-master/src/lib_json/json_value.cpp
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_PREFIX=$HOME/software  ..
 make
 make install
+mkdir $HOME/software/include/jsoncpp
+mv $HOME/software/include/json $HOME/software/include/jsoncpp
 
 ## XSD
 wget http://www.codesynthesis.com/download/xsd/4.0/linux-gnu/x86_64/xsd-4.0.0-x86_64-linux-gnu.tar.bz2
@@ -84,5 +86,11 @@ cd Debug
 #sed -i 's/-static-libstdc++/ /g' ../CMakeLists.txt
 export CC=/home/software/gcc/6.2.0/bin/gcc
 export CXX=/home/software/gcc/6.2.0/bin/g++
-cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=/cm/shared/engaging/boost/1.56.0 -DBOOST_INCLUDEDIR=/cm/shared/engaging/boost/1.56.0/include -DBOOST_LIBRARYDIR=/cm/shared/engaging/boost/1.56.0/lib -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/soci-3.2.3/core -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/json -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -D XSD_INCLUDE_DIR=$SW/xsd-4.0.0-x86_64-linux-gnu/libxsd/xsd/cxx -DDOXYGEN_EXECUTABLE=$SW/doxygen/Build/bin/doxygen -DLUA_INCLUDE_DIRS=$SW/lua-5.3.4/src -DLUA_LIBRARIES=$SW/lua-5.3.4/src ..
+cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=/cm/shared/engaging/boost/1.56.0 -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci/postgresql -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/jsoncpp -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -D XSD_INCLUDE_DIR=$SW/xsd-4.0.0-x86_64-linux-gnu/libxsd/xsd/cxx -DDOXYGEN_EXECUTABLE=$SW/doxygen/Build/bin/doxygen -DLUA_INCLUDE_DIRS=$SW/lua-5.3.4/src -DLUA_LIBRARIES=$SW/lua-5.3.4/src ..
+
+make
 ```
+
+Refer to [Troubleshooting](Troubleshooting)
+
+
