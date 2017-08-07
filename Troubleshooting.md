@@ -37,3 +37,16 @@ You may have an error like:
 ```
 
 It may be due to a version of boost. Try to use boost 1.61 Have a look at [this issue](https://github.com/smart-fm/simmobility/issues/645).
+
+### LUA
+If `cmake` error points to `Lua`:
+1. Download new version of Lua (you can put in downloads):
+`wget https://www.lua.org/ftp/lua-5.3.4.tar.gz`
+2. Unpack `.tar.gz` file:
+`tar xvf lua-5.3.4.tar.gz`
+3. `cd lua-5.3.4`
+4. `make linux`
+5. Test for errors:
+`make test`
+If there are errors, you must address them.
+6. `sudo make local install`
