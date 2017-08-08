@@ -50,3 +50,14 @@ If `cmake` error points to `Lua`:
 `make test`
 If there are errors, you must address them.
 6. `sudo make local install`
+
+### proj_api.h
+If the following error appears:
+`/simmobility/dev/Basic/shared/util/Utils.cpp:17:22: fatal error: proj_api.h: No such file or directory
+compilation terminated.
+CMakeFiles/SimMob_Shared.dir/build.make:2921: recipe for target 'CMakeFiles/SimMob_Shared.dir/shared/util/Utils.cpp.o' failed
+make[2]: *** [CMakeFiles/SimMob_Shared.dir/shared/util/Utils.cpp.o] Error 1`
+Do the following:
+1. Download tar.gz:
+`wget http://proj4.org/download.html/proj-4.9.3.tar.gz`
+2. 
