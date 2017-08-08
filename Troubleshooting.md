@@ -58,6 +58,9 @@ compilation terminated.
 CMakeFiles/SimMob_Shared.dir/build.make:2921: recipe for target 'CMakeFiles/SimMob_Shared.dir/shared/util/Utils.cpp.o' failed
 make[2]: *** [CMakeFiles/SimMob_Shared.dir/shared/util/Utils.cpp.o] Error 1`
 Do the following:
-1. Download tar.gz:
-`wget http://proj4.org/download.html/proj-4.9.3.tar.gz`
-2. 
+1. Download tar.gz from: `http://proj4.org/download.html`
+2. Unpack: `tar xvf proj-4.9.3.tar.gz`
+3. `cd proj-4.9.3`
+4. `./configure`
+5. `make`
+6. `make install`
