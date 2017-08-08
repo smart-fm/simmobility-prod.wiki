@@ -63,4 +63,4 @@ Do the following:
 3. `cd proj-4.9.3`
 4. `./configure`
 5. `make`
-6. `make install`
+6. `sudo make install`
