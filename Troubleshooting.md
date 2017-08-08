@@ -51,7 +51,7 @@ If `cmake` error points to `Lua`:
 If there are errors, you must address them.
 6. `sudo make local install`
 
-### proj_api.h
+### proj_api.h/proj4
 If the following error appears:
 `/simmobility/dev/Basic/shared/util/Utils.cpp:17:22: fatal error: proj_api.h: No such file or directory
 compilation terminated.
