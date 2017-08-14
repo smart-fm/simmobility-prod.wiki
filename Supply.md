@@ -1,6 +1,7 @@
 The mid-term supply simulator is a mesoscopic traffic movement simulator that shares many common features with DynaMIT supply module (1, 2). The design motivation of mesoscopic supply simulator is to combine the high computational performance of macroscopic traffic flow models and the capability of microscopic simulation models in terms of replicating route choice behavior. Given the path of each traveler (the path in this context can be a sequence of road segments or public transport route segments depending on the type of network), the objective of the supply simulator is to estimate the actual movement trajectory of each vehicle.
 
 The database tables describing the Supply network are described [here](Supply-Schema).
+See also [Conflux](Conflux).
  
 **Simulation of heterogeneous vehicle types** 
 
