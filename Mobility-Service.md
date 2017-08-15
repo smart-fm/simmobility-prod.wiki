@@ -107,15 +107,23 @@ If there are available drivers, the solver proceeds. The objective of the linear
 ## How-To
 ### Installation
 
-Pull the `mid-ftr-taxi-controller` branch, compile, and run (if you are in Boston). Commit `757a27d` is the most recent commit that is **confirmed** to be working. Commit `757a27d` is the most recent commit that **seems** to be working (please change these commits as the branch gets updated).
-
-Note: if you are in Singapore, you will need to change `simulation.xml` to use the IP address of your servers, along with your own maps.
+Pull the `mid-ftr-taxi-controller` branch, compile, and run (if you are in Boston).
 
 ### Use of Mobility Service Controller
 
+To check which database you are using, retrieve the database symbolic name from `<network_database>` tag in `simrun_MidTerm.xml`. Then, check what is the actual name of the database, by checking that symbolic name in `simulation.xml`.
+
 In `simulation.xml`, there is a tag called `mobilityServiceController` that is enabled if the `enabled` tag is set to `true`. This activates the mobility services.
 
-Within this tag, there are tags called `controller`. These tags correspond to the controllers that are in use in the simulation. Each tag contains 4 fields: `id`, `type`, `scheduleComputationPerdiod`, and `vehicleIds` (which is currently not in use). `id` corresponds to the ID of the controller (this is a unique identifier per controller). `type` corresponds to the type of controller that the tag corresponds to (as of 5/24/17, 1 maps to the greedy controller, 2 maps to the shared controller, and 3 maps to the on-hail controller). 
+Within this tag, there are tags called `controller`. These tags correspond to the controllers that are in use in the simulation. Each tag contains 4 fields: `id`, `type`, `scheduleComputationPeriod`, and `vehicleIds` (which is currently not in use). `id` corresponds to the ID of the controller (this is a unique identifier per controller). `type` corresponds to the type of controller that the tag corresponds to. The code for each type is written in `entities/controllers/MobilityServiceController.hpp`, in the enum `MobilityServiceControllerType`.
+
+To check to which controller the drivers are subscribing, check the name of the SQL procedure associated to `taxi_fleet` in `simrun_MidTerm.xml` (AA: bad naming, as it refers not only to taxi, but also to SMS). With a database system, e.g., pgAdmin or psql, open the declaration of that procedure (it should be under the `public` schema) and check the name of the SQL table from which these drivers are loaded. In these table, some of the vehicles subscribe to the `OnHail` service, some others to some `OnCall` controllers. In particular, the column `subscribed_controllers` tells the controller type at which each driver is subscribed (AA: This is bad. Indeed, now a driver subscribes to a controller type and not a controller id. Now, let us suppose we are running two different controllers that are identical, but have two different ids. With the current representation, this is impossible to represent). You can cross-check the column value with the code of the controller type written in `entities/controllers/MobilityServiceController.hpp`, in the enum `MobilityServiceControllerType`. If you want to use a different controller in your simulation without changing the table (which can be useful in case the same table is used by different experimenters at the same time), you can change the hard coded values of `entities/controllers/MobilityServiceController.hpp`, in the enum `MobilityServiceControllerType` to reflect the SQL table values.
+
+The controller logic depends on some parameters. `scheduleComputationPeriod`, written in the `mobilityServiceController>` tag of `simulation.xml` decides the interval after which the control algorithm runs. `maxWaitingTime` decides the maximum time we want users to wait before getting into a vehicle, `toleratedExtraTime` is the upper bound to the additional time we impose to a user with respect to the situation in which a vehicle exclusively serves her, `maxAggregatedRequests` is the number of passengers that can be simultaneously in a vehicle. These three values are hardcoded in `entities/controllers/MobilityServiceController.cpp`.
+
+There are different types of rebalancer. In `shared/entities/controllers/Rebalancer.hpp` you can see the various rebalancer classes that extend the parent `Rebalancer` class. Currently, we have `LazyRebalancer`, `SimpleRebalancer` and `KasiaRebalancer`. If you want to change the rebalancer in use, you can change the rebalancer object that is created in the constructor of `OnCallController`, in `shared/entities/controllers/OnCallController.cpp`. If you want to disable the controller, just construct a `LazyRebalancer`, which does nothing.
+
+
 
 To activate a controller, you can add a new `controller` tag with a unique identifier and fill out the fields corresponding to the controller you want to instantiate. To deactivate a controller, you can remove the tag corresponding to the controller from `simulation.xml`.
 
