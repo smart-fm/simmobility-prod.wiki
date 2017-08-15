@@ -114,6 +114,7 @@ Pull the `mid-ftr-taxi-controller` branch, compile, and run (if you are in Bosto
 To check which database you are using, retrieve the database symbolic name from `<network_database>` tag in `simrun_MidTerm.xml`. Then, check what is the actual name of the database, by checking that symbolic name in `simulation.xml`.
 
 In `simulation.xml`, there is a tag called `mobilityServiceController` that is enabled if the `enabled` tag is set to `true`. This activates the mobility services.
+To activate a controller, you can add a new `controller` tag with a unique identifier and fill out the fields corresponding to the controller you want to instantiate. To deactivate a controller, you can remove the tag corresponding to the controller from `simulation.xml`.
 
 Within this tag, there are tags called `controller`. These tags correspond to the controllers that are in use in the simulation. Each tag contains 4 fields: `id`, `type`, `scheduleComputationPeriod`, and `vehicleIds` (which is currently not in use). `id` corresponds to the ID of the controller (this is a unique identifier per controller). `type` corresponds to the type of controller that the tag corresponds to. The code for each type is written in `entities/controllers/MobilityServiceController.hpp`, in the enum `MobilityServiceControllerType`.
 
@@ -123,11 +124,13 @@ The controller logic depends on some parameters. `scheduleComputationPeriod`, wr
 
 There are different types of rebalancer. In `shared/entities/controllers/Rebalancer.hpp` you can see the various rebalancer classes that extend the parent `Rebalancer` class. Currently, we have `LazyRebalancer`, `SimpleRebalancer` and `KasiaRebalancer`. If you want to change the rebalancer in use, you can change the rebalancer object that is created in the constructor of `OnCallController`, in `shared/entities/controllers/OnCallController.cpp`. If you want to disable the controller, just construct a `LazyRebalancer`, which does nothing.
 
+You can disable the output, disable all the lines in `shared/logging/ControllerLog.hpp`, function `ControllerLog::operator<<(..)`, keeping just the `return` statement. Check if the output is actually produced or not.
 
-
-To activate a controller, you can add a new `controller` tag with a unique identifier and fill out the fields corresponding to the controller you want to instantiate. To deactivate a controller, you can remove the tag corresponding to the controller from `simulation.xml`.
+Remember that any modification of C++ code requires recompilation.
 
 ### Use cases (temporary)
+AA: not sure this is updated.
+
 To run the base case (without mobility services), in `data/simrun_MidTerm.xml` change the mapping of `day_activity_schedule` to `get_persons_between_base_case`. 
 To run the case with mobility services, in `data/simurun_MidTerm.xml` change  the mapping of `day_activity_schedule` to `get_persons_between_no_subsidy`
 
@@ -140,6 +143,8 @@ When creating a new controller, you must do the following things:
 4) The new controller must have a **specific type**, which is specified in `addMobilityServiceController` in `MobilityServiceManager.cpp` (e.g., the greedy controller is type 1, the shared controller is type 2).
 
 ### Altering demand, taxi fleet size, and schedule computation period
+AA: not sure this is updated.
+
 For demand, there is a tag in `simrun_MidTerm.xml` called `on_demand_traveler_percentage`. This corresponds to the percentage of traveling pedestrians that are on-demand (that is, the percentage of pedestrians who want to take a taxi trip that do not move).
 
 For taxi fleet size, we change the number of taxis loaded in `medium/entities/BusController_MT.cpp`. There is a variable named `numberOfTaxis` that corresponds to the number of taxis loaded in the simulation. When changing this parameter, SimMobility must be re-compiled to capture these changes. (Note: there is a threshold of taxis that are loaded from the stored procedure. As of 05/24/17, that threshold is 235 taxis loaded from the DB.)
