@@ -126,6 +126,7 @@ There are different types of rebalancer. In `shared/entities/controllers/Rebalan
 * `1` : selects the `LazyRebalancer` (does nothing; essentially no rebalancing)
 * `2` : selects the `SimpleRebalancer` (sends a vehicle to cruise at each node a request is made)
 * `3` : selects the `KasiaRebalancer` (solves an LP to minimize travel time for zone-based redispatching)
+
 Further, to select the interval at which the rebalancing is performed during the simulation, modify the `rebalancingInterval` parameter that follows in the `controller` field. The number represents the number of frames in the simulation. For instance, if the base granularity is set to 5 seconds, then a `rebalancingInterval` of 720 frames will correspond to 1 hr, which means that the selected rebalancing routine will be executed every hour.
 
 You can disable the output, disable all the lines in `shared/logging/ControllerLog.hpp`, function `ControllerLog::operator<<(..)`, keeping just the `return` statement. Check if the output is actually produced or not.
