@@ -75,6 +75,6 @@ To solve the doxygen problem, let us do the following:
 2. `cd doxygen`
 3. `mkdir build`
 4. `cd build`
-5. `cmake -G "Unix Makefiles" ..
+5. `cmake -G "Unix Makefiles" ..`
 6. `make`
 7. `sudo make install`
