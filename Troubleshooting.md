@@ -58,9 +58,23 @@ compilation terminated.
 CMakeFiles/SimMob_Shared.dir/build.make:2921: recipe for target 'CMakeFiles/SimMob_Shared.dir/shared/util/Utils.cpp.o' failed
 make[2]: *** [CMakeFiles/SimMob_Shared.dir/shared/util/Utils.cpp.o] Error 1`
 Do the following:
-1. Download tar.gz from: `http://proj4.org/download.html`
-2. Unpack: `tar xvf proj-4.9.3.tar.gz`
+1. Download tar.gz from:
+`http://proj4.org/download.html`
+2. Unpack:
+`tar xvf proj-4.9.3.tar.gz`
 3. `cd proj-4.9.3`
 4. `./configure`
 5. `make`
 6. `sudo make install`
+
+###doxygen
+Errors with doxygen can come in different forms. Either by telling you that the package is not found, or by getting stuck in the process looking for it (you will see `Found Threads: TRUE`, but the `cmake` process gets stuck).
+To solve the doxygen problem, let us do the following:
+1. Clone the doxygen git:
+`git clone https://github.com/doxygen/doxygen.git`
+2. `cd doxygen`
+3. `mkdir build`
+4. `cd build`
+5. `cmake -G "Unix Makefiles" ..
+6. `make`
+7. `sudo make install`
