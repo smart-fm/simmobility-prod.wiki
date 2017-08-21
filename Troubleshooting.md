@@ -67,7 +67,7 @@ Do the following:
 5. `make`
 6. `sudo make install`
 
-###doxygen
+### doxygen
 Errors with doxygen can come in different forms. Either by telling you that the package is not found, or by getting stuck in the process looking for it (you will see `Found Threads: TRUE`, but the `cmake` process gets stuck).
 To solve the doxygen problem, let us do the following:
 1. Clone the doxygen git:
@@ -78,3 +78,5 @@ To solve the doxygen problem, let us do the following:
 5. `cmake -G "Unix Makefiles" ..`
 6. `make`
 7. `sudo make install`
+8. `cd ~` (or any other starting point)
+9. `rm -rf doxygen`
