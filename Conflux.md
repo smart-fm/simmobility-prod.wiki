@@ -24,10 +24,11 @@ For each lane of a segment, the SegmentStats structure maintains what is known a
 
 Each SegmentStats structure, in addition to the LaneStats corresponding to the lanes of the parent road segment,  has an additional LaneStats called **lane infinity**. Lane infinity does not represent any real lane on the road network. This _augmented_ LaneStats is used as a loading queue to temporarily hold drivers who are starting their trips in the simulation.   
 
-The conflux maintains for each of its links a container representing **virtual queue** of that link. The virtual queue contains the persons who want to enter the corresponding link from an upstream link. A person agent moving out of a link and intending to enter a downstream link is temporarily 
+The conflux maintains for each of its links a container representing **virtual queue** of that link. The virtual queue contains the persons who want to enter the corresponding link from an upstream link. A person agent moving out of a link and intending to enter a downstream link is put in the virtual of this downstream link in two cases:
+* the downstream link has not been processed yet in the current time step or
+* the downstream link is not managed by the same thread (it is not running in the same (Worker)[https://github.com/smart-fm/simmobility/wiki/Parallel-Framework] of the upstream link)
 
-
-, and if the downstream link is not yet processed for the current time step of the simulation, the downstream link's virtual queue is used to temporarily hold this agent. Eventually when all links of the network has been processed, all agents in all virtual queues are allowed to move into the corresponding links of the queue. The number of persons that can be contained in the virtual queue is bounded by the number of persons that can be accepted by the first segment of that link in that tick. Virtual queues are essential to ensure the correctness of supply simulations.   
+The insertion in the virtual queue occurs in the function `pushBackOntoVirtualQueue(..)`. Eventually when all links of the network has been processed, all agents in all virtual queues are allowed to move into the corresponding links of the queue. The number of persons that can be contained in the virtual queue is bounded by the number of persons that can be accepted by the first segment of that link in that tick. Virtual queues are essential to ensure the correctness of supply simulations.   
 
 Each conflux has additional **lists to hold activity performers and pedestrians** who are performing activities or walking in that conflux.  
 
