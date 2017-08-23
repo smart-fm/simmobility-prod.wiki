@@ -28,7 +28,7 @@ The conflux maintains for each of its links a container representing **virtual q
 * the downstream link has not been processed yet in the current time step or
 * the downstream link is not managed by the same thread (it is not running in the same (Worker)[https://github.com/smart-fm/simmobility/wiki/Parallel-Framework] of the upstream link)
 
-The insertion in the virtual queue occurs in the function `pushBackOntoVirtualQueue(..)`. Eventually when all links of the network has been processed, all agents in all virtual queues are allowed to move into the corresponding links of the queue. The number of persons that can be contained in the virtual queue is bounded by the number of persons that can be accepted by the first segment of that link in that tick. Virtual queues are essential to ensure the correctness of supply simulations.   
+The insertion in the virtual queue occurs in the function `pushBackOntoVirtualQueue(..)`. Eventually when all links of the network has been processed, all agents in all virtual queues are allowed to move into the corresponding links of the queue (`Conflux::processVirtualQueues(..)`). The number of persons that can be contained in the virtual queue is bounded by the number of persons that can be accepted by the first segment of that link in that tick. Virtual queues are essential to ensure the correctness of supply simulations.   
 
 Each conflux has additional **lists to hold activity performers and pedestrians** who are performing activities or walking in that conflux.  
 
