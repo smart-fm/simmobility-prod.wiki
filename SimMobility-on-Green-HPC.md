@@ -7,7 +7,7 @@ module load engaging/cmake/3.5.2
 
 mkdir -p ~/software
 export SW=/home/itslab/software
-cd ~/software
+cd $SW
 
 ## SOCI INSTALLATION
 wget https://downloads.sourceforge.net/project/soci/soci/soci-3.2.3/soci-3.2.3.tar.gz?r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fsoci%2Ffiles%2Fsoci%2Fsoci-3.2.3%2F&ts=1491507273&use_mirror=superb-dca2
