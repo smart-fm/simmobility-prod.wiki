@@ -1,5 +1,7 @@
 Some notes on running SimMobility on the Green Massachusetts HPC. We suppose that SimMobility is in `$SMFOLDER` (including `dev/Basic`).
 
+Tested on eofe7.mit.edu.
+
 ```
 module load engaging/boost/1.56.0
 module load engaging/lua/5.3.2
