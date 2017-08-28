@@ -26,10 +26,10 @@ make install
 
 ## POSTGRESQL
 cd ~/software
-wget https://ftp.postgresql.org/pub/source/v9.6.2/postgresql-9.6.2.tar.gz
-tar xvf postgresql-9.6.2.tar.gz
-cd postgresql-9.6.2
-./configure --prefix=$HOME/software
+wget https://ftp.postgresql.org/pub/source/v9.4.13/postgresql-9.4.13.tar.gz
+tar xvf postgresql-9.4.13.tar.gz
+ cd postgresql-9.4.13
+./configure --prefix=$SW
 make
 make install
 
@@ -78,7 +78,7 @@ cd $SW
 #   - Answer  "y" to "Would you like to configure dependency on the installed version of 'libcutl' as opposed to the development build?
 #   - Answer "-I<your $SW folder>/include" to "Please enter any extra C++ preprocessor options."
 
-PRRRRROOOOOOOOOOBLEM: Here it complains about undefined references
+PRRRRROOOOOOOOOOBLEM: Here it complains about undefined references. Wait: do we really need xsd?
 
 
 
@@ -140,6 +140,8 @@ cd Debug
 export CC=/home/software/gcc/6.2.0/bin/gcc
 export CXX=/home/software/gcc/6.2.0/bin/g++
 cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=$SW/boost_1_61_0 -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci/postgresql -DPostgreSQL_LIBRARIES=$SW/lib/postgresql -DPostgreSQL_INCLUDE_DIRS=$SW/include/postgresql -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/jsoncpp -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -DDOXYGEN_EXECUTABLE=$SW/doxygen/Build/bin/doxygen -DLUA_INCLUDE_DIRS=$SW/lua-5.3.4/src -DLUA_LIBRARIES=$SW/lua-5.3.4/src ..
+
+PRRRRROOOOOOOOOOBLEM: -- PostgreSQL was not found. 
 
 make
 ```
