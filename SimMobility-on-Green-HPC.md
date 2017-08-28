@@ -69,9 +69,16 @@ wget http://www.codesynthesis.com/download/libcutl/1.10/libcutl-1.10.0.tar.gz
 tar xvfz libcutl-1.10.0.tar.gz 
 cd libcutl-1.10.0/
 ./configure --prefix=$SW
-make
+make # Answer the questions as suggested by [codesynthesis](http://www.codesynthesis.com/projects/xsd/extras/build-unix.xhtml) in Sec. Libcutl
+make install
 
-[to be continued]
+cd $SW
+
+# Answer the questions as suggested in Sec. Libxsd-frontend except:
+#   - Answer  "y" to "Would you like to configure dependency on the installed version of 'libcutl' as opposed to the development build?
+#   - Answer "-I<your $SW folder>/include" to "Please enter any extra C++ preprocessor options."
+
+PRRRRROOOOOOOOOOBLEM: Here it complains about undefined references
 
 
 
@@ -132,7 +139,7 @@ cd Debug
 #sed -i 's/-static-libstdc++/ /g' ../CMakeLists.txt
 export CC=/home/software/gcc/6.2.0/bin/gcc
 export CXX=/home/software/gcc/6.2.0/bin/g++
-cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=$SW/boost_1_61_0 -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci/postgresql -DPostgreSQL_LIBRARIES=$SW/lib64 -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/jsoncpp -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -D XSD_INCLUDE_DIR=$SW/xsd-4.0.0-x86_64-linux-gnu/libxsd/xsd/cxx -DDOXYGEN_EXECUTABLE=$SW/doxygen/Build/bin/doxygen -DLUA_INCLUDE_DIRS=$SW/lua-5.3.4/src -DLUA_LIBRARIES=$SW/lua-5.3.4/src ..
+cmake -DCMAKE_BUILD_TYPE=Debug -DBOOST_ROOT=$SW/boost_1_61_0 -DSOCI_LIBRARIES=$SW/soci-3.2.3/build/lib -DSOCI_INCLUDE_DIRS=$SW/include/soci -DSOCIPOSTGRESQL_LIBRARIES=$SW/lib64 -DSOCIPOSTGRESQL_INCLUDE_DIRS=$SW/include/soci/postgresql -DPostgreSQL_LIBRARIES=$SW/lib/postgresql -DPostgreSQL_INCLUDE_DIRS=$SW/include/postgresql -DGLPK_INCLUDE_DIR=$SW/include -DJSONCPP_INCLUDE_DIR=$SW/include/jsoncpp -DJSONCPP_LIBRARY=$SW/lib64 -DXERCESC_INCLUDE_DIR=$SW/include/xercesc -DXERCESC_LIBRARIES=$SW/lib -DDOXYGEN_EXECUTABLE=$SW/doxygen/Build/bin/doxygen -DLUA_INCLUDE_DIRS=$SW/lua-5.3.4/src -DLUA_LIBRARIES=$SW/lua-5.3.4/src ..
 
 make
 ```
