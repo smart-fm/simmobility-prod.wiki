@@ -48,7 +48,8 @@ sudo apt-get install libboost-all-dev \
      doxygen \
      libglpk-dev \
      libssl-dev \
-     libsoci-dev 
+     libsoci-dev \
+     postgresql
 ```
 
 Note: The version of boost must be 1.54 or higher. Install the libboost-all-dev metapackage only if you have a fairly recent version of Ubuntu. Please double check before installing.
