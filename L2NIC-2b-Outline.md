@@ -1,4 +1,4 @@
 # Population 2030
 * Building
-** Input
-** Data preparation
+*** Input
+***Data preparation
