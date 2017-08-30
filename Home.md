@@ -20,5 +20,3 @@ SimMobility is an integrated simulation platform for analyzing future mobility s
 * [Simulation Output Visualisation](https://github.com/smart-fm/simmobility/wiki/Simulation-output-visualization)
 
 * [User training](https://github.com/smart-fm/simmobility/wiki/User_training)
-
-* [L2NIC 2b documentation](https://github.com/smart-fm/simmobility/wiki/L2NIC-2b-Outline)
