@@ -1,5 +1,5 @@
 SimMobility is an integrated simulation platform for analyzing future mobility scenarios. This wiki contains the information about the models and the software developed for the simulator. <br>
-* [Overview of SimMobility](https://github.com/smart-fm/simmobility/wiki/Introduction-to-SimMobility)  
+* [Overview of SimMobility](https://github.com/smart-fm/simmobility-prod/wiki/Introduction-to-SimMobility-prod)  
 
 * [Installation instructions](https://github.com/smart-fm/simmobility/wiki/Simmobility-Installation)  
 
