@@ -3,7 +3,7 @@ SimMobility is an integrated simulation platform for analyzing future mobility s
 
 * [Installation instructions](https://github.com/smart-fm/simmobility-prod/wiki/SimMobility-Installation-Instruction)  
 
-* [Inputs and Outputs](https://github.com/smart-fm/simmobility/wiki/Input-Output)  
+* [Inputs and Outputs](https://github.com/smart-fm/simmobility-prod/wiki/input_output)  
 
 * [Running SimMobility](https://github.com/smart-fm/simmobility/wiki/Running-SimMobility)  
 
