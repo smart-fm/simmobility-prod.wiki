@@ -5,18 +5,18 @@ SimMobility is an integrated simulation platform for analyzing future mobility s
 
 * [Inputs and Outputs](https://github.com/smart-fm/simmobility-prod/wiki/input_output)  
 
-* [Running SimMobility](https://github.com/smart-fm/simmobility/wiki/Running-SimMobility)  
+* [Running SimMobility](https://github.com/smart-fm/simmobility-prod/wiki/Running-SimMobility)  
 
-* [Software Architecture](https://github.com/smart-fm/simmobility/wiki/SimMobility-Software-Architecture)
+* [Software Architecture](https://github.com/smart-fm/simmobility-prod/wiki/SimMobility-Software-Architecture)
 
 * Modeling Manual
-    - [Short-term](https://github.com/smart-fm/simmobility/wiki/Short-Term-Framework)
-    - [Mid-term](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Framework)
+    - [Short-term](https://github.com/smart-fm/simmobility-prod/wiki/Short-Term-Framework)
+    - [Mid-term](https://github.com/smart-fm/simmobility-prod/wiki/Mid-Term-Framework)
     - [Long-term](https://github.com/smart-fm/lt-data/wiki)
     - Integration
 
-* [Case Studies](https://github.com/smart-fm/simmobility/wiki/Case-Studies) 
+* [Case Studies](https://github.com/smart-fm/simmobility-prod/wiki/Case-Studies) 
 
-* [Simulation Output Visualisation](https://github.com/smart-fm/simmobility/wiki/Simulation-output-visualization)
+* [Simulation Output Visualisation](https://github.com/smart-fm/simmobility-prod/wiki/Simulation-output-visualization)
 
-* [User training](https://github.com/smart-fm/simmobility/wiki/User_training)
+* [User training](https://github.com/smart-fm/simmobility-prod/wiki/User_training)
