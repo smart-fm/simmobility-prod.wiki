@@ -1,5 +1,5 @@
-##Bus Controller
-###How to enable the bus controller.
+## Bus Controller
+### How to enable the bus controller.
 When user enable the bus controller, the SimMobility will simulate the buses’ movement on the road network. Bus controller as a central control, can dispatch buses as scheduled time along different bus lines. So that buses will move along predefined routes and passengers will board on or alight from buses when they are stopping at bus stops . To activate the bus controller, you can use following element in the configuration file of `simrun_MidTerm.xml` or `simrun_ShortTerm.xml` : 
 
 ```xml
