@@ -32,7 +32,7 @@ The system was built on this way because one of the major concerns was the use o
 
 To send a message you need to follow these steps:
 
-### 1. Define your [Message](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/message/Message.hpp) and [Message::MessageType](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/message/Message.hpp)
+### 1. Define your Message and Message::MessageType
 
 ```c++
    #include "message/Message.hpp"
