@@ -60,7 +60,7 @@ To send a message you need to follow these steps:
 ```
 _(**Note:** The `priority` definition is optional and by default it value is 5.)_
 
-### 2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface
+### 2. Implement the [MessageHandler] interface
 
 ```c++
    #include "message/MessageHandler.hpp"
