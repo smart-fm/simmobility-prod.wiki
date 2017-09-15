@@ -1,6 +1,6 @@
 ## Introduction
 
-[MessageBus](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageBus.hpp) is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
+[MessageBus](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/message/MessageBus.hpp) is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
 
 The basic idea is to have a simple and static API for communication using messages and events. As explained also [here](Communication-Framework), the system differentiates the concept of a message and an event and it uses the following assumptions:
 
@@ -32,7 +32,7 @@ The system was built on this way because one of the major concerns was the use o
 
 To send a message you need to follow these steps:
 
-### 1. Define your [Message](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/Message.hpp) and [Message::MessageType](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/Message.hpp)
+### 1. Define your [Message](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/message/Message.hpp) and [Message::MessageType](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/message/Message.hpp)
 
 ```c++
    #include "message/Message.hpp"
@@ -60,7 +60,7 @@ To send a message you need to follow these steps:
 ```
 _(**Note:** The `priority` definition is optional and by default it value is 5.)_
 
-### 2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface
+### 2. Implement the [MessageHandler](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/message/MessageHandler.hpp) interface
 
 ```c++
    #include "message/MessageHandler.hpp"
@@ -127,7 +127,7 @@ Internally, to propagate events within the bus each event is converted into an i
  
 To publish and subscribe an event you need to follow these steps:
 
-### 1. Define your [EventId](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/args/EventArgs.hpp) and [EventArgs](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/args/EventArgs.hpp)
+### 1. Define your [EventId](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/event/args/EventArgs.hpp) and [EventArgs](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/event/args/EventArgs.hpp)
 
 ```c++
    #include "event/EventArgs.hpp"
@@ -154,7 +154,7 @@ To publish and subscribe an event you need to follow these steps:
    };
 ```
 
-### 2. Implement the [EventListener](https://github.com/smart-fm/simmobility/blob/master/dev/Basic/shared/event/EventListener.hpp) interface
+### 2. Implement the [EventListener](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/event/EventListener.hpp) interface
 
 ```c++
    #include "event/EventListener.hpp"
