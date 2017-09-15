@@ -143,7 +143,7 @@ Utility equations are expressed as functions of trigonometric functions, constan
 ### Within-Day Models
 
 The within-day module of the mid-term simulator is designed to simulate travelers’ various decision making processes before and during their trips. It has two modes of operation. 
-* The [__pathset generation mode__](Pathset-generation), in which, for every Origin-Destination pair involved in the travelers' trips, a set of available paths connecting the origin to the destination is computed. 
+* The [pathset generation mode](https://github.com/smart-fm/simmobility-prod/wiki/Pathset-generation-how-to), in which, for every Origin-Destination pair involved in the travelers' trips, a set of available paths connecting the origin to the destination is computed. 
 * The __within day normal simulation__, where the travelers choose their paths among the available ones and the actual movement trajectories are simulated. 
 
 The within-day module is an event driven system, where all the behavior models are triggered by assorted events. From the traveler’s perspective, the simulation flow is driven by a cycle called within-day simulation cycle, which is divided into two distinct states: performing activity and undertaking a trip. When a traveler is performing an activity, incoming events are handled by corresponding pre-trip behavior models; while when a traveler is undertaking a trip, events are handled by en-route behavior models.
@@ -199,4 +199,3 @@ In vehicle travel times, indicator for walking leg, waiting time, number of tran
 **Private route choice (pvtrc.lua)**
 
 The choice set for a private vehicle includes the set of all feasible paths for private individual cars. A multinomial logit model is used in the lua functions of the file pvtrc.lua.
-
