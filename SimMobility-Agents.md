@@ -21,10 +21,9 @@ Below are short descriptions about a few important agents with links to more det
 
 **Signal** class represents a traffic signal in the road network. This class is functional only in the short-term.   
 
-[Conflux](https://github.com/smart-fm/simmobility/wiki/Conflux) is a data-structure and an agent managing traffic on links immediately upstream to a single node in the network. Confluxes are used only in the mid-term. 
+[Conflux](https://github.com/smart-fm/simmobility-prod/wiki/Conflux) is a data-structure and an agent managing traffic on links immediately upstream to a single node in the network. Confluxes are used only in the mid-term. 
   
 **BusController** is a singleton class responsible for dispatching PT buses across the road network as per the schedule defined as part of input data.   
-
 
 
 
