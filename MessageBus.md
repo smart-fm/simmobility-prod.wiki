@@ -1,6 +1,6 @@
 ## Introduction
 
-[MessageBus](https://github.com/smart-fm/simmobility-prod/blob/master/dev/Basic/shared/message/MessageBus.hpp) is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
+MessageBus is a system which aims to facilitate the communication among entities, agents and other components since these are running within _SimMobility_ workers. 
 
 The basic idea is to have a simple and static API for communication using messages and events. As explained also [here](Communication-Framework), the system differentiates the concept of a message and an event and it uses the following assumptions:
 
@@ -60,7 +60,7 @@ To send a message you need to follow these steps:
 ```
 _(**Note:** The `priority` definition is optional and by default it value is 5.)_
 
-### 2. Implement the [MessageHandler] interface
+### 2. Implement the MessageHandler interface
 
 ```c++
    #include "message/MessageHandler.hpp"
