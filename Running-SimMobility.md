@@ -14,7 +14,7 @@ To build SimMobility, please refer to the [New Developer's Guide](New-Developers
 
 
 **Mid Term**  
-The sequence of execution and steps to run various components of mid-term are explained in detail the the [running mid-term](https://github.com/smart-fm/simmobility/wiki/Running-Mid-Term) page.
+The sequence of execution and steps to run various components of mid-term are explained in detail the the [running mid-term](https://github.com/smart-fm/simmobility-prod/wiki/Running-Mid-Term) page.
 
 |    | Scenario                          | Configuration                                                                                 |
 |----|-----------------------------------|-----------------------------------------------------------------------------------------------|
@@ -23,7 +23,7 @@ The sequence of execution and steps to run various components of mid-term are ex
 | 3  | With incidents(MRT disruption)    | In the incidents section in the mid-term specific configuration file, set enabled=”true”      |
 | 4  | Without incidents(MRT disruption) | In the incidents section in the mid-term specific configuration file, set enabled=”false”     |
 | 5 | PreDay Logsum                     | Set **run_modevalue="logsum"** in preday section of Simrun_MidTerm.xml                           |
-| 6  | Pathset generation                | https://github.com/smart-fm/simmobility/wiki/Pathset-generation-how-to                               |
+| 6  | Pathset generation                | https://github.com/smart-fm/simmobility-prod/wiki/Pathset-generation-how-to                               |
 | 7  | Preday                            | **mid_term_run_mode value="preday"** in simrun_MidTerm.xml                                     |
 | 8  | Withinday + supply                | **mid_term_run_mode value="withinday"** in simrun_MidTerm.xml                                  |
 
@@ -43,6 +43,6 @@ To run SimMobility ST or MT in HPC follow the steps:
    2.5. Execute the command:    
         `cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=OFF -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF`  
    2.6. Then build SimMobility using: `make -j20`  
-   2.7. Edit job script file: `$ vi josbscript.sh` (download [here](https://github.com/smart-fm/simmobility/wiki/Misc%20files/jobscript.sh) and put it in the "Basic" folder)  
+   2.7. Edit job script file: `$ vi josbscript.sh` (download [here](https://github.com/smart-fm/simmobility-prod/wiki/Misc%20files/jobscript.sh) and put it in the "Basic" folder)  
    2.8. To schedule the job, execute: `$ qsub jobscript.sh`  
    2.9. To check the job status, use: `$ qstat (or qstat -f) jobscript.sh`
