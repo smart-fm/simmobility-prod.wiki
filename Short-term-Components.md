@@ -3,4 +3,4 @@ The components specific for the short-term simulator reside in the _short_ direc
 * Controllers - These are entities that manage the functionality of other entities
 * Signalling System - These classes manage simulation of the traffic signals in the network
 * [Roles](https://github.com/smart-fm/simmobility-prod/wiki/Roles-in-Short-term) - These classes define the various behavioural aspects of the simulated people
-* [Vehicles](https://github.com/smart-fm/simmobility-prod/wiki/Vehicles) - These classed define the different types of vehicles
+* Vehicles - These classes define the different types of vehicles
