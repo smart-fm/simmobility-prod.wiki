@@ -1,3 +1,3 @@
-  - [Technical Specification - Supply] (https://github.com/smart-fm/simmobility/wiki/Technical-Specification---Public-Transit-Supply)   
-  - [Technical Specification - Demand] (https://github.com/smart-fm/simmobility/wiki/Technical-Specification---Public-Transit-Demand)      
-  - [Implementation of Public Transit - Demand] (https://github.com/smart-fm/simmobility/wiki/Implementation---PT-Demand)      
+  - [Technical Specification - Supply](https://github.com/smart-fm/simmobility-prod/wiki/Technical-Specification---Public-Transit-Supply)   
+  - [Technical Specification - Demand] (https://github.com/smart-fm/simmobility-prod/wiki/Technical-Specification---Public-Transit-Demand)      
+  - [Implementation of Public Transit - Demand] (https://github.com/smart-fm/simmobility-prod/wiki/Implementation---PT-Demand)      
