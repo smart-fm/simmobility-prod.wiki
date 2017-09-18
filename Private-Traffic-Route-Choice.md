@@ -1,6 +1,6 @@
 The benchmark route choice model includes two steps: Pathset generation and the choice model.   
 ### Pathset generation   
-The [Pathset generation](Pathset-generation) is conducted with regards to each destination in the pre-defined ODs (i.e., to generate Pathsets from all other nodes to a given destination), or, if needed, every node in the network. Another option is to generate Pathsets for pre-defined ODs only.
+The [Pathset generation](https://github.com/smart-fm/simmobility-prod/wiki/Pathset-generation-how-to) is conducted with regards to each destination in the pre-defined ODs (i.e., to generate Pathsets from all other nodes to a given destination), or, if needed, every node in the network. Another option is to generate Pathsets for pre-defined ODs only.
   
 The path generation algorithm involves three steps:      
       
