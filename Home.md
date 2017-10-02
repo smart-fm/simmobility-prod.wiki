@@ -12,11 +12,9 @@ SimMobility is an integrated simulation platform for analyzing future mobility s
 * Modeling Manual
     - [Short-term](https://github.com/smart-fm/simmobility-prod/wiki/Short-Term-Framework)
     - [Mid-term](https://github.com/smart-fm/simmobility-prod/wiki/Mid-Term-Framework)
-    - [Long-term](https://github.com/smart-fm/lt-data/wiki)
+    - Long-term
     - Integration
 
 * [Case Studies](https://github.com/smart-fm/simmobility-prod/wiki/Case-Studies) 
 
 * [Simulation Output Visualisation](https://github.com/smart-fm/simmobility-prod/wiki/Simulation-output-visualization)
-
-* [User training](https://github.com/smart-fm/simmobility-prod/wiki/User_training)
