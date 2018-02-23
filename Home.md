@@ -1,10 +1,3 @@
-<ui-select ng-model="model.people">
-        <ui-select-match>{{$select.selected.name}}</ui-select-match>
-        <ui-select-choices ui-disable-choice="value.status == 'inactive'" repeat="value.id as value in options | filter: $select.search">
-            <div ng-bind-html="value.name | highlight: $select.search"></div>
-        </ui-select-choices>
-    </ui-select>
-
 SimMobility is an integrated simulation platform for analyzing future mobility scenarios. This wiki contains the information about the models and the software developed for the simulator. <br>
 
 * [Overview of SimMobility](https://github.com/smart-fm/simmobility-prod/wiki/Introduction-to-SimMobility)  
