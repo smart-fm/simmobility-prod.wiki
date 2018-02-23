@@ -1,5 +1,0 @@
-- ## [Population 2030](https://github.com/smart-fm/simmobility/wiki/l2nic_population_2030)
-- ## [Network 2030](https://github.com/smart-fm/simmobility/wiki/l2nic2b_network_2030)
-- ## [Study area](https://github.com/smart-fm/simmobility/wiki/l2nic2b_study_area)
-- ## [Scenario description](https://github.com/smart-fm/simmobility/wiki/l2nic2b_scenario_description) 
-- ## [Simulation results](https://github.com/smart-fm/simmobility/wiki/l2nic2b_simulation_results)
