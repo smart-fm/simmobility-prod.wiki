@@ -1,2 +1,0 @@
-# MT Models
-# LT Models
