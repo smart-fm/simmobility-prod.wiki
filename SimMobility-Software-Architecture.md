@@ -4,7 +4,7 @@
  - [Shared Components](https://github.com/smart-fm/simmobility-prod/wiki/Shared-Components) 
  - [Short-term Components](https://github.com/smart-fm/simmobility-prod/wiki/Short-term-Components)
  - [Mid-term Components](https://github.com/smart-fm/simmobility-prod/wiki/Mid-term-Components)
- - [Class Diagram] (https://github.com/smart-fm/simmobility-prod/wiki/Class-Diagram)
+ - [Class Diagram](https://github.com/smart-fm/simmobility-prod/wiki/Class-Diagram)
  - [Database Design](https://github.com/smart-fm/simmobility-prod/wiki/Database-Design)   
  - [Parallel Framework](https://github.com/smart-fm/simmobility-prod/wiki/Parallel-Framework)
 
