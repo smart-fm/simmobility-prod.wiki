@@ -36,8 +36,8 @@ Although we have been presenting our project as simultaneously having the three 
 ### Consistent across all levels
 The key to multi-scale integration in SimMobility is a single database model that is shared across all levels. Every agent exists and is recognized at all levels simultaneously, and information is used according to each level’s needs (e.g. the long-term model doesn’t need to know reaction times from the short-term model). In this way, the behaviours will remain consistent and, even if run separately, the impacts from one level’s model will be propagated to the others gracefully. 
 
-### Parallel and distributed architecture
-SimMobility is entirely developed in C++, using boost threads library, for parallelization, and MPI (message passing interface) library, for distribution. It is able to do runtime load balancing by taking advantage of individual agent’s context (e.g. neighbor agents can be grouped together; agent of similar type can be grouped together). It also allows network decomposition with MPI distribution. Put together, SimMobility takes advantage of state-of-the-art computational efficiency tools to increase scalability. 
+### Parallel architecture
+SimMobility is entirely developed in C++, using boost threads library, for parallelization. It is able to do runtime load balancing by taking advantage of individual agent’s context (e.g. neighbor agents can be grouped together; agent of similar type can be grouped together). SimMobility takes advantage of state-of-the-art computational efficiency tools to increase scalability. 
  
  
 [< PREVIOUS PAGE (Outline)](https://github.com/smart-fm/simmobility-prod/wiki/) &nbsp; &nbsp; &nbsp; &nbsp; [NEXT PAGE (Installation)> ](https://github.com/smart-fm/simmobility-prod/wiki/Simmobility-Installation)
