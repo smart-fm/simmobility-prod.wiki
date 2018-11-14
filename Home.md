@@ -4,8 +4,9 @@
   - [Resources (Published papers and Thesis)](https://github.com/smart-fm/simmobility-prod/wiki/Publications-on-SimMobility)
 
 ## Getting Started
+### To access SimMobility source code the user must accept [SimMobility License](https://github.com/smart-fm/simmobility-prod/wiki/images/SIMMOBILITY_LICENSE.pdf)
 * Step-by-step guide for installation
-  - Minimum hardware requirement(@yithan)
+  - [Recommended hardware requirements](https://github.com/smart-fm/simmobility-prod/wiki/Recommended-Hardware-Requirements)
   - [Database connection](https://github.com/smart-fm/simmobility-prod/wiki/Database-Connection)
   - [Download the Executable](https://github.com/smart-fm/simmobility-prod/wiki/Simmobility-Installation) OR [Download and Compile the source code](https://github.com/smart-fm/simmobility-prod/wiki/New-Developers'-Guide)
   - [Installation Instructions](https://github.com/smart-fm/simmobility-prod/wiki/Simmobility-Installation) 
@@ -15,11 +16,9 @@
 * [Running SimMobility with other options](https://github.com/smart-fm/simmobility-prod/wiki/Running-SimMobility)  
 
 * Step-by-step guide for data preparation (for a new city)
-   - Pre-day Related Data
-      - How to check Pre-day input Data consistency(@Nishant)
-   - Network Data
-     - Network data preparation [(Network Generation from OSM)](https://github.com/smart-fm/simmobility-prod/wiki/Tool-for-generating-SimMobility-road-network-inputs-from-OpenStreetMap-(OSM))
-     - [How to check Network input Data consistency](https://github.com/smart-fm/simmobility-prod/wiki/Tools-for-Check-Network-Input-Data-consistency)
+     - Network Data
+         - [How to generate Network input data from OSM data](https://github.com/smart-fm/simmobility-prod/wiki/Tool-for-generating-SimMobility-road-network-inputs-from-OpenStreetMap-(OSM))
+         - [How to check Network input Data consistency](https://github.com/smart-fm/simmobility-prod/wiki/Tools-for-Check-Network-Input-Data-consistency)
    - Public Transit Data
      - [How to check Public Transit Data consistency](https://github.com/smart-fm/simmobility-prod/wiki/Tools-for-Check-Network-Input-Data-consistency)
 - [Things to check before running](https://github.com/smart-fm/simmobility-prod/wiki/Before-Running-the-simulation)

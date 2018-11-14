@@ -5,7 +5,7 @@ SimMobility offers a general framework for plug and play different controllers w
   * [Train](https://github.com/smart-fm/simmobility-prod/wiki/Train-Controller)
   * [Mobility Services](https://github.com/smart-fm/simmobility-prod/wiki/Mobility-Service) 
     - AMOD  
-    - [FMOD](https://github.com/smart-fm/simmobility-prod/wiki/FMOD)   
+    - FMOD
     - Taxi
     - Road Runner
 

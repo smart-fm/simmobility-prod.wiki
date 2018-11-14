@@ -1,12 +1,7 @@
 Here are the steps the user should follow to run SimMobilityMT. 
 
-
-### Configure and Run SimMobility Pre-day
-
-### [Validate SimMobility Pre-day output](https://github.com/smart-fm/simmobility-prod/wiki/Pre-day-Output-Analysis)
-
-Configure and Run SimMobility-MT Supply 
-===========================================
+Configure and Run SimMobility-MT 
+=================================
 * SimMobility software includes data for a prototypical city which has all the properties of a normal city. More detail about the data you can find here. 
 
 * Road network and all other required data must be pushed in a postgresql database. For more info about the database setup and connection you can find here. 
@@ -51,9 +46,32 @@ In **simulation.xml** should have the following setting
 
 - Controller Setting
 ```xml
-  <controller id="5" type="7" tripSupportMode = "|SMS|SMS_Pool|Rail_SMS|Rail_SMS_Pool|" vehicleIds="" scheduleComputationPeriod="1" maxFleetSize="20000" maxAggregatedRequests="6" studyAreaEnabledController="false" toleratedExtraTime="1800" maxWaitingTime = "1800"/>
+  <controller 
+        id="5" 
+        type="7" 
+        tripSupportMode = "|SMS|SMS_Pool|Rail_SMS_Pool|Rail_SMS|" 
+        vehicleIds="" 
+        scheduleComputationPeriod="1" 
+        maxFleetSize="500" 
+        maxAggregatedRequests="6" 
+        studyAreaEnabledController="false" 
+        toleratedExtraTime="900" 
+        maxWaitingTime = "900" 
+        parkingEnabled="true"/>
+    <controller                                                                                                                    
+        id="4" 
+        type="1"                
+        tripSupportMode = "|Taxi|" 
+        vehicleIds="" 
+        scheduleComputationPeriod="1" 
+        maxFleetSize="2000" 
+        maxAggregatedRequests="1" 
+        studyAreaEnabledController="false" 
+        toleratedExtraTime="1800" 
+        maxWaitingTime = "1800" 
+        parkingEnabled="true"/>
 
-<controller id="2" type="7" tripSupportMode = "|AMOD|| AMOD _Pool|Rail_AMOD |Rail_AMOD _Pool|" vehicleIds="" scheduleComputationPeriod="1" maxFleetSize="3600" maxAggregatedRequests="6" studyAreaEnabledController="true" toleratedExtraTime="1800" maxWaitingTime = "1800"/>
+</mobilityServiceController>
 ```
 **controller id**: Identification of the controller. Please note that this controller id is used in the database for the fleet data and the parking data.<br>
 
@@ -75,12 +93,26 @@ In **simulation.xml** should have the following setting
 
 In **simrun_MidTerm.xml** should have the following setting
 
-- Run mode<br>
-Since the same XML file provide the run option both `pre-day` and `within-day` so it require the specific run mode. 
+**Run mode Settings**<br>
+====================
+Since the same XML file provide the run option both `pre-day` and `within-day` so it require the specific run mode. Admissible values are "logsum","activityschedule","predayfull", "withinday", "supply", and "midtermfull". Values "withinday" and "supply" runs the same code. Two different values are allowed just for convenience.
 ```xml
- <mid_term_run_mode value="supply"/> 
+ <mid_term_run_mode value="midtermfull"/> 
 ```
+Please note if `midterm full` is used then the software will do the following:
+* Run the pre-day logsum mode
+* Run the pre-day simulation mode
+* Insert the `activity_schedule.csv` in the table specified in `simian_MidTerm.xml` file 
+```
+ <!-- table containing activity schedule of each individual in the population. -->
+        <activity_schedule_table schema="demand" table="das_VC" procedure="update_das_table" fileName="activity_schedule" vehicleTable="virtual_city.vehicle_map"/>
+```
+* Run the supply mode
+
+If the other modes are specified then only that mode is run. For more info about the different run mode please check [here](https://github.com/smart-fm/simmobility-prod/wiki/Running-Mid-Term#2-preday-simulation)
+
 **Stored procedure settings**
+=============================
 All the stored procedures is stored in the `public` schema of the database under `Function` sub-menu
 ```xml
  <proc_map id="simmobcity" format="aimsun">
@@ -165,7 +197,8 @@ Demand table need to be populated by the `activity_schedule` generated at the en
   <mapping name="freight_trips" procedure="get_freight_between"/> <!-- freight trips demand for VC there is no such demand -->
 ```
 
-- System settings<br>
+**System settings**<br>
+========================
 The following configuration connects the two XML files `simulation.xml` and `simian_MidTerm.xml`. Database string and credentials are provided in `simulation.xml` file and the `proc_map` is provided in the other XML file. So based on the proc_map it will determine which network to look at and based on the database info it will determine which database it must connect.
 ```xml
         <network_database database="fm_hpchead" credentials="fm_hpchead" proc_map="simmobcity"/>
@@ -256,21 +289,14 @@ This will show you the most important settings
 
  
 ### Step 3: Running Simulation 
-**IN HPC**<br>
-In the HPC at /dev/Basic run the following command: qsub jobscript.sh (use the actual job script file name)
+
 **IN Console**<br>
 `Release/SimMobility_Mediuam data/simulation.xml data/simrun_MidTerm.xml`
 
+-- The code can be compiled under `Debug mode` which will print more console messages and also it will go through more internal consistency checks but it will run slower than the `Release` mode.
+
 ### Step 4: Checking Simulation Output
-While simulation is running in HPC you can check the progress by the following command
 
-tail –f SM_MT.o99999	 (9999 represent the job number)
-
- ‘SM_MT’ is mentioned in the jobscript.sh file (please check the filename given there)
-#### batch job's name
-#$ -N SM_MT
-
-If the simulation runs ona console then console output will show the progress
 **Checking the output
 Once the job is finished successfully you can quickly analyze the data by the two scripts by the following command
 
@@ -280,3 +306,4 @@ Once the job is finished successfully you can quickly analyze the data by the tw
 First one will give the overall statistics about the count, travel time, travel distance, waiting time etc.
 
 Second one will give the statistics about the controller performance request received, request served, sharing statistics etc.
+

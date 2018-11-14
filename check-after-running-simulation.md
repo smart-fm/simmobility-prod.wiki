@@ -1,5 +1,8 @@
 During the simulation run the console will show the simulation run progress. Once it is 100% done it will print on the console the overall statistics of the run. The visualization file named `out.txt` will be produced.
 
+### [Validate SimMobility Pre-day output](https://github.com/smart-fm/simmobility-prod/wiki/Pre-day-Output-Analysis)
+
+### Validate the SimMobility Supply output
 After the simulation run finish it will generate the following files<br>
 `csv` files(if they are enable in the config file) and 
 <br>`log` files.<br><br>
