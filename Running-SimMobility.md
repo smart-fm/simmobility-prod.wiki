@@ -1,7 +1,5 @@
 To build SimMobility, please refer to the [New Developer's Guide](New-Developers'-Guide).
 
-For a detailed description on how to run SimMobility Freight please refer to the page: [Running SimMobility Freight](https://github.com/smart-fm/simmobility-prod/wiki/Running-SimMobility-Freight).
-
 Might be also useful to have a look at the following page: [SimMobility Configuration](https://github.com/smart-fm/simmobility-prod/wiki/SimMobility-Configuration).
 
 Tu run SimMobility from Eclipse, refer to this pahe: [Running SimMobility in Eclipse](Running-SimMobility-In-Eclipse)
