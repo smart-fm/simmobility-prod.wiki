@@ -6,7 +6,7 @@ Configure and Run SimMobility-MT
 
 * Road network and all other required data must be pushed in a postgresql database. For more info about the database setup and connection you can find here. 
 
-* The source code must be downloaded from Github  **master** branch and compiled. For more info please check this.  
+* The source code must be downloaded from Github  **master** branch and compiled. Postgres Database must be installed and [backup file](https://www.dropbox.com/s/j0saji3iibtc9hv/simmobcity.sql?dl=0) should be restored..  
 
 
 _Check the following before you start the run:_
@@ -306,4 +306,3 @@ Once the job is finished successfully you can quickly analyze the data by the tw
 First one will give the overall statistics about the count, travel time, travel distance, waiting time etc.
 
 Second one will give the statistics about the controller performance request received, request served, sharing statistics etc.
-
