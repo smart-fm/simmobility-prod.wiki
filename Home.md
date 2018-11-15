@@ -4,7 +4,7 @@
   - [Resources (Published papers and Thesis)](https://github.com/smart-fm/simmobility-prod/wiki/Publications-on-SimMobility)
 
 ## Getting Started
-### To access SimMobility source code the user must accept [SimMobility License](https://github.com/kakalibasak/wiki-images/blob/ef81cd4f580bb74fdd4a377c3220872eb6ec2ff7/SIMMOBILITY_LICENSE_FINAL.pdf)
+### To access SimMobility source code the user must accept [SimMobility License](https://github.com/smart-fm/simmobility/wiki/images/SIMMOBILITY_LICENSE.pdf)
 * Step-by-step guide for installation
   - [Recommended hardware requirements](https://github.com/smart-fm/simmobility-prod/wiki/Recommended-Hardware-Requirements)
   - [Database connection](https://github.com/smart-fm/simmobility-prod/wiki/Database-Connection)
