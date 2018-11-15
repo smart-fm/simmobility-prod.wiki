@@ -4,9 +4,9 @@ Note: if you are not using a Linux machine, please refer to [this page on VM ins
 
 The following instructions have been tested on Ubuntu 14.04 and 16.04. The pre-compiled executable may not always be the latest version. Therefore, in order to use the most current implementation OR to install a specific branch (e.g., freight) refer to the [New Developer's Guide][1] for instructions on building SimMobility from source and maintaining your installation.
 
-1. Download the SimMobility [executable](https://drive.google.com/open?id=14y7MidUF4oODOstNIFoFSTOmqPLte_Ng).        
+1. Download the SimMobility [executable](https://www.dropbox.com/s/20cmv0j4antwblq/SimMobility_Medium?dl=0).        
 
-**NOTE**: Only the mid-term executable is provided for now. Rail transit implementation is not included in this executable since it is still under development. 
+**NOTE**: Only the mid-term executable is provided for now. 
 2. In a terminal, run the following command:  
    ```
    sudo apt-get install libtinyxml-dev libpq-dev xsdcxx liblua5.2-dev g++ cmake libcppunit-dev libjsoncpp-dev libglpk-dev libsoci-dev 
