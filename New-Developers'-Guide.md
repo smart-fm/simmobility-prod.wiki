@@ -101,11 +101,7 @@ From a terminal, perform the following:
 git clone https://github.com/smart-fm/simmobility-prod.git
 ``` 
 
-Alternatively, if you want a specific branch (e.g. freight), perform the following (where you can replace 'freight-trunk' by the due branch name):
-
-`git clone -b freight-trunk https://github.com/smart-fm/simmobility.git`
-
-You will be asked to enter your username and then password. For this to work, you will need a Github account and you will need to be added to the project (email our maintainers with your git username). You will see something like the following if the git repository has been successfully cloned, but with your Github username instead of USERNAME:
+You will see something like the following if the git repository has been successfully cloned, but with your Github username instead of USERNAME:
 ```bash
 Cloning into 'simmobility'...
 Username for 'https://github.com': USERNAME
