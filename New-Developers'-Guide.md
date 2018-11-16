@@ -98,7 +98,7 @@ After activating your account, you will need to mail one of the SimMobility main
 
 From a terminal, perform the following: 
 ```bash
-git clone https://github.com/smart-fm/simmobility.git
+git clone https://github.com/smart-fm/simmobility-prod.git
 ``` 
 
 Alternatively, if you want a specific branch (e.g. freight), perform the following (where you can replace 'freight-trunk' by the due branch name):
