@@ -6,8 +6,14 @@ Configure and Run SimMobility-MT
 
 * Road network and all other required data must be pushed in a postgresql database. For more info about the database setup and connection you can find here. 
 
-* The source code must be downloaded from Github  **master** branch and compiled. Postgres Database must be installed and [backup file](https://www.dropbox.com/s/j0saji3iibtc9hv/simmobcity.sql?dl=0) should be restored..  
+* The source code must be downloaded from Github  **master** branch and compiled. Alternatively can download simMobility (executable)[https://www.dropbox.com/s/20cmv0j4antwblq/SimMobility_Medium?dl=0] and copy it in `dev/Basic` folder instead of committing the source code.
 
+* Postgres Database must be installed and [backup file](https://www.dropbox.com/sh/nud7hsmyu67ehvn/AAAbZp2AJgw1JXT8A7PvHBuha?dl=0) should be restored using the following command
+```
+Restore Command:
+1.	Create new empty DB i.e. myvirtualcity
+2.	pg_restore -U postgres -h localhost -O -x simmobcity.backup.20181120 -d myvirtualcity  
+```
 
 _Check the following before you start the run:_
 
