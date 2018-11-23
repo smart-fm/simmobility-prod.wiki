@@ -1,8 +1,8 @@
 # Installation
 
-## Installing the executable
+## Installing from the executable provided
 
-## Dependencies:
+### Dependencies:
 
 Please install following libraies to run dynavis.
 Use ``` apt-get ``` to install libraries.
@@ -18,18 +18,18 @@ Use ``` apt-get ``` to install libraries.
 6. qt5-default
 7. libglpk-dev
 
-## Steps to run dynavis: 
+### Steps to run dynavis: 
 
 1. Extract the files.
 2. In terminal go the extracted_directory/build
 3. Run command "bash Run_Visual.sh"
 
-## Download
+### Download
 
 - Archive: [Dynavis](https://github.com/smart-fm/dynavis/raw/new-fileformat-mid/Release/build_dynavis.zip
 		"Download dynavis archive containing executabe")
 
-## Steps to build dynavis:
+### Steps to build dynavis:
 
 1. Install all the dependencies.
 2. Put the simmobility source code to the path ``` /usr/local/include/sim_mob ``` such that the shared folder of simmobility is in the path
@@ -38,7 +38,7 @@ Use ``` apt-get ``` to install libraries.
 3. Put **libsimmob_geoxml.so**(build from simmobility) to path ```/usr/local/lib``` .
 4. Build in QTCreator, in case for dependency issue check visual.pro file. 
 
-## Building the source code
+## Building from the source code
 The SimMobility visualizer currently has a dependency on the SimMobility shared library. To install the SimMobility shared library:
 * Install developer version of SimMobility
 * Build and install SimMobility shared library:
