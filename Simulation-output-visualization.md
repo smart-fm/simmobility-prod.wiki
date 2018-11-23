@@ -27,7 +27,7 @@ Use ``` apt-get ``` to install libraries.
 
 ### Download
 
-- Archive: [Dynavis](https://github.com/smart-fm/dynavis/raw/new-fileformat-mid/Release/build_dynavis.zip
+- Archive: [Dynavis](https://github.com/smart-fm/simmobility-prod/wiki/build_dynavis.zip
 		"Download dynavis archive containing executabe")
 
 ### Steps to build dynavis:
