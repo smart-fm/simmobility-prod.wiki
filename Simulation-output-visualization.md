@@ -1,6 +1,7 @@
 # Installation
 
 ## Installing from the executable provided
+---------------------------
 
 ### Dependencies:
 
@@ -39,6 +40,7 @@ Use ``` apt-get ``` to install libraries.
 4. Build in QTCreator, in case for dependency issue check visual.pro file. 
 
 ## Building from the source code
+-------------------
 The SimMobility visualizer currently has a dependency on the SimMobility shared library. To install the SimMobility shared library:
 * Install developer version of SimMobility
 * Build and install SimMobility shared library:
