@@ -8,7 +8,6 @@
 
 * [Overall mid-term framework](https://github.com/smart-fm/simmobility-prod/wiki/Overall%20mid-term%20framework) 
 * [Pre-Day (Passenger)](https://github.com/smart-fm/simmobility-prod/wiki/PreDay)
-* [Pre-Day (Freight)](https://github.com/smart-fm/simmobility-prod/wiki/Pre-Day-(Freight))
 * [Within-day (Passenger)](https://github.com/smart-fm/simmobility-prod/wiki/Within-day-model)
    - [Route choice](https://github.com/smart-fm/simmobility-prod/wiki/Route-Choice)
    - [Freight parking choice](https://github.com/smart-fm/simmobility-prod/wiki/Freight-parking-choice-model)
