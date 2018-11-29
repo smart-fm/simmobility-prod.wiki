@@ -2,7 +2,7 @@ Here are the steps the user should follow to run SimMobilityMT.
 
 Configure and Run SimMobility-MT 
 =================================
-* SimMobility software includes data for a [prototypical city]( https://github.com/smart-fm/simmobility/wiki/Prototypical-City) which has all the properties of a normal city. More detail about the data you can find here. 
+* SimMobility software includes data for a [prototypical city]( https://github.com/smart-fm/simmobility-prod/wiki/Prototypical-City) which has all the properties of a normal city. More detail about the data you can find here. 
 
 * Road network and all other required data must be pushed in a postgresql database. For more info about the database setup and connection you can find here. 
 
