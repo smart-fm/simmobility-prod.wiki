@@ -2,18 +2,12 @@ Here are the steps the user should follow to run SimMobilityMT.
 
 Configure and Run SimMobility-MT 
 =================================
-* SimMobility software includes data for a prototypical city which has all the properties of a normal city. More detail about the data you can find here. 
+* SimMobility software includes data for a [prototypical city]( https://github.com/smart-fm/simmobility/wiki/Prototypical-City) which has all the properties of a normal city. More detail about the data you can find here. 
 
 * Road network and all other required data must be pushed in a postgresql database. For more info about the database setup and connection you can find here. 
 
-* The source code must be downloaded from Github  **master** branch and compiled. Alternatively can download simMobility (executable)[https://www.dropbox.com/s/20cmv0j4antwblq/SimMobility_Medium?dl=0] and copy it in `dev/Basic` folder instead of committing the source code.
+* The source code must be downloaded from Github  **master** branch and compiled. For more info please check this.  
 
-* Postgres Database must be installed and [backup file](https://www.dropbox.com/sh/nud7hsmyu67ehvn/AAAbZp2AJgw1JXT8A7PvHBuha?dl=0) should be restored using the following command
-```
-Restore Command:
-1.	Create new empty DB i.e. myvirtualcity
-2.	pg_restore -U postgres -h localhost -O -x simmobcity.backup.20181120 -d myvirtualcity  
-```
 
 _Check the following before you start the run:_
 
@@ -115,7 +109,7 @@ Please note if `midterm full` is used then the software will do the following:
 ```
 * Run the supply mode
 
-If the other modes are specified then only that mode is run. For more info about the different run mode please check [here](https://github.com/smart-fm/simmobility-prod/wiki/Running-Mid-Term#2-preday-simulation)
+If the other modes are specified then only that mode is run. For more info about the different run mode please check [here](https://github.com/smart-fm/simmobility/wiki/Running-Mid-Term#2-preday-simulation)
 
 **Stored procedure settings**
 =============================
