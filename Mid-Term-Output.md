@@ -111,23 +111,25 @@ The format of the CSV that is generated is given below:
 1. person_id.
 2. trip_id.
 3. subtrip_id.
-4. origin_node: Origin node id. 
-5. origin_taz: Origin [TAZ](Zonal-data) code.
-6. destination_node: Destination node id.
-7. destination_taz: Destination TAZ code.
-8. mode.
-9. start_time.
-10. end_time.
-11. travel_time: Total travel time from origin to destination, the sum of cbd_travel_time and non_cbd_travel_time, **unit**: hours (AA:does it include the waiting time as well?)
-12. total_distance: Total travel distance from origin to destination, the sum of cbd_distance and non_cbd_distance, **unit**: meters.
-13. cbd_entry_node: The entrance node id to Central Business District (CBD) area.
-14.  cbd_exit_node: The exit node id from CBD area.
-15.  cbd_entry_time: The time when the person entering the CBD area.
-16. cbd_exit_time: The time when the peson exiting the CBD area.
-17. cbd_travel_time: The travel time of the person travel in the CBD area, **unit**: hours.
-18. non_cbd_travel_time: The travel time of the person travel outside of CBD area, **unit**: hours
-19. cbd_distance: The travel distance of the person in the CBD area, **unit**: meters.
-20. non_cbd_distance: The travel distance of the person outside of CBD area, **unit**: meters.
+4. origin_type
+5. origin_node: Origin node id. 
+6. origin_taz: Origin [TAZ](Zonal-data) code.
+7. destination_type
+8. destination_node: Destination node id.
+9. destination_taz: Destination TAZ code.
+10. mode.
+11. start_time.
+12. end_time.
+13. travel_time: Total travel time from origin to destination, the sum of cbd_travel_time and non_cbd_travel_time, **unit**: hours (AA:does it include the waiting time as well?)
+14. total_distance: Total travel distance from origin to destination, the sum of cbd_distance and non_cbd_distance, **unit**: meters.
+15. cbd_entry_node: The entrance node id to Central Business District (CBD) area.
+16.  cbd_exit_node: The exit node id from CBD area.
+17.  cbd_entry_time: The time when the person entering the CBD area.
+18. cbd_exit_time: The time when the peson exiting the CBD area.
+19. cbd_travel_time: The travel time of the person travel in the CBD area, **unit**: hours.
+20. non_cbd_travel_time: The travel time of the person travel outside of CBD area, **unit**: hours
+21. cbd_distance: The travel distance of the person in the CBD area, **unit**: meters.
+22. non_cbd_distance: The travel distance of the person outside of CBD area, **unit**: meters.
  
 #### traveltime.csv  
 This output is configured in the _output_statistics_ section of _simrun_MidTerm.xml_ file as follows.  
