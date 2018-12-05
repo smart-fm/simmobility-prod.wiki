@@ -11,28 +11,19 @@ Mid term database consist of 4 schemas
 ### [Route choice schema](https://github.com/smart-fm/simmobility-prod/wiki/Route-choice-schema)
 ### [Supply schema](https://github.com/smart-fm/simmobility-prod/wiki/Supply-Schema)
 
+## Create Database Schema with Prototypical City Data (simmobcity)
+
+Steps to create Database
+1. Download the simmobcity archive file from this [link](https://www.dropbox.com/s/r62bkqgfna2fh45/simmobcity.archive.20181205?dl=0) and save it on the Postgres server
+2. Create a new database (i.e. simmobcity) in postgres
+3. Ensure access is granted to the new database by checking the pg_hba.conf file. If required, include the new database in pg_hba.conf file and restart postgres.
+4. At the terminal prompt of the Postgres server, change directory to the path containing the downloaded archive file
+5. Enter the following command to restore the database schema and data<br>
+`pg_restore -U postgres -h localhost -O -x simmobcity.archive.20181205 -d simmobcity`
+
+Documentation on the pg_restore command can be found [here](https://www.postgresql.org/docs/10/app-pgrestore.html).
+
 ## Create Database Schema (without data)
 
-
-Steps to create Database Schema using pgAdmin:<br><br>
-1. To create empty schema download the scripts from the below link
-* Download scripts to create database 
-<br> [Database Backup](https://www.dropbox.com/s/j0saji3iibtc9hv/simmobcity.sql?dl=0)
-2. Create a database in pgAdmin <br>
-3. Include the database in pg_hba_conf file and restart postgres<br>
-4. Select the database and go to the SQL pane in pgAdmin <br>
-5. Copy and paste the content of the script file mentioned above<br>
-6. Press pgscript to execute the script<br>
-
-Once the schema is created data can be pushed in the tables.
-
-## Create Stored Procedures
-
-Steps to create Stored Procedure using pgAdmin:<br><br>
-1. To create stored procedure download the scripts from the below link 
-
-* [Scripts to create stored procedure](https://www.dropbox.com/s/nw85txn1kwfmunj/SimMobility_StoreProcedures_Script.txt?dl=0)
-
-2. Go to pgAdmin and select Public schema<br>
-3. Go to SQL pane and copy paste the script<br>
-4. Execute the script
+Follow the same steps as above. For step 5, use the `-s` or `--schema-only` option in the pg_restore command.<br>
+`pg_restore -U postgres -h localhost -O -x -s simmobcity.archive.20181205 -d simmobcity`
