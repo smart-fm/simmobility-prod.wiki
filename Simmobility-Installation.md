@@ -88,7 +88,3 @@ Boost 1.67 must be compiled from source for it to work properly on ubuntu 18.04
 
 
 
-\
-\
-[< PREVIOUS PAGE (Introduction)](https://github.com/smart-fm/simmobility-prod/wiki/Introduction-to-SimMobility/) &nbsp; &nbsp; 
-[ | OUTLINE | ](https://github.com/smart-fm/simmobility/wiki) &nbsp; &nbsp; [NEXT PAGE (In/Outputs)> ](https://github.com/smart-fm/simmobility-prod/wiki/Input-Output)
