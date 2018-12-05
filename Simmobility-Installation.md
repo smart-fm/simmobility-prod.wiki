@@ -2,7 +2,7 @@
 
 Note: if you are not using a Linux machine, please refer to [this page on VM installation](https://github.com/smart-fm/simmobility-prod/wiki/Installing-Virtual-Machine) before proceeding:
 
-The following instructions have been tested on Ubuntu 14.04 and 16.04. The pre-compiled executable may not always be the latest version. Therefore, in order to use the most current implementation OR to install a specific branch (e.g., freight) refer to the [New Developer's Guide][1] for instructions on building SimMobility from source and maintaining your installation.
+The following instructions have been tested on Ubuntu 16.04 and 18.04. The pre-compiled executable may not always be the latest version. Therefore, in order to use the most current implementation refer to the [New Developer's Guide][1] for instructions on building SimMobility from source and maintaining your installation.
 
 1. Download the SimMobility [executable](https://www.dropbox.com/s/20cmv0j4antwblq/SimMobility_Medium?dl=0).        
 
@@ -88,7 +88,3 @@ Boost 1.67 must be compiled from source for it to work properly on ubuntu 18.04
 
 
 
-\
-\
-[< PREVIOUS PAGE (Introduction)](https://github.com/smart-fm/simmobility-prod/wiki/Introduction-to-SimMobility/) &nbsp; &nbsp; 
-[ | OUTLINE | ](https://github.com/smart-fm/simmobility/wiki) &nbsp; &nbsp; [NEXT PAGE (In/Outputs)> ](https://github.com/smart-fm/simmobility-prod/wiki/Input-Output)
