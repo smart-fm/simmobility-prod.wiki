@@ -4,7 +4,7 @@ Note: if you are not using a Linux machine, please refer to [this page on VM ins
 
 The following instructions have been tested on Ubuntu 16.04 and 18.04. The pre-compiled executable may not always be the latest version. Therefore, in order to use the most current implementation refer to the [New Developer's Guide][1] for instructions on building SimMobility from source and maintaining your installation.
 
-1. Download the SimMobility [executable](https://www.dropbox.com/s/20cmv0j4antwblq/SimMobility_Medium?dl=0).        
+1. Download the SimMobility [executable](https://www.dropbox.com/s/zrdhjndiaeoq8ky/SimMobility_Medium?dl=0).        
 
 **NOTE**: Only the mid-term executable is provided for now. 
 2. In a terminal, run the following command:  
@@ -84,7 +84,6 @@ Boost 1.67 must be compiled from source for it to work properly on ubuntu 18.04
 5. cd boost_1_67_0/
 6. bash bootstrap.sh
 7. sudo ./b2 install
-
 
 
 
