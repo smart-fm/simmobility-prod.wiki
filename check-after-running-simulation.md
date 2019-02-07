@@ -1,12 +1,12 @@
 During the simulation run the console will show the simulation run progress. Once it is 100% done it will print on the console the overall statistics of the run. The visualization file named `out.txt` will be produced.
 
-### [Validate SimMobility Pre-day output](https://github.com/smart-fm/simmobility-prod/wiki/Pre-day-Output-Analysis)
+### [Validate SimMobility Pre-day output](https://github.com/smart-fm/simmobility/wiki/Pre-day-Output-Analysis)
 
 ### Validate the SimMobility Supply output
 After the simulation run finish it will generate the following files<br>
 `csv` files(if they are enable in the config file) and 
 <br>`log` files.<br><br>
-[**CSV Files**](https://github.com/smart-fm/simmobility-prod/wiki/Mid-Term-Output)<br>
+[**CSV Files**](https://github.com/smart-fm/simmobility/wiki/Mid-Term-Output)<br>
 `journeytime.csv`<br>
 `link_travel_time.csv`<br>
 `od_scenario.csv`<br>
@@ -27,8 +27,13 @@ After the simulation run finish it will generate the following files<br>
 
 Once the output is generated the following verification can be done:<br>
 
-1. Run [DynaVis](https://github.com/smart-fm/simmobility-prod/wiki/Simulation-output-visualization) with the `out.txt` file produced.
+1. Run [DynaVis](https://github.com/smart-fm/simmobility/wiki/Simulation-output-visualization) with the `out.txt` file produced.
 
 2. SMS controller statistics can be verified by the python scripts in `/dev/tools/withinday-output-analysis` folder. Please refer to the `README` file in the folder for usage instructions.
+
+![Sharing Statistics:](https://github.com/kakalibasak/wiki-images/blob/master/sharing_statistics.png)
+
+![controller-statistics:](https://github.com/kakalibasak/wiki-images/blob/master/controller-statistics.png)
+
 
 3. Overall statistics e.g. Travel_time, waiting_time by modes can be found by running the script `analyze_withinday_output_metrics.py` in `dev/tools/midterm-output-analysis` folder. The python file contains the instruction for running.

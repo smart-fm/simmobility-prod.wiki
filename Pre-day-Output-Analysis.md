@@ -4,7 +4,7 @@ There are two python scripts under `/dev/tools/preday-output-analysis`. These sc
 
 
 1. **getPredayStats.py**: Run the following command<br><br>
- `python2.7 getPredayStats.py activity_schedule_fileName > outputFile.csv`<br> (_need to specify the location of the activity_schedule_fileName_)<br><br>
+ `python2.7 getStats.py activity_schedule_fileName > outputFile.csv`<br> (_need to specify the location of the activity_schedule_fileName_)<br><br>
 2. **das_analysis.py**: 
 <br><br>
 `python2.7 das_analysis.py > error.txt`<br>
@@ -12,7 +12,7 @@ There are two python scripts under `/dev/tools/preday-output-analysis`. These sc
 
 **getPredayStats.py**
 ==================
-This script  will generate the mode share statistics in the `outputFile.csv` and the following graph images
+This script  will generate the mode share statistics in the `outputFile.csv` and the following graph images(for example)
 
 
 `Education_time_of_Day.png`
