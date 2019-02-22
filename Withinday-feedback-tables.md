@@ -35,7 +35,7 @@ This python script takes three arguments:
 1. The complete directory path to the output file (with file name) from the system root.  
 2. The name of the link travel times table to update (with schema name).  
 3. The averaging weight given to the new travel times from the output file(called the alpha value). Permissible values are in the range  [0,1]. Alpha values more than 0.5 will give proportionately more weightage to the new travel times from the output file and alpha values less than 0.5 will give more weightage to existing values in the table. An example of the usage:<br>
-`python2.7 upsert_link_travel_time.py link_travel_time.csv supply.link_travel_time 0.4`
+`python2.7 scripts/python/upsert_link_travel_time.py link_travel_time.csv supply.link_travel_time 0.4`
 
 This python script is called by the C++ code base when the link travel time feedback tag is set to be `true`
 
@@ -73,6 +73,6 @@ This python script takes three arguments:
 1. The complete directory path to the output file (with file name) from the system root.  
 2. The name of the pt_stop_stats table to update (with schema name).  
 3. The averaging weight given to the new values from the output file. Permissible values are in the range  [0,1]. Alpha values more than 0.5 will give proportionately more weightage to the new values from the output file and alpha values less than 0.5 will give more weightage to existing values in the table. An example of the usage:<br>
-`python2.7 upsert_PT_stop_stats.py ptstopstats.csv supply.pt_bus_stop_stats 0.4`
+`python2.7 scripts/python/upsert_PT_stop_stats.py ptstopstats.csv supply.pt_bus_stop_stats 0.4`
 
 This python script is called by the C++ code base when the pt_stop_stats feedback tag is set to be `true`
