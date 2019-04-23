@@ -70,7 +70,27 @@
 * [Case Studies](https://github.com/smart-fm/simmobility-prod/wiki/Case-Studies) 
 * [User Training](https://github.com/smart-fm/simmobility-prod/wiki/User_training)
 * [Frequently asked questions](http://137.132.22.82:15059/vanilla/)
+  
 
-   
+## License
+
+By downloading or using SimMobility, you have read and agreed to the Terms in the <a href="https://github.com/smart-fm/simmobility-prod/blob/master/license.txt" download target="_blank">SIMMOBILITY Version Control License</a>
+
+## Getting help
+
+Join our user's [forum](http://137.132.22.82:15059/vanilla/) for discussions on software related topics.<br>
+For any other queries, please contact <a href="mailto:simmobility_support@smart.mit.edu">SimMobility Team</a>.
+
+## Contribute to the development of SimMobility
+Contributions can be made by submitting pull requests via GitHub.
+
+## Citing SimMobility
+
+* [SimMobility: A Multi-Scale Integrated Agent-based Simulation Platform](https://github.com/kakalibasak/wiki-images/blob/master/SimMobility%20Paper_revised%20version.pdf)
+
+For Individual Level
+* [SimMobility Short-term: An Integrated Microscopic Mobility Simulator](https://github.com/kakalibasak/wiki-images/blob/master/2017_TRR_SimMobility%20Short-term.pdf)
+
+* [SimMobility Mid-Term Simulator: A State of the Art Integrated Agent Based Demand and Supply Model](https://github.com/kakalibasak/wiki-images/blob/master/15-3937-%20TRB%20MT%20PAPER.pdf)
 
    
