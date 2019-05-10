@@ -79,10 +79,19 @@ if it is not installed or the version is not 2.8.8 or newer, you have to go to [
 
 ### Python Packages
 ```
+sudo apt-get install python-pandas
+sudo apt-get install python-matplotlib
+sudo apt-get install python-numpy
+sudo apt-get install python-crypto
+sudo apt-get install python-psycopg2
+```
+or
+```
 sudo pip install pandas
 sudo pip install matplotlib
 sudo pip install numpy
 sudo pip install crypto
+sudo pip install psycopg2
 ```
 
 ## Getting SOCI from source (optional)
