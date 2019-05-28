@@ -60,7 +60,7 @@ To run SimMobility ST or MT in HPC follow the steps:
 2. On the terminal:  
    2.1. Login using `ssh <user>@172.25.184.156`. When prompted, enter your password.  
    2.2. Clone SimMobility to HPC using:  
-        `$ git clone  https://github.com/smart-fm/simmobility.git <folder>`  
+        `$ git clone  https://github.com/smart-fm/simmobility-prod.git <folder>`  
          
          > Note: This will always set up the master branch. 
            If you need to use a different branch, you can do (under /dev/Basic folder): `git checkout <branch-name>`  
