@@ -37,7 +37,7 @@ To run SimMobility ST or MT in HPC follow the steps:
 1. On the terminal:  
  
    1.1. Clone SimMobility using:  
-        `$ git clone  https://github.com/smart-fm/simmobility.git <folder>`  
+        `$ git clone  https://github.com/smart-fm/simmobility-prod.git <folder>`  
          
          > Note: This will always set up the master branch. 
            If you need to use a different branch, you can do (under /dev/Basic folder): `git checkout <branch-name>`  
