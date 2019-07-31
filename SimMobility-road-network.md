@@ -10,9 +10,9 @@ The building blocks of SimMobility road network are described below.
 <br>- intersection node (node type = 2) 
 <br>- merging/diverging node (node type = 3)
 <br>-  unreachable / closed nodes (node type = 9)
-<br>- loop node (if a nodes fromLink = toLink) -- This is identified in the get_loop_node() stored procedure
+<br>- loop node (if a nodes fromLink = toLink) (node type = 8)
 
-**Please Note:** There should not be any pickup/drop off demand at the node type 1 and 9. Also the cars cruising freely on the road should avoid those nodes. Because once the cars will reach there either for pickup/dropoff/cruising they cannot come back to the network.
+**Please Note:** There should not be any pickup/drop off demand at the node type 1,8 and 9. Also the cars cruising freely on the road should avoid those nodes. Because once the cars will reach there either for pickup/dropoff/cruising they cannot come back to the network.
 
 <a href="images/node_type.png"><img src="images/node_type.png" height="300" width="800"></a> 
 * **Segments** are sub-divisions of a link. These are typically based on changes in the link geometry, such as change in the number of lanes.
