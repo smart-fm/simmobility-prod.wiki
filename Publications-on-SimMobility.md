@@ -1,5 +1,6 @@
 #  Journal Papers
 ## 2018
+`Basu, R. Araldo, A., Akkinepally, A.P., Basak, K., Seshadri, R., Biran, B.H.N., Deshmukh, N., Kumar, N., Lima Azevedo, C. and Ben-Akiva, M. (2018) "Implementation and Policy Applications of AMoD in Multimodal Activity-Driven, Agent-Based Urban Simulator SimMobility" Accepted for publication in Transportation Research Record: Journal of the Transportation Research Board.`
 
 ## 2017
 * [SimMobility Short-term: An Integrated Microscopic Mobility Simulator](https://github.com/kakalibasak/wiki-images/blob/master/2017_TRR_SimMobility%20Short-term.pdf)
@@ -12,6 +13,11 @@
 ## 2014
 
 # Conference Papers and Presentations
+## 2019
+`Nahmias-Biran, B., Oke, J., Azevedo, C., Kumar, N., Araldo, A., Basak, K., Seshadri, R. and Ben-Akiva, M. (2019). From traditional to automated mobility on demand: a comprehensive framework for modeling mobility on demand services in SimMobility. 98th Annual Meeting of the Transportation Research Board, Washington DC, January 12-17, 2019.`<br>
+
+`M. Meghjani, Y. Luo, Q. H. Ho, P. Cai, S. Verma, D. Rus, and D. Hsu, “Context and Intention Aware Planning for Urban Driving”, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2019.`
+
 ## 2018
 * [Implementation and Policy Applications of AMoD in multi-modal activity-driven agent-based urban simulator SimMobility](https://github.com/kakalibasak/wiki-images/blob/master/SimMobility%20Paper_revised%20version.pdf)
 ## 2017
