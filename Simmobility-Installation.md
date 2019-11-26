@@ -4,7 +4,7 @@ Note: if you are not using a Linux machine, please refer to [this page on VM ins
 
 The following instructions have been tested on Ubuntu 16.04 and 18.04. The pre-compiled executable may not always be the latest version. Therefore, in order to use the most current implementation refer to the [New Developer's Guide][1] for instructions on building SimMobility from source and maintaining your installation.
 
-1. Download the SimMobility [executable](https://www.dropbox.com/preview/simmobility%20documents/executable/MT/SimMobility_Medium?role=work)        
+1. Download the SimMobility [executable](https://www.dropbox.com/s/yluc2y7wogbb5ji/simmobility-prod_20191126_executable.zip?dl=0)        
 
 **NOTE**: Only the mid-term executable is provided for now. 
 2. In a terminal, run the following command:  
