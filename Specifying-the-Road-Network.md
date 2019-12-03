@@ -69,4 +69,7 @@ SimMobilityST requires a detailed representation of the road network. The detail
      <network_xml_file_input value = "<input_file_path>"/>    
      <network_xml_file_output value = "<output_file_path>"/>         
 </network>   
-```     
+```    
+
+[Step by step guide: How to edit network using QGIS and import in SimMobility](https://github.com/kakalibasak/wiki-images/blob/master/Network_editing_slide.pdf)
+ 

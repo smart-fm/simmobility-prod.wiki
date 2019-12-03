@@ -25,6 +25,7 @@ The building blocks of SimMobility road network are described below.
 
 [Database Design's supply schema](https://github.com/smart-fm/simmobility-prod/wiki/Database-Design#supply-schema) shows the table structures and relationships of the above road network elements. 
 
+[Step by step guide: How to edit network using QGIS and import in SimMobility](https://github.com/kakalibasak/wiki-images/blob/master/Network_editing_slide.pdf)
 # Boston Implementation
 
 [Boston road network generation code](https://www.dropbox.com/sh/coj4glbwzq8nkii/AACfgabmZ4T5WJMGxUMyazhTa?dl=0) shows how to generate road network.
