@@ -32,7 +32,7 @@ The sequence of execution and steps to run various components of mid-term are ex
 
 
 **Running on a local machine**  
-To run SimMobility ST or MT in HPC follow the steps:  
+To run SimMobility ST or MT in local machine follow the steps:  
 
 1. On the terminal:  
  
