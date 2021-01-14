@@ -63,7 +63,7 @@
 ### Modeling
 * [Short-term](https://github.com/smart-fm/simmobility-prod/wiki/Short-Term-Framework)
 * [Mid-term](https://github.com/smart-fm/simmobility-prod/wiki/Mid-Term-Framework)
-* [Long-term](https://github.com/smart-fm/simmobility-prod/wiki/Mid-Term-Framework)
+* [Long-term](https://github.com/smart-fm/simmobility-prod/wiki/Long-Term-Framework)
 * Integration
 * [Closed-loop Implementation](https://github.com/smart-fm/simmobility-prod/wiki/Closed-loop-implementation-in-SimMobility)
 * [Energy Modeling](https://github.com/smart-fm/simmobility-prod/wiki/Energy-Modeling)
