@@ -25,6 +25,6 @@ Network<br>
 Bus Routes<br>
 ![](https://github.com/kakalibasak/wiki-images/blob/master/VC6.png)
 
-Shape file for this prototypical city can be found [here](https://github.com/smart-fm/simmobility-prod/wiki/shapefiles.zip) 
+Shape file for this prototypical city can be found [here](https://www.dropbox.com/s/dddqpo0ibydfm1v/shapefiles.zip?dl=0) 
 
-Database Backup can be found [here](https://www.dropbox.com/s/y68sqlsw2jco0ic/simmobcity.archive.20190325?dl=0)
+Database can be downloaded from [here](https://www.dropbox.com/sh/zebjxle3z9lo64b/AAC6xaAHkF_nDG7-5nkPNfGha?dl=0)
