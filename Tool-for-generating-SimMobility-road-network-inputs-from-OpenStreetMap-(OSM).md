@@ -3,7 +3,7 @@ OpenStreetMap. The code base is modular and has modified libraries:
 1. networkx=2.0 (other version might not compatible)
 2. osmnx (modified as much as we need)
 
-You can access the tool from https://github.com/smart-fm/sm-tools/tree/road-network-tools/roadNetworkFromOpenStreetMap_Python3.6 (road-network-tools branch).
+You can access the tool [here](https://github.com/smart-fm/simmobility-prod/tree/master/dev/tools/roadNetworkFromOpenStreetMap_Python3.6).
 
 ### How to generate road network tables from OpenStreetMap
 
