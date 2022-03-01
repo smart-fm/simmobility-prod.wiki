@@ -134,9 +134,9 @@ If you have problems following these instructions, you may find useful to have a
 We need at first to create the `Makefile`, which is the sequence of commands to compile the code. We will let the application `cmake` create it for us:
 ```bash
 cd <simmobility>/dev/Basic
-mkdir Debug
-cd Debug
-cmake ..
+mkdir Release
+cd Release
+cmake ../ -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHORT:BOOL=ON -DBUILD_MEDIUM:BOOL=ON -DBUILD_LONG:BOOL=ON -DBUILD_TESTS:BOOL=OFF -DBUILD_TESTS_LONG:BOOL=OFF
 ```
 where <simmobility> is the folder where you have SimMobility installed.
 
